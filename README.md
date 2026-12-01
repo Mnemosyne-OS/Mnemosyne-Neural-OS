@@ -139,7 +139,11 @@ encrypted, keys included.
 ## 🧑‍💻 Your IDE drives the whole OS
 
 Claude Code, Cursor, Codex or Antigravity connect to Mnemosyne OS over MCP.
-From there, your agent drives the OS like you do: it opens apps, arranges the
+For Claude Code, Cursor and Antigravity it takes one click in Settings ›
+Agents. Codex and Antigravity also get a plugin that brings the skills and
+rules with it: the [Codex plugin](.codex-plugin/plugin.json) lives in this
+repo, the [Antigravity plugin](https://github.com/Mnemosyne-OS/antigravity-plugin)
+in its own. From there, your agent drives the OS like you do: it opens apps, arranges the
 board, reads and writes memory, fills your agenda. Every call is written to a
 journal on your machine. Your dev docs, decisions and past agent sessions sit
 in one memory that every agent reads.
@@ -147,7 +151,7 @@ in one memory that every agent reads.
 ```mermaid
 flowchart LR
     IDE["Your IDE agent<br/>Claude Code · Cursor · Codex · Antigravity"]
-    IDE -- MCP --> OS(("Mnemosyne OS"))
+    IDE -- "plugin · MCP" --> OS(("Mnemosyne OS"))
     OS --> MEM["One memory<br/>docs · decisions · commits · agent sessions"]
     OS --> APPS["Board and apps<br/>open · arrange · drive"]
     OS --> LOCAL["Local model<br/>secondary tasks, no cloud cost"]
