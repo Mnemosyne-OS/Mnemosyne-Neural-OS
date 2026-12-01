@@ -274,11 +274,12 @@ IDE agent does the adapting.
 |---|---|---|
 | Fork the repo. Its `main` stays identical to the original, so you can still contribute upstream. | Your IDE agent adds a Mnemosyne branch with the cartridge SDK: the app takes your theme, answers voice commands and reads the vaults you allow. | Your agent proposes the link. Mnemosyne OS shows you the app's name, version and permissions. You click. |
 
-Two apps already went through it:
+Three apps already went through it. Each fork keeps the original on `main` and
+the Mnemosyne OS adaptation on its `mnemosyne-os` branch:
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 **🌐 [God's Eye View](https://github.com/Mnemosyne-OS/gods-eye-view)**
 
@@ -290,7 +291,7 @@ satellites"*, *"fly to Tokyo"*, *"switch to thermal vision"*.
 God's Eye View™ is a trademark of Metaversity LLC.</sub>
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 **🪑 [Bygga](https://github.com/Mnemosyne-OS/bygga)**
 
@@ -302,8 +303,26 @@ In Mnemosyne OS it speaks with your local voices and needs no AI key. Say
 went back upstream: [Nutlope/bygga#4](https://github.com/Nutlope/bygga/pull/4).</sub>
 
 </td>
+<td width="33%" valign="top">
+
+**✨ [Pixel FX](https://github.com/Mnemosyne-OS/pixelfx)**
+
+244 pixel art effects, each one a small piece of code. In Mnemosyne OS they
+take the colours of your theme, and you export the one you pick as a PNG.
+
+<sub>MIT, by [Patch](https://github.com/patch-gg/pixelfx).</sub>
+
+</td>
 </tr>
 </table>
+
+> **🧑‍💻 You build apps? We can load yours into Mnemosyne OS.**
+> Add the adaptation in your own code with the
+> [cartridge SDK](https://www.npmjs.com/package/@mnemosyne_os/cartridge-sdk), on a
+> branch of your repo. Or let us do it: we fork your repo, adapt it, and open a
+> pull request on your side. Either way your app reaches
+> Mnemosyne OS users through MnemoHub, and your `main` stays yours.
+> [Open an issue](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/issues/new) to start.
 
 Prefer to start from scratch? Copy the
 [cartridge boilerplate](examples/cartridge-boilerplate), or see
