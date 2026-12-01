@@ -1138,6 +1138,22 @@ bound to the founder's research identity, ORCID
 
 ## 📰 What's new
 
+The latest articles on the product site, also in [French](https://mnemosyne-os.io/fr/blog) and [Spanish](https://mnemosyne-os.io/es/blog):
+
+| Date | Article |
+|---|---|
+| Nov 19, 2026 | **[LFM3 and NPUs: what we measured on a real laptop](https://mnemosyne-os.io/blog/lfm3-npu-real-laptop/)**: the default local model on the AMD and Intel NPUs, the Arc, the RTX and the CPU of one laptop. |
+| Nov 12, 2026 | **[LFM3 against Qwen: why it is our default local model](https://mnemosyne-os.io/blog/lfm3-vs-qwen-local-model/)**: Liquid's numbers, what others say, and our own tests. |
+| Sep 13, 2026 | **[AI memory compared: mem0, Zep, Letta, Cognee, Supermemory, us](https://mnemosyne-os.io/blog/agent-memory-tools-compared/)**: where each published memory score comes from: the benchmark, its variant, the questions, the judge. |
+| Sep 12, 2026 | **[Your memory re-reads itself while you are away](https://mnemosyne-os.io/blog/your-memory-re-reads-itself/)**: while the machine is idle, your memory writes the totals no single note holds. |
+| Aug 18, 2026 | **[A multiplier cannot rescue a zero](https://mnemosyne-os.io/blog/a-multiplier-cannot-rescue-a-zero/)**: dense embeddings can't hear a rare proper noun; a second, local ranking fused by rank can. |
+| Aug 10, 2026 | **[Present is not the same as loadable](https://mnemosyne-os.io/blog/a-release-that-could-not-load-a-model/)**: a package can be there, at the right version, and still be unreachable. |
+| Aug 4, 2026 | **[We gave personality control of memory. It cost 31 points.](https://mnemosyne-os.io/blog/personality-lens-31-points/)**: the ablation, and why personality shipped as a costume. |
+| Jul 21, 2026 | **[The memory my brain kept asking for](https://mnemosyne-os.io/blog/la-memoire-que-mon-cerveau-reclamait/)**: why this OS exists. |
+| Jul 16, 2026 | **[72.9%, and the three questions we miss](https://mnemosyne-os.io/blog/full-haystack-72-9/)**: LongMemEval on the full-haystack variant: the number, the protocol, the misses we own. |
+
+**[→ All posts](https://mnemosyne-os.io/blog)** · [RSS](https://mnemosyne-os.io/rss.xml)
+
 <details>
 <summary><b>Every release, one line each</b></summary>
 
@@ -1175,18 +1191,6 @@ A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC
 **[→ All releases](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)**
 
 </details>
-
-### ✍️ From the blog
-
-The longer stories behind the releases and the campaigns, on the product site:
-
-- **[A multiplier cannot rescue a zero](https://mnemosyne-os.io/blog/a-multiplier-cannot-rescue-a-zero)**: dense embeddings can't hear a rare proper noun. What worked: a second, fully local ranking fused by rank, with two reproduced runs, a 48-question holdout, and every number auditable.
-- **[72.9%: and the three questions we miss](https://mnemosyne-os.io/blog/full-haystack-72-9)**: LongMemEval on the full-haystack variant, the one nobody shows: the number, the protocol, the levers we refuted, and the misses we own.
-- **[We gave personality control of memory. It cost 31 points.](https://mnemosyne-os.io/blog/personality-lens-31-points)**: the most seductive feature we built this year made retrieval measurably worse; the ablation, and why personality shipped as a costume.
-- **[Present is not the same as loadable](https://mnemosyne-os.io/blog/a-release-that-could-not-load-a-model)**: a package can be there, at the right version, and still be unreachable to the code that imports it.
-- **[The memory my brain kept asking for](https://mnemosyne-os.io/blog/la-memoire-que-mon-cerveau-reclamait)**: why this OS exists: not a product, a prosthesis for a brain that ran too fast for the world. *([original in French](https://mnemosyne-os.io/fr/blog/la-memoire-que-mon-cerveau-reclamait))*
-
-**[→ All posts](https://mnemosyne-os.io/blog)**
 
 ---
 
