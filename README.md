@@ -258,6 +258,31 @@ gh attestation verify <downloaded-file> -R Mnemosyne-OS/Mnemosyne-Neural-OS
 ```
 
 
+## 🏢 For companies: Mnemosyne OS headless
+
+The same memory engine also runs without a screen, on a server inside a
+company's own network. It is a memory service for one organisation: you give it
+folders (a network share, an export of your document system), and your agents
+and internal tools ask it questions.
+
+- **On your server, in your network.** Linux, delivered as a Docker image. No
+  account with us.
+- **Your own model.** Answers are written by the model server you already run
+  (vLLM, Ollama, an internal gateway). Your documents and the search stay in
+  your network. Only the few passages an answer needs go to that model.
+- **API and MCP.** Agents and tools connect over HTTP or MCP, each person with
+  their own token.
+- **Accounts per person, rights per space.** A member sees only the spaces of
+  their own team. Administration actions are written to a chained audit log
+  you can verify.
+- **Encrypted at rest** (AES-256), on by default.
+- **The desktop app connects to it.** The server's spaces appear next to the
+  vaults of the computer, in the chat and in search. This arrives with the
+  release after 2.4.0.
+
+Companies can run it themselves or through a managed-service partner who
+installs and looks after it. To try it, [contact us](https://mnemosyne-os.com).
+
 ## Why open core, not open source
 
 <div align="center">
