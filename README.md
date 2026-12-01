@@ -678,40 +678,47 @@ permanent identifiers, so they can be cited rather than merely linked:
 
 ### Interface Gallery
 
-<br/>
-
 <div align="center">
-  <strong>Turn memory on for your images.</strong> One Settings toggle gives your vaults an eye:
-  drop in a folder of photos and <strong>Mnemosyne OS remembers every image you add</strong>:
-  indexed 100% locally, organized in a living gallery you can rate, pin and teach,
-  and recalled in chat: ask for <em>"the pieces that look like a blue cup"</em> and your own photos answer.
-  <br/><br/><br/>
-
-  <img src="assets/neural-map.jpg" alt="Neural Map, topology-driven memory graph" width="820" />
-  <br/>
-  <em>Neural Map: your vault rendered as a living mathematical topology, Enneper surface, Klein bottle, Lorenz attractor, Clifford torus… the equation <strong>is</strong> the shape</em>
-  <br/><br/><br/>
-
-  <img src="assets/neural-map-torus.jpg" alt="Neural Map, torus topology" width="820" />
-  <br/>
-  <em>Every node is a memory, every edge a measured semantic link, here the same graph wound onto a torus, tuned live</em>
-  <br/><br/><br/>
-
-  <img src="assets/ai-configuration.jpg" alt="AI Configuration, multi-model, local or cloud" width="820" />
-  <br/>
-  <em>Multi-model by design: run memory 100% local, cloud, or hybrid, Gemini, Claude, OpenAI, Groq, Mistral, DeepSeek, Ollama</em>
-  <br/><br/><br/>
-
-  <img src="assets/mnemohub-store.jpg" alt="MnemoHub, build, sign and publish a cartridge" width="820" />
-  <br/>
-  <em>MnemoHub: build a cartridge on the SDK, sign it with your sovereign wallet, and publish it to the ecosystem</em>
-  <br/><br/><br/>
-
-  <img src="assets/sovereign-notes.jpg" alt="Sovereign Notes" width="820" />
-  <br/>
-  <em>Sovereign Notes: write in a local, classified vault, every note is embedded and retrievable, feeding the same memory your agent draws on</em>
-  <br/><br/>
+<a href="assets/gallery/board.jpg"><img src="assets/gallery/board.jpg" width="100%" alt="The Mnemosyne OS board: settings, recorder, review queue, system map, agenda, translator and MnemoHub around the avatar" /></a>
+<br/><sub><b>The board.</b> Your windows, widgets and apps around your assistant, on an endless canvas</sub>
 </div>
+
+<table>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="assets/gallery/neural-map-3d.jpg"><img src="assets/gallery/neural-map-3d.jpg" width="100%" alt="Neural Map in 3D, an Enneper surface of 70,000 memories" /></a>
+<br/><sub><b>Neural Map.</b> Every node a memory, every edge a semantic link</sub>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="assets/gallery/avatar-studio.jpg"><img src="assets/gallery/avatar-studio.jpg" width="100%" alt="Avatar Studio workshop: face, life, backdrop, voice, desktops, personality" /></a>
+<br/><sub><b>Avatar Studio.</b> A face, a voice and a personality for your assistant</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="assets/gallery/voice-studio.jpg"><img src="assets/gallery/voice-studio.jpg" width="100%" alt="Avatar Studio voices: voices made on this machine in English, French and Spanish" /></a>
+<br/><sub><b>Voices.</b> Made and kept on your machine, in your languages</sub>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="assets/gallery/musicloop-stems.jpg"><img src="assets/gallery/musicloop-stems.jpg" width="100%" alt="MusicLoop separating a track into vocals, drums, bass and melody" /></a>
+<br/><sub><b>MusicLoop.</b> Split a track into stems and isolate a sound, locally</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<a href="assets/gallery/video-review.jpg"><img src="assets/gallery/video-review.jpg" width="100%" alt="Review window: a video checked frame by frame, with notes for the agent" /></a>
+<br/><sub><b>Review.</b> Your agent's video, checked frame by frame. Approve or send notes back</sub>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="assets/gallery/publish-prepare.jpg"><img src="assets/gallery/publish-prepare.jpg" width="100%" alt="Prepare step: titles, description and thumbnails before publishing" /></a>
+<br/><sub><b>Prepare.</b> Titles, description and thumbnail, before anything goes out</sub>
+</td>
+</tr>
+</table>
+
+**Memory for your images.** One Settings toggle gives your vaults an eye: drop in a folder of photos
+and Mnemosyne OS remembers every image you add, indexed 100 % locally, in a gallery you can rate,
+pin and teach. Then ask the chat for *"the pieces that look like a blue cup"* and your own photos answer.
 
 ---
 
