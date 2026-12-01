@@ -4,7 +4,7 @@
 
 ### AI memory under human control
 
-**[100 % local](#-what-stays-on-your-machine-and-what-can-leave) · [One-click installs](#-start-here) · [Works with the agents you already use](#-your-ide-drives-the-whole-os)**
+**[100 % local, when you want it](#-what-stays-on-your-machine-and-what-can-leave) · [One-click installs](#-start-here) · [Works with the agents you already use](#-your-ide-drives-the-whole-os)**
 
 Mnemosyne OS is a desktop app that keeps a long-term memory of your documents,
 notes and AI conversations on your own computer, and lets the AIs you use read
@@ -12,8 +12,8 @@ it, only where you allow. It is called an OS because it manages that memory,
 your models and your machine's resources for your AI agents, the way an
 operating system does for programs ([why an OS](#why-call-it-an-os)).
 
-<sub>**License:** open core. The SDK, the CLI, the examples and the apps are MIT.
-The memory engine inside the desktop app is closed. [Details](#open-core--licensing).</sub>
+<sub>**License:** open core. The SDK, the CLI and the examples are MIT.
+The desktop app and the memory engine inside it are closed. [Details](#open-core--licensing).</sub>
 
 [![Mnemosyne OS trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dtrust%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
 [![Mnemosyne OS publisher badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dpublisher%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
@@ -422,6 +422,7 @@ The cloud is optional, feature by feature. This is what each one does with your 
 | **Image memory** | Images are indexed locally | Never, unless a cloud model describes them for you |
 | **Your IDE agent** (MCP) | Mnemosyne reads your memory locally | What the agent reads lands in its own context, so it goes to that agent's model provider. It only sees the vaults you grant |
 | **Web search, connectors, Telegram** | Off until you turn them on | The search query, the connector's account, or the review message on Telegram |
+| **The app on its own** | No analytics or telemetry is sent. Crash dumps stay on your disk | An update check to GitHub, which sends the version and the platform. A licence check on a public Base node, if you created a wallet. Model downloads from Hugging Face, when you ask for one |
 
 The published LongMemEval run uses the hybrid mode: search on the machine, answers
 written by a cloud model ([details](#proven-on-longmemeval-m-not-just-a-pitch)).
@@ -467,7 +468,8 @@ installs and looks after it. To try it, [contact us](https://mnemosyne-os.com).
 The tools you build with are open. The SDK, the MnemoForge CLI, the examples
 and the handbook are MIT. You can fork them and ship your own apps.
 
-The memory engine inside the app is sealed. We call it the Resonance Engine.
+The desktop app is closed, and so is the memory engine inside it. We call that
+engine the Resonance Engine.
 It took months of intensive work by one independent lab.
 Licences for the app pay for that work and for the open tools around it.
 

@@ -4,8 +4,8 @@ Thank you for your interest in contributing to **MnemoForge** — the AI incepti
 
 ## What Can You Contribute To?
 
-The **MnemoForge CLI** (`/cli`) is the open-source component of this repository (MIT License).
-The Mnemosyne Neural OS platform itself is proprietary — contributions to the platform are not accepted via this public repository.
+The **MnemoForge CLI** (`/cli`), the **SDK** (`/packages`) and the **examples** (`/examples`) are MIT-licensed.
+The desktop app and its memory engine are proprietary and are not in this repository. Contributions to them are not accepted here.
 
 **Open to contributions:**
 - Bug fixes in `cli/src/cli.ts`
