@@ -1,791 +1,338 @@
 <div align="center">
 
-<img src="assets/banner-mnemosyne-os.png" width="100%" alt="Mnemosyne OS Infinity Edition. Your memory. Your machine. Your rules. A sovereign, local-first memory OS the relationship layer between you and every AI." />
+<img src="assets/banner-mnemosyne-os.png" width="100%" alt="Mnemosyne OS Infinity Edition. Your memory. Your machine. Your rules." />
 
-### The sovereign AI Operating System
+# Mnemosyne OS
 
-**Open to build on · Private at the core**
+**AI memory under human control.**
 
-[![Mnemosyne OS trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dtrust%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
-[![Mnemosyne OS publisher badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dpublisher%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
+Mnemosyne OS turns your files and conversations into memory that any AI model
+you connect can draw on. You decide what enters, what moves and what leaves.
+Your vaults live on your own computer.
+
+<!-- Download + MnemoForge badges: auto-updated by `.github/workflows/sync-readme-release-badges.yml` on Release (tags `v…` = OS setup, `cli-…` = CLI). Keep the Download line on one line, the workflow matches it with a regex. -->
+[![Download Mnemosyne OS](https://img.shields.io/static/v1?label=Download&message=Mnemosyne+OS+%28v2.4.0-infinity%29+%C2%B7+NEW&color=111827&logo=github&style=for-the-badge)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)
+
+**[Website](https://mnemosyne-os.io)** ·
+**[Documentation](https://docs.mnemosyne-os.io)** ·
+**[Releases](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)** ·
+**[Discord](https://mnemosyne-os.io/discord)** ·
+**[Benchmark](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/verification-kit/)**
+
+<!-- RELEASE REMINDER: these badges are static, nothing updates them. At every release, bump by hand: the version badge, the "New in" box and the release table. -->
+
+[![CI](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/actions)
+[![version](https://img.shields.io/badge/version-v2.4.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
+![Platforms](https://img.shields.io/badge/platforms-Windows_·_macOS_·_Linux-111827)
+![Interface languages](https://img.shields.io/badge/interface-7_languages-a98bff)
+[![LongMemEval-M](https://img.shields.io/badge/LongMemEval--M-77.1%25_holdout_·_auditable-33ffd6)](#benchmark)
+![License](https://img.shields.io/badge/license-open_core-8b5cf6)
 
 <img src="assets/flags/en.svg" height="14" alt="English" /> English&ensp;·&ensp;<img src="assets/flags/fr.svg" height="14" alt="Français" /> Français&ensp;·&ensp;<img src="assets/flags/es.svg" height="14" alt="Español" /> Español&ensp;·&ensp;<img src="assets/flags/de.svg" height="14" alt="Deutsch" /> Deutsch&ensp;·&ensp;<img src="assets/flags/br.svg" height="14" alt="Português" /> Português&ensp;·&ensp;<img src="assets/flags/ru.svg" height="14" alt="Русский" /> Русский&ensp;·&ensp;<img src="assets/flags/zh.svg" height="14" alt="中文" /> 中文
 
-<br/>
-
-*Everyone is building the intelligence. Mnemosyne OS builds the **relationship**: the memory that makes an AI truly know you, across sessions and across time. On your machine. Yours to see.*
-
-[**→ Why the relationship layer**](doc/WHY.md)
+</div>
 
 <br/>
 
-<a href="https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/blob/main/assets/teaser-v2-harness.mp4"><img src="assets/teaser-v2-harness.gif" width="360" alt="Irina, the assistant, made of particles: curiosity is a lovely flaw, but she is still working on her harnesses. Follow Mnemosyne OS for version 2. Her agenda pops open on Friday, 9:00, Build Release 2.0. Oops, you didn't see that. The screen switches off." /></a>
-<br/>
-<em>v2.4.0 · Every Language is out: ask in one language, find your documents in another. Irina still works on her harnesses · <a href="https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/blob/main/assets/teaser-v2-harness.mp4">watch with sound</a></em>
+<div align="center">
+<img src="assets/infinite-canvas.gif" width="820" alt="The Mnemosyne OS board: an infinite canvas panned, zoomed and decorated live, with the image gallery, MnemoHub, world clocks, weather and stickers" />
+</div>
 
-<br/>
+> [!NOTE]
+> **New in 2.4.0, Every Language.** Ask in English and Mnemosyne OS also finds
+> the document you wrote in French or Spanish. A new search engine written in
+> Rust is faster in large vaults. Local models run on llama.cpp v1.1.0 and
+> start even when the graphics card is full. Piper voices now speak on macOS.
+> **[Read the release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)**
 
-⭐ **Useful to you? A star on this repo helps other people find it.**
+## Contents
 
-<br/>
+- [What Mnemosyne OS does](#what-mnemosyne-os-does)
+- [Install](#install)
+- [Connect your coding agent](#connect-your-coding-agent)
+- [Build on Mnemosyne OS](#build-on-mnemosyne-os)
+- [Benchmark](#benchmark)
+- [Architecture and security](#architecture-and-security)
+- [Open core and licensing](#open-core-and-licensing)
+- [Releases](#releases)
+- [Roadmap](#roadmap)
+- [About](#about)
 
-<!-- RELEASE REMINDER: these badges are static, nothing updates them. At every release, bump by hand: version, Electron, React, the Download button below, and the "Runtime:" line of the Stack section. -->
+## What Mnemosyne OS does
 
-[![CI](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/actions)
-[![HOL Guard scan](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/actions/workflows/plugin-scan.yml/badge.svg)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/actions/workflows/plugin-scan.yml)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript)
-![Electron](https://img.shields.io/badge/Electron-43.8.3-47848f?logo=electron)
-![React](https://img.shields.io/badge/React-18-61dafb?logo=react)
-![Tests](https://img.shields.io/badge/tests-passing-22c55e)
-[![Mnemosyne OS Benchmark](https://img.shields.io/badge/LongMemEval--M-77.1%25_on_holdout_questions_·_verifiable-33ffd6?style=flat-square)](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)
-![License](https://img.shields.io/badge/license-open--core-8b5cf6)
-![Interface languages](https://img.shields.io/badge/interface-7_languages-a98bff)
-[![version](https://img.shields.io/badge/version-v2.4.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
+Mnemosyne OS is a desktop app for Windows, macOS and Linux. You drop in your
+documents, notes, images and past AI conversations. The app stores them in
+vaults on your disk and indexes them. Then any model you connect answers from
+your own memory: a local model, a cloud model, or your coding agent.
 
-<br/><br/>
+| | |
+|---|---|
+| 🗄️ **Vaults** | Your memory, split by domain. Each vault has its own protection level and its own consent rules. AES-256 encryption at rest, when you turn it on. |
+| 💬 **Chat with your memory** | Text, voice and files. Every answer draws on your vaults, with the sources shown. |
+| 🌍 **Search across languages** | Ask in one language and find documents written in another. The interface speaks seven languages. |
+| 🧠 **Any model** | Claude, GPT, Gemini, Mistral, DeepSeek, Groq, OpenRouter, or a local model through llama.cpp or Ollama. Switch per task. |
+| 🖼️ **Image memory** | Theia indexes your photos on your machine. Ask for "the pieces that look like a blue cup" and your own photos answer. |
+| 💤 **Dream State** | While the app is idle, it links related memories and resolves contradictions. It adds to your memory and never overwrites it. |
+| 🧭 **Neural Map** | Your vault drawn as a graph. Each node is a memory, each edge a measured similarity. |
+| 🎙️ **Voice and avatar** | Local speech recognition and voices, a wake word, and an avatar with a face, a voice and a personality. |
+| 🧩 **MnemoHub** | A store of cartridges, small apps that run inside Mnemosyne OS: a CRM, a PDF reader, a translator, knowledge libraries. |
+| 🕸️ **Synaptic P2P** (beta) | Pair your machines on your network. Share a vault read-only, or keep one together. |
 
-<!-- Download + MnemoForge badges: auto-updated by `.github/workflows/sync-readme-release-badges.yml` on Release (tags `v…` = OS setup, `cli-…` = CLI). -->
-[![Download Mnemosyne OS](https://img.shields.io/static/v1?label=Download&message=Mnemosyne+OS+%28v2.4.0-infinity%29+%C2%B7+NEW&color=111827&logo=github&style=for-the-badge)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)
-[![MnemoForge CLI](https://img.shields.io/badge/%F0%9F%93%A6_MnemoForge_CLI_%28MIT%29-8b5cf6?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/@mnemosyne_os/forge)
+The full guide, with every engine explained step by step, is at
+**[docs.mnemosyne-os.io](https://docs.mnemosyne-os.io)** in English,
+[French](https://docs.mnemosyne-os.io/fr/) and
+[Spanish](https://docs.mnemosyne-os.io/es/).
 
-<br/>
+### Why call it an "OS"?
 
-🔏 Every installer above is **cryptographically attested** to this exact repo, workflow
-and commit, via [GitHub Artifact Attestations](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/attestations)
-(Sigstore-backed build provenance). Don't take the download on faith: verify the file
-you got matches what our CI actually built:
+An operating system manages resources for the programs that run on it.
+Mnemosyne OS does the same for AI agents. It gives them memory, context,
+compute routing, hardware access for local speech, and access control. The
+idea follows MemGPT (Packer et al., 2023,
+[arXiv:2310.08560](https://arxiv.org/abs/2310.08560)), which modelled LLM
+context on OS memory. Mnemosyne OS runs continuously on your machine and keeps
+that memory between sessions.
+
+## Install
+
+Download the installer for your system from the
+**[latest release](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/latest)**.
+
+| System | File | Signing |
+|---|---|---|
+| Windows 10 and 11, x64 | `Setup-x64.exe` or `Portable-x64.exe` | Code-signed (Certum OV) |
+| macOS, Apple silicon | `.dmg` | Apple Developer ID, notarized |
+| Linux, x64 | `.AppImage` or `.deb` | Build provenance attestation |
+
+You need 8 GB of RAM to start, and 32 GB to run everything locally. Installed
+builds update themselves. The Personal tier is free.
+
+Every installer carries a
+[build provenance attestation](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/attestations).
+It ties the file to this repository, its workflow and its commit. Check the
+file you downloaded with the GitHub CLI:
+
 ```bash
-gh attestation verify Mnemosyne-OS-Infinity-Setup-x64.exe -R Mnemosyne-OS/Mnemosyne-Neural-OS
+gh attestation verify <downloaded-file> -R Mnemosyne-OS/Mnemosyne-Neural-OS
 ```
 
-<br/>
-
-[![Audit our benchmark yourself](https://img.shields.io/badge/🔍_Don't_trust_it%3F_Audit_the_77.1%25-live_results-33ffd6?style=for-the-badge&labelColor=0b1120)](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/verification-kit/)
-[![Documentation](https://img.shields.io/badge/📖_Documentation-docs.mnemosyne--os.io-8b5cf6?style=for-the-badge&labelColor=0b1120)](https://docs.mnemosyne-os.io)
-
-<br/>
-
-🌐 **[mnemosyne-os.io](https://mnemosyne-os.io)**, the product, for builders&ensp;·&ensp;**[mnemosyne-os.com](https://mnemosyne-os.com)**, the company, press & labs&ensp;·&ensp;📖 **[docs.mnemosyne-os.io](https://docs.mnemosyne-os.io)**, the user guide
-
-<br/>
-
-<img src="assets/strip-specs.png" width="100%" alt="100% local, your memory never leaves your machine · 8 GB RAM to start, 32 GB to run all local · 7 languages, EN FR ES DE PT RU ZH · Windows, macOS, Linux, code-signed builds, auto-update" />
-
-</div>
-
----
-
-> [!IMPORTANT]
-> **🌍 New in 2.4.0 · Every Language.** Search in all your languages: ask in English,
-> and Mnemosyne OS also finds the document written in French or Spanish.
-> A new search engine written in Rust is faster in large vaults.
-> The list of Whisper dictation models follows your graphics card.
-> A local model starts even when the graphics card is full, on llama.cpp v1.1.0.
-> **Piper voices now speak on macOS.**
->
-> **[→ The release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
-
-<div align="center">
-<a href="https://mnemosyne-os.io/hermes"><img src="https://raw.githubusercontent.com/Mnemosyne-OS/MnemoHermes/main/docs/tour.gif" width="80%" alt="The MnemoHermes cockpit opening from the Mnemosyne OS dock, then its Tasks, Agents, Tools, Skills, Memory inbox and Settings tabs" /></a>
-</div>
-
-> [!TIP]
-> **📖 The user documentation is live at [docs.mnemosyne-os.io](https://docs.mnemosyne-os.io)**, with every engine explained step by step, in
-> [English](https://docs.mnemosyne-os.io/) · [Français](https://docs.mnemosyne-os.io/fr/) · [Español](https://docs.mnemosyne-os.io/es/).
-
-## Why open core, not open source
-
-<div align="center">
-<a href="https://youtu.be/U4bJfQaKSJo"><img src="https://i.ytimg.com/vi/U4bJfQaKSJo/maxresdefault.jpg" width="80%" alt="How Mnemosyne OS Remembers: Resonance Core Engine Masterclass (EP01)" /></a>
-<br/>
-<a href="https://youtu.be/U4bJfQaKSJo">▶ <b>How Mnemosyne OS Remembers</b>: Resonance Core Engine Masterclass (EP01)</a>
-</div>
-
-<br/>
-
-The tools you build with are open. The SDK, the MnemoForge CLI, the examples
-and the handbook are MIT. You can fork them and ship your own apps.
-
-The memory engine inside the app is sealed. We call it the Resonance Engine.
-It took months of intensive work by one independent lab.
-Licences for the app pay for that work and for the open tools around it.
-
-Your memory stays on your own machine. Your vaults and your files belong to you.
-
-Details and the full licence table:
-[Open-core & Licensing](#open-core--licensing).
-
-## For developers
-
-| | |
-|---|---|
-| 🔌 **Give your coding agent a memory** | `npx -y @mnemosyne_os/mcp` connects Claude Code, Cursor or Claude Desktop to your vaults. [Setup guide](https://docs.mnemosyne-os.io/connect-claude-mcp) |
-| 🧩 **Build an app on the memory** | Copy the [cartridge boilerplate](examples/cartridge-boilerplate) for an app inside the Mnemosyne window, or run `npm create @mnemosyne_os/app` for a separate program (a Layer 2 app). [Build on Mnemosyne OS](#build-on-mnemosyne-os) |
-| 📖 **Learn from real cartridges** | Their full source is public. [Clone one](#the-cartridges-are-real-and-readable) |
-| 🧠 **Index your agent's own notes** | Point a vault at `.claude`, `.cursor` or `.aider`. [Two doors between your IDE and your memory](#two-doors-between-your-ide-and-your-memory) |
-
-## 🌍 Fully multilingual: the OS speaks your language
-
-The **entire interface is localized in seven languages**: onboarding, settings,
-chat, the voice assistant, every dialog. Switching language even re-selects the
-★ recommended embedding model for it, so **retrieval quality follows your
-language**, not just the labels. Open windows pick the change up instantly.
-
-| | Language | | Status |
-|---|---|---|---|
-| <img src="assets/flags/en.svg" width="24" height="16" alt="English flag" /> | **English** | Your memory. Your machine. Your rules. | Stable |
-| <img src="assets/flags/fr.svg" width="24" height="16" alt="Drapeau français" /> | **Français** | Ta mémoire. Ta machine. Tes règles. | Stable |
-| <img src="assets/flags/es.svg" width="24" height="16" alt="Bandera de España" /> | **Español** | Tu memoria. Tu máquina. Tus reglas. | Stable |
-| <img src="assets/flags/de.svg" width="24" height="16" alt="Deutsche Flagge" /> | **Deutsch** | Dein Gedächtnis. Deine Maschine. Deine Regeln. | Beta |
-| <img src="assets/flags/br.svg" width="24" height="16" alt="Bandeira do Brasil" /> | **Português** | Sua memória. Sua máquina. Suas regras. | Beta |
-| <img src="assets/flags/ru.svg" width="24" height="16" alt="Флаг России" /> | **Русский** | Твоя память. Твоя машина. Твои правила. | Beta |
-| <img src="assets/flags/zh.svg" width="24" height="16" alt="中国国旗" /> | **中文** | 你的记忆。你的机器。你的规则。 | Beta |
-
-*Sovereign, local-first memory, in your language: un système d'exploitation de
-mémoire souverain et local · un sistema operativo de memoria soberano y local ·
-ein souveränes, lokales Gedächtnis-Betriebssystem · um sistema operacional de
-memória soberano e local · суверенная локальная операционная система памяти ·
-主权的本地优先记忆操作系统.*
-
----
-
-## Not another agent-memory library
-
-Mem0, Zep and Letta give *agents* a memory layer you wire into a cloud stack.
-
-**Mnemosyne OS is the control surface for your memory, your agents and your
-models**, and it runs on your machine. You choose which model may read your
-memory, and a human governs it. On LongMemEval-M holdout questions, never used
-to tune the engine, it scores **77.1%** in hybrid mode: embeddings and search on your machine, answers
-from a cloud model, gemini-3.8-flash ([audit it
-yourself](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)).
-
-The AI that remembers *you*, not infrastructure you plug into someone else's.
-
-### Where the project lives
-
-Published by **XPACEGEMS LLC**. These are its official addresses:
-
-| | |
-|---|---|
-| **Product** | [mnemosyne-os.io](https://mnemosyne-os.io) |
-| **Organizations** | [mnemosyne-os.com](https://mnemosyne-os.com) |
-| **Documentation** | [docs.mnemosyne-os.io](https://docs.mnemosyne-os.io) |
-| **Source** | this repository |
-| **Packages** | the npm scope `@mnemosyne_os`: [the list](https://mnemosyne-os.io/packages) |
-
----
-
-## Why call it an "OS"?
-
-Not because it has a kernel or drivers. Because it does what an OS does:
-**it manages resources on behalf of processes that shouldn't have to manage them
-themselves.** Linux does that for programs (CPU, RAM, disk, network). Mnemosyne OS does
-the same thing for **AI agents**, and the resources are just different:
-
-| An agent needs | Mnemosyne OS manages it via |
-|---|---|
-| **Memory** | Vaults, SQLite + vector stores, partitioned by domain, with AES-256 encryption at rest you arm |
-| **Context** | Chronicles + semantic retrieval, the agent never rebuilds its past by hand |
-| **Compute** | Routing across model tiers (budget/standard/premium, local/cloud) by task complexity |
-| **Hardware** | Real GPU/CPU dispatch for local speech (CUDA detection, isolated sidecars) so a heavy model never blocks the app |
-| **I/O** | A signed intent protocol (query / ingest / forget / focus) instead of raw reads and writes |
-| **Security** | FGAC, scoped JWTs, Zero-Trust IPC validation |
-| **Persistence** | Cross-session continuity, no cold start on every invocation |
-
-This isn't a marketing stretch invented for this repo. **MemGPT** (Packer et al., UC
-Berkeley, 2023, [arXiv:2310.08560](https://arxiv.org/abs/2310.08560)) proposed the same
-"OS for LLMs" analogy in a peer-reviewed paper, virtual context management modeled on
-OS memory hierarchies. Mnemosyne OS takes that same premise further: not a single-session
-context-paging technique, but a system that runs continuously, isolates multiple agents,
-and persists on the machine as a daemon, not a library you import and lose on exit.
-
----
-
-## The flagship app: Mnemosyne OS Infinity Edition
-
-The reference application of the ecosystem: a **local-first AI Operating System** that
-puts a sovereign memory core under strict user control. It runs LLMs locally or in the
-cloud, keeps every encrypted vault on your machine, and, for agent-to-agent sync, can
-speak over a **libp2p** transport (`@mnemosyne-workspace/mnemosync-p2p`).
-
-Unlike fragmented AI wrappers, Mnemosyne OS never exposes your knowledge vault
-indiscriminately. Every agentic connection is governed by **FGAC (Fine-Grained Access
-Control)** and 400 Zod-validated IPC channels, ensuring total sovereignty over what
-executes, what's stored, and what syncs.
-
-### Core Modules
-
-| Module | Description |
-|--------|-------------|
-| 🧭 **Neural Map** | Your memory rendered as a living mathematical topology, nodes are memories, edges are semantic similarity between them, tuned live |
-| 🧩 **MnemoHub** | A store of cartridges (mini-apps) whose catalog is signed by a sovereign wallet and verified client-side before anything renders |
-| 💤 **Dream State** | A consolidation engine that replays and links memories during idle phases |
-| 🗄️ **Vaults** | Memory partitioned by life domain, each with its own protection level and consent boundary |
-| 🎙️ **Voice Assistant** | Local or cloud speech, streaming STT/TTS, gapless local playback |
-| 💬 **Multimodal Chat** | Text, voice, and file-grounded conversation with live retrieval from your own vaults |
-| 🧠 **Adaptive RAG** | Retrieval depth and ranking scale to the model you're running, laptop LLM to frontier cloud model |
-| 🔑 **Sovereign Wallet & Engramm License** | A local Web3 wallet drives licensing (verified on Base), pseudonym claims, and cloud credits, no account, no password, no gas fees |
-| 🎨 **Spatial Canvas** | Widgets live on a 2D canvas, not stacked tabs, position carries meaning |
-| 🛩️ **Agent control room** | Your coding agents appear as cards on the canvas, through herdr. A risky command waits for your approval on a card |
-| 🖐️ **Voice and gestures** | Talk to the orb, or move windows with your hands through your webcam (beta). Speech and hand tracking run locally |
-| 📚 **Memory cartridges** | Public knowledge fetched from its official source into your memory: laws, medicine, science, world history, known vulnerabilities, trademarks |
-| 🕸️ **Synaptic P2P** | Pair your machines on your local network, share a vault read-only or keep one together (beta) |
-
-### Under the hood: the engines
-
-<img src="assets/strip-engines.png" width="100%" alt="Spine engine, memory, semantically classified · Adaptive RAG, retrieval that shifts gears · Dream State, consolidation while you sleep · Voice engines, local STT and TTS, GPU or CPU · Embeddings, cloud, local ONNX or Ollama" />
-
-Not one big "AI" black box. Several independent, purpose-built engines:
-
-- **Embedding engine**: a priority-ordered chain of embedding providers (cloud, local
-  ONNX, Ollama). Tries each in order and **fails loud rather than returning a null
-  vector**, a failed embedding must never silently become an invisible memory.
-- **Retrieval engine**: an in-RAM, decrypted vector cache (int8-quantized to scale),
-  ANN search unioned with exact term matching before the final re-rank pass.
-- **Spine engine**: classifies every memory by semantic nature (its "spine" + tags),
-  from a taxonomy that lives as **data**, not hardcoded logic, so new categories don't
-  require a code change.
-- **Dream State**: two-speed consolidation. A fast, low-latency tier extracts facts
-  during active use; a heavier tier runs at idle/night to resolve contradictions and
-  link memories across sessions. Output is appended alongside raw retrieval, never
-  silently replacing it. See the [benchmark results](#proven-on-longmemeval-m-not-just-a-pitch) below.
-- **Adaptive RAG (the "gearbox")**: rather than injecting every retrieved candidate,
-  context selection (top-k / MMR / low-discrepancy sampling) scales to both the model
-  tier you're running and the thinking mode you pick.
-- **Theia, the vision engine**: named for the Titaness of sight, who in the myth is
-  Mnemosyne's sister. A complete image-memory engine: your images are embedded **100%
-  locally** (SigLIP 2, in an isolated sidecar) into their own vector space, recalled in
-  chat as thumbnails through three rank-fused channels: semantic, pixel-color palette,
-  and emergent categories the engine discovers on its own, and browsed in a living
-  gallery. **The human always outranks the model**: rate, pin, describe, teach, rename
-  or merge its categories. Honest by construction: a cold or still-indexing engine says
-  so, instead of inventing "no matches". Off by default, behind one Settings toggle.
-- **Voice engines, STT and TTS, fully independent**: speech-to-text runs small models
-  in-process and large models in an **isolated GPU/CPU sidecar** (a big STT model loaded
-  in-process can crash the whole app); text-to-speech runs system, cloud, or local
-  (offline binary or GPU voice cloning), scheduled sample-accurately for gapless
-  playback. No NVIDIA GPU → automatic CPU fallback, never a hard block.
-- **400 Zod-validated IPC channels** connect all of the above to the UI, auto-generated
-  and checked by a drift test on every build.
-
-> 📄 **Deep dive:** [**The Resonance Engine**, technical whitepaper](doc/RESONANCE_ENGINE_WHITEPAPER.md).
-> The full architecture behind these engines: why memory should *resonate* rather than be looked
-> up, how consolidation and adaptive selection work, and the LongMemEval results, kept current as the engine ships.
->
-> 📚 **Full documentation**: the user guide lives at [docs.mnemosyne-os.io](https://docs.mnemosyne-os.io); concepts, architecture, governance, and design decisions live in [`doc/`](doc/).
-
-### How memory works
-
-```mermaid
-flowchart LR
-    A["Document · conversation · file"] --> B["Vault<br/>domain-isolated, graduated protection"]
-    B --> C["Chronicle<br/>content + semantic type + embedding vector"]
-    C --> D["Semantic retrieval (RAG)"]
-    D --> E["query() / ask()"]
-    F["Dream State<br/>cold consolidation"] -. replays & links .-> C
-
-    style B fill:#1a1a2e,stroke:#7c3aed,color:#fff
-    style F fill:#1a0e1a,stroke:#ff6b9d,color:#fff
-```
-
-### Proven on LongMemEval-M: not just a pitch
-
-| | |
-|---|---|
-| **77.1 %** (37/48) | 48 holdout questions, never used to tune the engine, full-haystack (hard) variant, **official LongMemEval judge**, September 2026 |
-| **85.4 %** (41/48) | the 48 questions used to tune the engine, **strict** judge |
-| Two passes | a question counts only when both passes get it right |
-| Every answer | published with every raw judge reply, and a `verify.js` that recomputes each figure |
-
-[LongMemEval](https://github.com/xiaowu0162/LongMemEval) is a public,
-independent long-term-memory benchmark. Its **full-haystack** variant surrounds
-every question's evidence with ~480 distractor sessions, the closest published
-setup to a real, lived-in memory vault, and harder than the `-S` slice most
-reported numbers use.
-
-**The protocol was published before the run.** The holdout questions had never
-been answered before. The run uses the hybrid mode: embeddings and search run on
-the machine, and a cloud model, gemini-3.8-flash, writes the answers. It measures
-the SDK and MCP door that agents use.
-
-In September an [outside audit by Julien Gelee](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/pull/47) found a wrong verdict in our
-August result. It covered the published files, ledgers and arithmetic, and did
-not evaluate the product or the closed engine. The
-[erratum](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/blob/main/ERRATUM.md) corrects it to 35/48 (72.9 %) under the strict judge and
-37/48 (77.1 %) under the flexible one. We then ran the whole benchmark again.
-July's composed 72.9 % stays archived under its DOI. The reader, the engine and
-the judges changed between these runs, so the figures sit side by side and never
-chain into a progression.
-
-**Don't take any of it on faith. Audit it.** The published grader and
-per-question verdicts let you re-derive every score in one command, no engine and
-no network. Full methodology, root-cause analysis, and the raw run logs of both
-campaigns are public too:
-
-**🔍 [Audit it yourself: every answer and a verify.js →](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)**
-&nbsp;·&nbsp; [live results page](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/verification-kit/)
-&nbsp;·&nbsp; [raw logs & methodology](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks)
-
-**Citing this work.** Both the evidence and the architecture are archived under
-permanent identifiers, so they can be cited rather than merely linked:
-
-| | |
-|---|---|
-| Verification kit, ledgers, grader, raw logs | [10.5281/zenodo.21727140](https://doi.org/10.5281/zenodo.21727140) |
-| The Resonance Engine, technical whitepaper | [10.5281/zenodo.21728283](https://doi.org/10.5281/zenodo.21728283) |
-| Author | Tony Trochet · [ORCID 0009-0009-1087-3917](https://orcid.org/0009-0009-1087-3917) |
-
-### Interface Gallery
-
-<br/>
-
-<div align="center">
-  <img src="assets/infinite-canvas.jpg" alt="The infinite canvas, an endless plane with the gallery, MnemoHub, chat, world clocks, weather and stickers, zoomed to 26%" width="820" />
-  <br/>
-  <em>The infinite canvas (v1.4.0): pan the void, zoom 10%–100%, and make the plane yours, the image gallery, MnemoHub, diagnostics, world clocks, weather and stickers, all living on one endless surface</em>
-  <br/><br/>
-
-  <img src="assets/infinite-canvas.gif" alt="Thirteen seconds of the infinite canvas, panned, zoomed and decorated live" width="820" />
-  <br/>
-  <em>Thirteen seconds of the real thing, the canvas panned, zoomed and decorated live · <a href="https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/blob/main/assets/infinite-canvas.mp4">watch in higher quality</a></em>
-  <br/><br/>
-
-  <strong>Turn memory on for your images.</strong> One Settings toggle gives your vaults an eye:
-  drop in a folder of photos and <strong>Mnemosyne OS remembers every image you add</strong>:
-  indexed 100% locally, organized in a living gallery you can rate, pin and teach,
-  and recalled in chat: ask for <em>"the pieces that look like a blue cup"</em> and your own photos answer.
-  <br/><br/><br/>
-
-  <img src="assets/neural-map.jpg" alt="Neural Map, topology-driven memory graph" width="820" />
-  <br/>
-  <em>Neural Map: your vault rendered as a living mathematical topology, Enneper surface, Klein bottle, Lorenz attractor, Clifford torus… the equation <strong>is</strong> the shape</em>
-  <br/><br/><br/>
-
-  <img src="assets/neural-map-torus.jpg" alt="Neural Map, torus topology" width="820" />
-  <br/>
-  <em>Every node is a memory, every edge a measured semantic link, here the same graph wound onto a torus, tuned live</em>
-  <br/><br/><br/>
-
-  <img src="assets/ai-configuration.jpg" alt="AI Configuration, multi-model, local or cloud" width="820" />
-  <br/>
-  <em>Multi-model by design: run memory 100% local, cloud, or hybrid, Gemini, Claude, OpenAI, Groq, Mistral, DeepSeek, Ollama</em>
-  <br/><br/><br/>
-
-  <img src="assets/mnemohub-store.jpg" alt="MnemoHub, build, sign and publish a cartridge" width="820" />
-  <br/>
-  <em>MnemoHub: build a cartridge on the SDK, sign it with your sovereign wallet, and publish it to the ecosystem</em>
-  <br/><br/><br/>
-
-  <img src="assets/sovereign-notes.jpg" alt="Sovereign Notes" width="820" />
-  <br/>
-  <em>Sovereign Notes: write in a local, classified vault, every note is embedded and retrievable, feeding the same memory your agent draws on</em>
-  <br/><br/>
-</div>
-
----
-
-## Two doors between your IDE and your memory
-
-You already run an agent next to your editor. It opens every session without the history
-of the project it is working in, so it reasons its way back to conclusions you reached
-weeks ago, and it will do that again tomorrow. Part of that history survives: the
-agent wrote it down itself. It sits in a dot-directory beside the code, usually
-gitignored, read by nothing.
-
-Mnemosyne OS opens two doors onto it, and they run in opposite directions.
-
-**Door one, memory reads the agent.** DocWatch watches a folder you deliberately point
-at, whatever its name, so `.claude/…/memory` is treated like any other source and what
-your agent noted becomes retrievable next to your documents and your code. Shipped in
-**v1.4.3**: before that a blanket ignore rule dropped every dot-directory, in silence.
-
-→ **[Connect your coding agent's memory](https://docs.mnemosyne-os.io/developers/agent-memory)**
-
-**Door two, the agent reads memory.** [`@mnemosyne_os/mcp`](https://www.npmjs.com/package/@mnemosyne_os/mcp)
-is a Model Context Protocol server: one entry in your client config, and the agent can
-search a vault, ask it a question in prose, and write back what it worked out.
+## Connect your coding agent
+
+Your coding agent starts every session without the history of your project.
+The MCP server gives it that history. One entry in your client config, and
+Claude Code, Cursor, Codex or Claude Desktop can search a vault, ask it a
+question and write back what it learned.
 
 ```bash
 npx -y @mnemosyne_os/mcp
 ```
 
-→ **[Connect Claude to Mnemosyne OS (MCP)](https://docs.mnemosyne-os.io/connect-claude-mcp)**
+Setup guide: **[Connect Claude to Mnemosyne OS](https://docs.mnemosyne-os.io/connect-claude-mcp)**.
 
-Three of those tools need neither the app, nor a vault, nor a single token: they read the
-transcripts your harness already writes to disk. That is what makes *"is another session
-live on this branch before I commit?"* cheap enough to actually ask.
-
-> **The mechanism is the whole claim.** We publish no measurement of what this saves in
-> tokens or in minutes, so we assert none. Retrieval is not reasoning: a decision a model
-> can look up is a decision it does not derive a second time, and the context it would
-> have spent reconstructing where it is goes to the task instead. Watch it in your own
-> sessions rather than taking a number for it.
-
----
+The other direction works too. Point a vault at your agent's own notes
+(`.claude`, `.cursor`, `.aider`) and what it wrote becomes searchable next to
+your documents and your code.
+[Connect your coding agent's memory](https://docs.mnemosyne-os.io/developers/agent-memory).
 
 ## Build on Mnemosyne OS
 
-You've seen what it is and that it works. Now build on it. Your apps, agents, and
-skins talk to the private AI memory runtime through a **public Gateway contract**: a
-stable, documented surface you build against, while the Cognitive Core stays sealed
-and never exposed.
-
-Two ways in:
-
-- 🛠️ **Build on it**: copy the [cartridge boilerplate](examples/cartridge-boilerplate) for an app inside the Mnemosyne window, or scaffold a separate program and you're talking to the memory vault in minutes.
-- 💾 **Run it**: install the flagship desktop app, [Infinity Edition](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/latest).
+Your apps talk to the memory through a public contract, the **Gateway**. The
+SDK, the CLI, the examples and the handbook are MIT.
 
 ```bash
-npm create @mnemosyne_os/app   # a Layer 2 app: a separate process, not a cartridge
+npm create @mnemosyne_os/app   # a separate program (a Layer 2 app)
 ```
+
+To build an app that runs inside the Mnemosyne OS window, start from the
+[cartridge boilerplate](examples/cartridge-boilerplate).
 
 | Package | What it does |
 |---|---|
-| [`@mnemosyne_os/cartridge-sdk`](https://www.npmjs.com/package/@mnemosyne_os/cartridge-sdk) | Build a cartridge: an app inside the Mnemosyne window, in a sandboxed iframe |
-| [`@mnemosyne_os/sdk`](https://www.npmjs.com/package/@mnemosyne_os/sdk) | Connect a separate program (a Layer 2 app) to the local AI memory runtime (WebSocket / Electron IPC) |
-| [`@mnemosyne_os/public-contracts`](https://www.npmjs.com/package/@mnemosyne_os/public-contracts) | Shared types & Zod schemas, the integration contract |
-| [`@mnemosyne_os/design-sdk`](https://www.npmjs.com/package/@mnemosyne_os/design-sdk) | Build custom UI skins in pure JSON, zero TypeScript |
-| [`@mnemosyne_os/create-app`](packages/create-app) | Scaffold a Layer 2 app in one command. Not a cartridge: MnemoHub refuses to link it |
+| [`@mnemosyne_os/cartridge-sdk`](https://www.npmjs.com/package/@mnemosyne_os/cartridge-sdk) | Build a cartridge, an app inside the Mnemosyne OS window, in a sandboxed iframe |
+| [`@mnemosyne_os/sdk`](https://www.npmjs.com/package/@mnemosyne_os/sdk) | Connect a separate program to the memory over WebSocket or Electron IPC |
+| [`@mnemosyne_os/mcp`](https://www.npmjs.com/package/@mnemosyne_os/mcp) | The MCP server for coding agents |
+| [`@mnemosyne_os/public-contracts`](https://www.npmjs.com/package/@mnemosyne_os/public-contracts) | Shared types and Zod schemas |
+| [`@mnemosyne_os/design-sdk`](https://www.npmjs.com/package/@mnemosyne_os/design-sdk) | Custom UI skins in JSON |
+| [`@mnemosyne_os/forge`](https://www.npmjs.com/package/@mnemosyne_os/forge) | MnemoForge, the developer CLI ([docs](cli/README.md)) |
+| [`@mnemosyne_os/create-app`](packages/create-app) | Scaffold a Layer 2 app in one command |
 
-Start from the [cartridge boilerplate](examples/cartridge-boilerplate) and you're
-ingesting and querying the vault, under FGAC, scoped, and consent-gated, in minutes.
-
-> **🛡️ Zero-Trust by design.** Every SDK connection authenticates with a short-lived
-> JWT, listens on `127.0.0.1` only, and is bounded by the scopes your app manifest
-> declares. The OS sees your requests; you never see the core.
+Every SDK connection uses a short-lived JWT, listens on `127.0.0.1` only, and
+stays within the scopes your app manifest declares.
 
 ### The cartridges are real, and readable
 
-The apps in MnemoHub aren't black boxes. Each ships its actual `src/` (React + the SDK),
-public and inspectable. **Clone one as a reference implementation** and read exactly how a
-real app connects to the memory runtime, ingests, and queries the vault through the SDK. Don't
-learn the SDK from API docs alone, download a working app and copy the patterns. A few live examples:
+The cartridges in MnemoHub publish their source. Clone one to see how a real
+app reads and writes a vault through the SDK.
 
-| Cartridge | What it is | Clone it to learn | License |
-|---|---|---|---|
-| [MnemoArchipel](https://github.com/Mnemosyne-OS/MnemoArchipel---Mnemosyne-OS) | The sovereign, offline-first personal CRM | semantic relationship maps + custom node coordinates over the vault | Cartridge License · source-available |
-| [MnemoResto](https://github.com/Mnemosyne-OS/MnemoResto---MnemosyneOS) | A full restaurant suite, POS, reservations, tips, per-product VAT, inventory | structured business data persisted in scoped vaults | Cartridge License · source-available |
-| [BMAD 2.0](https://github.com/Mnemosyne-OS/mnemosyne_OS-bmad) | A wizard that turns an idea into a structured project blueprint | a multi-step flow that reads and writes the vault | Cartridge License · source-available |
-| [MnemoReader](https://github.com/Mnemosyne-OS/MnemoReader---MnemosyneOS) | A living PDF library that reads aloud with word-synced highlighting | document ingestion + streaming local TTS through the SDK | **MIT** |
-| [Translator](https://github.com/Mnemosyne-OS/mnemosyne_OS-translator) | Batch-translate text & Markdown with your own AI key | bringing your own AI key + batched runtime calls | **MIT** |
+| Cartridge | What it is | License |
+|---|---|---|
+| [MnemoArchipel](https://github.com/Mnemosyne-OS/MnemoArchipel---Mnemosyne-OS) | A personal CRM that works offline | Cartridge License |
+| [MnemoResto](https://github.com/Mnemosyne-OS/MnemoResto---MnemosyneOS) | A restaurant suite: till, bookings, tips, stock | Cartridge License |
+| [BMAD 2.0](https://github.com/Mnemosyne-OS/mnemosyne_OS-bmad) | Turns an idea into a project blueprint, step by step | Cartridge License |
+| [MnemoReader](https://github.com/Mnemosyne-OS/MnemoReader---MnemosyneOS) | A PDF library that reads aloud, word by word | MIT |
+| [Translator](https://github.com/Mnemosyne-OS/mnemosyne_OS-translator) | Batch translation with your own AI key | MIT |
 
-*MIT cartridges are yours to fork and ship anywhere. The **Cartridge License** is source-available:
-read it, learn from it, modify it, with one condition: it runs inside the Mnemosyne OS ecosystem.*
+You can fork an MIT cartridge and ship it anywhere. The Cartridge License lets
+you read, learn from and modify the code, for use inside Mnemosyne OS.
 
-> **🧩 Make your own.** Scaffold a cartridge from the [boilerplate](examples/cartridge-boilerplate),
-> build it against the SDK, and publish it to MnemoHub, exactly how these were made. From `npm create`
-> to a signed, installable cartridge, the whole path is yours.
+## Benchmark
 
----
+[LongMemEval](https://github.com/xiaowu0162/LongMemEval) is a public benchmark
+for long-term memory. We run its full-haystack variant: each question hides its
+evidence among about 480 unrelated sessions.
 
-## The open ecosystem
+| Score | Questions | Judge |
+|---|---|---|
+| **77.1 %** (37/48) | Holdout, never used to tune the engine | Official LongMemEval judge |
+| **85.4 %** (41/48) | The 48 questions used to tune the engine | Strict judge |
 
-The open surface of Mnemosyne OS is **MIT-licensed** and free to build on:
+The run of September 2026 uses the hybrid mode. Embeddings and search run on
+the machine, and gemini-3.8-flash writes the answers. A question counts only
+when two passes both get it right. We published the protocol before the run.
 
-- **Layer-2 SDK** (`/packages`) is the integration surface above: connect apps, build
-  skins, scaffold projects, evaluate against the Gateway.
-- **MnemoForge CLI** (`/cli`) is a separate developer tool with its own docs: see
-  [`cli/README.md`](cli/README.md). To give a coding agent memory, use the
-  [MCP server](packages/mcp) instead.
+An [outside audit](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/pull/47)
+found a wrong verdict in our August result. The
+[erratum](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/blob/main/ERRATUM.md)
+corrects it. The reader, the engine and the judges changed between runs, so
+the figures sit side by side and do not form a progression.
 
----
+You can recompute every figure yourself, offline, with one command.
 
-## Why it's safe to build on
+**[Every answer and verify.js](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)** ·
+[live results page](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/verification-kit/) ·
+[raw logs and methodology](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks).
 
-The open SDK and the sealed core are separated by a single boundary: the **Gateway**.
-Apps speak a public contract; the core's internals are never shipped to, or reachable
-from, third-party code.
-
-```mermaid
-flowchart TB
-    subgraph Renderer["Renderer Process (React)"]
-        UI["React 18 · TypeScript strict · Vite<br/>i18next (EN/FR/ES) · 30+ lazy-loaded routes"]
-    end
-
-    subgraph Bridge["contextIsolation: true · nodeIntegration: false"]
-        CB["Context Bridge<br/>400 Zod-validated IPC channels"]
-    end
-
-    subgraph Main["Main Process (Electron)"]
-        SVC["Services: AI · Vault · Drive · Workspace<br/>Shadow · Window · Network · FGAC · Scheduler"]
-    end
-
-    subgraph Net["Sovereign network (127.0.0.1 only)"]
-        SDKWS["SDK WebSocket"]
-        MCP["MCP server"]
-    end
-
-    subgraph Chain["Base L2, on-chain"]
-        ENGRAMM["Engramm License"]
-    end
-
-    UI <--> CB
-    CB <--> Main
-    Main --> SDKWS
-    Main --> MCP
-    Main -. verify via Gateway .-> ENGRAMM
-
-    style Main fill:#1a1a2e,stroke:#7c3aed,color:#fff
-    style Renderer fill:#0f172a,stroke:#38bdf8,color:#fff
-    style Chain fill:#1a1a0e,stroke:#f39c12,color:#fff
-```
-
-### The Engramm License
-
-Running Mnemosyne OS is unlocked by an **Engramm**, named after the *engram*, the physical
-trace a memory leaves in the brain. Fitting for a memory OS: it's your own verifiable trace of
-ownership.
-
-Rather than an account and a monthly subscription, your license lives on-chain (Base), bound to
-your wallet, not to a machine, not to an email. You hold it, so you own your copy and carry it to
-any device you want, and anyone can verify it. The same Engramm drives your sovereign pseudonym
-and cloud credits. Holding it and checking it cost you nothing. See below.
-
-### Auth: cold boot / warm boot
-
-A local wallet is the only credential. No account, no password server-side to breach.
-
-> **No gas fees, no crypto to manage.** The chain is plumbing, not a paywall. You never pay a
-> network fee, hold a token, or approve a transaction. Ownership is recorded on Base so it stays
-> publicly verifiable, but every network cost is covered for you. A wallet you never have to think about.
-
-```mermaid
-sequenceDiagram
-    participant U as "You"
-    participant W as "Sovereign wallet (local)"
-    participant G as "Gateway"
-    participant C as "Base L2 (chain)"
-    participant T as "OS keystore"
-
-    Note over U,T: Cold boot (first launch / new machine)
-    U->>W: launch the app
-    W->>G: signed challenge
-    G->>C: verify Engramm on-chain
-    C-->>G: does this wallet hold the license?
-    G-->>W: signed verdict
-
-    Note over U,T: Arming encryption at rest, separate, and up to you
-    U->>W: turn on encryption at rest
-    W-->>U: 24-word recovery phrase, confirm it
-    U->>W: confirmed
-    W->>T: seal the AES-256 key
-
-    Note over U,T: Every launch after
-    W->>T: read the sealed key
-    T-->>W: key → vaults open encrypted
-
-    Note over W,T: Once armed, physical theft = encrypted SQLite.<br/>Until armed, vaults are local but in cleartext.
-```
-
-**Security-first Electron architecture**
-- `contextIsolation: true`, `nodeIntegration: false` on every window
-- `sandbox: true` for web content, relaxed only for the local-AI worker threads, mitigated by context isolation + Zod-validated IPC
-- Explicitly declared IPC methods via Context Bridge, validated with Zod + audit logging
-- Strict Content Security Policy
-- Windows builds code-signed (Certum OV, RFC-3161 timestamped); every release binary carries a [Sigstore build-provenance attestation](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/attestations) tying it to the exact CI run and commit that produced it
-
-**Sovereignty enforced in code**
-- FGAC governs exactly what an agent, or a third-party app, can read, write, or sync
-- 24h TTL on access grants, auto-healing on refresh
-- P2P Shadow Sync with alert system and OS notifications
-- No telemetry without consent
-
-**Stack**
-- **Runtime:** Electron 43, Node.js 24
-- **Frontend:** React 18, TypeScript (strict mode), Vite
-- **State:** Zustand with `useShallow` atomic selectors
-- **AI Integration:** Claude API, Ollama (local LLMs), OpenAI-compatible endpoints
-- **Testing:** Vitest + Testing Library, green CI gate
-- **CI/CD:** GitHub Actions, typecheck + lint + i18n validation + tests
-
----
-
-## Open-core & Licensing
-
-Mnemosyne OS follows an **open-core model**: an open, MIT-licensed developer
-ecosystem built around a proprietary core.
-
-| Component | License | Description |
-|-----------|---------|-------------|
-| **Developer SDK** (`/packages/*`) | [MIT](./LICENSE) | Open, build apps, agents & skins on Mnemosyne OS |
-| **MnemoForge CLI** (`/cli`) | [MIT](./cli/LICENSE) | Free to use, modify, and redistribute |
-| **Mnemosyne Neural OS** (platform) | Proprietary | © 2026 XPACEGEMS LLC, All rights reserved |
-
-The **SDK** and **MnemoForge CLI** are MIT licensed. Fork them, build on them, ship
-your own apps. The root [`LICENSE`](./LICENSE) file is the plain MIT text and covers
-`cli/`, `packages/`, `examples/` and `handbook/`; the desktop application is not covered
-by it. The **Mnemosyne Neural OS platform**, the desktop application, Neural
-Map, MnemoHub, Dream State, Vaults, and associated services, is **proprietary
-software**. No part of the platform may be copied, modified, or distributed without
-explicit written permission from XPACEGEMS LLC.
-
-**End-user licensing is separate from the code license above.** *Running* Mnemosyne OS is unlocked
-per user by the [Engramm](#the-engramm-license), an on-chain license bound to your wallet, not a
-subscription, while the SDK and CLI you *build with* stay MIT.
-
-**Why the core is closed.** Everything you need to *build* is open; what stays sealed is
-the part that took months of intensive R&D to get right, the memory engines (Spine,
-Retrieval, Dream State) behind the LongMemEval numbers above. Keeping that core
-proprietary is what lets an independent lab sustain the project, fund the open ecosystem
-around it, and grow a team, instead of handing a hard-won engine to anyone who would
-re-skin it. The trade is deliberate: everything above the Gateway is yours to fork; the
-engine that makes it worth building on stays ours.
-
-> For licensing inquiries: [dev@mnemosyne-os.com](mailto:dev@mnemosyne-os.com)
-
----
-
-## Quality
-
-```
-TypeScript errors     : 0   (strict mode, noUncheckedIndexedAccess)
-ESLint warnings       : 0
-Test suite            : Vitest + Testing Library (green CI)
-CI pipeline           : ✅ Green (typecheck → lint → i18n → tests)
-Languages             : 3 (EN / FR / ES)
-i18n namespaces       : 47
-Electron security     : context isolation · Zod-validated IPC · CSP
-```
-
----
-
-## Development Philosophy
-
-Mnemosyne OS is built on three principles:
-
-**1. Sovereignty**: Your data stays local. Your models run locally if you choose. No
-telemetry without consent. FGAC controls what the AI can and cannot access.
-
-**2. Multi-model**: No vendor lock-in. Claude, GPT, Gemini, Groq, Mistral, DeepSeek,
-and MiniMax in the cloud; Ollama or a local GGUF model fully offline; any
-OpenAI-compatible endpoint on top. Switch per task, or let the app route
-automatically.
-
-**3. Agentic by design.** This is not a chat interface with file upload. A real orchestration
-layer where multiple AI agents coordinate, with policy enforcement and audit trails.
-
----
-
-## 🔬 Mnemosyne Labs: research, activated
-
-<img src="assets/labs-activated.png" width="100%" alt="Mnemosyne Labs, open research program. Research, activated. Open methodology, auditable benchmarks, artifacts archived with a DOI, cite the work, audit the claims." />
-
-The numbers above come from **published, citable research
-artifacts**. Mnemosyne Labs is the research arm of the project: methodology in
-the open, benchmarks anyone can audit, artifacts archived with a DOI.
-
-| Artifact | DOI |
+| Citable artifact | DOI |
 |---|---|
-| 📄 **The Resonance Engine**: technical whitepaper v2.1: the architecture behind the engines, consolidation, adaptive selection, the hybrid lexical channel, and the LongMemEval results | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21728283-1682D4)](https://doi.org/10.5281/zenodo.21728283) |
-| 🔍 **LongMemEval-M audit kit**: the scorer, per-question verdicts and honest methodology, packaged so you can audit the claims yourself. This DOI pins the **July** deposit (the 72.9% campaign); the [live kit](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/verification-kit/) also recomputes the August one | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21727140-1682D4)](https://doi.org/10.5281/zenodo.21727140) |
+| Verification kit, ledgers, grader, raw logs | [10.5281/zenodo.21727140](https://doi.org/10.5281/zenodo.21727140) |
+| The Resonance Engine, technical whitepaper | [10.5281/zenodo.21728283](https://doi.org/10.5281/zenodo.21728283) |
 
-Both records are open access (CC BY 4.0), cite each other on Zenodo, and are
-bound to the founder's research identity, ORCID
-[0009-0009-1087-3917](https://orcid.org/0009-0009-1087-3917).
+## Architecture and security
 
-**[→ Mnemosyne Labs](https://mnemosyne-os.com/labs)** ·
-**[→ How to cite this work](https://mnemosyne-os.com/research)** ·
-**[→ Live audit page](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/verification-kit/)**
+```mermaid
+flowchart LR
+    A["Document · conversation · image"] --> B["Vault<br/>per domain, encrypted at rest"]
+    B --> C["Chronicle<br/>content + semantic type + vector"]
+    C --> D["Retrieval<br/>semantic + exact words"]
+    D --> E["Chat · MCP · SDK"]
+    F["Dream State"] -. links and consolidates .-> C
 
----
+    style B fill:#1a1a2e,stroke:#7c3aed,color:#fff
+    style F fill:#1a0e1a,stroke:#ff6b9d,color:#fff
+```
+
+- **Electron hardening.** Context isolation on every window, no Node in the
+  renderer, a strict Content Security Policy.
+- **Validated IPC.** 851 IPC channels, each declared and validated with Zod.
+- **Access control.** FGAC decides what each agent or app may read, write or
+  sync. Access grants expire after 24 hours.
+- **Local network only.** The SDK and MCP servers listen on `127.0.0.1`.
+- **No telemetry without consent.**
+- **License check without an account.** Your Engramm license is bound to your
+  wallet. You never hold crypto or pay a network fee.
+
+The memory engine is described in
+**[the Resonance Engine whitepaper](doc/RESONANCE_ENGINE_WHITEPAPER.md)**.
+Concepts, architecture and governance are in [`doc/`](doc/).
+
+Stack: Electron 43, Node.js 24, React 18, TypeScript in strict mode, Vite,
+Zustand, Vitest.
+
+## Open core and licensing
+
+| Component | License |
+|---|---|
+| Developer SDK (`packages/`) | [MIT](./LICENSE) |
+| MnemoForge CLI (`cli/`) | [MIT](./cli/LICENSE) |
+| Examples (`examples/`) and handbook (`handbook/`) | [MIT](./LICENSE) |
+| The Mnemosyne OS desktop app and its memory engine | Proprietary, © 2026 XPACEGEMS LLC |
+
+The tools you build with are open. The memory engine inside the app stays
+closed. App licenses fund that engine and the open tools around it. Your
+vaults and your files stay yours, on your machine.
+
+Licensing questions: [dev@mnemosyne-os.com](mailto:dev@mnemosyne-os.com).
+
+## Releases
+
+A new build ships most weeks.
+
+| Date | Release | Highlights |
+|---|---|---|
+| Nov 27, 2026 | [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity) | Search across languages, a Rust search engine, Piper voices on macOS |
+| Nov 20, 2026 | [**v2.3.0 · Your Conversations**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.3.0-infinity) | Import your ChatGPT, Claude and Gemini conversations, a command palette |
+| Nov 14, 2026 | [**v2.2.1 · Stronger Backups**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.2.1-infinity) | Automatic encrypted backups, the Mac app signed and notarized |
+| Nov 9, 2026 | [**v2.2.0 · The Sentinel**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.2.0-infinity) | A lock screen with your avatar, Settings › Harness |
+| Nov 5, 2026 | [**v2.1.0 · The Local Model**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.1.0-infinity) | LFM3 as the default local model, a Notion connector |
+| Oct 31, 2026 | [**v2.0.0 · The Avatar**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.0.0-infinity) | The Avatar Studio, a new onboarding, wake word |
+
+<details>
+<summary>Earlier releases</summary>
+
+| Date | Release | Highlights |
+|---|---|---|
+| Oct 17, 2026 | [v1.9.0 · The Orb](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.9.0-infinity) | The orb drives your apps, coding agents drive Mnemosyne OS over MCP |
+| Oct 8, 2026 | [v1.8.0 · The Library](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.8.0-infinity) | Knowledge apps in MnemoHub, hand gestures out of beta |
+| Oct 2, 2026 | [v1.7.0 · The Hands](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.7.0-infinity) | Drive the board with your hands, coding agents as cards |
+| Sep 23, 2026 | [v1.6.0 · The Assistant](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.6.0-infinity) | Hermes Agent in one click, answers on Telegram |
+| Sep 19, 2026 | [v1.5.1 · The Key Found Again](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.5.1-infinity) | Mac fix for the wallet key after a network change |
+| Sep 18, 2026 | [v1.5.0 · The Synapse](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.5.0-infinity) | Synaptic P2P (beta), voice and typed commands |
+| Sep 8, 2026 | [v1.4.5 · The Locked Door](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.5-infinity) | Security fix for developer-mode cartridges, a much faster chat |
+| Sep 3, 2026 | [v1.4.4 · The Whole Document](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.4-infinity) | Long documents enter memory whole, your own model server |
+| Aug 31, 2026 | [v1.4.3 · What Your Agent Knows](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.3-infinity) | Agent dot-directories can be watched, desktops on the canvas |
+| Aug 29, 2026 | [v1.4.2 · The Clean Cut](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.2-infinity) | Local background removal, image memory on NVIDIA GPUs |
+| Aug 26, 2026 | [v1.4.1 · The Closed Pipe](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.1-infinity) | Linux logging fix, OCR reads whole scanned books |
+| Aug 25, 2026 | [v1.4.0 · The Infinite Vision](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.0-infinity) | Theia image memory, the infinite canvas |
+| Aug 18, 2026 | [v1.3.8 · The Second Channel](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.8-infinity) | Exact-word search fused with semantic search |
+| Aug 10, 2026 | [v1.3.7 · The Kept Promise](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.7-infinity) | The whole loop runs locally, with no key and no account |
+| Aug 3, 2026 | [v1.3.6 · The Persona](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.6-infinity) | Four new interface languages, voice-orb skins |
+| Jul 29, 2026 | [v1.3.5 · The Sealed Vault](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.5-infinity) | Opt-in AES-256 encryption at rest |
+| Jul 22, 2026 | [v1.3.4](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.4-infinity) | The first code-signed Windows build |
+| Jul 20, 2026 | [v1.3.3 · The Sovereign Ledger](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.3-infinity) | Credits, licences and a creator cockpit |
+| Jul 19, 2026 | [v1.3.0 · The Memory Covenant](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.0-infinity) | App-sandbox vaults, memory-purge governance |
+| Jul 7, 2026 | [v1.2.0 · The Reading Engine](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.2.0-infinity) | A PDF library that reads to you, local OCR |
+
+</details>
+
+**[All releases](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)** ·
+[the blog](https://mnemosyne-os.io/blog), with the stories behind the releases
+and the benchmark campaigns.
 
 ## Roadmap
 
-### Shipped
-- [x] 🚀 **Infinity Edition, 33 public releases**, now at [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)
-- [x] 🖼️ **Theia, image memory and visual recall**: Mnemosyne's sister engine (named for the Titaness of sight) gives every vault an eye: your images are embedded **locally** (SigLIP 2, no cloud, no API), recall answers with thumbnails under the reply, and a living gallery shows them with categories the engine discovers on its own: categories you can rate, correct, rename or teach, because the human's word always outranks the model's guess. Off by default; one Settings toggle installs, downloads pinned weights and indexes.
-- [x] 🕸️ **Synaptic P2P** (beta, since v1.5.0): two installs connect directly over libp2p, with no cloud relay. Give someone a vault to read, send mail between installs, keep one vault together, and give each of your machines a role
-- [x] 📚 **Memory cartridges**: public knowledge fetched from its official source into your memory, starting with laws, medicine, science, world history, known vulnerabilities and trademarks
-- [x] 🖐️ **Voice and gestures** (v1.7.0, gestures out of beta in v1.8.0): drive the canvas with your voice and your hands
-- [x] 🧩 **MnemoHub**: signed cartridge marketplace, community submission pipeline, live publishing
-- [x] 🪪 **Sovereign identity**: claim a public pseudonym bound to your wallet, no account, no password
-- [x] 💤 **Dream State**: a consolidation engine that replays and links your memories while you're away
-- [x] 🗜️ **Octave, multi-resolution memory compression**: the engine behind the compression milestone, aboard since v1.3.8: while you're away, consolidation prepares each memory at several resolutions, so the answer path can carry more memory into a small context window. Strictly extractive: every compressed line is a verbatim excerpt of the original, provable by character offsets, never a paraphrase: and compressed derivatives inherit the exact vault protection of their source. Serving them on the answer path stays off by default until the full benchmark campaign clears it.
-- [x] ⚡ **MnemoForge CLI v1.4.7** on npm, [`@mnemosyne_os/forge`](https://www.npmjs.com/package/@mnemosyne_os/forge) · Soul Protocol · Canvas Rules · Chronicle System · MCP Server
-- [x] 🌱 **Public beta, v1.1.0-beta.1**: where it started (personality-profile builder, semantic memory graph, first-contact onboarding)
-
-### What's next
-- [ ] 🗜️ **Context compression, on by default**: the Octave engine is already aboard (see *Shipped*). While your machine is idle, every memory is prepared at several resolutions, strictly extractive, offset-provable, never a paraphrase. What remains is serving those compressed forms on the answer path for everyone, gated behind the full measurement campaign, so a lifetime of accumulated memory stays cheap to carry into the small **context windows** of on-device models. Memory that keeps growing must stay cheap to carry, this is what keeps Mnemosyne sovereign on modest hardware.
-- [ ] 📱 **Mobile companion app**: take notes and reach Mnemosyne OS running on your desktop remotely. Capture on the go, sync back into your local vault, chat with your own memory away from the machine
-- [ ] 👥 Team features: memory shared across a whole team, beyond one shared vault
-- [ ] 🖥️ Self-hosted sync server
-- [ ] 🕸️ **Permaweb archival**: pay-once, permanent memory storage on Arweave, no subscription and no server that can disappear. [Psyche](https://psyche.mnemosyne-os.io) (souls for any AI agent) is the vehicle; bringing it into Mnemosyne OS as a cartridge is the path to making permanent archival a native option for chronicles, and eventually vault backups
-- [ ] 💰 Creator economy, paid visibility for cartridges, revenue flowing back to builders
-
----
+- [ ] **Context compression on by default.** The Octave engine already prepares
+  each memory at several resolutions. It will serve them on the answer path once
+  the benchmark campaign clears it.
+- [ ] **Mobile companion app.** Take notes on the go and chat with the memory
+  on your desktop.
+- [ ] **Team memory**, shared across a whole team.
+- [ ] **Self-hosted sync server.**
+- [ ] **Permanent archives** on Arweave, through [Psyche](https://psyche.mnemosyne-os.io).
 
 ## About
 
-**XPACEGEMS LLC**, Independent AI software lab  
-**Headquarters:** 2932 NW 72 AVE, Miami, FL 33122, USA  
-**Founder & Lead Architect:** Tony Trochet  
-**Product:** [mnemosyne-os.io](https://mnemosyne-os.io): downloads, docs, build on it  
-**Company:** [mnemosyne-os.com](https://mnemosyne-os.com): press, research, [Labs](https://mnemosyne-os.com/labs)  
-**Documentation:** [docs.mnemosyne-os.io](https://docs.mnemosyne-os.io): every engine, step by step  
-**LinkedIn:** [Tony Trochet](https://www.linkedin.com/in/tony-t-19544650/)  
-**GitHub:** [@yaka0007](https://github.com/yaka0007)
+Mnemosyne OS is published by **XPACEGEMS LLC**, an independent AI software lab
+in Miami. Tony Trochet is its founder and lead architect.
 
-> Built through **Neural Coding**, human-architected, with Claude (Anthropic), Antigravity (Google DeepMind), and Cursor directed as instruments.
+[ORCID](https://orcid.org/0009-0009-1087-3917) ·
+[LinkedIn](https://www.linkedin.com/in/tony-t-19544650/) ·
+[@yaka0007](https://github.com/yaka0007)
 
----
+| | |
+|---|---|
+| Product | [mnemosyne-os.io](https://mnemosyne-os.io) |
+| Company, press and research | [mnemosyne-os.com](https://mnemosyne-os.com) · [Labs](https://mnemosyne-os.com/labs) |
+| Documentation | [docs.mnemosyne-os.io](https://docs.mnemosyne-os.io) |
+| npm packages | [`@mnemosyne_os`](https://mnemosyne-os.io/packages) |
+| Community | [Discord](https://mnemosyne-os.io/discord) · [X](https://x.com/MNEMOSYNE_OS) · [YouTube](https://www.youtube.com/@MNEMOSYNE-OS) |
 
-## 📰 What's new
-
-A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC-3161 timestamped) and auto-update once installed. From 2.2.1, Mac builds are **signed with an Apple Developer ID and notarized**.
-
-| Date | Release | In one line |
-|------|---------|-------------|
-| **Nov 27, 2026** | [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity) | **Search in all your languages**: ask in English, find a French or Spanish document. A **search engine written in Rust** for large vaults. Whisper models ranked for your graphics card. Local models on **llama.cpp v1.1.0**, and they start on a full card. **Piper voices speak on macOS.** Windows, macOS and Linux. |
-| **Nov 20, 2026** | [**v2.3.0 · Your Conversations**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.3.0-infinity) | **Import your ChatGPT, Claude and Gemini conversations** from their export file, each one kept in its own vault. A menu that reacts under the pointer, three new icon packs, a **command palette** in the title bar. Choose the stable or the beta update channel. On macOS, Piper voices do not work yet: a fix is coming. Windows, macOS and Linux. |
-| **Nov 14, 2026** | [**v2.2.1 · Stronger Backups**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.2.1-infinity) | **Automatic, encrypted backup** to the folder of your choice, keys included. **Screen captures for your coding assistant** (Ctrl+Shift+Alt+S). Install a voice model from Hugging Face with « Use this model ». **The Mac app is signed and notarized by Apple**: Keychain access is asked once, then no more at updates. Windows, macOS and Linux. |
-| **Nov 9, 2026** | [**v2.2.0 · The Sentinel**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.2.0-infinity) | **Sentinel gets a face**: your avatar watches the locked screen on every display, unlock by code, Windows Hello or Touch ID. **Settings › Harness** shows what your AI receives on each turn. Git repos are sorted into docs, code and history vaults before they are read. Compatible with **graphify** (a Code graph window). Hermes Agent 0.23 with the Mnemosyne OS plugin. In test: a local decision model checks the orb's voice commands. |
-| **Nov 5, 2026** | [**v2.1.0 · The Local Model**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.1.0-infinity) | **LFM3** from Liquid AI is the new default local model: 1.1 GB, it runs without a graphics card. A **review widget** your coding agent drives over MCP. The **Notion connector** imports a whole workspace into a vault. Translations reviewed in German, Russian, Chinese and Portuguese. Onboarding saves the « 100 % local » and credits choice. |
-| **Oct 31, 2026** | [**v2.0.0 · The Avatar**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.0.0-infinity) | **The Avatar Studio**: a face, a voice and a personality on every desktop. **New onboarding** (run it again from What's new; your settings are kept). XTTS is replaced by Qwen3-TTS on the GPU, free. Wake word and voice-first mode. Agenda and To-do redone. Lab 3D, MnemoBudget and MnemoSign. Up to 3 desktops without a license. Many features are still experimental. |
-| **Oct 17, 2026** | [**v1.9.0 · The Orb**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.9.0-infinity) | The orb becomes your assistant. **She drives your apps**: say "tidy my desktop" and she plans the steps and runs them, on the board, on an empty desktop or pinned above all your applications. She now also understands German, Portuguese, Russian and Chinese. Your day comes to the board: the morning briefing and the evening journal read aloud, Google Calendar and your mail, meetings prepared on a card, and Sentinel, an alarm for your desk while you are away. **Your coding agents drive Mnemosyne OS** from Claude Code, Cursor, Codex or any IDE connected to the MCP server, and every call is written to a journal on your machine. Also new: IDE Timeline, YouTube in an app (beta) and memory on an NVIDIA card (beta). Many features are still experimental. |
-| **Oct 8, 2026** | [**v1.8.0 · The Library**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.8.0-infinity) | The knowledge memories open. **Knowledge apps in the MnemoHub** download public knowledge into vaults of their own: laws, history, health, science and languages. You ask the chat, and it answers from them. Hand gestures are out of beta. Every app in the Hub has its own page, with photos, reviews and its version, and a Dev section plugs Claude Code, Codex, Antigravity or Cursor into your memory. Ask the chat about a period, and MnemoClio opens on that year. Also new: apps on a desktop of their own, starter questions in an empty chat, the weather from the orb, and spending split by route in the wallet. |
-| **Oct 2, 2026** | [**v1.7.0 · The Hands**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.7.0-infinity) | You can now drive your board with your hands, through your webcam (beta). Pinch a window’s corner to move it, spread your fingers for full screen, or hold a fist to close it. A second pass can check a chat answer against its sources. Your coding agents appear as cards on your board, through herdr. Also new: web search through Hermes, formulas in the chat and layers in the image studio. And an arcade on the neural map, data widgets (beta) and larger local models. |
-| **Sep 23, 2026** | [**v1.6.0 · The Assistant**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.6.0-infinity) | Mnemosyne OS can now run an assistant that works for you. **Hermes Agent installs in one click** (beta) through the MnemoHermes cartridge, reads your memory, and answers you on Telegram, by voice if you like. Before a risky command, it asks you on a card on your board, and you answer once, for the session, or always. Voice notes are transcribed on your machine. Say "Hermes, …" to the orb and it hands the request over. Exact-word search now reads seven languages, and a file name in your question finds that file. Also new: OpenRouter as a provider, Tailscale in the P2P screen to reach a peer on another network, and every call listed in the wallet. |
-| **Sep 19, 2026** | [**v1.5.1 · The Key Found Again**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.5.1-infinity) | A fix for Mac. Changing network renamed the machine, and the sovereign wallet closed with your credits inside it. The app now finds the key again at startup and reseals it, and the offline licence holds through the same rename. |
-| **Sep 18, 2026** | [**v1.5.0 · The Synapse**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.5.0-infinity) | Two installs can now connect. **Synaptic P2P** (beta) gives someone a vault to read, sends courier mail and shares one vault that several people write. You can tell the app what to do, spoken to the orb or typed in the chat: "open my agenda", "full screen", on any window, in your language, plus the phrases you teach it in Settings › Commands. The recorder transcribes with timestamps and recognises your enrolled voice. Also new: a memory health panel, an ask line on a blank desktop, external shortcuts pinned on the board, agent cards in the cockpit, the chat acting on your agenda and backlog, and MCP 2.0 with a one-click install for Claude Desktop. More than 500 commits since 1.4.5, more than 200 of them fixes. |
-| **Sep 8, 2026** | [**v1.4.5 · The Locked Door**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.5-infinity) | A repair release that grew a beta. The headline is a lock: **only a cartridge you linked yourself in developer mode can start a script on your machine**: a Hub cartridge could declare a development address and run its script the moment its window opened, so every install on 1.4.4 or earlier should take this one. Behind it, a zone-by-zone pass of 650 commits and 285 fixes: **the chat answers in under a second instead of freezing for a minute**, it searches by exact words again (the lexical channel had only ever served the SDK, not the chat), the Dream State dreams a whole topic instead of its first forty pieces, a watched-folder rule applies to that folder alone, and every number nobody measured reads *unknown* instead of 0. New: **drive the board with your hands** (Settings › Gestures, beta, pinch to grab, two hands to zoom, swipe), a **conversation recorder** that keeps you and the other side on two tracks with no speaker model, a **portable cartridge** that carries a memory to another machine on a drive, **« Ask »** in the capture browser to question your memory about the page you are on, **eight new MCP tools** so an agent can read, change and remove your To-do and Agenda even with the app closed, words-only vaults for code, a neural map with one settings drawer and a brain figure, and an AFFiNE import. |
-| **Sep 3, 2026** | [**v1.4.4 · The Whole Document**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.4-infinity) | For anyone who drops real documents into a vault: **a long document now enters memory whole**. It was cut at 18 000 characters, so a 300-page book was remembered as its first six pages. A file refused outright said nothing at all, and two 150-page courses had been turned away in complete silence; a refusal now names the file, its size and the rule it broke. PDF, Word and Excel go from 5 MB to 50 MB. For a company: point Mnemosyne at **your own OpenAI-compatible model server** on your own network, and the route is yours end to end. The chat reads **several vaults at once**, follows the vault you picked in the panel, or lets the model choose per question. **Ask Mnemosyne about Mnemosyne**: a manual ships inside the app in French, English and Spanish, and says plainly when it has no page on your subject. The **capture browser** is rebuilt for the web: every image of a page in one click, or the page as text, as a PDF, as a screenshot, all reviewed before any of it becomes memory. Plus a problem report from any window that shows you what gets sent before you send it, images pasted inside a `.docx` kept and indexed, and a boot that stopped rebuilding the neural map eleven times per launch. |
-| **Aug 31, 2026** | [**v1.4.3 · What Your Agent Knows**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.3-infinity) | For anyone who codes with an AI agent open beside them: **your agent's memory can finally enter a vault**. Every agent keeps what it learned under a dot-directory (`.claude`, `.cursor`, `.aider`, `.continue`), and a blanket ignore rule dropped all of them whole, in silence: the source read enabled, the panel showed a green dot, the log said the watch had attached, and not one file was ever ingested. A folder you deliberately point at is now watched, whatever its name. Searching **through the MCP** also gains the exact-word channel the app's own retrieval already had. Plus the work that piled up behind the 1.4.2 cut: **desktops on the canvas** (a desktop is a world, with its own windows, camera and decor), a **to-do rework** with lists of your own, an archive that is not a delete, drag to reorder, and tasks that leave the list to sit on the canvas and ring; notes that **open in a window of their own**; vaults readable from across the board; and a vault's weight that says who answers without ever stopping it from recording. |
-| **Aug 29, 2026** | [**v1.4.2 · The Clean Cut**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.2-infinity) | Cut a subject out of any image **on your own machine**: right-click it on the canvas, and put the background back in one click, the original file is never touched. Two permissively-licensed models, the choice yours in Settings. Image memory can now use an **NVIDIA GPU**, and nothing is marked upgraded without proof it booted on one. A new room for making pictures: several plans open at once, your own images as a **brand kit** a generation must honour, and a prompt Mnemosyne writes out of your own memory. **Oikos** reads the devices in your house and keeps a still of them where your memory can find it a year later, one approved device at a time, addresses you declare, polling that stops the moment you withdraw consent. And the canvas travels: opening a window flies to it, with a way back from every trip. |
-| **Aug 26, 2026** | [**v1.4.1 · The Closed Pipe**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.1-infinity) | Linux fix: launching the AppImage from a terminal that was later closed broke standard output, and every log line then raised a fatal error dialog, one per line. The log bus now detects the closed pipe and keeps the ring buffer and the daily file, which is the path packaged builds actually use. Also, a scanned book is read whole: OCR reads a document in page windows instead of stopping at 60 pages, and says which page it is on. |
-| **Aug 25, 2026** | [**v1.4.0 · The Infinite Vision**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.4.0-infinity) | Mnemosyne learns to **see**: Theia, a fully local image-memory engine (SigLIP 2, on-device), makes your photos recallable in chat, ask for *"the pieces that look like a blue cup"* and the thumbnails answer, with a living gallery (day timeline, stars, pins, and categories the engine discovers and **you** can correct or teach). The workspace unlocks into an **infinite canvas** you pan, zoom and decorate with clocks, weather and stickers; paste or drop an image anywhere and a vault picker turns it into memory; a sandboxed **capture browser** (beta) brings the web in, one human gesture per capture, never automatic. Plus: local models fixed on fresh installs, gapless local read-aloud, and a notes rework with a constellation view and five-colour highlights. |
-| **Aug 18, 2026** | [**v1.3.8 · The Second Channel**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.8-infinity) | Retrieval gains a second, fully local channel: your vault is now also ranked by **exact words** (BM25 over a persistent index built inside the vault) and fused with the semantic ranking by rank, a proper noun, an identifier or a number now finds its session. Measured on LongMemEval full-haystack, strict judge: **29 → 37 of 48**, reproduced twice, confirmed on held-out questions with zero regressions. Plus per-app isolation proven on every retrieval channel, and an installer with a proper trilingual EULA that launches the app when it's done. Also aboard: **Octave**, a multi-resolution memory-compression engine, strictly extractive, off by default on the answer path until measured. |
-| **Aug 10, 2026** | [**v1.3.7 · The Kept Promise**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.7-infinity) | The whole loop runs on your machine, model, memory and retrieval, with no key and no account. A refreshed local catalogue with **262k-token context windows** (the entry-level model shipped with 4k), your own `.gguf` files welcome, bring-your-own-key providers that hand you *their* real model list, a local journal of what every call costs at **your** prices, and vault protection the routing now honours end to end. |
-| **Aug 3, 2026** | [**v1.3.6 · The Persona**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.6-infinity) | The OS takes your shape: four new shell languages (Deutsch, Português, Русский, 中文), abstract voice-orb skins with a full-screen mode, a user-chosen accent that cartridges inherit live, a sixteen-archetype cognitive lens that styles the voice without ever touching retrieval, and web search rebuilt. |
-| **Jul 29, 2026** | [**v1.3.5 · The Sealed Vault**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.5-infinity) | Opt-in **AES-256 encryption at rest** with a 24-word recovery phrase, backups decided by an allow-list of what is genuinely yours, and ~10 GB of machine-bound toolchain moved out of the data folder. |
-| **Jul 22, 2026** | [v1.3.4](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.4-infinity) | The first **code-signed** Windows build, no more "unknown publisher". |
-| **Jul 20, 2026** | [**v1.3.3 · The Sovereign Ledger**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.3-infinity) | The credit economy: in-app credit and license flow, a creator cockpit for cartridge builders, sovereign pseudonyms backed by a real install counter. |
-| **Jul 19, 2026** | [**v1.3.0 · The Memory Covenant**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.3.0-infinity) | The sealed core, app-sandbox vaults with human-gated permanence, and memory-purge governance. |
-| **Jul 7, 2026** | [**v1.2.0 · The Reading Engine**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.2.0-infinity) | A PDF library that reads to you, deferred local OCR, voice reading, and the spine memory engine underneath. |
-
-**[→ All releases](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)**
-
-### ✍️ From the blog
-
-The longer stories behind the releases and the campaigns, on the product site:
-
-- **[A multiplier cannot rescue a zero](https://mnemosyne-os.io/blog/a-multiplier-cannot-rescue-a-zero)**: dense embeddings can't hear a rare proper noun. What worked: a second, fully local ranking fused by rank, with two reproduced runs, a 48-question holdout, and every number auditable.
-- **[72.9%: and the three questions we miss](https://mnemosyne-os.io/blog/full-haystack-72-9)**: LongMemEval on the full-haystack variant, the one nobody shows: the number, the protocol, the levers we refuted, and the misses we own.
-- **[We gave personality control of memory. It cost 31 points.](https://mnemosyne-os.io/blog/personality-lens-31-points)**: the most seductive feature we built this year made retrieval measurably worse; the ablation, and why personality shipped as a costume.
-- **[Present is not the same as loadable](https://mnemosyne-os.io/blog/a-release-that-could-not-load-a-model)**: a package can be there, at the right version, and still be unreachable to the code that imports it.
-- **[The memory my brain kept asking for](https://mnemosyne-os.io/blog/la-memoire-que-mon-cerveau-reclamait)**: why this OS exists: not a product, a prosthesis for a brain that ran too fast for the world. *([original in French](https://mnemosyne-os.io/fr/blog/la-memoire-que-mon-cerveau-reclamait))*
-
-**[→ All posts](https://mnemosyne-os.io/blog)**
-
----
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) ·
+Security: [SECURITY.md](SECURITY.md) ·
+AI agents: [AGENTS.md](AGENTS.md).
 
 <div align="center">
-
-*Memory decides who an agent stays between sessions, not whatever model happens to be running.*
-
 <br/>
 
-[![last commit](https://img.shields.io/github/last-commit/Mnemosyne-OS/Mnemosyne-Neural-OS/main?label=last%20commit)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/commits/main/)
-[![commit activity](https://img.shields.io/github/commit-activity/m/Mnemosyne-OS/Mnemosyne-Neural-OS?label=commit%20activity)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/graphs/commit-activity)
+⭐ **If Mnemosyne OS is useful to you, a star helps other people find it.**
 
 </div>
