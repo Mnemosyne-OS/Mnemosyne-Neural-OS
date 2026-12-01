@@ -413,15 +413,16 @@ installs and looks after it. To try it, [contact us](https://mnemosyne-os.com).
 
 ## Why open core, not open source
 
-<div align="center">
-<a href="https://youtu.be/U4bJfQaKSJo"><img src="https://i.ytimg.com/vi/U4bJfQaKSJo/maxresdefault.jpg" width="40%" alt="How Mnemosyne OS Remembers: Resonance Core Engine Masterclass (EP01)" /></a>
+<table>
+<tr>
+<td width="40%" valign="top" align="center">
+<a href="https://youtu.be/U4bJfQaKSJo"><img src="https://i.ytimg.com/vi/U4bJfQaKSJo/maxresdefault.jpg" width="100%" alt="How Mnemosyne OS Remembers: Resonance Core Engine Masterclass (EP01)" /></a>
 <br/>
 <a href="https://youtu.be/U4bJfQaKSJo">▶ <b>How Mnemosyne OS Remembers</b>: Resonance Core Engine Masterclass (EP01)</a>
 <br/>
 <sub>The series goes on: <a href="#why-call-it-an-os">EP02, your hardware for local AI</a> · <a href="#how-memory-works">EP03, vectors and semantic search</a></sub>
-</div>
-
-<br/>
+</td>
+<td width="60%" valign="top">
 
 The tools you build with are open. The SDK, the MnemoForge CLI, the examples
 and the handbook are MIT. You can fork them and ship your own apps.
@@ -434,6 +435,10 @@ Your memory stays on your own machine. Your vaults and your files belong to you.
 
 Details and the full licence table:
 [Open-core & Licensing](#open-core--licensing).
+
+</td>
+</tr>
+</table>
 
 ## For developers
 
@@ -502,16 +507,23 @@ Published by **XPACEGEMS LLC**. These are its official addresses:
 
 ## Why call it an "OS"?
 
-<div align="center">
-<a href="https://youtu.be/fRLEyUZy5aE"><img src="https://i.ytimg.com/vi/fRLEyUZy5aE/hqdefault.jpg" width="40%" alt="Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)" /></a>
+<table>
+<tr>
+<td width="40%" valign="top" align="center">
+<a href="https://youtu.be/fRLEyUZy5aE"><img src="https://i.ytimg.com/vi/fRLEyUZy5aE/hqdefault.jpg" width="100%" alt="Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)" /></a>
 <br/>
 <a href="https://youtu.be/fRLEyUZy5aE">▶ <b>Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)</b></a>
-</div>
+</td>
+<td width="60%" valign="top">
 
 Not because it has a kernel or drivers. Because it does what an OS does:
 **it manages resources on behalf of processes that shouldn't have to manage them
 themselves.** Linux does that for programs (CPU, RAM, disk, network). Mnemosyne OS does
 the same thing for **AI agents**, and the resources are just different:
+
+</td>
+</tr>
+</table>
 
 | An agent needs | Mnemosyne OS manages it via |
 |---|---|
@@ -611,11 +623,23 @@ Not one big "AI" black box. Several independent, purpose-built engines:
 
 ### How memory works
 
-<div align="center">
-<a href="https://youtu.be/_7sQHraxFig"><img src="https://i.ytimg.com/vi/_7sQHraxFig/hqdefault.jpg" width="40%" alt="The mechanics of vectorization and semantic search: Masterclass (EP03)" /></a>
+<table>
+<tr>
+<td width="40%" valign="top" align="center">
+<a href="https://youtu.be/_7sQHraxFig"><img src="https://i.ytimg.com/vi/_7sQHraxFig/hqdefault.jpg" width="100%" alt="The mechanics of vectorization and semantic search: Masterclass (EP03)" /></a>
 <br/>
 <a href="https://youtu.be/_7sQHraxFig">▶ <b>The mechanics of vectorization and semantic search: Masterclass (EP03)</b></a>
-</div>
+</td>
+<td width="60%" valign="top">
+
+A document, a conversation or a file goes into a **vault**, isolated by domain.
+There it becomes a **chronicle**: its content, its semantic type and its embedding
+vector. `query()` and `ask()` find it again by semantic retrieval, and the
+**Dream State** replays and links chronicles while the machine is idle.
+
+</td>
+</tr>
+</table>
 
 ```mermaid
 flowchart LR
