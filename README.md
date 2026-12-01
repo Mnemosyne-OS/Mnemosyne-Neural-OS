@@ -622,12 +622,11 @@ ingesting and querying the vault, under FGAC, scoped, and consent-gated, in minu
 
 ### The cartridges are real, and readable
 
-MnemoHub holds two kinds of cartridges. An **app** opens in its own window or
-sits on your board as a widget. A **Memory Pack** downloads public knowledge
-from its official source into a vault of its own. Every cartridge below
-publishes its full source under the **MIT** license. Clone one to see how a
-real app reads and writes a vault through the SDK, then fork it and ship it
-anywhere.
+MnemoHub holds two kinds of cartridges. **Apps** open in their own window or sit
+on your board as a widget. **Memory Packs** fill a vault with public knowledge
+(see below). Every app here publishes its full source under the **MIT**
+license. Clone one to see how a real app reads and writes a vault through the
+SDK, then fork it and ship it anywhere.
 
 <table>
 <tr>
@@ -638,52 +637,43 @@ anywhere.
 <tr>
 <td valign="top">
 
-**[Melete](https://github.com/Mnemosyne-OS/Melete)** · app<br/>
+**[Melete](https://github.com/Mnemosyne-OS/Melete)**<br/>
 <sub>Turns a course into a mind map, a revision sheet, flashcards and a quiz. Reads a PDF, a Word file or a photo of the board.</sub>
 
-**[MnemoLingua](https://github.com/Mnemosyne-OS/MnemoLingua)** · app<br/>
+**[MnemoLingua](https://github.com/Mnemosyne-OS/MnemoLingua)**<br/>
 <sub>English A1 to B1, Japanese kana and N5 kanji, HSK 1 Chinese. Spaced repetition and characters written by hand.</sub>
 
-**[MnemoReader](https://github.com/Mnemosyne-OS/MnemoReader---MnemosyneOS)** · app<br/>
+**[MnemoReader](https://github.com/Mnemosyne-OS/MnemoReader---MnemosyneOS)**<br/>
 <sub>Reads your EPUB, PDF and Word files out loud, one word lit at a time.</sub>
 
-**[MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio)** · app + Memory Pack<br/>
-<sub>The history of 197 countries on one timeline, with about 20,700 events from Wikidata.</sub>
+**[MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio)**<br/>
+<sub>The history of 197 countries on one timeline you can drag, zoom and play.</sub>
 
-**[Translator](https://github.com/Mnemosyne-OS/mnemosyne_OS-translator)** · app<br/>
+**[Translator](https://github.com/Mnemosyne-OS/mnemosyne_OS-translator)**<br/>
 <sub>Translates text, documents and web pages with the model you pick, and turns them into vocabulary to review.</sub>
 
 </td>
 <td valign="top">
 
-**[Atlas](https://github.com/Mnemosyne-OS/MnemoAtlas)** · app<br/>
+**[Atlas](https://github.com/Mnemosyne-OS/MnemoAtlas)**<br/>
 <sub>A 3D atlas of the human body, offline. Explode it, isolate a structure, quiz yourself.</sub>
 
-**[Molecule](https://github.com/Mnemosyne-OS/MnemoMolecule)** · app<br/>
+**[Molecule](https://github.com/Mnemosyne-OS/MnemoMolecule)**<br/>
 <sub>222 molecular structures in 3D, with the experiment behind each one.</sub>
 
-**[Cosmos](https://github.com/Mnemosyne-OS/MnemoCosmos)** · app<br/>
+**[Cosmos](https://github.com/Mnemosyne-OS/MnemoCosmos)**<br/>
 <sub>An offline sky atlas: the stars, 3,137 deep-sky objects and the planets, for any time and place.</sub>
 
-**[Mineral](https://github.com/Mnemosyne-OS/MnemoMineral)** · app<br/>
+**[Mineral](https://github.com/Mnemosyne-OS/MnemoMineral)**<br/>
 <sub>3,667 crystal structures, each drawn from its unit cell.</sub>
-
-**[MnemoHealth](https://github.com/Mnemosyne-OS/MnemoHealth)** · Memory Pack<br/>
-<sub>Orphanet rare diseases, WHO fact sheets, MeSH terms and PubMed Central articles.</sub>
-
-**[MnemoScience](https://github.com/Mnemosyne-OS/MnemoScience)** · Memory Pack<br/>
-<sub>OpenStax textbooks, arXiv abstracts, MacTutor biographies, OEIS sequences.</sub>
 
 </td>
 <td valign="top">
 
-**[MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw)** · Memory Pack<br/>
-<sub>The laws of a country, downloaded from their official sources. The chat quotes the texts. It gives no legal advice.</sub>
-
-**[MnemoMarks](https://github.com/Mnemosyne-OS/MnemoMarks)** · app<br/>
+**[MnemoMarks](https://github.com/Mnemosyne-OS/MnemoMarks)**<br/>
 <sub>Public trademark registers on your computer. Check a list of names against them in one go, offline.</sub>
 
-**[MnemoBreach](https://github.com/Mnemosyne-OS/MnemoBreach)** · app<br/>
+**[MnemoBreach](https://github.com/Mnemosyne-OS/MnemoBreach)**<br/>
 <sub>Shows where your email has leaked, tests a password without sending it, and lists the steps to take.</sub>
 
 </td>
@@ -692,21 +682,22 @@ anywhere.
 
 ### Memory Packs: knowledge your AI can quote
 
-A Memory Pack fills a vault with public knowledge, downloaded from its official
-source. Each memory keeps its source, its date and its license. The chat reads a
-pack once you tick it in its scope, and it quotes the text with its source. You
-find the packs on the **Memory Packs** shelf of MnemoHub.
+A Memory Pack downloads public knowledge from its official source into a vault
+of its own. Each memory keeps its source, its date and its license. Tick a pack
+in the chat's scope, and the chat answers from it and quotes the source. The
+packs sit on the **Memory Packs** shelf of MnemoHub, and their source is MIT
+too.
 
-| Memory Pack | What goes into your memory |
-|---|---|
-| [MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw) | Laws from official sources |
-| [MnemoHealth](https://github.com/Mnemosyne-OS/MnemoHealth) | Orphanet, NIMH, WHO, MeSH, PubMed Central |
-| [MnemoScience](https://github.com/Mnemosyne-OS/MnemoScience) | OpenStax, Wikipedia, PlanetMath, MacTutor, OEIS, arXiv |
-| [MnemoMind](https://github.com/Mnemosyne-OS/MnemoMind) | Cognitive biases, psychology, neuroscience, memory and learning |
-| [MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio) | The history of a country, from Wikidata |
-| [MnemoClima](https://github.com/Mnemosyne-OS/MnemoClima) | El Niño, ocean heat and disasters since 1950 |
-| [MnemoCloud](https://docs.mnemosyne-os.io/cartridges/mnemo-cloud) | The official docs of AWS, Azure, Google Cloud and Kubernetes |
-| [MnemoVulns](https://github.com/Mnemosyne-OS/MnemoVulns) | Known vulnerabilities of your project's dependencies, from OSV.dev |
+| | Memory Pack | What goes into your memory |
+|---|---|---|
+| 🎓 **Students and teachers** | [MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio) | The history of a country, about 20,700 events from Wikidata |
+| 🔬 **Science and medicine** | [MnemoHealth](https://github.com/Mnemosyne-OS/MnemoHealth) | Orphanet rare diseases, NIMH topics, WHO fact sheets, MeSH, PubMed Central |
+| | [MnemoScience](https://github.com/Mnemosyne-OS/MnemoScience) | OpenStax textbooks, Wikipedia, PlanetMath, MacTutor, OEIS, arXiv |
+| | [MnemoMind](https://github.com/Mnemosyne-OS/MnemoMind) | Cognitive biases, psychology, neuroscience, memory and learning |
+| | [MnemoClima](https://github.com/Mnemosyne-OS/MnemoClima) | El Niño, ocean heat and disasters since 1950 |
+| ⚖️ **Legal questions** | [MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw) | The laws of a country, from their official sources. The chat quotes the texts and gives no legal advice |
+| 💻 **Developers** | [MnemoCloud](https://docs.mnemosyne-os.io/cartridges/mnemo-cloud) | The official docs of AWS, Azure, Google Cloud and Kubernetes |
+| | [MnemoVulns](https://github.com/Mnemosyne-OS/MnemoVulns) | Known vulnerabilities of your project's dependencies, from OSV.dev |
 
 > **🧩 Make your own.** Scaffold a cartridge from the [boilerplate](examples/cartridge-boilerplate),
 > build it against the SDK, and publish it to MnemoHub, exactly how these were made. From `npm create`
