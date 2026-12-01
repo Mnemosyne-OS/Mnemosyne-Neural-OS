@@ -418,7 +418,7 @@ installs and looks after it. To try it, [contact us](https://mnemosyne-os.com).
 <br/>
 <a href="https://youtu.be/U4bJfQaKSJo">▶ <b>How Mnemosyne OS Remembers</b>: Resonance Core Engine Masterclass (EP01)</a>
 <br/>
-<sub>The series goes on: <a href="#under-the-hood-the-engines">EP02, your hardware for local AI</a> · <a href="#how-memory-works">EP03, vectors and semantic search</a></sub>
+<sub>The series goes on: <a href="#why-call-it-an-os">EP02, your hardware for local AI</a> · <a href="#how-memory-works">EP03, vectors and semantic search</a></sub>
 </div>
 
 <br/>
@@ -502,6 +502,12 @@ Published by **XPACEGEMS LLC**. These are its official addresses:
 
 ## Why call it an "OS"?
 
+<div align="center">
+<a href="https://youtu.be/fRLEyUZy5aE"><img src="https://i.ytimg.com/vi/fRLEyUZy5aE/hqdefault.jpg" width="40%" alt="Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)" /></a>
+<br/>
+<a href="https://youtu.be/fRLEyUZy5aE">▶ <b>Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)</b></a>
+</div>
+
 Not because it has a kernel or drivers. Because it does what an OS does:
 **it manages resources on behalf of processes that shouldn't have to manage them
 themselves.** Linux does that for programs (CPU, RAM, disk, network). Mnemosyne OS does
@@ -563,12 +569,6 @@ executes, what's stored, and what syncs.
 ### Under the hood: the engines
 
 <img src="assets/strip-engines.png" width="100%" alt="Spine engine, memory, semantically classified · Adaptive RAG, retrieval that shifts gears · Dream State, consolidation while you sleep · Voice engines, local STT and TTS, GPU or CPU · Embeddings, cloud, local ONNX or Ollama" />
-
-<div align="center">
-<a href="https://youtu.be/fRLEyUZy5aE"><img src="https://i.ytimg.com/vi/fRLEyUZy5aE/hqdefault.jpg" width="40%" alt="Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)" /></a>
-<br/>
-<a href="https://youtu.be/fRLEyUZy5aE">▶ <b>Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)</b></a>
-</div>
 
 Not one big "AI" black box. Several independent, purpose-built engines:
 
