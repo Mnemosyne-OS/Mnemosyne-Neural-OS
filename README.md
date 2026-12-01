@@ -4,7 +4,16 @@
 
 ### AI memory under human control
 
-**100 % local · One-click installs · Works with the agents you already use**
+**[100 % local](#-what-stays-on-your-machine-and-what-can-leave) · [One-click installs](#-start-here) · [Works with the agents you already use](#-your-ide-drives-the-whole-os)**
+
+Mnemosyne OS is a desktop app that keeps a long-term memory of your documents,
+notes and AI conversations on your own computer, and lets the AIs you use read
+it, only where you allow. It is called an OS because it manages that memory,
+your models and your machine's resources for your AI agents, the way an
+operating system does for programs ([why an OS](#why-call-it-an-os)).
+
+<sub>**License:** open core. The SDK, the CLI, the examples and the apps are MIT.
+The memory engine inside the desktop app is closed. [Details](#open-core--licensing).</sub>
 
 [![Mnemosyne OS trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dtrust%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
 [![Mnemosyne OS publisher badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dpublisher%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
@@ -67,7 +76,7 @@
 ## 🚀 Start here
 
 1. **Install.** Download the [latest release](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/latest)
-   for Windows, macOS or Linux. The installers are signed and update themselves.
+   for Windows, macOS or Linux. The installers are signed ([check yours](#-verify-what-you-download)) and update themselves.
 2. **Connect your agent.** In Settings › Agents, one click connects Claude Code,
    Cursor or Antigravity. Codex has its [plugin](.codex-plugin/plugin.json),
    Claude Desktop a `.mcpb` file in the release. [Step by step](https://docs.mnemosyne-os.io/connect-claude-mcp).
@@ -688,8 +697,8 @@ flowchart LR
 
 | | |
 |---|---|
-| **77.1 %** (37/48) | 48 holdout questions, never used to tune the engine, full-haystack (hard) variant, **official LongMemEval judge**, September 2026 |
-| **85.4 %** (41/48) | the 48 questions used to tune the engine, **strict** judge |
+| **[77.1 %](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/verification-kit/)** (37/48) | 48 holdout questions, never used to tune the engine, full-haystack (hard) variant, **official LongMemEval judge**, September 2026 |
+| **[85.4 %](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)** (41/48) | the 48 questions used to tune the engine, **strict** judge |
 | Two passes | a question counts only when both passes get it right |
 | Every answer | published with every raw judge reply, and a `verify.js` that recomputes each figure |
 
