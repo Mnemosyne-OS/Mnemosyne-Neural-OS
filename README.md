@@ -232,7 +232,11 @@ Prefer to start from scratch? Copy the
 [![llama.cpp](https://img.shields.io/badge/llama.cpp-v1.1.0-111827)](https://github.com/ggml-org/llama.cpp)
 [![Ollama](https://img.shields.io/badge/Ollama-local-111827?logo=ollama&logoColor=white)](https://ollama.com)
 [![OpenRouter](https://img.shields.io/badge/OpenRouter-cloud-6467f2)](https://openrouter.ai)
-[![Notion](https://img.shields.io/badge/Notion-import-111827?logo=notion&logoColor=white)](https://docs.mnemosyne-os.io)
+[![Notion](https://img.shields.io/badge/Notion-connector-111827?logo=notion&logoColor=white)](https://docs.mnemosyne-os.io/settings/connectors)
+[![Obsidian](https://img.shields.io/badge/Obsidian-connector-7c3aed?logo=obsidian&logoColor=white)](https://docs.mnemosyne-os.io/settings/connectors)
+[![AFFiNE](https://img.shields.io/badge/AFFiNE-connector-1e96eb)](https://docs.mnemosyne-os.io/settings/connectors)
+[![Logseq](https://img.shields.io/badge/Logseq-connector-002b36?logo=logseq&logoColor=white)](https://docs.mnemosyne-os.io/settings/connectors)
+[![graphify](https://img.shields.io/badge/graphify-code_graph-111827)](https://docs.mnemosyne-os.io/settings/connectors)
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-Oikos-18bcf2?logo=homeassistant&logoColor=white)](https://docs.mnemosyne-os.io)
 [![KiCad](https://img.shields.io/badge/KiCad-PCB_Workshop-314cb0?logo=kicad&logoColor=white)](https://docs.mnemosyne-os.io)
 
