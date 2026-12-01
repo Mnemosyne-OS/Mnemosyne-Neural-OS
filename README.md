@@ -57,7 +57,7 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 
 <br/>
 
-<img src="assets/strip-specs.png" width="100%" alt="100% local, your memory never leaves your machine · 8 GB RAM to start, 32 GB to run all local · 7 languages, EN FR ES DE PT RU ZH · Windows, macOS, Linux, code-signed builds, auto-update" />
+<img src="assets/strip-specs.png" width="100%" alt="100% local, the cloud stays optional · 8 GB RAM to start, 32 GB to run all local · 7 languages, EN FR ES DE PT RU ZH · Windows, macOS, Linux, code-signed builds, auto-update" />
 
 </div>
 
