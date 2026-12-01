@@ -9,10 +9,6 @@
 [![Mnemosyne OS trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dtrust%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
 [![Mnemosyne OS publisher badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dpublisher%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
 
-<img src="assets/flags/en.svg" height="14" alt="English" /> English&ensp;·&ensp;<img src="assets/flags/fr.svg" height="14" alt="Français" /> Français&ensp;·&ensp;<img src="assets/flags/es.svg" height="14" alt="Español" /> Español&ensp;·&ensp;<img src="assets/flags/de.svg" height="14" alt="Deutsch" /> Deutsch&ensp;·&ensp;<img src="assets/flags/br.svg" height="14" alt="Português" /> Português&ensp;·&ensp;<img src="assets/flags/ru.svg" height="14" alt="Русский" /> Русский&ensp;·&ensp;<img src="assets/flags/zh.svg" height="14" alt="中文" /> 中文
-
-<br/>
-
 *Everyone is building the intelligence. Mnemosyne OS builds the **relationship**: the memory that makes an AI truly know you, across sessions and across time. On your machine. Yours to see.*
 
 [**→ Why the relationship layer**](doc/WHY.md)
@@ -33,7 +29,6 @@
 ![Tests](https://img.shields.io/badge/tests-passing-22c55e)
 [![Mnemosyne OS Benchmark](https://img.shields.io/badge/LongMemEval--M-77.1%25_on_holdout_questions_·_verifiable-33ffd6?style=flat-square)](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)
 ![License](https://img.shields.io/badge/license-open--core-8b5cf6)
-![Interface languages](https://img.shields.io/badge/interface-7_languages-a98bff)
 [![version](https://img.shields.io/badge/version-v2.4.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
 
 <br/><br/>
@@ -628,6 +623,11 @@ on your board as a widget. **Memory Packs** fill a vault with public knowledge
 license. Clone one to see how a real app reads and writes a vault through the
 SDK.
 
+Why cartridges: they bring the data onto your machine. Your agents read it
+from your disk instead of fetching it again on every question, so they spend
+fewer tokens, and the knowledge stays on your disk, ready to consult for as
+long as you keep it.
+
 These apps are examples. Fork one and adapt it to your trade or your needs:
 a teacher's quiz becomes a training course, a law pack becomes your
 industry's regulations, a CRM fits your clients.
@@ -673,6 +673,9 @@ industry's regulations, a CRM fits your clients.
 
 </td>
 <td valign="top">
+
+**[MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw)**<br/>
+<sub>The laws of a country, from their official sources, in a vault of your own. The chat quotes the texts and gives no legal advice.</sub>
 
 **[MnemoMarks](https://github.com/Mnemosyne-OS/MnemoMarks)**<br/>
 <sub>Public trademark registers on your computer. Check a list of names against them in one go, offline.</sub>
