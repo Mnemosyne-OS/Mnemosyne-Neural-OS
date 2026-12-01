@@ -75,16 +75,13 @@
 <tr>
 <td width="50%" valign="top">
 
-### 🌐 God's Eye View, driven by voice
+### 🌐 God's Eye View and Bygga, inside
 
-The live 3D globe of the planet runs as an app on your board: flights, ships,
-satellites, weather and public cameras. Say *"fly to Tokyo"*, *"enable the
-satellites"* or *"switch to thermal vision"*, and the orb does it.
-
-<sub>God's Eye View is an MIT project by
-[Bilawal Sidhu](https://github.com/bilawalsidhu/gods-eye-view). God's Eye
-View™ is a trademark of Metaversity LLC. Mnemosyne OS runs
-[its fork](https://github.com/Mnemosyne-OS/gods-eye-view) as a cartridge.</sub>
+Two open-source favourites run as apps on your board. **God's Eye View** is a
+live 3D globe of flights, ships, satellites and public cameras: say *"fly to
+Tokyo"* or *"switch to thermal vision"*. **Bygga** walks you through furniture
+assembly in 3D, step by step, read aloud. Your IDE agent can bring in
+[any GitHub repo the same way](#-bring-any-github-repo-into-mnemosyne-os).
 
 </td>
 <td width="50%" valign="top">
@@ -143,6 +140,86 @@ encrypted, keys included.
 </td>
 </tr>
 </table>
+
+## 🧑‍💻 Your IDE drives the whole OS
+
+Claude Code, Cursor, Codex or Antigravity connect to Mnemosyne OS over MCP.
+From there, your agent drives the OS like you do: it opens apps, arranges the
+board, reads and writes memory, fills your agenda. Every call is written to a
+journal on your machine. Your dev docs, decisions and past agent sessions sit
+in one memory that every agent reads.
+
+```mermaid
+flowchart LR
+    IDE["Your IDE agent<br/>Claude Code · Cursor · Codex · Antigravity"]
+    IDE -- MCP --> OS(("Mnemosyne OS"))
+    OS --> MEM["One memory<br/>docs · decisions · commits · agent sessions"]
+    OS --> APPS["Board and apps<br/>open · arrange · drive"]
+    OS --> LOCAL["Local model<br/>secondary tasks, no cloud cost"]
+    OS --> REV["Review<br/>on your board or on Telegram"]
+    OS --> CAL["Agenda · to-do · voice"]
+
+    style OS fill:#1a1a2e,stroke:#7c3aed,color:#fff
+    style IDE fill:#0f172a,stroke:#38bdf8,color:#fff
+```
+
+**A day with your agent.** What you type in your IDE, and what happens.
+
+| | You type | Mnemosyne OS |
+|---|---|---|
+| 🌅 **09:00** | *"What did we decide about the sync protocol last week?"* | Answers from your design docs, your commits and your past agent sessions, with the sources. |
+| 🧠 **10:30** | *"Sort the issues opened overnight, with the local model."* | Hands the job to a model running on your machine. Your cloud budget goes to the hard part. |
+| 🎬 **14:00** | *"Render the teaser and ask me before it goes out."* | Opens a review on your board and on Telegram. You approve, or send changes back to the agent. |
+| 🎯 **16:00** | *"Find ten companies that need what we sell."* | [ProspectionCRM](https://docs.mnemosyne-os.io/cartridges/prospection-crm) searches the official company registry, scores each company against your offer and drafts a first message. [Pheme](https://docs.mnemosyne-os.io/cartridges/pheme) finds the Reddit and Hacker News threads where you can help. You send. |
+| 📅 **18:00** | *"Put the demo on Friday at 10 and open my agenda."* | Adds the event, opens the agenda on your board, and logs both calls. |
+
+[Connect your IDE](https://docs.mnemosyne-os.io/connect-claude-mcp) ·
+[Tasks from your agent](https://docs.mnemosyne-os.io/developers/tasks-from-your-agent) ·
+[Two doors between your IDE and your memory](#two-doors-between-your-ide-and-your-memory)
+
+## 🔀 Bring any GitHub repo into Mnemosyne OS
+
+Your favourite open-source apps, in one place, connected to one memory. Your
+IDE agent does the adapting.
+
+| 1 · Fork | 2 · Adapt | 3 · Link |
+|---|---|---|
+| Fork the repo. Its `main` stays identical to the original, so you can still contribute upstream. | Your IDE agent adds a Mnemosyne branch with the cartridge SDK: the app takes your theme, answers voice commands and reads the vaults you allow. | Your agent proposes the link. Mnemosyne OS shows you the app's name, version and permissions. You click. |
+
+Two apps already went through it:
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🌐 [God's Eye View](https://github.com/Mnemosyne-OS/gods-eye-view)**
+
+A live 3D globe of the planet's public signals: flights, ships, satellites,
+weather and public cameras. In Mnemosyne OS the orb drives it: *"enable the
+satellites"*, *"fly to Tokyo"*, *"switch to thermal vision"*.
+
+<sub>MIT, by [Bilawal Sidhu](https://github.com/bilawalsidhu/gods-eye-view).
+God's Eye View™ is a trademark of Metaversity LLC.</sub>
+
+</td>
+<td width="50%" valign="top">
+
+**🪑 [Bygga](https://github.com/Mnemosyne-OS/bygga)**
+
+Step-by-step furniture assembly guides in 3D, read aloud, for 1,171 products.
+In Mnemosyne OS it speaks with your local voices and needs no AI key. Say
+*"open Bygga and go to the next step"* and the orb turns the page.
+
+<sub>MIT, by [Nutlope](https://github.com/Nutlope/bygga). Our first change
+went back upstream: [Nutlope/bygga#4](https://github.com/Nutlope/bygga/pull/4).</sub>
+
+</td>
+</tr>
+</table>
+
+Prefer to start from scratch? Copy the
+[cartridge boilerplate](examples/cartridge-boilerplate), or see
+[Build on Mnemosyne OS](#build-on-mnemosyne-os).
 
 ### 🔌 Works with
 
