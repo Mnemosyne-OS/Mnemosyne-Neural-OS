@@ -37,6 +37,7 @@ The [`handbook/`](handbook) documents *Neural Coding*, the human-directed method
 | **SDK** — `packages/*` | ✅ in this repo | MIT |
 | **MnemoForge CLI** — `cli/` | ✅ in this repo | MIT |
 | **Cognitive Core** — the memory engines (Embedding, Spine, Retrieval, Dream State, Adaptive RAG) | ❌ **not in this repo** | Proprietary |
+| **Desktop app** (Infinity Edition) — the interface around the core | ❌ **not in this repo** | Proprietary |
 
 Apps talk to the core through the **Gateway** (a public contract). The engines are described
 **conceptually** in the docs, but their implementation is sealed and lives elsewhere. **Do
