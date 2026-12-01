@@ -291,7 +291,7 @@ Details and the full licence table:
 |---|---|
 | 🔌 **Give your coding agent a memory** | `npx -y @mnemosyne_os/mcp` connects Claude Code, Cursor or Claude Desktop to your vaults. [Setup guide](https://docs.mnemosyne-os.io/connect-claude-mcp) |
 | 🧩 **Build an app on the memory** | Copy the [cartridge boilerplate](examples/cartridge-boilerplate) for an app inside the Mnemosyne window, or run `npm create @mnemosyne_os/app` for a separate program (a Layer 2 app). [Build on Mnemosyne OS](#build-on-mnemosyne-os) |
-| 📖 **Learn from real cartridges** | Their full source is public. [Clone one](#the-cartridges-are-real-and-readable) |
+| 📖 **Adapt a real cartridge** | Their full source is public. They are examples: fork one and adapt it to your trade or your needs. [Pick one](#the-cartridges-are-real-and-readable) |
 | 🧠 **Index your agent's own notes** | Point a vault at `.claude`, `.cursor` or `.aider`. [Two doors between your IDE and your memory](#two-doors-between-your-ide-and-your-memory) |
 
 ## 🌍 Fully multilingual: the OS speaks your language
@@ -626,7 +626,11 @@ MnemoHub holds two kinds of cartridges. **Apps** open in their own window or sit
 on your board as a widget. **Memory Packs** fill a vault with public knowledge
 (see below). Every app here publishes its full source under the **MIT**
 license. Clone one to see how a real app reads and writes a vault through the
-SDK, then fork it and ship it anywhere.
+SDK.
+
+These apps are examples. Fork one and adapt it to your trade or your needs:
+a teacher's quiz becomes a training course, a law pack becomes your
+industry's regulations, a CRM fits your clients.
 
 <table>
 <tr>
