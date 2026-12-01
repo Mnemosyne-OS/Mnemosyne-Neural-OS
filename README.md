@@ -64,6 +64,18 @@
 >
 > **[→ The release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
 
+## 🚀 Start here
+
+1. **Install.** Download the [latest release](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/latest)
+   for Windows, macOS or Linux. The installers are signed and update themselves.
+2. **Connect your agent.** In Settings › Agents, one click connects Claude Code,
+   Cursor or Antigravity. Codex has its [plugin](.codex-plugin/plugin.json),
+   Claude Desktop a `.mcpb` file in the release. [Step by step](https://docs.mnemosyne-os.io/connect-claude-mcp).
+3. **Find an old memory.** Give a vault a folder you already have, then ask the
+   chat or your agent *"what did we decide about…?"*. The answer comes with its
+   sources, and you can check what stays on your machine
+   [feature by feature](#-what-stays-on-your-machine-and-what-can-leave).
+
 ## ✨ What runs on Mnemosyne OS today
 
 New here? Two short videos: what it is, then your first minutes in the app.
@@ -115,7 +127,8 @@ network, and answers with your own model.
 Language models, embeddings, search, dictation, voices and image memory all
 run on your machine. Local models run on llama.cpp v1.1.0. The default model,
 LFM3, weighs 1.1 GB and needs no graphics card. Whisper writes what you say.
-Piper and Qwen3-TTS speak. The cloud stays optional, model by model.
+Piper and Qwen3-TTS speak. The cloud stays optional, model by model:
+[what stays, what can leave](#-what-stays-on-your-machine-and-what-can-leave).
 
 </td>
 <td width="50%" valign="top">
@@ -385,6 +398,24 @@ our CI actually built:
 ```bash
 gh attestation verify <downloaded-file> -R Mnemosyne-OS/Mnemosyne-Neural-OS
 ```
+
+## 🔒 What stays on your machine, and what can leave
+
+The cloud is optional, feature by feature. This is what each one does with your data.
+
+| Feature | Stays on your machine | Leaves, only if you choose it |
+|---|---|---|
+| **Your vaults** (files, notes, imported conversations) | Always. Encryption at rest is available | A backup goes to the folder you pick. Synaptic P2P shares a vault only with a machine you pair |
+| **Embeddings** (the vectors) | With a local embedder (ONNX or Ollama) | With a cloud embedder you pick, the text of each memory goes to that provider |
+| **Search** | Always, vector and keyword, even with the network down | Never |
+| **Chat answers** | With a local model (llama.cpp, LFM3 by default) | With a cloud model, your question and the few passages found for it go to that provider. With Mnemosyne credits instead of your own key, the call goes through our credit gateway, which meters it |
+| **Dictation and voices** | Whisper, Piper and Qwen3-TTS run locally | Only if you pick a cloud voice or cloud speech recognition |
+| **Image memory** | Images are indexed locally | Never, unless a cloud model describes them for you |
+| **Your IDE agent** (MCP) | Mnemosyne reads your memory locally | What the agent reads lands in its own context, so it goes to that agent's model provider. It only sees the vaults you grant |
+| **Web search, connectors, Telegram** | Off until you turn them on | The search query, the connector's account, or the review message on Telegram |
+
+The published LongMemEval run uses the hybrid mode: search on the machine, answers
+written by a cloud model ([details](#proven-on-longmemeval-m-not-just-a-pitch)).
 
 ## 🏢 For companies: Mnemosyne OS headless
 
@@ -662,6 +693,9 @@ flowchart LR
 | Two passes | a question counts only when both passes get it right |
 | Every answer | published with every raw judge reply, and a `verify.js` that recomputes each figure |
 
+<details>
+<summary><b>Protocol, the outside audit, the erratum, and how to cite</b></summary>
+
 [LongMemEval](https://github.com/xiaowu0162/LongMemEval) is a public,
 independent long-term-memory benchmark. Its **full-haystack** variant surrounds
 every question's evidence with ~480 distractor sessions, the closest published
@@ -699,6 +733,8 @@ permanent identifiers, so they can be cited rather than merely linked:
 | Verification kit, ledgers, grader, raw logs | [10.5281/zenodo.21727140](https://doi.org/10.5281/zenodo.21727140) |
 | The Resonance Engine, technical whitepaper | [10.5281/zenodo.21728283](https://doi.org/10.5281/zenodo.21728283) |
 | Author | Tony Trochet · [ORCID 0009-0009-1087-3917](https://orcid.org/0009-0009-1087-3917) |
+
+</details>
 
 ### Interface Gallery
 
@@ -890,6 +926,9 @@ and cloud credits. Holding it and checking it cost you nothing. See below.
 
 ### Auth: cold boot / warm boot
 
+<details>
+<summary><b>How the wallet signs you in</b></summary>
+
 A local wallet is the only credential. No account, no password server-side to breach.
 
 > **No gas fees, no crypto to manage.** The chain is plumbing, not a paywall. You never pay a
@@ -947,6 +986,8 @@ sequenceDiagram
 
 ---
 
+</details>
+
 ## Open-core & Licensing
 
 Mnemosyne OS follows an **open-core model**: an open, MIT-licensed developer
@@ -984,6 +1025,9 @@ engine that makes it worth building on stays ours.
 
 ## Quality
 
+<details>
+<summary><b>Type checks, lint, tests</b></summary>
+
 ```
 TypeScript errors     : 0   (strict mode, noUncheckedIndexedAccess)
 ESLint warnings       : 0
@@ -996,7 +1040,12 @@ Electron security     : context isolation · Zod-validated IPC · CSP
 
 ---
 
+</details>
+
 ## Development Philosophy
+
+<details>
+<summary><b>Three principles</b></summary>
 
 Mnemosyne OS is built on three principles:
 
@@ -1012,6 +1061,8 @@ automatically.
 layer where multiple AI agents coordinate, with policy enforcement and audit trails.
 
 ---
+
+</details>
 
 ## 🔬 Mnemosyne Labs: research, activated
 
@@ -1039,6 +1090,10 @@ bound to the founder's research identity, ORCID
 ## Roadmap
 
 ### Shipped
+
+<details>
+<summary><b>Everything shipped so far</b></summary>
+
 - [x] 🌍 **Search across languages** (v2.4.0): ask in one language, find documents written in another
 - [x] 💬 **Conversation import** (v2.3.0): ChatGPT, Claude and Gemini exports, each conversation reviewed before it is kept
 - [x] 🎭 **Avatar Studio** (v2.0.0) and an orb that drives your apps (v1.9.0)
@@ -1053,6 +1108,8 @@ bound to the founder's research identity, ORCID
 - [x] 🗜️ **Octave, multi-resolution memory compression**: the engine behind the compression milestone, aboard since v1.3.8: while you're away, consolidation prepares each memory at several resolutions, so the answer path can carry more memory into a small context window. Strictly extractive: every compressed line is a verbatim excerpt of the original, provable by character offsets, never a paraphrase: and compressed derivatives inherit the exact vault protection of their source. Serving them on the answer path stays off by default until the full benchmark campaign clears it.
 - [x] ⚡ **MnemoForge CLI v1.4.7** on npm, [`@mnemosyne_os/forge`](https://www.npmjs.com/package/@mnemosyne_os/forge) · Soul Protocol · Canvas Rules · Chronicle System · MCP Server
 - [x] 🌱 **Public beta, v1.1.0-beta.1**: where it started (personality-profile builder, semantic memory graph, first-contact onboarding)
+
+</details>
 
 ### What's next
 - [ ] 🗜️ **Context compression, on by default**: the Octave engine is already aboard (see *Shipped*). While your machine is idle, every memory is prepared at several resolutions, strictly extractive, offset-provable, never a paraphrase. What remains is serving those compressed forms on the answer path for everyone, gated behind the full measurement campaign, so a lifetime of accumulated memory stays cheap to carry into the small **context windows** of on-device models. Memory that keeps growing must stay cheap to carry, this is what keeps Mnemosyne sovereign on modest hardware.
@@ -1080,6 +1137,9 @@ bound to the founder's research identity, ORCID
 ---
 
 ## 📰 What's new
+
+<details>
+<summary><b>Every release, one line each</b></summary>
 
 A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC-3161 timestamped) and auto-update once installed. From 2.2.1, Mac builds are **signed with an Apple Developer ID and notarized**.
 
@@ -1113,6 +1173,8 @@ A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC
 | **Jul 7, 2026** | [**v1.2.0 · The Reading Engine**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v1.2.0-infinity) | A PDF library that reads to you, deferred local OCR, voice reading, and the spine memory engine underneath. |
 
 **[→ All releases](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)**
+
+</details>
 
 ### ✍️ From the blog
 
