@@ -1200,7 +1200,7 @@ A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC
 
 <br/>
 
-[![last commit](https://img.shields.io/github/last-commit/Mnemosyne-OS/Mnemosyne-Neural-OS/main?label=last%20commit)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/commits/main/)
-[![commit activity](https://img.shields.io/github/commit-activity/m/Mnemosyne-OS/Mnemosyne-Neural-OS?label=commit%20activity)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/graphs/commit-activity)
+[![last commit (dev)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMnemosyne-OS%2FMnemosyne-Neural-OS%2Fbadges%2Flast-commit.json)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
+[![commits (dev)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMnemosyne-OS%2FMnemosyne-Neural-OS%2Fbadges%2Fcommit-activity.json)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
 
 </div>
