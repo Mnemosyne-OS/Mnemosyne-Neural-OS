@@ -66,6 +66,23 @@
 
 ## ✨ What runs on Mnemosyne OS today
 
+New here? Two short videos: what it is, then your first minutes in the app.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://youtu.be/gOi-PVPP_XE"><img src="https://i.ytimg.com/vi/gOi-PVPP_XE/hqdefault.jpg" width="100%" alt="Introduction to Mnemosyne OS: your personal memory system" /></a>
+<br/>
+<a href="https://youtu.be/gOi-PVPP_XE">▶ <b>Introduction to Mnemosyne OS: your personal memory system</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://youtu.be/J3V-9yEKeX8"><img src="https://i.ytimg.com/vi/J3V-9yEKeX8/hqdefault.jpg" width="100%" alt="A guide to onboarding with Mnemosyne OS" /></a>
+<br/>
+<a href="https://youtu.be/J3V-9yEKeX8">▶ <b>A guide to onboarding with Mnemosyne OS</b></a>
+</td>
+</tr>
+</table>
+
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -400,6 +417,8 @@ installs and looks after it. To try it, [contact us](https://mnemosyne-os.com).
 <a href="https://youtu.be/U4bJfQaKSJo"><img src="https://i.ytimg.com/vi/U4bJfQaKSJo/maxresdefault.jpg" width="40%" alt="How Mnemosyne OS Remembers: Resonance Core Engine Masterclass (EP01)" /></a>
 <br/>
 <a href="https://youtu.be/U4bJfQaKSJo">▶ <b>How Mnemosyne OS Remembers</b>: Resonance Core Engine Masterclass (EP01)</a>
+<br/>
+<sub>The series goes on: <a href="#under-the-hood-the-engines">EP02, your hardware for local AI</a> · <a href="#how-memory-works">EP03, vectors and semantic search</a></sub>
 </div>
 
 <br/>
@@ -447,6 +466,10 @@ mémoire souverain et local · un sistema operativo de memoria soberano y local 
 ein souveränes, lokales Gedächtnis-Betriebssystem · um sistema operacional de
 memória soberano e local · суверенная локальная операционная система памяти ·
 主权的本地优先记忆操作系统.*
+
+**Videos in your language.** English on the [Mnemosyne OS channel](https://www.youtube.com/@Mnemosyne-OS),
+French on [YakaDevLab](https://www.youtube.com/@yakadevlab), and Spanish starting with
+[Guía paso a paso para instalar Mnemosyne OS](https://youtu.be/C2K-Wv43zTY).
 
 ---
 
@@ -541,6 +564,12 @@ executes, what's stored, and what syncs.
 
 <img src="assets/strip-engines.png" width="100%" alt="Spine engine, memory, semantically classified · Adaptive RAG, retrieval that shifts gears · Dream State, consolidation while you sleep · Voice engines, local STT and TTS, GPU or CPU · Embeddings, cloud, local ONNX or Ollama" />
 
+<div align="center">
+<a href="https://youtu.be/fRLEyUZy5aE"><img src="https://i.ytimg.com/vi/fRLEyUZy5aE/hqdefault.jpg" width="40%" alt="Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)" /></a>
+<br/>
+<a href="https://youtu.be/fRLEyUZy5aE">▶ <b>Mnemosyne OS orchestrates your hardware for local AI: Masterclass (EP02)</b></a>
+</div>
+
 Not one big "AI" black box. Several independent, purpose-built engines:
 
 - **Embedding engine**: a priority-ordered chain of embedding providers (cloud, local
@@ -581,6 +610,12 @@ Not one big "AI" black box. Several independent, purpose-built engines:
 > 📚 **Full documentation**: the user guide lives at [docs.mnemosyne-os.io](https://docs.mnemosyne-os.io); concepts, architecture, governance, and design decisions live in [`doc/`](doc/).
 
 ### How memory works
+
+<div align="center">
+<a href="https://youtu.be/_7sQHraxFig"><img src="https://i.ytimg.com/vi/_7sQHraxFig/hqdefault.jpg" width="40%" alt="The mechanics of vectorization and semantic search: Masterclass (EP03)" /></a>
+<br/>
+<a href="https://youtu.be/_7sQHraxFig">▶ <b>The mechanics of vectorization and semantic search: Masterclass (EP03)</b></a>
+</div>
 
 ```mermaid
 flowchart LR
