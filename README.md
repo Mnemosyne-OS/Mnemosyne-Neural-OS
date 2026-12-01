@@ -70,13 +70,11 @@
 <tr>
 <td width="50%" valign="top">
 
-### 🌐 God's Eye View and Bygga, inside
+### 🏢 For companies, headless
 
-Two open-source favourites run as apps on your board. **God's Eye View** is a
-live 3D globe of flights, ships, satellites and public cameras: say *"fly to
-Tokyo"* or *"switch to thermal vision"*. **Bygga** walks you through furniture
-assembly in 3D, step by step, read aloud. Your IDE agent can bring in
-[any GitHub repo the same way](#-bring-any-github-repo-into-mnemosyne-os).
+The same memory engine runs without a screen, on a server in your company's
+network, and answers with your own model.
+[How it works](#-for-companies-mnemosyne-os-headless).
 
 </td>
 <td width="50%" valign="top">
@@ -107,10 +105,9 @@ Piper and Qwen3-TTS speak. The cloud stays optional, model by model.
 
 ### 🧩 More than 40 apps in MnemoHub
 
-A 3D atlas of the human body, a sky atlas, the history of 197 countries on one
-timeline, Lab 3D for photos turned into 3D scenes, PCB Workshop for KiCad,
-Oikos for Home Assistant, laws and medical texts downloaded into your memory.
-[See them all](https://docs.mnemosyne-os.io).
+Apps for students, science, legal questions and your home, Memory Packs that
+put public knowledge in your memory, and apps brought in from GitHub.
+[The apps](#-apps-on-mnemosyne-os).
 
 </td>
 </tr>
@@ -177,7 +174,98 @@ flowchart LR
 [Tasks from your agent](https://docs.mnemosyne-os.io/developers/tasks-from-your-agent) ·
 [Two doors between your IDE and your memory](#two-doors-between-your-ide-and-your-memory)
 
-## 🔀 Bring any GitHub repo into Mnemosyne OS
+## 🧩 Apps on Mnemosyne OS
+
+MnemoHub holds two kinds of cartridges. **Apps** open in their own window or sit
+on your board as a widget. **Memory Packs** fill a vault with public knowledge
+(see below).
+
+Why cartridges: they bring the data onto your machine. Your agents read it
+from your disk instead of fetching it again on every question, so they spend
+fewer tokens, and the knowledge stays on your disk, ready to consult for as
+long as you keep it.
+
+These apps are examples. Fork one and adapt it to your trade or your needs:
+a teacher's quiz becomes a training course, a law pack becomes your
+industry's regulations, a CRM fits your clients.
+
+### The apps, by audience
+
+<table>
+<tr>
+<th width="33%">🎓 Students and teachers</th>
+<th width="33%">🔬 Science and medicine</th>
+<th width="33%">⚖️ Legal questions</th>
+</tr>
+<tr>
+<td valign="top">
+
+**[Melete](https://github.com/Mnemosyne-OS/Melete)**<br/>
+<sub>Turns a course into a mind map, a revision sheet, flashcards and a quiz. Reads a PDF, a Word file or a photo of the board.</sub>
+
+**[MnemoLingua](https://github.com/Mnemosyne-OS/MnemoLingua)**<br/>
+<sub>English A1 to B1, Japanese kana and N5 kanji, HSK 1 Chinese. Spaced repetition and characters written by hand.</sub>
+
+**[MnemoReader](https://github.com/Mnemosyne-OS/MnemoReader---MnemosyneOS)**<br/>
+<sub>Reads your EPUB, PDF and Word files out loud, one word lit at a time.</sub>
+
+**[MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio)**<br/>
+<sub>The history of 197 countries on one timeline you can drag, zoom and play.</sub>
+
+**[Translator](https://github.com/Mnemosyne-OS/mnemosyne_OS-translator)**<br/>
+<sub>Translates text, documents and web pages with the model you pick, and turns them into vocabulary to review.</sub>
+
+</td>
+<td valign="top">
+
+**[Atlas](https://github.com/Mnemosyne-OS/MnemoAtlas)**<br/>
+<sub>A 3D atlas of the human body, offline. Explode it, isolate a structure, quiz yourself.</sub>
+
+**[Molecule](https://github.com/Mnemosyne-OS/MnemoMolecule)**<br/>
+<sub>222 molecular structures in 3D, with the experiment behind each one.</sub>
+
+**[Cosmos](https://github.com/Mnemosyne-OS/MnemoCosmos)**<br/>
+<sub>An offline sky atlas: the stars, 3,137 deep-sky objects and the planets, for any time and place.</sub>
+
+**[Mineral](https://github.com/Mnemosyne-OS/MnemoMineral)**<br/>
+<sub>3,667 crystal structures, each drawn from its unit cell.</sub>
+
+</td>
+<td valign="top">
+
+**[MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw)**<br/>
+<sub>The laws of a country, from their official sources, in a vault of your own. The chat quotes the texts and gives no legal advice.</sub>
+
+**[MnemoMarks](https://github.com/Mnemosyne-OS/MnemoMarks)**<br/>
+<sub>Public trademark registers on your computer. Check a list of names against them in one go, offline.</sub>
+
+**[MnemoBreach](https://github.com/Mnemosyne-OS/MnemoBreach)**<br/>
+<sub>Shows where your email has leaked, tests a password without sending it, and lists the steps to take.</sub>
+
+</td>
+</tr>
+</table>
+
+### 📚 Memory Packs: knowledge your AI can quote
+
+A Memory Pack downloads public knowledge from its official source into a vault
+of its own. Each memory keeps its source, its date and its license. Tick a pack
+in the chat's scope, and the chat answers from it and quotes the source. The
+packs sit on the **Memory Packs** shelf of MnemoHub, and their source is MIT
+too.
+
+| | Memory Pack | What goes into your memory |
+|---|---|---|
+| 🎓 **Students and teachers** | [MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio) | The history of a country, about 20,700 events from Wikidata |
+| 🔬 **Science and medicine** | [MnemoHealth](https://github.com/Mnemosyne-OS/MnemoHealth) | Orphanet rare diseases, NIMH topics, WHO fact sheets, MeSH, PubMed Central |
+| | [MnemoScience](https://github.com/Mnemosyne-OS/MnemoScience) | OpenStax textbooks, Wikipedia, PlanetMath, MacTutor, OEIS, arXiv |
+| | [MnemoMind](https://github.com/Mnemosyne-OS/MnemoMind) | Cognitive biases, psychology, neuroscience, memory and learning |
+| | [MnemoClima](https://github.com/Mnemosyne-OS/MnemoClima) | El Niño, ocean heat and disasters since 1950 |
+| ⚖️ **Legal questions** | [MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw) | The laws of a country, from their official sources. The chat quotes the texts and gives no legal advice |
+| 💻 **Developers** | [MnemoCloud](https://docs.mnemosyne-os.io/cartridges/mnemo-cloud) | The official docs of AWS, Azure, Google Cloud and Kubernetes |
+| | [MnemoVulns](https://github.com/Mnemosyne-OS/MnemoVulns) | Known vulnerabilities of your project's dependencies, from OSV.dev |
+
+### 🔀 Bring any GitHub repo in
 
 Your favourite open-source apps, in one place, connected to one memory. Your
 IDE agent does the adapting.
@@ -221,7 +309,7 @@ Prefer to start from scratch? Copy the
 [cartridge boilerplate](examples/cartridge-boilerplate), or see
 [Build on Mnemosyne OS](#build-on-mnemosyne-os).
 
-### 🔌 Works with
+## 🔌 Works with
 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-MCP-d97757?logo=claude&logoColor=white)](https://docs.mnemosyne-os.io/connect-claude-mcp)
 [![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-one--click_.mcpb-d97757?logo=claude&logoColor=white)](https://docs.mnemosyne-os.io/connect-claude-mcp)
@@ -251,7 +339,7 @@ MiniMax, and any OpenAI-compatible endpoint.
 > **📖 The user documentation is live at [docs.mnemosyne-os.io](https://docs.mnemosyne-os.io)**, with every engine explained step by step, in
 > [English](https://docs.mnemosyne-os.io/) · [Français](https://docs.mnemosyne-os.io/fr/) · [Español](https://docs.mnemosyne-os.io/es/).
 
-### 🔏 Verify what you download
+## 🔏 Verify what you download
 
 Every installer is **cryptographically attested** to this exact repo, workflow
 and commit, via [GitHub Artifact Attestations](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/attestations)
@@ -261,7 +349,6 @@ our CI actually built:
 ```bash
 gh attestation verify <downloaded-file> -R Mnemosyne-OS/Mnemosyne-Neural-OS
 ```
-
 
 ## 🏢 For companies: Mnemosyne OS headless
 
@@ -316,7 +403,7 @@ Details and the full licence table:
 |---|---|
 | 🔌 **Give your coding agent a memory** | `npx -y @mnemosyne_os/mcp` connects Claude Code, Cursor or Claude Desktop to your vaults. [Setup guide](https://docs.mnemosyne-os.io/connect-claude-mcp) |
 | 🧩 **Build an app on the memory** | Copy the [cartridge boilerplate](examples/cartridge-boilerplate) for an app inside the Mnemosyne window, or run `npm create @mnemosyne_os/app` for a separate program (a Layer 2 app). [Build on Mnemosyne OS](#build-on-mnemosyne-os) |
-| 📖 **Adapt a real cartridge** | Their full source is public. They are examples: fork one and adapt it to your trade or your needs. [Pick one](#the-cartridges-are-real-and-readable) |
+| 📖 **Adapt a real cartridge** | Their full source is public. They are examples: fork one and adapt it to your trade or your needs. [Pick one](#-apps-on-mnemosyne-os) |
 | 🧠 **Index your agent's own notes** | Point a vault at `.claude`, `.cursor` or `.aider`. [Two doors between your IDE and your memory](#two-doors-between-your-ide-and-your-memory) |
 
 ## 🌍 Fully multilingual: the OS speaks your language
@@ -424,10 +511,9 @@ executes, what's stored, and what syncs.
 | 🎨 **Spatial Canvas** | Widgets live on a 2D canvas, not stacked tabs, position carries meaning |
 | 🛩️ **Agent control room** | Your coding agents appear as cards on the canvas, through herdr. A risky command waits for your approval on a card |
 | 🖐️ **Voice and gestures** | Talk to the orb, or move windows with your hands through your webcam (beta). Speech and hand tracking run locally |
-| 📚 **Memory cartridges** | Public knowledge fetched from its official source into your memory: laws, medicine, science, world history, known vulnerabilities, trademarks |
+| 📚 **Memory Packs** | Public knowledge fetched from its official source into your memory ([the packs](#-memory-packs-knowledge-your-ai-can-quote)) |
 | 🕸️ **Synaptic P2P** | Pair your machines on your local network, share a vault read-only or keep one together (beta) |
 | 🎭 **Avatar Studio and the orb** | A face, a voice and a personality for your assistant. The orb opens and drives your apps when you ask |
-| 🌐 **God's Eye View** | The live 3D globe of flights, ships, satellites and cameras, as an app you drive by voice |
 | 💬 **Conversation import** | Your ChatGPT, Claude and Gemini conversations, read one by one before they enter memory |
 | 🛡️ **Sentinel** | Your avatar watches the locked screen. Unlock by code, Windows Hello or Touch ID |
 | 💾 **Encrypted backups** | Automatic backups to the folder of your choice, keys included |
@@ -645,96 +731,8 @@ ingesting and querying the vault, under FGAC, scoped, and consent-gated, in minu
 > JWT, listens on `127.0.0.1` only, and is bounded by the scopes your app manifest
 > declares. The OS sees your requests; you never see the core.
 
-### The cartridges are real, and readable
-
-MnemoHub holds two kinds of cartridges. **Apps** open in their own window or sit
-on your board as a widget. **Memory Packs** fill a vault with public knowledge
-(see below). Every app here publishes its full source under the **MIT**
-license. Clone one to see how a real app reads and writes a vault through the
-SDK.
-
-Why cartridges: they bring the data onto your machine. Your agents read it
-from your disk instead of fetching it again on every question, so they spend
-fewer tokens, and the knowledge stays on your disk, ready to consult for as
-long as you keep it.
-
-These apps are examples. Fork one and adapt it to your trade or your needs:
-a teacher's quiz becomes a training course, a law pack becomes your
-industry's regulations, a CRM fits your clients.
-
-<table>
-<tr>
-<th width="33%">🎓 Students and teachers</th>
-<th width="33%">🔬 Science and medicine</th>
-<th width="33%">⚖️ Legal questions</th>
-</tr>
-<tr>
-<td valign="top">
-
-**[Melete](https://github.com/Mnemosyne-OS/Melete)**<br/>
-<sub>Turns a course into a mind map, a revision sheet, flashcards and a quiz. Reads a PDF, a Word file or a photo of the board.</sub>
-
-**[MnemoLingua](https://github.com/Mnemosyne-OS/MnemoLingua)**<br/>
-<sub>English A1 to B1, Japanese kana and N5 kanji, HSK 1 Chinese. Spaced repetition and characters written by hand.</sub>
-
-**[MnemoReader](https://github.com/Mnemosyne-OS/MnemoReader---MnemosyneOS)**<br/>
-<sub>Reads your EPUB, PDF and Word files out loud, one word lit at a time.</sub>
-
-**[MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio)**<br/>
-<sub>The history of 197 countries on one timeline you can drag, zoom and play.</sub>
-
-**[Translator](https://github.com/Mnemosyne-OS/mnemosyne_OS-translator)**<br/>
-<sub>Translates text, documents and web pages with the model you pick, and turns them into vocabulary to review.</sub>
-
-</td>
-<td valign="top">
-
-**[Atlas](https://github.com/Mnemosyne-OS/MnemoAtlas)**<br/>
-<sub>A 3D atlas of the human body, offline. Explode it, isolate a structure, quiz yourself.</sub>
-
-**[Molecule](https://github.com/Mnemosyne-OS/MnemoMolecule)**<br/>
-<sub>222 molecular structures in 3D, with the experiment behind each one.</sub>
-
-**[Cosmos](https://github.com/Mnemosyne-OS/MnemoCosmos)**<br/>
-<sub>An offline sky atlas: the stars, 3,137 deep-sky objects and the planets, for any time and place.</sub>
-
-**[Mineral](https://github.com/Mnemosyne-OS/MnemoMineral)**<br/>
-<sub>3,667 crystal structures, each drawn from its unit cell.</sub>
-
-</td>
-<td valign="top">
-
-**[MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw)**<br/>
-<sub>The laws of a country, from their official sources, in a vault of your own. The chat quotes the texts and gives no legal advice.</sub>
-
-**[MnemoMarks](https://github.com/Mnemosyne-OS/MnemoMarks)**<br/>
-<sub>Public trademark registers on your computer. Check a list of names against them in one go, offline.</sub>
-
-**[MnemoBreach](https://github.com/Mnemosyne-OS/MnemoBreach)**<br/>
-<sub>Shows where your email has leaked, tests a password without sending it, and lists the steps to take.</sub>
-
-</td>
-</tr>
-</table>
-
-### Memory Packs: knowledge your AI can quote
-
-A Memory Pack downloads public knowledge from its official source into a vault
-of its own. Each memory keeps its source, its date and its license. Tick a pack
-in the chat's scope, and the chat answers from it and quotes the source. The
-packs sit on the **Memory Packs** shelf of MnemoHub, and their source is MIT
-too.
-
-| | Memory Pack | What goes into your memory |
-|---|---|---|
-| 🎓 **Students and teachers** | [MnemoClio](https://github.com/Mnemosyne-OS/MnemoClio) | The history of a country, about 20,700 events from Wikidata |
-| 🔬 **Science and medicine** | [MnemoHealth](https://github.com/Mnemosyne-OS/MnemoHealth) | Orphanet rare diseases, NIMH topics, WHO fact sheets, MeSH, PubMed Central |
-| | [MnemoScience](https://github.com/Mnemosyne-OS/MnemoScience) | OpenStax textbooks, Wikipedia, PlanetMath, MacTutor, OEIS, arXiv |
-| | [MnemoMind](https://github.com/Mnemosyne-OS/MnemoMind) | Cognitive biases, psychology, neuroscience, memory and learning |
-| | [MnemoClima](https://github.com/Mnemosyne-OS/MnemoClima) | El Niño, ocean heat and disasters since 1950 |
-| ⚖️ **Legal questions** | [MnemoLaw](https://github.com/Mnemosyne-OS/MnemoLaw) | The laws of a country, from their official sources. The chat quotes the texts and gives no legal advice |
-| 💻 **Developers** | [MnemoCloud](https://docs.mnemosyne-os.io/cartridges/mnemo-cloud) | The official docs of AWS, Azure, Google Cloud and Kubernetes |
-| | [MnemoVulns](https://github.com/Mnemosyne-OS/MnemoVulns) | Known vulnerabilities of your project's dependencies, from OSV.dev |
+Every app in [Apps on Mnemosyne OS](#-apps-on-mnemosyne-os) publishes its full
+source under MIT: clone one to see how a real app reads and writes a vault.
 
 > **🧩 Make your own.** Scaffold a cartridge from the [boilerplate](examples/cartridge-boilerplate),
 > build it against the SDK, and publish it to MnemoHub, exactly how these were made. From `npm create`
@@ -958,7 +956,7 @@ bound to the founder's research identity, ORCID
 ### Shipped
 - [x] 🌍 **Search across languages** (v2.4.0): ask in one language, find documents written in another
 - [x] 💬 **Conversation import** (v2.3.0): ChatGPT, Claude and Gemini exports, each conversation reviewed before it is kept
-- [x] 🎭 **Avatar Studio** (v2.0.0) and an orb that drives your apps (v1.9.0), God's Eye View by voice included
+- [x] 🎭 **Avatar Studio** (v2.0.0) and an orb that drives your apps (v1.9.0)
 - [x] 🚀 **Infinity Edition, 33 public releases**, now at [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)
 - [x] 🖼️ **Theia, image memory and visual recall**: Mnemosyne's sister engine (named for the Titaness of sight) gives every vault an eye: your images are embedded **locally** (SigLIP 2, no cloud, no API), recall answers with thumbnails under the reply, and a living gallery shows them with categories the engine discovers on its own: categories you can rate, correct, rename or teach, because the human's word always outranks the model's guess. Off by default; one Settings toggle installs, downloads pinned weights and indexes.
 - [x] 🕸️ **Synaptic P2P** (beta, since v1.5.0): two installs connect directly over libp2p, with no cloud relay. Give someone a vault to read, send mail between installs, keep one vault together, and give each of your machines a role
