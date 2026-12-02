@@ -154,6 +154,10 @@ No third-party penetration test has been done on the app. No dynamic
 scanning runs against the websites. When either happens, this page will say
 so and link the result.
 
+We do run internal security reviews of the app and of the licence gate.
+[SECURITY-TESTING.md](SECURITY-TESTING.md) lists what they cover, how we
+run them and what we publish afterwards.
+
 ## Bugs that are not security issues
 
 A crash, a wrong answer, a window that will not open: those are ordinary
