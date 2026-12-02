@@ -167,6 +167,13 @@ We checked it by running the output through Whisper.
 We found no audio sampling option in `llama serve --help`.
 This is likely our setup. We would welcome a pointer.
 
+**Correction, December 1, 2026.** It was our setup: the unintelligible speech
+came from the `/v1/realtime` endpoint, not from the model. On November 13,
+`llama-tts` (llama.cpp b12340) with LFM3-Audio-2B spoke 3 sentences in English,
+French and Spanish, and Whisper read back 17 or 18 of 18 of them on the RTX,
+the Arc iGPU and the CPU. Numbers and raw runs:
+[Liquid Desktop Bench, question 8](https://mnemosyne-os.github.io/MnemosyneOS---benchmarks/liquid-desktop-2026-11/#s-audio).
+
 ## What we explore next
 
 We want to understand how these models work in more detail.
