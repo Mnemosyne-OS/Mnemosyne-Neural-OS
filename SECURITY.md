@@ -154,9 +154,11 @@ No third-party penetration test has been done on the app. No dynamic
 scanning runs against the websites. When either happens, this page will say
 so and link the result.
 
-We do run internal security reviews of the app and of the licence gate.
-[SECURITY-TESTING.md](SECURITY-TESTING.md) lists what they cover, how we
-run them and what we publish afterwards.
+We do run internal security reviews of the app and of the licence gate. We
+run them to prepare for an independent audit: we find and fix what we can
+first, so the outside testers spend their time on what we missed. The scope
+of that audit is already written. [SECURITY-TESTING.md](SECURITY-TESTING.md)
+lists what the reviews cover, how we run them and what we publish afterwards.
 
 ## Bugs that are not security issues
 
@@ -179,4 +181,4 @@ other direction cannot be undone.
 
 XPACEGEMS LLC, Miami, FL 33122, USA. This policy covers the Mnemosyne OS
 desktop app, the `@mnemosyne_os` packages and the MnemoForge CLI.
-Last updated: November 4, 2026.
+Last updated: December 3, 2026.
