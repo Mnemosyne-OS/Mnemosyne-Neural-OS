@@ -69,10 +69,14 @@ EU Cyber Resilience Act.
 
 ## Still to do
 
-An independent firm has yet to test Mnemosyne OS. We wrote the scope for
-that test on 25 November 2026; it covers every row of the tables above.
-When the test is done, this page will link its public summary.
+Everything on this page prepares an independent audit. An outside firm has
+yet to test Mnemosyne OS. We find and fix what we can first, so the outside
+testers spend their time on what we missed.
+
+We wrote the scope for that audit on 25 November 2026. It covers every row
+of the tables above. When the audit is done, this page will link its public
+summary.
 
 ---
 
-XPACEGEMS LLC. Last updated: December 2, 2026.
+XPACEGEMS LLC. Last updated: December 3, 2026.
