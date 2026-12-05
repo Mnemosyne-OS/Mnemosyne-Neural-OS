@@ -251,7 +251,7 @@ final host in `finalHost`.
 ### Reading the journal through the app
 
 The app can also hand the journal to an AI agent over MCP: Settings ›
-Governance › Access, card « Diagnostic port ». It is closed by default, only
+Governance › Diagnostic port. It is closed by default, only
 the person opens it, and a badge stays in the title bar while it is open. Three
 read-only tools of the `@mnemosyne_os/mcp` server then answer:
 `mnemosyne_egress_journal` (the journal lines over a time window),
