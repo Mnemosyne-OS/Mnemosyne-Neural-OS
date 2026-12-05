@@ -68,8 +68,8 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 > model builds it (Creation, beta). My Day is a dashboard to open every day (beta).
 > Write your rules for the local model in Settings, it gets them with every answer.
 > Several seats of a team connect to one company server.
-> **The app logs every request that leaves your machine, with its reason.**
-> Your AI agent can check that log with [the egress audit kit](egress-audit/AGENT-AUDIT.md).
+> **The app logs its web requests, each with its reason.** A [diagnostic port](egress-audit/README.md)
+> lets you or your AI agent check that log against a capture taken outside the app.
 > The flaws found by our internal review and fixed in 2.4.5 are listed in [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
 >
 > **[→ The release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
@@ -423,10 +423,15 @@ The cloud is optional, feature by feature. This is what each one does with your 
 | **Image memory** | Images are indexed locally | Never, unless a cloud model describes them for you |
 | **Your IDE agent** (MCP) | Mnemosyne reads your memory locally | What the agent reads lands in its own context, so it goes to that agent's model provider. It only sees the vaults you grant |
 | **Web search, connectors, Telegram** | Off until you turn them on | The search query, the connector's account, or the review message on Telegram |
-| **The app on its own** | No analytics or telemetry is sent. Crash dumps stay on your disk | An update check to GitHub, which sends the version and the platform. A licence check on a public Base node, if you created a wallet. Model downloads from Hugging Face, when you ask for one |
+| **The app on its own** | No analytics or telemetry is sent. Crash dumps stay on your disk | While it is open, it talks to our server `gate.mnemosyne-os.com`: a licence check at start (licence id and machine fingerprint), the credit balance about every 5 minutes, announcements every 2 hours, the app catalog when you open the store. An update check to GitHub, which sends the version and the platform. A licence check on a public Base node, if you created a wallet. Model downloads from Hugging Face, when you ask for one. [Every host, with its reason](egress-audit/egress-declaration.md) |
 
 The published LongMemEval run uses the hybrid mode: search on the machine, answers
 written by a cloud model ([details](#proven-on-longmemeval-m-not-just-a-pitch)).
+
+**Check it yourself.** The app keeps a journal of its web requests, each with
+its reason, and publishes the list of hosts it may contact. You compare both
+with a capture taken by a tool the app does not control. Your AI agent can
+run the audit for you on Windows. [How the diagnostic port works](egress-audit/README.md).
 
 ## 🏢 For companies: Mnemosyne OS headless
 
@@ -1105,7 +1110,7 @@ bound to the founder's research identity, ORCID
 <details>
 <summary><b>Everything shipped so far</b></summary>
 
-- [x] ✨ **Creation and the egress audit** (v2.4.5): describe an app and a model builds it; every request that leaves the machine is logged with its reason
+- [x] ✨ **Creation and the egress audit** (v2.4.5): describe an app and a model builds it; the app logs its web requests with their reason, and a [diagnostic port](egress-audit/README.md) lets you check them
 - [x] 🌍 **Search across languages** (v2.4.0): ask in one language, find documents written in another
 - [x] 💬 **Conversation import** (v2.3.0): ChatGPT, Claude and Gemini exports, each conversation reviewed before it is kept
 - [x] 🎭 **Avatar Studio** (v2.0.0) and an orb that drives your apps (v1.9.0)
@@ -1173,7 +1178,7 @@ A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC
 
 | Date | Release | In one line |
 |------|---------|-------------|
-| **Dec 5, 2026** | [**v2.4.5 · Make It Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity) | **Creation (beta)**: describe an app, a local or OpenRouter model builds it. **My Day (beta)**, a dashboard for every day. Your rules for the local model. **Several seats on one company server.** Every request that leaves the machine is logged with its reason, and an [audit kit](egress-audit/AGENT-AUDIT.md) lets your agent check it. An internal security review, the fixes [published](SECURITY-TESTING.md#the-december-2026-review). Windows, macOS and Linux. |
+| **Dec 5, 2026** | [**v2.4.5 · Make It Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity) | **Creation (beta)**: describe an app, a local or OpenRouter model builds it. **My Day (beta)**, a dashboard for every day. Your rules for the local model. **Several seats on one company server.** The app logs its web requests with their reason, and an [audit kit](egress-audit/AGENT-AUDIT.md) lets your agent check them. An internal security review, the fixes [published](SECURITY-TESTING.md#the-december-2026-review). Windows, macOS and Linux. |
 | **Nov 27, 2026** | [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity) | **Search in all your languages**: ask in English, find a French or Spanish document. A **search engine written in Rust** for large vaults. Whisper models ranked for your graphics card. Local models on **llama.cpp v1.1.0**, and they start on a full card. **Piper voices speak on macOS.** Windows, macOS and Linux. |
 | **Nov 20, 2026** | [**v2.3.0 · Your Conversations**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.3.0-infinity) | **Import your ChatGPT, Claude and Gemini conversations** from their export file, each one kept in its own vault. A menu that reacts under the pointer, three new icon packs, a **command palette** in the title bar. Choose the stable or the beta update channel. On macOS, Piper voices do not work yet: a fix is coming. Windows, macOS and Linux. |
 | **Nov 14, 2026** | [**v2.2.1 · Stronger Backups**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.2.1-infinity) | **Automatic, encrypted backup** to the folder of your choice, keys included. **Screen captures for your coding assistant** (Ctrl+Shift+Alt+S). Install a voice model from Hugging Face with « Use this model ». **The Mac app is signed and notarized by Apple**: Keychain access is asked once, then no more at updates. Windows, macOS and Linux. |
