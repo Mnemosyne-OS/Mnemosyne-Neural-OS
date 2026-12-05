@@ -27,7 +27,7 @@ The map of everything written about Mnemosyne. New here? Start with **Concepts**
 | 🛡️ [Governance & Sovereignty](GOVERNANCE.md) | What the human controls, what agents are allowed to do, and what never leaves your machine |
 | 🔐 [Security Policy](../SECURITY.md) | Reporting a vulnerability, the hardening table, supported versions |
 | 🔗 [IPC Security Bridge](IPC_SECURITY_BRIDGE.md) | The Zod-validated main ↔ renderer boundary, for engineers evaluating the security posture |
-| 🕵️ [Privacy & Telemetry](PRIVACY_TELEMETRY.md) | The no-telemetry-without-consent stance |
+| 🕵️ [Privacy & Telemetry](PRIVACY_TELEMETRY.md) | What the app sends, and what it does not report |
 
 ## The thinking behind it
 

@@ -423,7 +423,7 @@ The cloud is optional, feature by feature. This is what each one does with your 
 | **Image memory** | Images are indexed locally | Never, unless a cloud model describes them for you |
 | **Your IDE agent** (MCP) | Mnemosyne reads your memory locally | What the agent reads lands in its own context, so it goes to that agent's model provider. It only sees the vaults you grant |
 | **Web search, connectors, Telegram** | Off until you turn them on | The search query, the connector's account, or the review message on Telegram |
-| **The app on its own** | No analytics or telemetry is sent. Crash dumps stay on your disk | While it is open, it talks to our server `gate.mnemosyne-os.com`: a licence check at start (licence id and machine fingerprint), the credit balance about every 5 minutes, announcements every 2 hours, the app catalog when you open the store. An update check to GitHub, which sends the version and the platform. A licence check on a public Base node, if you created a wallet. Model downloads from Hugging Face, when you ask for one. [Every host, with its reason](egress-audit/egress-declaration.md) |
+| **The app on its own** | No analytics: the app does not report what you do in it. Crash dumps stay on your disk | While it is open, it talks to our server `gate.mnemosyne-os.com`: a licence check at start (licence id and machine fingerprint), the credit balance about every 5 minutes, announcements every 2 hours, the app catalog when you open the store. An update check to GitHub, which sends the version and the platform. A licence check on a public Base node, if you created a wallet. Model downloads from Hugging Face, when you ask for one. [Every host, with its reason](egress-audit/egress-declaration.md) |
 
 The published LongMemEval run uses the hybrid mode: search on the machine, answers
 written by a cloud model ([details](#proven-on-longmemeval-m-not-just-a-pitch)).
@@ -990,7 +990,7 @@ sequenceDiagram
 - FGAC governs exactly what an agent, or a third-party app, can read, write, or sync
 - 24h TTL on access grants, auto-healing on refresh
 - P2P Shadow Sync with alert system and OS notifications
-- No telemetry without consent
+- No analytics: the app does not report what you do in it
 
 **Stack**
 - **Runtime:** Electron 43, Node.js 24
@@ -1066,7 +1066,7 @@ Electron security     : context isolation · Zod-validated IPC · CSP
 Mnemosyne OS is built on three principles:
 
 **1. Sovereignty**: Your data stays local. Your models run locally if you choose. No
-telemetry without consent. FGAC controls what the AI can and cannot access.
+analytics: the app does not report what you do in it. FGAC controls what the AI can and cannot access.
 
 **2. Multi-model**: No vendor lock-in. Claude, GPT, Gemini, Groq, Mistral, DeepSeek,
 and MiniMax in the cloud; Ollama or a local GGUF model fully offline; any
