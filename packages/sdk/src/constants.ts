@@ -175,6 +175,25 @@ export const MNEMOSYNE_METHODS = {
 
   /** Stops a render at its next segment boundary. No file is written. */
   VOICE_CANCEL: 'sdk.voice.cancel',
+
+  // ── Voice scenes (doc 262) ───────────────────────────────────────────────
+  /**
+   * Starts a scene: a script whose lines open with `<|speaker:N|>` (0 to 15),
+   * `cast` mapping each speaker number to a clone name. One WAV per line,
+   * `scene.json` and `scene.wav`. Stage directions like `[laughs]` are
+   * removed and reported, never spoken. Returns a SCENE job; poll it.
+   * Requires scope `voice:speak` and intent `VOICE_SPEAK`.
+   */
+  VOICE_SCENE_START: 'sdk.voice.scene.start',
+
+  /** State of one scene, or every scene of the session when no id is given. */
+  VOICE_SCENE_STATUS: 'sdk.voice.scene.status',
+
+  /** Says one line of a finished scene again (new words optional), in its cast voice. */
+  VOICE_SCENE_RETAKE: 'sdk.voice.scene.retake',
+
+  /** Stops a scene at its next line boundary. No `scene.wav` is written. */
+  VOICE_SCENE_CANCEL: 'sdk.voice.scene.cancel',
 } as const;
 
 export type MnemoMethod = typeof MNEMOSYNE_METHODS[keyof typeof MNEMOSYNE_METHODS];

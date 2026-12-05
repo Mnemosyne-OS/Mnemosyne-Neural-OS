@@ -57,6 +57,7 @@ import { handleAgendaList, handleAgendaRemove, handleAgendaUpdate } from './agen
 import { handleCockpitUpdate } from './cockpit-tool.js';
 import { handleAgendaAdd } from './agenda-tool.js';
 import { handlePhemeRadar, handlePhemeWatch } from './pheme-tool.js';
+import { handleEgressExpected, handleEgressJournal, handleEgressUnexpected } from './egress-tool.js';
 import { installHint, setupHint } from './install-hint.js';
 import { needsRunningApp, FILE_PATH_CAVEAT, APP_RUNNING_CAVEAT, APP_NOT_RUNNING_MESSAGE } from './app-only-tools.js';
 import { spawn }         from 'node:child_process';
@@ -322,6 +323,10 @@ const MCP_MANIFEST = {
     // sensitive — first-party auto-grant applies. There is no posting scope.
     'pheme:profile',
     'pheme:read',
+    // The diagnostic port (doc 284 lot 5): the app's journal of what it sent
+    // over the network. Read only. The scope alone opens nothing: the host
+    // answers PORT_OFF until the PERSON opens the port in Settings.
+    'egress:read',
     // Ask the human about a video and wait for their answer (doc 196). Not
     // sensitive: the file must sit in the send folders, the answer goes back
     // to the caller only, and an approval never publishes anything.
@@ -339,7 +344,7 @@ const MCP_MANIFEST = {
   vaults:          DECLARED_VAULTS,
   intents:         [
     'QUERY', 'INGEST', 'GIT_LOG', 'LIST_AGENTS', 'LIST_VAULTS', 'BRIDGE_READ', 'TODO_WRITE', 'TODO_READ', 'AGENDA_WRITE', 'AGENDA_READ', 'COCKPIT_WRITE',
-    'PHEME_PROFILE', 'PHEME_READ', 'TELEGRAM_HOME_SEND', 'REVIEW_ASK',
+    'PHEME_PROFILE', 'PHEME_READ', 'EGRESS_READ', 'TELEGRAM_HOME_SEND', 'REVIEW_ASK',
     ...(VOICE_ENABLED ? ['VOICE_SPEAK'] : []),
     // [v1.11] Erasure. Declared only when the human armed MNEMO_FORGET, so a
     // default install cannot be talked into deleting anything: the host refuses
@@ -1063,6 +1068,34 @@ const TOOLS = [
       required: ['path'],
     },
   },
+  // ── The diagnostic port (doc 284 lot 5): what the app sent over the network ──
+  {
+    name:        'mnemosyne_egress_journal',
+    description: 'Read the journal Mnemosyne OS keeps of every request it sent off this machine, over a time window: time, method, host, path without query values, sizes, status, the SHA-256 of the body and the declared reason. Never a body, a header or a key. Use it when the user wants to check what the app sends, and compare it with a capture taken outside the app: the journal is the statement of the app itself, not a proof. The port is closed until the user opens it in Settings › Governance › Diagnostic port; you cannot open it. ' + APP_RUNNING_CAVEAT,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        minutes: { type: 'number', description: 'How far back to read, in minutes (default 60, max 10080, a week).', default: 60 },
+        host:    { type: 'string', description: 'Only requests to this host.' },
+        limit:   { type: 'number', description: 'Most recent lines at most (default 200, max 1000).', default: 200 },
+      },
+    },
+  },
+  {
+    name:        'mnemosyne_egress_expected',
+    description: 'List the destinations Mnemosyne OS declares it may contact: for each reason, its hosts, what triggers it, what data leaves, and where the user turns it off. Compare a capture or the journal against it. The port is closed until the user opens it in Settings › Governance › Diagnostic port; you cannot open it. ' + APP_RUNNING_CAVEAT,
+    inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name:        'mnemosyne_egress_unexpected',
+    description: 'Summarize, over a time window, the hosts in the network journal of the app that no declared reason explains, and the founder-only calls that should not happen on the machine of the user. Each host comes with its count, methods, bytes, paths and callers. An undeclared host may be an address the user configured (their mail or model server): ask them before calling it a leak. The port is closed until the user opens it in Settings › Governance › Diagnostic port; you cannot open it. ' + APP_RUNNING_CAVEAT,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        minutes: { type: 'number', description: 'How far back to read, in minutes (default 60, max 10080).', default: 60 },
+      },
+    },
+  },
 ];
 
 // ── Voice tools — present only when MNEMO_VOICE=1 (see VOICE_ENABLED) ─────────
@@ -1664,6 +1697,17 @@ class MnemoMcpServer {
       }
       case 'mnemosyne_pheme_radar': {
         return text(await handlePhemeRadar(client, MCP_MANIFEST.id as string, args));
+      }
+
+      // ── the diagnostic port (doc 284 lot 5) ──────────────────────────────────
+      case 'mnemosyne_egress_journal': {
+        return text(await handleEgressJournal(client, MCP_MANIFEST.id as string, args));
+      }
+      case 'mnemosyne_egress_expected': {
+        return text(await handleEgressExpected(client, MCP_MANIFEST.id as string));
+      }
+      case 'mnemosyne_egress_unexpected': {
+        return text(await handleEgressUnexpected(client, MCP_MANIFEST.id as string, args));
       }
 
       // ── mnemosyne_agenda_add ─────────────────────────────────────────────────

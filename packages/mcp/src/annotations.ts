@@ -50,6 +50,9 @@ export const TOOL_TITLES: Record<string, string> = {
   mnemosyne_voice_scene:       'Render a scene with several voices',
   mnemosyne_voice_scene_status: 'Check a voice scene',
   mnemosyne_telegram_send:     'Send a file to Telegram home',
+  mnemosyne_egress_journal:    'Read the outgoing traffic journal',
+  mnemosyne_egress_expected:   'List the declared outgoing traffic',
+  mnemosyne_egress_unexpected: 'List undeclared outgoing traffic',
 };
 
 /** Tools that only read. Everything else has to say whether it can destroy. */
@@ -67,6 +70,9 @@ export const READ_ONLY_TOOLS = new Set<string>([
   'mnemosyne_agent_list',
   'mnemosyne_agent_collisions',
   'mnemosyne_agent_files',
+  'mnemosyne_egress_journal',
+  'mnemosyne_egress_expected',
+  'mnemosyne_egress_unexpected',
   'mnemosyne_mac_update_check',
   'mnemosyne_pheme_radar',
   'mnemosyne_todo_list',
