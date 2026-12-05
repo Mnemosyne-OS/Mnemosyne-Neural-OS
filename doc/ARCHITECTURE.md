@@ -52,7 +52,7 @@ Security posture, at a glance (details in [GOVERNANCE.md](GOVERNANCE.md) and the
   web content and relaxed only for local-AI worker windows, compensated by context
   isolation + Zod-validated IPC.
 - Every IPC channel is explicitly declared and Zod-validated, with audit logging.
-- A strict Content Security Policy; no telemetry without consent.
+- A strict Content Security Policy. No analytics: the app does not report what you do in it.
 
 ---
 

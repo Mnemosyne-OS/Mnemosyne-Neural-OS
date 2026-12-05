@@ -990,7 +990,7 @@ sequenceDiagram
 - FGAC governs exactly what an agent, or a third-party app, can read, write, or sync
 - 24h TTL on access grants, auto-healing on refresh
 - P2P Shadow Sync with alert system and OS notifications
-- No telemetry without consent
+- No analytics: the app does not report what you do in it
 
 **Stack**
 - **Runtime:** Electron 43, Node.js 24
@@ -1066,7 +1066,7 @@ Electron security     : context isolation · Zod-validated IPC · CSP
 Mnemosyne OS is built on three principles:
 
 **1. Sovereignty**: Your data stays local. Your models run locally if you choose. No
-telemetry without consent. FGAC controls what the AI can and cannot access.
+analytics: the app does not report what you do in it. FGAC controls what the AI can and cannot access.
 
 **2. Multi-model**: No vendor lock-in. Claude, GPT, Gemini, Groq, Mistral, DeepSeek,
 and MiniMax in the cloud; Ollama or a local GGUF model fully offline; any

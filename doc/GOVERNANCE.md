@@ -64,7 +64,7 @@ An agent asked to "handle everything" still only touches what its scope was gran
 | Vault content (Chronicles, documents) | Your disk only — **AES-256 encrypted at rest once you arm it** |
 | Embedding vectors | Your disk (same key); decrypted into RAM only while a Vault is open |
 | Neural Map, exclusions, ledgers | Your disk |
-| Telemetry | **None without consent** |
+| Usage data | **None sent.** The calls the app makes to our server are listed in [Privacy & telemetry](PRIVACY_TELEMETRY.md) |
 
 **Cloud is opt-in, and scoped.** If you configure a cloud model or cloud embeddings, only
 the specific request you make is sent to that provider — never your vault wholesale. With a
@@ -100,5 +100,5 @@ to breach.
 
 - [Security Policy](../SECURITY.md) — reporting, hardening table, supported versions
 - [IPC Security Bridge](IPC_SECURITY_BRIDGE.md) — the validated main↔renderer boundary
-- [Privacy & telemetry](PRIVACY_TELEMETRY.md) — the no-telemetry stance
+- [Privacy & telemetry](PRIVACY_TELEMETRY.md) — what the app sends, and what it does not report
 - [Design decisions](DESIGN_DECISIONS.md) — *why* sovereignty is enforced in code, not policy
