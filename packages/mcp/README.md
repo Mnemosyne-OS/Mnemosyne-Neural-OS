@@ -94,7 +94,7 @@ different sentences, because they are two different problems.
 
 ### Claude Desktop, one click
 
-Download **[Mnemosyne-OS-MCP-2.6.0.mcpb](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/download/v2.4.0-infinity/Mnemosyne-OS-MCP-2.6.0.mcpb)**
+Download **[Mnemosyne-OS-MCP-2.7.0.mcpb](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/download/v2.4.5-infinity/Mnemosyne-OS-MCP-2.7.0.mcpb)**
 (4.4 MB), then open Claude Desktop → **Settings → Extensions** and drop the
 file into that panel. That is the whole install. The 31 tools appear straight away, and the same
 panel offers the three optional settings: default vault, other vaults, and the
@@ -311,12 +311,12 @@ You should see a structured response with 5–10 chronicles, each tagged with it
 
 ---
 
-## The 31 tools your agent gets
+## The 34 tools your agent gets
 
-Twenty-six are in the table below. The three that read the other agents on this
+Twenty-nine are in the table below. The three that read the other agents on this
 machine, and the two that update the Mac app, have their own sections further down. Setting `MNEMO_VOICE=1` adds the
 five voice tools documented further up, and `MNEMO_FORGET=1` adds the erasure
-tool, for 37 in all.
+tool, for 40 in all.
 
 Six of them read or write the To-do backlog and the calendar. All six carry the
 same requirement:
@@ -335,6 +335,9 @@ Works with the app closed on a dev install (the headless daemon reads the file);
 | **`mnemosyne_cockpit_update`** | Your own **status card** on the user's canvas: `state` working, waiting, done, blocked or closed, a `title`, one `status` line, up to 4 `detail` lines. You declare the state, and the app prints it next to the time since your last call, so call at real milestones. "waiting" and "blocked" make the card pulse and the taskbar flash. The answer carries the messages the user left on your card. Send `desktop` once, with the name of a board the user gives you, and this session’s cards go there for the rest of the conversation; leave it out and they go to whichever board answers for this project. Claude Code names the card by its `CLAUDE_CODE_SESSION_ID`; other clients (Cursor, Antigravity…) pass `session`, any stable id for the conversation, on every call. Needs the app window open. Scope `cockpit:write`. |
 | **`mnemosyne_pheme_watch`** | Add a subreddit, a Hacker News query or a topic to the user's **Pheme radar**, or take one off. The lists are theirs. An operation that would empty one is refused, each one reports its own outcome, and the user gets a receipt in Pheme naming the agent and what changed. It posts nowhere. Needs the app running, though Pheme itself can be closed. Scope `pheme:profile`. |
 | **`mnemosyne_pheme_radar`** | Read what the **Pheme radar** last found: fresh threads in the watched subreddits and Hacker News queries, with a topic score and, after the user's Mnemosyne OS pass, a tier. The answer leads with **when** the scan ran, because it is only as fresh as the last scan the user ran. "No radar yet" is said in words rather than returned as an empty list. Draft the reply; the user posts it. Needs the app running. Scope `pheme:read`. |
+| **`mnemosyne_egress_journal`** | Read the **network journal** Mnemosyne OS keeps of every request it sent off the machine, over a window (`minutes`, default 60): method, host, path without query values, sizes, status, body SHA-256 and the declared reason. Never a body, a header or a key. It is the app's own statement: compare it with a capture taken outside the app. Closed until the user opens the **diagnostic port** in Settings › Governance › Access; an agent cannot. Scope `egress:read`. |
+| **`mnemosyne_egress_expected`** | List the **destinations the app declares**: each reason with its hosts, trigger, the data that leaves and where the user turns it off. Same port, same scope. |
+| **`mnemosyne_egress_unexpected`** | Summarize the hosts in the journal that **no declared reason explains**, and the founder-only calls, with counts, bytes, paths and callers. An undeclared host may be the user's own server: ask before calling it a leak. Same port, same scope. |
 | **`mnemosyne_review_open`** | Ask the user to **review a video or image** you made. It shows in the review panel of Mnemosyne OS and, once they paired the review bot, on their phone (Telegram) with Approve / Change / Reject buttons. The file must be inside `~/.mnemosyne/generations`, `voiceovers` or `outbox`; anything else is refused. Pass `parentId` for a retake: the panel shows the versions side by side. Needs the app running. Scope `review:ask`. |
 | **`mnemosyne_review_wait`** | Wait for the user's answers to **that** review, from the app or the phone: approve, changes, reject or a plain comment (frame notes can come alone), with the text (a voice note arrives transcribed) and the second of the video it points at. Returns every answer since `after`. One call waits ~45 s, under the client's own tool timeout; on STILL WAITING, call again with the same `after`. To wait without a loop, run the `mnemosyne-review-wait <id> --after <ms>` command this package ships (it exits with the answer). Needs the app running. Scope `review:ask`. |
 | **`mnemosyne_review_get`** | Read a review as it stands: state, every answer, publishing state. Does not wait. Needs the app running. Scope `review:ask`. |

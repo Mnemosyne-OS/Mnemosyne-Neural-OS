@@ -58,6 +58,9 @@ export const TOOL_RPC: Readonly<Record<string, readonly string[]>> = {
   mnemosyne_review_wait:       ['sdk.review.wait'],
   mnemosyne_review_get:        ['sdk.review.get'],
   mnemosyne_telegram_send:     ['sdk.telegram.send'],
+  mnemosyne_egress_journal:    ['sdk.egress.journal'],
+  mnemosyne_egress_expected:   ['sdk.egress.expected'],
+  mnemosyne_egress_unexpected: ['sdk.egress.unexpected'],
 };
 
 /** Tools that read files on disk and never open a socket. */

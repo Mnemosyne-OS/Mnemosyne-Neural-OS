@@ -41,9 +41,9 @@ test('every registered tool is either in TOOL_RPC or declared backend-less — a
 
 test('every method a tool sends exists in ws-client.ts, and DAEMON_METHODS is exactly what daemon.ts dispatches', () => {
   // The ws-client wraps most methods; the To-do, calendar, cockpit and Pheme tools
-  // send theirs from their own files. Both are read, so a method claimed here
+  // send theirs from their own files (the egress tools too). Both are read, so a method claimed here
   // that nothing sends is caught either way.
-  const senders = ['ws-client.ts', 'todo-tool.ts', 'todo-edit-tool.ts', 'agenda-tool.ts', 'agenda-edit-tool.ts', 'cockpit-tool.ts', 'pheme-tool.ts']
+  const senders = ['ws-client.ts', 'todo-tool.ts', 'todo-edit-tool.ts', 'agenda-tool.ts', 'agenda-edit-tool.ts', 'cockpit-tool.ts', 'pheme-tool.ts', 'egress-tool.ts']
     .map(f => readFileSync(path.join(HERE, f), 'utf8')).join('\n');
   const wsMethods = new Set([...senders.matchAll(/'(sdk\.[a-z.]+)'/g)].map(m => m[1]!));
   assert.ok(wsMethods.size >= 15, 'the sender parse found too little — the guard would pass on a parse failure');

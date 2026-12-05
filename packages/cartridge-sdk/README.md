@@ -59,6 +59,36 @@ action can open the host's native authorization dialog and wait for the human's
 click. A short bound would race them and boot the cartridge into a dead
 session. Use `timeoutMs: 0` only for user-paced OS dialogs (file pickers).
 
+## Calling the host without freezing it
+
+Each `invoke` makes the host do real work. Some reads open the wallet key,
+walk a folder or call the network. On 2026-12-02 one cartridge sent a dozen
+reads as it opened, and the Mnemosyne OS window froze for seconds.
+
+```ts
+// One request per read while it is in flight, shared by every caller.
+const inFlight = new Map<string, Promise<unknown>>();
+function readOnce<T>(action: string, payload?: unknown): Promise<T> {
+  const key = action + JSON.stringify(payload ?? null);
+  let p = inFlight.get(key);
+  if (!p) {
+    p = sdk.invoke(action, payload).finally(() => inFlight.delete(key));
+    inFlight.set(key, p);
+  }
+  return p as Promise<T>;
+}
+```
+
+Use this for reads only. A write sent twice must run twice.
+
+- Poll at the pace of the answers: the next request leaves after the previous
+  one has answered.
+- Stop your timers while `document.visibilityState` is `hidden`.
+- When a read is late or fails, show the last value or a dash.
+- Move heavy work (large parsing, hashing, image work) to a Web Worker.
+
+The boilerplate's `AGENTS.md` (§4c) gives the full rules.
+
 ## Streaming a response token by token
 
 `invoke()` returns one buffered reply. When the host action produces output
