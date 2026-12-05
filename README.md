@@ -38,7 +38,7 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 ![Tests](https://img.shields.io/badge/tests-passing-22c55e)
 [![Mnemosyne OS Benchmark](https://img.shields.io/badge/LongMemEval--M-77.1%25_on_holdout_questions_·_verifiable-33ffd6?style=flat-square)](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)
 ![License](https://img.shields.io/badge/license-open--core-8b5cf6)
-[![version](https://img.shields.io/badge/version-v2.4.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
+[![version](https://img.shields.io/badge/version-v2.4.5--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
 
 <br/><br/>
 
@@ -64,14 +64,15 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 ---
 
 > [!IMPORTANT]
-> **🌍 New in 2.4.0 · Every Language.** Search in all your languages: ask in English,
-> and Mnemosyne OS also finds the document written in French or Spanish.
-> A new search engine written in Rust is faster in large vaults.
-> The list of Whisper dictation models follows your graphics card.
-> A local model starts even when the graphics card is full, on llama.cpp v1.1.0.
-> **Piper voices now speak on macOS.**
+> **✨ New in 2.4.5 · Make It Yours.** Describe an app, and a local or OpenRouter
+> model builds it (Creation, beta). My Day is a dashboard to open every day (beta).
+> Write your rules for the local model in Settings, it gets them with every answer.
+> Several seats of a team connect to one company server.
+> **The app logs every request that leaves your machine, with its reason.**
+> Your AI agent can check that log with [the egress audit kit](egress-audit/AGENT-AUDIT.md).
+> The flaws found by our internal review and fixed in 2.4.5 are listed in [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
 >
-> **[→ The release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
+> **[→ The release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
 
 ## 🚀 Start here
 
@@ -446,8 +447,7 @@ and internal tools ask it questions.
   you can verify.
 - **Encrypted at rest** (AES-256), on by default.
 - **The desktop app connects to it.** The server's spaces appear next to the
-  vaults of the computer, in the chat and in search. This arrives with the
-  release after 2.4.0.
+  vaults of the computer, in the chat and in search, since 2.4.5.
 
 Companies can run it themselves or through a managed-service partner who
 installs and looks after it. To try it, [contact us](https://mnemosyne-os.com).
@@ -1105,10 +1105,11 @@ bound to the founder's research identity, ORCID
 <details>
 <summary><b>Everything shipped so far</b></summary>
 
+- [x] ✨ **Creation and the egress audit** (v2.4.5): describe an app and a model builds it; every request that leaves the machine is logged with its reason
 - [x] 🌍 **Search across languages** (v2.4.0): ask in one language, find documents written in another
 - [x] 💬 **Conversation import** (v2.3.0): ChatGPT, Claude and Gemini exports, each conversation reviewed before it is kept
 - [x] 🎭 **Avatar Studio** (v2.0.0) and an orb that drives your apps (v1.9.0)
-- [x] 🚀 **Infinity Edition, 33 public releases**, now at [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity)
+- [x] 🚀 **Infinity Edition, 34 public releases**, now at [**v2.4.5 · Make It Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)
 - [x] 🖼️ **Theia, image memory and visual recall**: Mnemosyne's sister engine (named for the Titaness of sight) gives every vault an eye: your images are embedded **locally** (SigLIP 2, no cloud, no API), recall answers with thumbnails under the reply, and a living gallery shows them with categories the engine discovers on its own: categories you can rate, correct, rename or teach, because the human's word always outranks the model's guess. Off by default; one Settings toggle installs, downloads pinned weights and indexes.
 - [x] 🕸️ **Synaptic P2P** (beta, since v1.5.0): two installs connect directly over libp2p, with no cloud relay. Give someone a vault to read, send mail between installs, keep one vault together, and give each of your machines a role
 - [x] 📚 **Memory cartridges**: public knowledge fetched from its official source into your memory, starting with laws, medicine, science, world history, known vulnerabilities and trademarks
@@ -1172,6 +1173,7 @@ A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC
 
 | Date | Release | In one line |
 |------|---------|-------------|
+| **Dec 5, 2026** | [**v2.4.5 · Make It Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity) | **Creation (beta)**: describe an app, a local or OpenRouter model builds it. **My Day (beta)**, a dashboard for every day. Your rules for the local model. **Several seats on one company server.** Every request that leaves the machine is logged with its reason, and an [audit kit](egress-audit/AGENT-AUDIT.md) lets your agent check it. An internal security review, the fixes [published](SECURITY-TESTING.md#the-december-2026-review). Windows, macOS and Linux. |
 | **Nov 27, 2026** | [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity) | **Search in all your languages**: ask in English, find a French or Spanish document. A **search engine written in Rust** for large vaults. Whisper models ranked for your graphics card. Local models on **llama.cpp v1.1.0**, and they start on a full card. **Piper voices speak on macOS.** Windows, macOS and Linux. |
 | **Nov 20, 2026** | [**v2.3.0 · Your Conversations**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.3.0-infinity) | **Import your ChatGPT, Claude and Gemini conversations** from their export file, each one kept in its own vault. A menu that reacts under the pointer, three new icon packs, a **command palette** in the title bar. Choose the stable or the beta update channel. On macOS, Piper voices do not work yet: a fix is coming. Windows, macOS and Linux. |
 | **Nov 14, 2026** | [**v2.2.1 · Stronger Backups**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.2.1-infinity) | **Automatic, encrypted backup** to the folder of your choice, keys included. **Screen captures for your coding assistant** (Ctrl+Shift+Alt+S). Install a voice model from Hugging Face with « Use this model ». **The Mac app is signed and notarized by Apple**: Keychain access is asked once, then no more at updates. Windows, macOS and Linux. |

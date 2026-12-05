@@ -53,7 +53,76 @@ on the maintainer's own machine.
 
 | Date | What we reviewed | Results |
 |---|---|---|
-| 1 and 2 December 2026 | The desktop app, all seven parts above. The code of the licence and credit gate. | Published here once the release that carries the fixes is out |
+| 1 and 2 December 2026 | The desktop app, all seven parts above. The code of the licence and credit gate. | 53 findings, 47 fixed. [The December 2026 review](#the-december-2026-review) |
+
+## The December 2026 review
+
+The fixes ship in Mnemosyne OS 2.4.5. The licence and credit gate runs
+its fixes since 3 December 2026.
+
+### Findings by severity
+
+| Severity | Found | Fixed |
+|---|---|---|
+| Critical | 0 | 0 |
+| High | 7 | 7 |
+| Medium | 20 | 19 |
+| Low | 24 | 20 |
+| Informational | 2 | 1 |
+| **Total** | **53** | **47** |
+
+The 6 findings still open stay private, as this page says below. Two
+more turned up while we fixed the others. They are open too.
+
+### What changed for users
+
+**Cartridges**
+- Each cartridge runs on its own origin, with its own storage.
+- A cartridge reaches the network only through the routes it declares.
+  The app checks each one, redirects included.
+- A cartridge from the store cannot load a remote page as its window.
+
+**Remote agents**
+- To approve an agent, you type in the page the code that Mnemosyne OS
+  shows you.
+- The approval window shows the agent's name cleaned of hidden
+  characters. Registrations are capped.
+- A refresh token used twice ends every token of its family.
+
+**Peer-to-peer and phone capture**
+- A paired machine sees your agents. Driving them is a separate switch,
+  off by default.
+- Replacing or emptying a shared file at the other members needs their
+  yes.
+- A shared vault that becomes private or a sandbox stops syncing, both
+  ways. A peer's writes stay inside the shared folder.
+- One contact cannot flood your messages or the shared vault's journal.
+- Your phone checks the fingerprint of your PC's certificate before it
+  trusts it.
+
+**Local bridges**
+- A web page or a cartridge cannot write into a vault through the local
+  ports.
+- Oversized messages are refused before they are read.
+
+**Updates and downloads**
+- On Windows, an update whose signature could not be checked is refused.
+- Piper voice archives and the models of the catalogue are checked
+  against a recorded SHA-256 before use.
+- A pasted Hugging Face path cannot write outside the models folder.
+
+**Secrets on disk**
+- The backup key, the wallets and the phone-capture keys are sealed by
+  your system's keystore (DPAPI, Keychain or libsecret), not by an
+  identifier stored on the same disk.
+- Once vault encryption is on, the conversation history is encrypted too.
+
+**Licence and credit gate**
+- Calls through your credits carry only the fields the app needs.
+- Rate limits apply before any signature check.
+- Spending and credit grants are atomic: two requests at once cannot
+  spend or grant twice.
+- A signed challenge works at one door only.
 
 ## What we publish, and when
 
@@ -79,4 +148,4 @@ summary.
 
 ---
 
-XPACEGEMS LLC. Last updated: December 3, 2026.
+XPACEGEMS LLC. Last updated: December 5, 2026.
