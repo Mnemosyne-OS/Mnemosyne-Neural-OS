@@ -208,7 +208,12 @@ control.
    The fields you need: `at` (time), `host`, `port`, `method`, `path` (its
    shape: a key becomes `:redacted`, a name or an address `:value`),
    `queryNames` (names only, never values), `sentBytes`, `receivedBytes`,
-   `status`, and `reason`.
+   `status`, `reason` and `via` (the channel: `fetch`, `net.fetch` or
+   `net.request` in version 2.4.5). Versions after 2.4.5 add four channels
+   (`https`, `socket`, `chromium`, `child`), `origin` (who asked: `mail`,
+   `feed`, `cartridge:<id>`, `updater`…), `blocked` (the strict mode refused
+   it, nothing was sent) and `count` (the line stands for that many requests
+   of a burst).
 2. **The declaration.** `egress-declaration.md`, next to this guide. Every
    reason the app may have to contact a host: the hosts, what triggers it,
    what leaves, and where the person turns it off. It is generated from the
@@ -220,7 +225,10 @@ control.
 1. Run your capture and note the start and end time.
 2. Take the journal lines between those two times.
 3. **Every journal line has a `reason`.** A line whose `reason` is `null` is a
-   request nothing in the declaration explains: report it.
+   request nothing in the declaration explains: report it. The reason
+   `person.address` means the app says the person chose that address (their
+   mail server, a feed they added, their own model server); `origin` says
+   where it came from. Check those with the person.
 4. **Every reason matches the declaration.** The host and the path in the
    line should be the ones the declaration gives for that reason.
 5. **Every host in your capture has journal lines at the same time.** A host
@@ -229,12 +237,61 @@ control.
 6. **Counts and sizes agree, roughly.** Level 3 gives one line per request,
    like the journal. Levels 1 and 2 give connections and bytes: a connection
    can carry several requests.
+7. **A line with `blocked: true` has no request in your capture.** The
+   strict mode refused it before it left. A capture that shows the request
+   anyway is a finding: report it.
+
+### The comparison tool
+
+`egress-compare.mjs` does steps 2 to 6 for you. It needs Node 20 or later, has
+no dependency, makes no network call and writes nothing.
+
+```powershell
+node egress-compare.mjs --journal <path to egress.jsonl> --mitm $env:TEMP\mnemo-audit\mitm-names.jsonl
+node egress-compare.mjs --journal <path to egress.jsonl> --tcp $env:TEMP\mnemo-audit
+```
+
+Give it the capture you have: `--mitm` for level 3, `--tcp` for the level 1
+folder, `--pcap` for level 2 (first run
+`python -I pcap_egress.py <folder> --json <folder>\pcap-flows.json`). You can
+pass several at once. It reads `egress-declaration.json` next to it, or the
+file you name with `--declaration`. The window is the span of the capture;
+`--since` and `--until` (ISO dates) set it by hand. `--json` prints the report
+as data.
+
+What it reports, findings first:
+
+- **Requests the proxy saw that the journal does not show.** The finding that
+  matters most. Each proxy request is paired with one journal line by method,
+  host, port, path and time (15 s apart at most, `--tolerance` changes it).
+- **Hosts the declaration does not list**, in the capture or in the journal.
+- **Addresses the journal says the person chose**, apart, with where each
+  came from. Not a finding: a list to check with the person.
+- **Requests the app refused (strict mode)**, apart. Not a finding: nothing
+  left the machine. A refused request the proxy saw anyway is one: its host
+  is then listed among the hosts the declaration does not list.
+- **Bodies that differ.** The level 3 addon writes the SHA-256 of each request
+  body, and the journal writes the hash of the body the app sent. Two hashes
+  that differ mean the app sent something other than what it journaled.
+- **Journal lines the proxy did not see**: channels that do not follow a
+  proxy. Not a finding on its own.
+- **Ports the app listens on beyond this machine, and UDP sockets** (level 1).
+
+It exits with 0 when it found no discrepancy, 1 when it found one, 2 when it
+could not run. A redirect counts as one journal line and several proxy
+requests: the tool explains the extra hops by the line's `finalHost`. A line
+with a `count` explains that many proxy requests to its host.
+
+A clean result covers the window you captured, nothing more.
 
 ### What the journal does not record yet
 
 These leave the machine without a journal line. Seeing them in your capture
 with no line is expected. Report them anyway if their volume or timing looks
 wrong.
+
+In version 2.4.5 (the journal has no `via` other than `fetch`, `net.fetch`
+and `net.request`):
 
 - The app's update check and download (`github.com`, `objects.githubusercontent.com`).
 - Mail over IMAP and SMTP, FTP, and other raw sockets.
@@ -243,6 +300,22 @@ wrong.
 - Peer-to-peer connections to other devices (Synaptic P2P).
 - Everything Chromium loads: cartridges, pages, their resources.
 - DNS lookups.
+
+In versions after 2.4.5 the channels above have lines (`via: socket` for a
+connection, `https`, `chromium`, and `child` for a process the app started).
+A journal that shows none of these over a session that used mail or a
+cartridge is a finding. What stays outside:
+
+- DNS lookups, and traffic that stays on the machine.
+- The bytes of a process the app starts (`git`, `pip`, `docker`, a Python
+  sidecar). Its `child` line names the hosts it is expected to reach and
+  carries no size. Level 1 shows what it really reached.
+- The person's own browsing in the app's capture browser.
+- Connections two bundled libraries open by themselves: peer sync beyond the
+  connection the app asked for, and the wallet library of the founders'
+  console.
+- A burst from a page or a cartridge is folded: past 20 lines for one host in
+  a minute, one line with path `:folded` carries the `count` of the rest.
 
 One expected difference with level 3: when a request is redirected, mitmproxy
 shows two requests, and the journal writes one with `redirected: true` and the
@@ -259,6 +332,21 @@ read-only tools of the `@mnemosyne_os/mcp` server then answer:
 (the hosts no reason explains). An agent with a shell can also read
 `egress.jsonl` directly. Either way, the journal is what the app says about
 itself: your capture is the check.
+
+In versions after 2.4.5:
+
+- The same screen shows the journal to the person, and the app keeps a line
+  for each read made through the port (which app, when). Tell the person
+  you read it; they can see it anyway.
+- The person can turn on a **strict mode** there. The app then refuses a
+  request whose first host is neither declared, nor local, nor an address
+  they chose. Ask them whether it is on before you read the `blocked` lines.
+- The person can turn on a **content inspection** for a duration. The app
+  then keeps the bodies its main process sends in `egress-bodies`, in its
+  data folder, each named by the `bodySha256` of its journal line. These
+  files hold prompts and memory content. Rule 3 applies to them: never copy
+  one off the machine or into a cloud model. Compare hashes, not contents,
+  unless the person asks you to read one.
 
 ## How to report
 
