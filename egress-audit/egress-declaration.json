@@ -1,0 +1,777 @@
+{
+  "format": 1,
+  "reasons": [
+    {
+      "id": "inference.gate",
+      "kind": "ours",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "paths": [
+        "/api/credits/infer",
+        "/api/credits/image",
+        "/api/credits/video"
+      ],
+      "trigger": "action",
+      "data": [
+        "model name",
+        "question",
+        "system prompt",
+        "memory excerpts chosen to answer",
+        "image or video prompt"
+      ],
+      "turnOff": "Settings › Models: pick a local model or your own provider key",
+      "what": "A chat question, an image or a video on the cloud route paid with Mnemosyne credits; our server forwards it to the model provider."
+    },
+    {
+      "id": "credits.balance",
+      "kind": "ours",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "paths": [
+        "/api/credits/balance",
+        "/api/credits/status"
+      ],
+      "trigger": "timer",
+      "data": [
+        "credit session token"
+      ],
+      "turnOff": null,
+      "what": "The credit balance, about every 5 minutes while a wallet exists."
+    },
+    {
+      "id": "credits.session",
+      "kind": "ours",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "paths": [
+        "/api/challenge",
+        "/api/credits/token"
+      ],
+      "trigger": "timer",
+      "data": [
+        "wallet address",
+        "signature"
+      ],
+      "turnOff": null,
+      "what": "Opens or renews the credit session."
+    },
+    {
+      "id": "founder.console",
+      "kind": "founder",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "paths": [
+        "/api/credits/admin",
+        "/api/admin"
+      ],
+      "trigger": "timer",
+      "data": [
+        "founder session token"
+      ],
+      "turnOff": "Close the Founders Console",
+      "what": "The founders console reads sales and credits; only on a founder machine."
+    },
+    {
+      "id": "catalog",
+      "kind": "ours",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "paths": [
+        "/api/catalog",
+        "/api/feedback/ratings"
+      ],
+      "trigger": "action",
+      "data": [],
+      "turnOff": null,
+      "what": "The cartridge catalog and its ratings, when the store or a cartridge opens."
+    },
+    {
+      "id": "feedback",
+      "kind": "ours",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "paths": [
+        "/api/feedback",
+        "/api/broadcast"
+      ],
+      "trigger": "timer",
+      "data": [
+        "feedback the person wrote",
+        "last announcement seen"
+      ],
+      "turnOff": null,
+      "what": "Feedback the person sent, replies to it, and announcements (every 2 hours)."
+    },
+    {
+      "id": "bench.share",
+      "kind": "ours",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "paths": [
+        "/api/bench"
+      ],
+      "trigger": "action",
+      "data": [
+        "the engine bench result: model, engine, speed, machine class"
+      ],
+      "turnOff": null,
+      "what": "An engine bench result, sent only when the person shares it."
+    },
+    {
+      "id": "license.check",
+      "kind": "ours",
+      "hosts": [
+        "gate.mnemosyne-os.com",
+        "license-gate.vercel.app"
+      ],
+      "trigger": "start",
+      "data": [
+        "licence id",
+        "machine fingerprint"
+      ],
+      "turnOff": null,
+      "what": "Licence check and the other calls to our server."
+    },
+    {
+      "id": "inference.provider",
+      "kind": "provider",
+      "hosts": [
+        "generativelanguage.googleapis.com",
+        "aiplatform.googleapis.com",
+        "*.aiplatform.googleapis.com",
+        "*-aiplatform.googleapis.com",
+        "api.openai.com",
+        "openrouter.ai",
+        "api.anthropic.com",
+        "api.mistral.ai",
+        "api.groq.com",
+        "api.deepseek.com",
+        "api.x.ai",
+        "dashscope-intl.aliyuncs.com",
+        "api.cohere.com",
+        "api.jina.ai",
+        "api.minimaxi.chat"
+      ],
+      "trigger": "setting",
+      "data": [
+        "model name",
+        "question",
+        "system prompt",
+        "memory excerpts chosen to answer"
+      ],
+      "turnOff": "Settings › Models: remove the provider key",
+      "what": "The same chat question, sent direct with the person's own key to the provider they configured."
+    },
+    {
+      "id": "voice.provider",
+      "kind": "provider",
+      "hosts": [
+        "api.elevenlabs.io",
+        "speech.googleapis.com",
+        "texttospeech.googleapis.com"
+      ],
+      "trigger": "setting",
+      "data": [
+        "text to speak",
+        "audio to transcribe"
+      ],
+      "turnOff": "Settings › Voice: pick a local engine",
+      "what": "Speech synthesis or dictation with a cloud voice the person configured."
+    },
+    {
+      "id": "founder.search",
+      "kind": "founder",
+      "hosts": [
+        "www.googleapis.com"
+      ],
+      "paths": [
+        "/webmasters/"
+      ],
+      "trigger": "timer",
+      "data": [
+        "founder Google token",
+        "site address"
+      ],
+      "turnOff": "Close the Founders Console",
+      "what": "Search Console figures of our sites, read by the founders console; only on a founder machine."
+    },
+    {
+      "id": "youtube",
+      "kind": "person",
+      "hosts": [
+        "www.googleapis.com",
+        "www.youtube.com",
+        "www.youtube-nocookie.com",
+        "i.ytimg.com"
+      ],
+      "paths": [
+        "/youtube/",
+        "/oembed",
+        "/vi/",
+        "/embed/"
+      ],
+      "trigger": "action",
+      "data": [
+        "video id or search asked for",
+        "YouTube key or token when connected"
+      ],
+      "turnOff": "Settings › Connectors: disconnect YouTube",
+      "what": "A YouTube video's title and thumbnail, or the person's YouTube data when they connected it."
+    },
+    {
+      "id": "license.chain",
+      "kind": "provider",
+      "hosts": [
+        "mainnet.base.org",
+        "base.llamarpc.com",
+        "base-rpc.publicnode.com"
+      ],
+      "trigger": "timer",
+      "data": [
+        "licence contract address",
+        "wallet address"
+      ],
+      "turnOff": "Settings › Licence: RPC address",
+      "what": "A read of the public Base chain: licences minted, a wallet's balance. Read only, never a transaction."
+    },
+    {
+      "id": "google.oauth",
+      "kind": "provider",
+      "hosts": [
+        "oauth2.googleapis.com",
+        "www.googleapis.com",
+        "accounts.google.com",
+        "sts.googleapis.com",
+        "iamcredentials.googleapis.com"
+      ],
+      "trigger": "setting",
+      "data": [
+        "OAuth token"
+      ],
+      "turnOff": "Settings › Connectors: disconnect Google",
+      "what": "A Google account the person connected (Vertex, Drive, Calendar), and the token exchange of the Google credentials file they gave for Vertex."
+    },
+    {
+      "id": "update.check",
+      "kind": "download",
+      "hosts": [
+        "github.com",
+        "objects.githubusercontent.com",
+        "release-assets.githubusercontent.com"
+      ],
+      "paths": [
+        "/Mnemosyne-OS/Mnemosyne-Neural-OS/",
+        "/github-production-release-asset"
+      ],
+      "trigger": "start",
+      "data": [
+        "installed version"
+      ],
+      "turnOff": "Settings › About: update channel",
+      "what": "Update check of the installed app, about 10 s after start (installed app only), and the update itself."
+    },
+    {
+      "id": "runtime.install",
+      "kind": "download",
+      "hosts": [
+        "github.com",
+        "files.pythonhosted.org",
+        "pypi.org"
+      ],
+      "paths": [
+        "/packages/",
+        "/simple/",
+        "/pypi/"
+      ],
+      "pathIncludes": [
+        "/releases/download/",
+        "/archive/"
+      ],
+      "trigger": "action",
+      "data": [
+        "name of the file asked for",
+        "names of the Python packages installed (sent by pip or uv)"
+      ],
+      "turnOff": null,
+      "what": "A pinned runtime the person installs: uv, ffmpeg, Piper, Hermes, herdr, COLMAP, an upscaler, a Python wheel. pip and uv make their own requests to the package index: the journal has one line per run, without sizes."
+    },
+    {
+      "id": "hf.share",
+      "kind": "person",
+      "hosts": [
+        "huggingface.co"
+      ],
+      "paths": [
+        "/api/datasets/"
+      ],
+      "trigger": "action",
+      "data": [
+        "the notebook entries the person chose to share",
+        "Hugging Face token"
+      ],
+      "turnOff": null,
+      "what": "Notebook entries the person shares as a pull request on the public dataset, on their click."
+    },
+    {
+      "id": "model.download",
+      "kind": "download",
+      "hosts": [
+        "huggingface.co",
+        "*.huggingface.co",
+        "*.hf.co",
+        "download.pytorch.org"
+      ],
+      "trigger": "action",
+      "data": [
+        "name of the model file asked for"
+      ],
+      "turnOff": null,
+      "what": "A local model or runtime the person downloads."
+    },
+    {
+      "id": "wake.model",
+      "kind": "download",
+      "hosts": [
+        "raw.githubusercontent.com",
+        "alphacephei.com"
+      ],
+      "paths": [
+        "/snakers4/",
+        "/vosk/"
+      ],
+      "trigger": "action",
+      "data": [],
+      "turnOff": null,
+      "what": "The wake-word models (voice detection and a small recognizer), on the Install button of the voice settings."
+    },
+    {
+      "id": "founder.traffic",
+      "kind": "founder",
+      "hosts": [
+        "api.github.com"
+      ],
+      "pathIncludes": [
+        "/traffic/"
+      ],
+      "trigger": "timer",
+      "data": [
+        "founder GitHub token"
+      ],
+      "turnOff": "Close the Founders Console",
+      "what": "Repository traffic read by the founders console; at most every 6 hours."
+    },
+    {
+      "id": "founder.stats",
+      "kind": "founder",
+      "hosts": [
+        "api.github.com",
+        "api.npmjs.org",
+        "registry.npmjs.org"
+      ],
+      "paths": [
+        "/repos/Mnemosyne-OS/Mnemosyne-Neural-OS/releases",
+        "/downloads/",
+        "/versions/",
+        "/-/v1/search"
+      ],
+      "trigger": "timer",
+      "data": [],
+      "turnOff": "Close the Founders Console",
+      "what": "Download counts of our releases and npm packages, read by the founders console; only on a founder machine."
+    },
+    {
+      "id": "founder.github",
+      "kind": "founder",
+      "hosts": [
+        "api.github.com"
+      ],
+      "paths": [
+        "/search/issues",
+        "/user",
+        "/orgs/",
+        "/users/"
+      ],
+      "pathIncludes": [
+        "/issues/",
+        "/pulls/",
+        "/stargazers",
+        "/forks",
+        "/security-advisories"
+      ],
+      "trigger": "timer",
+      "data": [
+        "founder GitHub token"
+      ],
+      "turnOff": "Close the Founders Console",
+      "what": "The founders console reads issues, pull requests, stars and repositories; only on a founder machine."
+    },
+    {
+      "id": "cartridge.install",
+      "kind": "download",
+      "hosts": [
+        "api.github.com",
+        "codeload.github.com",
+        "raw.githubusercontent.com",
+        "gitlab.com",
+        "bitbucket.org"
+      ],
+      "trigger": "action",
+      "data": [
+        "repository asked for"
+      ],
+      "turnOff": null,
+      "what": "A cartridge installed or updated from a repository, or its latest release looked up."
+    },
+    {
+      "id": "repo.clone",
+      "kind": "download",
+      "hosts": [
+        "github.com"
+      ],
+      "pathIncludes": [
+        "/info/refs",
+        "/git-upload-pack"
+      ],
+      "trigger": "action",
+      "data": [
+        "repository asked for"
+      ],
+      "turnOff": null,
+      "what": "A GitHub repository cloned with git, when a cartridge asks and the person approves. git makes the requests: the journal has one line per clone, without sizes."
+    },
+    {
+      "id": "search.container",
+      "kind": "download",
+      "hosts": [
+        "registry-1.docker.io",
+        "auth.docker.io",
+        "production.cloudflare.docker.com"
+      ],
+      "trigger": "setting",
+      "data": [
+        "name of the image pulled",
+        "the search query, sent by the container to the search engines"
+      ],
+      "turnOff": "Settings › Web: stop the local search engine",
+      "what": "The local search engine (SearXNG in Docker) the person turned on: Docker pulls its image, then the container queries the search engines for each web search. Neither is the app's own process: the journal has one line per pull, and a capture by process does not see them."
+    },
+    {
+      "id": "creation.vendor",
+      "kind": "download",
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "trigger": "action",
+      "data": [],
+      "turnOff": null,
+      "what": "Three pinned page scripts (about 3.2 MB) for the Creation window, downloaded once on first use."
+    },
+    {
+      "id": "stickers.catalog",
+      "kind": "download",
+      "hosts": [
+        "googlefonts.github.io",
+        "fonts.gstatic.com"
+      ],
+      "trigger": "action",
+      "data": [],
+      "turnOff": null,
+      "what": "The catalog of animated emoji stickers, when the person opens the sticker library."
+    },
+    {
+      "id": "network.tailscale",
+      "kind": "download",
+      "hosts": [
+        "pkgs.tailscale.com",
+        "login.tailscale.com"
+      ],
+      "trigger": "action",
+      "data": [],
+      "turnOff": null,
+      "what": "Tailscale, installed or signed in when the person sets up remote access."
+    },
+    {
+      "id": "vulns.mirror",
+      "kind": "download",
+      "hosts": [
+        "api.osv.dev",
+        "storage.googleapis.com"
+      ],
+      "paths": [
+        "/v1",
+        "/osv-vulnerabilities/"
+      ],
+      "trigger": "action",
+      "data": [
+        "package names checked"
+      ],
+      "turnOff": null,
+      "what": "The vulnerability database, when the person runs a dependency check."
+    },
+    {
+      "id": "marks.registers",
+      "kind": "download",
+      "hosts": [
+        "data.gov.au",
+        "ised-isde.canada.ca",
+        "opic-cipo.ca",
+        "www.data.gouv.fr",
+        "static.data.gouv.fr",
+        "api.uspto.gov",
+        "opendata.prv.se"
+      ],
+      "trigger": "action",
+      "data": [
+        "USPTO key when the person set one",
+        "the public login printed on data.prv.se (FTP, no TLS)"
+      ],
+      "turnOff": null,
+      "what": "The public trademark registers (Australia, Canada, France, USPTO, and Sweden over FTP), when the person mirrors one."
+    },
+    {
+      "id": "pheme.feeds",
+      "kind": "person",
+      "hosts": [
+        "www.reddit.com",
+        "reddit.com",
+        "hn.algolia.com"
+      ],
+      "trigger": "setting",
+      "data": [
+        "the subreddit, account or query watched"
+      ],
+      "turnOff": "Pheme: remove the watch",
+      "what": "Feeds read by the Pheme cartridge for a watch the person set up."
+    },
+    {
+      "id": "feeds.read",
+      "kind": "person",
+      "hosts": [
+        "blog.github.com",
+        "blog.google",
+        "deepmind.google",
+        "feeds.arstechnica.com",
+        "feeds.bbci.co.uk",
+        "feeds.npr.org",
+        "hnrss.org",
+        "huggingface.co",
+        "korben.info",
+        "lobste.rs",
+        "next.ink",
+        "openai.com",
+        "rss.arxiv.org",
+        "rss.dw.com",
+        "rss.nytimes.com",
+        "simonwillison.net",
+        "techcrunch.com",
+        "www.01net.com",
+        "www.20minutes.fr",
+        "www.aljazeera.com",
+        "www.cnbc.com",
+        "www.france24.com",
+        "www.frandroid.com",
+        "www.futura-sciences.com",
+        "www.journaldugeek.com",
+        "www.latribune.fr",
+        "www.lefigaro.fr",
+        "www.lemonde.fr",
+        "www.liberation.fr",
+        "www.nasa.gov",
+        "www.nature.com",
+        "www.numerama.com",
+        "www.ouest-france.fr",
+        "www.quantamagazine.org",
+        "www.sciencedaily.com",
+        "www.technologyreview.com",
+        "www.theverge.com",
+        "www.wired.com",
+        "api.openalex.org"
+      ],
+      "trigger": "setting",
+      "data": [
+        "the feed address subscribed to"
+      ],
+      "turnOff": "My Day: remove the feed; or uninstall the cartridge",
+      "what": "News feeds the person ticked in the My Day catalogue, and the sources of a house cartridge's watch (Lab Watch: OpenAlex, OpenAI news). A feed the person typed is person.address."
+    },
+    {
+      "id": "web.search",
+      "kind": "person",
+      "hosts": [
+        "r.jina.ai",
+        "s.jina.ai",
+        "duckduckgo.com",
+        "html.duckduckgo.com"
+      ],
+      "trigger": "action",
+      "data": [
+        "search query or page asked for"
+      ],
+      "turnOff": "Settings › Web",
+      "what": "A web search or a page read the person asked for."
+    },
+    {
+      "id": "breach.check",
+      "kind": "person",
+      "hosts": [
+        "haveibeenpwned.com",
+        "api.pwnedpasswords.com"
+      ],
+      "trigger": "action",
+      "data": [
+        "email checked",
+        "first 5 characters of a password hash"
+      ],
+      "turnOff": null,
+      "what": "A breach check the person runs."
+    },
+    {
+      "id": "publish.services",
+      "kind": "person",
+      "hosts": [
+        "api.vercel.com",
+        "api.buffer.com",
+        "api.bufferapp.com",
+        "api.cloudinary.com",
+        "api.notion.com",
+        "api.telegram.org"
+      ],
+      "trigger": "action",
+      "data": [
+        "what the person publishes or sends"
+      ],
+      "turnOff": "Settings › Connectors",
+      "what": "A service the person connected: site publishing, Buffer, Cloudinary, Notion, Telegram."
+    },
+    {
+      "id": "weather",
+      "kind": "person",
+      "hosts": [
+        "api.met.no",
+        "nominatim.openstreetmap.org"
+      ],
+      "trigger": "setting",
+      "data": [
+        "the place the person set, as a name or as latitude and longitude"
+      ],
+      "turnOff": "Remove the weather widget",
+      "what": "The forecast of the weather widget, and the place name the person typed turned into coordinates."
+    },
+    {
+      "id": "ecoflow",
+      "kind": "person",
+      "hosts": [
+        "api-e.ecoflow.com",
+        "api-a.ecoflow.com",
+        "api.ecoflow.com"
+      ],
+      "trigger": "setting",
+      "data": [
+        "EcoFlow access key and signature",
+        "device serial numbers"
+      ],
+      "turnOff": "Settings › Connectors: remove the EcoFlow keys",
+      "what": "The state of the EcoFlow power stations of the person, read with the keys they entered."
+    },
+    {
+      "id": "places.lookup",
+      "kind": "person",
+      "hosts": [
+        "api.apify.com"
+      ],
+      "trigger": "action",
+      "data": [
+        "the place search asked for",
+        "Apify token"
+      ],
+      "turnOff": "Settings › Connectors: remove the Apify token",
+      "what": "A search of businesses on a map, through the Apify account of the person."
+    },
+    {
+      "id": "tenders.search",
+      "kind": "person",
+      "hosts": [
+        "api.ted.europa.eu",
+        "ted.europa.eu"
+      ],
+      "trigger": "action",
+      "data": [
+        "the tender search asked for"
+      ],
+      "turnOff": null,
+      "what": "A search of public tenders on the EU journal (TED), when the person runs one."
+    },
+    {
+      "id": "research.scout",
+      "kind": "person",
+      "hosts": [
+        "export.arxiv.org",
+        "api.archives-ouvertes.fr"
+      ],
+      "trigger": "action",
+      "data": [
+        "the research query"
+      ],
+      "turnOff": null,
+      "what": "A search of open papers (arXiv, HAL) by the research agent, when the person asks for one."
+    },
+    {
+      "id": "person.address",
+      "kind": "person",
+      "hosts": [],
+      "trigger": "setting",
+      "data": [
+        "depends on the service"
+      ],
+      "turnOff": "Where the person configured it",
+      "what": "An address the person chose: their mail server (IMAP, SMTP), FTP, RPC, self-hosted model server, a cartridge's feed."
+    },
+    {
+      "id": "embedded.page",
+      "kind": "person",
+      "hosts": [],
+      "trigger": "action",
+      "data": [
+        "whatever the embedded page sends: the app does not read it"
+      ],
+      "turnOff": "Close the page or the video",
+      "what": "The own requests of a page embedded in the app or in a cartridge (a video player and the hosts it loads from). The journal line names the page in its origin. The request that loads the page is not under this reason: it must be declared like any other."
+    },
+    {
+      "id": "person.lan",
+      "kind": "person",
+      "hosts": [],
+      "trigger": "setting",
+      "data": [
+        "depends on the device"
+      ],
+      "turnOff": "Settings › Governance › Access",
+      "what": "A device on the local network or the person's tailnet (Home Assistant, a NAS, a phone)."
+    },
+    {
+      "id": "connectivity.probe",
+      "kind": "probe",
+      "hosts": [
+        "1.1.1.1"
+      ],
+      "trigger": "timer",
+      "data": [],
+      "turnOff": null,
+      "what": "Checks whether the Internet answers, in hybrid mode only. No data."
+    }
+  ]
+}

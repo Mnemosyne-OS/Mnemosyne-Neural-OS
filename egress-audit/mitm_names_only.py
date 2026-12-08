@@ -2,14 +2,17 @@
 records the SHAPE of every request the app sends, never its values.
 
 Per request it writes one JSON line: time, method, host, path (query parameter
-names only), request and response sizes, status, content type, header NAMES, and
-the key names of a JSON body (two levels deep, with array lengths). Values never
-reach the file: a licence token, a key or a prompt stays in memory only.
+names only), request and response sizes, status, content type, header NAMES,
+the key names of a JSON body (two levels deep, with array lengths) and the
+SHA-256 of the request body, which egress-compare.mjs checks against the hash
+the app wrote in its journal. Values never reach the file: a licence token, a
+key or a prompt stays in memory only.
 The path is kept as sent, so it can carry an account name (a feed, a user page):
 read the file before sharing it.
 Run it without -w so no raw flow file is written either:
   mitmdump -q --listen-host 127.0.0.1 --listen-port 8080 -s mitm_names_only.py --set out=<file>
 """
+import hashlib
 import json
 import time
 from urllib.parse import parse_qsl, urlsplit
@@ -43,12 +46,15 @@ class NamesOnly:
                 body_shape = f'unparsed json: {type(err).__name__}'
         line = {
             't': time.strftime('%H:%M:%S', time.localtime(req.timestamp_start)),
+            # Epoch seconds: egress-compare.mjs pairs each request with its journal line by time.
+            'ts': round(req.timestamp_start, 3),
             'method': req.method,
             'host': req.pretty_host,
             'port': req.port,
             'path': parts.path,
             'query_names': sorted({k for k, _ in parse_qsl(parts.query, keep_blank_values=True)}),
             'req_bytes': len(req.raw_content or b''),
+            'body_sha256': hashlib.sha256(req.raw_content).hexdigest() if req.raw_content else None,
             'resp_bytes': len(resp.raw_content or b'') if resp else None,
             'status': resp.status_code if resp else None,
             'req_type': req.headers.get('content-type', ''),
@@ -62,7 +68,7 @@ class NamesOnly:
         # The app refused mitmproxy's certificate: that client does not read the
         # CA we handed it (NODE_EXTRA_CA_CERTS), which is itself a measurement.
         sni = data.context.client.sni
-        self._write({'t': time.strftime('%H:%M:%S'), 'tls_refused_by_client': sni,
+        self._write({'t': time.strftime('%H:%M:%S'), 'ts': round(time.time(), 3), 'tls_refused_by_client': sni,
                      'error': str(data.conn.error)[:160]})
 
     def _write(self, line):

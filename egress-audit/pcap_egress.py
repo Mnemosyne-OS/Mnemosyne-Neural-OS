@@ -2,8 +2,10 @@
 TLS server name), tag its TLS client (Node or Chromium), and split the flows the
 app owns (local ports recorded by capture-tcp.ps1) from the rest of the machine.
 
-Usage: python -I egress-audit/pcap_egress.py <capture dir>
+Usage: python -I egress-audit/pcap_egress.py <capture dir> [--json <file>]
 The directory holds pktmon.pcapng, egress-events.jsonl and egress-local-ips.json.
+With --json, the per-server totals are also written to <file>, the form
+egress-compare.mjs reads with --pcap.
 
 Formats met on a test machine (2026-12-01): pktmon labels every interface
 Ethernet, but Wi-Fi arrives as native 802.11 frames and the VPN adapter as raw IP.
@@ -17,6 +19,7 @@ import time
 from collections import defaultdict
 
 DIR = sys.argv[1]
+JSON_OUT = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv[2:-1] else None
 PCAP = os.path.join(DIR, 'pktmon.pcapng')
 
 
@@ -210,3 +213,14 @@ for (proto, lport, rip, rport), fl in sorted(flows.items(), key=lambda kv: kv[1]
     if proto == 17 and lport in app_udp:
         print(f"{hhmmss(fl['first'])} {rip}:{rport} lport={lport} out={fl['out']} in={fl['in']} "
               f"-> {', '.join(sorted(ip_names.get(rip, []))) or '?'}")
+
+if JSON_OUT:
+    servers = [{'sni': sni, 'first': a['first'], 'n': a['n'], 'app': a['app'],
+                'clients': sorted(c for c in a['clients'] if c), 'out': a['out'], 'in': a['in']}
+               for sni, a in sorted(agg.items(), key=lambda kv: kv[1]['first'])]
+    udp = [{'remote': rip, 'port': rport, 'lport': lport, 'first': fl['first'], 'out': fl['out'], 'in': fl['in'],
+            'names': sorted(ip_names.get(rip, []))}
+           for (proto, lport, rip, rport), fl in flows.items() if proto == 17 and lport in app_udp]
+    with open(JSON_OUT, 'w', encoding='utf-8') as out:
+        json.dump({'packets': total, 'flows': len(flows), 'servers': servers, 'udp': udp}, out, indent=1)
+    print(f'\nwrote {JSON_OUT}')
