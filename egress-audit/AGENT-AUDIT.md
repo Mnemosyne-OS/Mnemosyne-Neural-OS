@@ -208,11 +208,12 @@ control.
    The fields you need: `at` (time), `host`, `port`, `method`, `path` (its
    shape: a key becomes `:redacted`, a name or an address `:value`),
    `queryNames` (names only, never values), `sentBytes`, `receivedBytes`,
-   `status`, and `reason`. Versions after 2.4.5 add `via` (the channel:
-   `fetch`, `net.fetch`, `net.request`, `https`, `socket`, `chromium`,
-   `child`), `origin` (who asked: `mail`, `feed`, `cartridge:<id>`,
-   `updater`…), `blocked` (the strict mode refused it, nothing was sent) and
-   `count` (the line stands for that many requests of a burst).
+   `status`, `reason` and `via` (the channel: `fetch`, `net.fetch` or
+   `net.request` in version 2.4.5). Versions after 2.4.5 add four channels
+   (`https`, `socket`, `chromium`, `child`), `origin` (who asked: `mail`,
+   `feed`, `cartridge:<id>`, `updater`…), `blocked` (the strict mode refused
+   it, nothing was sent) and `count` (the line stands for that many requests
+   of a burst).
 2. **The declaration.** `egress-declaration.md`, next to this guide. Every
    reason the app may have to contact a host: the hosts, what triggers it,
    what leaves, and where the person turns it off. It is generated from the

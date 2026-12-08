@@ -30,11 +30,11 @@ third one is independent of the application.
 2. **The journal.** The application records one line per outgoing request in
    `egress.jsonl`, in its data folder. Recording is permanent and cannot be
    switched off, so the application cannot detect when it is being audited.
-   Each line contains the time, the host, the shape of the path, the parameter
-   names, the sizes, the status and the declared reason. Request bodies,
-   headers and keys are not recorded. Names and keys that appear in a path are
-   masked. In versions after 2.4.5, a line also names the channel that sent
-   and who asked (a cartridge, the mail, a feed), a mail or FTP connection
+   Each line contains the time, the channel that sent, the host, the shape of
+   the path, the parameter names, the sizes, the status and the declared
+   reason. Request bodies, headers and keys are not recorded. Names and keys
+   that appear in a path are masked. In versions after 2.4.5, a line also
+   names who asked (a cartridge, the mail, a feed), a mail or FTP connection
    has one line, and a process the application starts has one line per run.
 3. **An independent capture.** A tool chosen by the auditor observes the
    network. Its results are then compared with the journal and the
