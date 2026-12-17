@@ -64,17 +64,9 @@ The memory engine inside the desktop app is closed. [Details](#open-core--licens
 ---
 
 > [!IMPORTANT]
-> **✨ New in 2.4.5 · Make It Yours.** Describe an app, and a local or OpenRouter
-> model builds it (Creation, beta). My Day is a dashboard to open every day (beta).
-> Write your rules for the local model in Settings, it gets them with every answer.
-> Several seats of a team connect to one company server.
-> **The app logs its web requests, each with its reason.** A [diagnostic port](egress-audit/README.md)
-> lets you or your AI agent check that log against a capture taken outside the app.
-> The flaws found by our internal review and fixed in 2.4.5 are listed in [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
+> **✨ New in v2.5.0 · The Interface Is Yours (AGPL-3.0).** Control and customize the entire dashboard, add your own widgets directly in [`apps/infinity-edition/src/renderer/`](apps/infinity-edition/src/renderer/), and load your local build inside the installed app (**Settings › Developers › Personal interface**).
 >
-> [!IMPORTANT]
-> **New in v2.5.0 · The Interface Is Yours (AGPL-3.0)**
-> Control and customize the entire dashboard, add your own widgets directly in [`apps/infinity-edition/src/renderer/`](apps/infinity-edition/src/renderer/), and load your local build inside the installed app (**Settings › Developers › Personal interface**).
+> **One-click internet cut & [diagnostic port](egress-audit/README.md).** Disconnect the app from the internet in the title bar, and inspect every outgoing request with its reason (or let your AI agent audit it). Also aboard: Creation (beta), My Day (beta), LFM3 Omni 2B & WePocketModel 2B, and [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
 >
 > **[▶ Try the browser UI preview on Hugging Face](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview)** *(UI demo only, no local engine or models)* · **[→ v2.5.0 release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
 
