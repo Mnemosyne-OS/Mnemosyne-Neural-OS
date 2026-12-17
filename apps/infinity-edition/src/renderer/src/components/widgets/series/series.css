@@ -1,0 +1,99 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* The Planches window (doc 211): the app's own theme (skill style-cartouche §0), the same
+   surfaces, borders, text colours and accent as Settings, scoped under .sw-root. Nothing moves at rest (§7)
+   and nothing leaks into the board. No colour is written here: every one is a
+   variable of globals.css, so the window follows the theme the person picked. */
+.sw-root {
+  color: var(--text-primary);
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  outline: none;
+}
+.sw-root .hud {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+.sw-root button {
+  cursor: pointer;
+  font: inherit;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.sw-root button:disabled { opacity: 0.45; cursor: default; }
+.sw-root button:hover:not(:disabled) { border-color: var(--border-active); color: var(--text-primary); }
+.sw-root button.primary,
+.sw-root .chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.sw-root .lab {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sw-root button { padding: 6px 12px; cursor: pointer; font: inherit; font-size: 12px; }
+.sw-pad { padding: 16px; margin: 0; }
+.sw-error { color: var(--accent-danger-text); font-size: 12px; }
+.sw-ok { color: var(--accent-success-text); font-size: 12px; }
+.sw-note { margin: 0; padding: 0 12px; overflow-wrap: anywhere; }
+
+/* The series list. */
+.sw-list { overflow: auto; padding: 12px 8px 12px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sw-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
+.sw-row-title { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+/* The slide. */
+.sw-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; padding: 12px 12px 12px 4px; }
+.sw-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sw-head { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-root .sw-icon { padding: 5px 8px; display: inline-grid; place-items: center; }
+.sw-stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.sw-stage.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.sw-pane { margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.sw-img { flex: 1; min-height: 120px; width: 100%; object-fit: contain; display: block; }
+.sw-noimg { display: grid; place-items: center; background: var(--bg-panel); }
+.sw-pane figcaption { display: flex; flex-direction: column; gap: 6px; }
+.sw-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+/* Version pills: the shown one in the info colour, the kept one in the accent. */
+.sw-root .sw-pill {
+  background: var(--bg-panel);
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.sw-root .sw-pill.on { border-color: var(--accent-info-text); color: var(--accent-info-text); }
+.sw-root .sw-pill.kept { border-color: color-mix(in srgb, var(--accent) 65%, transparent); color: var(--accent); }
+.sw-root .sw-pill.kept::after { content: ' ✓'; }
+.sw-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-height: 28px; }
+.sw-vnote { font-size: 12px; color: var(--text-primary); overflow-wrap: anywhere; }
+.sw-root .sw-kept { color: var(--accent); }
+
+/* The strip of slides: one row, scrolls sideways. */
+.sw-strip { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; flex: none; }
+.sw-root .sw-thumb { flex: none; width: 148px; padding: 4px; display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.sw-root .sw-thumb.retired { opacity: 0.5; }
+.sw-root .sw-retired-toggle { flex: none; align-self: center; font-family: var(--font-mono); font-size: 11px; }
+.sw-thumb img, .sw-thumb .sw-noimg { width: 100%; aspect-ratio: 1270 / 760; object-fit: cover; display: block; }
+
+/* The window is resized on the board, not the screen: a container query follows the window. */
+.sw-frame { height: 100%; container-type: inline-size; }
+@container (max-width: 640px) {
+  .sw-root { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow: auto; }
+  .sw-list { flex-direction: row; overflow-x: auto; padding: 8px; }
+  .sw-row { flex: none; max-width: 70vw; }
+  .sw-main { padding: 0 8px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-root * { transition: none !important; animation: none !important; }
+}

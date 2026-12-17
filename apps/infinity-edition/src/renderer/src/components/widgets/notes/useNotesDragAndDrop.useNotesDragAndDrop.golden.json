@@ -1,0 +1,2722 @@
+{
+ "drag start: one note, a selection, then dragend clears it": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "start x",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "select two",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragStart",
+    "handleDragOver"
+   ],
+   "journal": []
+  },
+  {
+   "step": "start x, selected",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a/x.md\",\"C:/ws/notes/b/y.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a/x.md\",\"C:/ws/notes/b/y.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "start z, not selected",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/b/z.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/b/z.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "dragend",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "over after dragend",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ]
+   ]
+  },
+  {
+   "step": "drop after dragend, nothing carried",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ],
+ "drag over: every refusal and every position": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "over, no drag",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ]
+   ]
+  },
+  {
+   "step": "start x",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "over itself",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ]
+   ]
+  },
+  {
+   "step": "folder top quarter",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b",
+     "position": "before"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "same again",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b",
+     "position": "before"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "folder bottom quarter",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b",
+     "position": "after"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "folder middle",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b",
+     "position": "inside"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "folder edge 25 %",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b",
+     "position": "inside"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "folder edge 75 %",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b",
+     "position": "inside"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "note top half",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b/y.md",
+     "position": "before"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "note bottom half",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b/y.md",
+     "position": "after"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "override inside",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b/y.md",
+     "position": "inside"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "override before, another row",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b/z.md",
+     "position": "before"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "start folder a",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b/z.md",
+     "position": "before"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a\"]"
+    ]
+   ]
+  },
+  {
+   "step": "over a folder inside a",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b/z.md",
+     "position": "before"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ]
+   ]
+  },
+  {
+   "step": "over a note inside a",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/a/n.md",
+     "position": "after"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "select a and b",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/a/n.md",
+     "position": "after"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragStart",
+    "handleDragOver"
+   ],
+   "journal": []
+  },
+  {
+   "step": "over b, both selected",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/a/n.md",
+     "position": "after"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ]
+   ]
+  },
+  {
+   "step": "over one.md, only a selected",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/one.md",
+     "position": "after"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "reset the reorder",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ],
+ "drop: a folder with open notes inside, into another folder": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"b\",\"a\",\"one.md\"]"
+    ],
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "start a",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a\"]"
+    ]
+   ]
+  },
+  {
+   "step": "drop inside b",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a",
+     "C:/ws/notes/b/a"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"b\",\"one.md\"]"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/b/a/x.md",
+       "path": "C:/ws/notes/b/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/b/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/b/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "setActiveLeftTabId",
+     "C:/ws/notes/b/a/x.md"
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a",
+     "C:/ws/notes/b/a"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "a moved, right tab inside it",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "moveInto",
+    "handleDrop",
+    "handleDropRoot"
+   ],
+   "journal": []
+  },
+  {
+   "step": "drop a again into b, via the drag in flight",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ]
+   ]
+  },
+  {
+   "step": "start a, then drop into b",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a\"]"
+    ]
+   ]
+  },
+  {
+   "step": "drop on b itself as a note row",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "move a into c, the right tab follows → returned",
+   "value": "C:/ws/notes/c/a"
+  },
+  {
+   "step": "move a into c, the right tab follows",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a",
+     "C:/ws/notes/c/a"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"b\",\"one.md\"]"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/c/a/x.md",
+       "path": "C:/ws/notes/c/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/c/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/c/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "setActiveRightTabId",
+     "C:/ws/notes/c/a"
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a",
+     "C:/ws/notes/c/a"
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     false
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/c",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ],
+ "drop: reorders before and after, with saved, corrupt and missing orders": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"z.md\",\"y.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/a",
+     "{not json"
+    ],
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "start x",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "over y, top half",
+   "state": {
+    "dragOverReorder": {
+     "path": "C:/ws/notes/b/y.md",
+     "position": "before"
+    },
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "getBoundingClientRect"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "drop on y, position from the hover",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDragOver",
+    "handleDrop"
+   ],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "console.warn",
+     "Failed to parse old saved order",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/b/x.md",
+       "path": "C:/ws/notes/b/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"z.md\",\"x.md\",\"y.md\"]"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "drop after z",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/w.md",
+     "C:/ws/notes/b/w.md"
+    ],
+    [
+     "console.warn",
+     "Failed to parse old saved order",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/w.md",
+     "C:/ws/notes/b/w.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"z.md\",\"w.md\",\"x.md\",\"y.md\"]"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "drop after a name not in the order",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/v.md",
+     "C:/ws/notes/b/v.md"
+    ],
+    [
+     "console.warn",
+     "Failed to parse old saved order",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/v.md",
+     "C:/ws/notes/b/v.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"z.md\",\"w.md\",\"x.md\",\"y.md\",\"v.md\"]"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "corrupt the order of b",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[broken"
+    ]
+   ]
+  },
+  {
+   "step": "drop before y, order rebuilt from the listing",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/u.md",
+     "C:/ws/notes/b/u.md"
+    ],
+    [
+     "console.warn",
+     "Failed to parse old saved order",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/u.md",
+     "C:/ws/notes/b/u.md"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Saved order unreadable, rebuilding it:",
+     "C:/ws/notes/b",
+     "Error: Unexpected token 'b', \"[broken\" is not valid JSON"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"u.md\",\"y.md\",\"z.md\"]"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "drop at the root, order rebuilt from the files",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/b/y.md",
+     "C:/ws/notes/y.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"u.md\",\"z.md\"]"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/b/y.md",
+     "C:/ws/notes/y.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a\",\"b\",\"one.md\",\"y.md\",\"two.md\"]"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     false
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "drop into an unlisted folder",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/b/z.md",
+     "C:/ws/notes/c/z.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"u.md\"]"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/b/z.md",
+     "C:/ws/notes/c/z.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/c",
+     "[\"z.md\"]"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/c",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "drop a note where it already is",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/t.md",
+     "C:/ws/notes/b/t.md"
+    ],
+    [
+     "console.warn",
+     "Failed to parse old saved order",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/t.md",
+     "C:/ws/notes/b/t.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/b",
+     "[\"u.md\",\"y.md\",\"t.md\"]"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "drop with no position and no hover",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/s.md",
+     "C:/ws/notes/b/s.md"
+    ],
+    [
+     "console.warn",
+     "Failed to parse old saved order",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/s.md",
+     "C:/ws/notes/b/s.md"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ],
+ "drop: OS files, foreign text, unreadable payloads, refused moves, a folder into itself": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "OS files",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ]
+   ]
+  },
+  {
+   "step": "foreign text, no drag",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ]
+   ]
+  },
+  {
+   "step": "start x",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "garbage payload",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Unreadable drag payload, using the drag in flight:",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Move failed:",
+     "C:/ws/notes/a/x.md",
+     "->",
+     "C:/ws/notes/b/x.md",
+     "EEXIST"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.moveFailed({\"name\":\"x.md\",\"error\":\"EEXIST\"})"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "start x again",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "payload not a list of paths",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Move failed:",
+     "C:/ws/notes/a/x.md",
+     "->",
+     "C:/ws/notes/b/x.md",
+     null
+    ],
+    [
+     "notify",
+     "error",
+     "notes.moveFailed({\"name\":\"x.md\",\"error\":\"\"})"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "empty path in the payload, nothing in flight",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ]
+   ]
+  },
+  {
+   "step": "a folder into its own child",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ]
+   ]
+  },
+  {
+   "step": "no notes folder",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "moveInto",
+    "handleDrop",
+    "handleDragOverRoot",
+    "handleDropRoot"
+   ],
+   "journal": []
+  },
+  {
+   "step": "dropped, no refresh",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/b/x.md",
+       "path": "C:/ws/notes/b/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ],
+ "root: drag over and drop": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "over root, no drag",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "start a root note",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/one.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/one.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "over root, already there",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "start x",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stopPropagation"
+    ],
+    [
+     "dt.effectAllowed",
+     "move"
+    ],
+    [
+     "dt.setData",
+     "application/x-mnemo-note-paths",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ],
+    [
+     "dt.setData",
+     "text/plain",
+     "[\"C:/ws/notes/a/x.md\"]"
+    ]
+   ]
+  },
+  {
+   "step": "over root",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": true
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "dt.dropEffect",
+     "move"
+    ]
+   ]
+  },
+  {
+   "step": "leave root",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "drop on root",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "dt.getData",
+     "application/x-mnemo-note-paths"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/x.md"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/x.md",
+       "path": "C:/ws/notes/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/x.md"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/b/y.md",
+     "C:/ws/notes/y.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Move failed:",
+     "C:/ws/notes/b/y.md",
+     "->",
+     "C:/ws/notes/y.md",
+     "LOCKED"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.moveFailed({\"name\":\"y.md\",\"error\":\"LOCKED\"})"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/w.md",
+     "C:/ws/notes/w.md"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/w.md",
+     "C:/ws/notes/w.md"
+    ],
+    [
+     "setMultiSelectedPaths",
+     []
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "drop nothing on root",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "no notes folder",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "moveInto",
+    "handleDrop",
+    "handleDragOverRoot",
+    "handleDropRoot"
+   ],
+   "journal": []
+  },
+  {
+   "step": "drop on root, no folder",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ],
+ "moveInto: normalised, same folder, refused, moved, from a bare name": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "same folder, other case → returned",
+   "value": null
+  },
+  {
+   "step": "same folder, other case",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "refused → returned",
+   "value": null
+  },
+  {
+   "step": "refused",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Move failed:",
+     "C:/ws/notes/a/x.md",
+     "->",
+     "C:/ws/notes/b/x.md",
+     "BUSY"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.moveFailed({\"name\":\"x.md\",\"error\":\"BUSY\"})"
+    ]
+   ]
+  },
+  {
+   "step": "moved, backslashes and slashes → returned",
+   "value": "C:/ws/notes/b/x.md"
+  },
+  {
+   "step": "moved, backslashes and slashes",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/b/x.md",
+       "path": "C:/ws/notes/b/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/b/x.md"
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "moved to the root → returned",
+   "value": "C:/ws/notes/x.md"
+  },
+  {
+   "step": "moved to the root",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/x.md"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/x.md",
+       "path": "C:/ws/notes/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "C:/ws/notes/a/x.md",
+     "C:/ws/notes/x.md"
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/a",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "a bare name → returned",
+   "value": "C:/ws/notes/b/loose.md"
+  },
+  {
+   "step": "a bare name",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "loose.md",
+     "C:/ws/notes/b/loose.md"
+    ],
+    [
+     "setTabs",
+     [
+      {
+       "id": "C:/ws/notes/a/x.md",
+       "path": "C:/ws/notes/a/x.md",
+       "title": "x",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a",
+       "title": "a",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/other.md",
+       "path": "C:/ws/notes/other.md",
+       "title": "o",
+       "type": "note"
+      },
+      {
+       "id": "C:/ws/notes/a/q.md",
+       "path": "C:/elsewhere/q.md",
+       "title": "q",
+       "type": "note"
+      }
+     ]
+    ],
+    [
+     "announceNoteRenamed",
+     "loose.md",
+     "C:/ws/notes/b/loose.md"
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/b",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ],
+ "identities follow their inputs": [
+  {
+   "step": "mount",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "document.addEventListener",
+     "dragend"
+    ]
+   ]
+  },
+  {
+   "step": "new refreshDir",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "moveInto",
+    "handleDrop",
+    "handleDropRoot"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new files",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "handleDrop"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new tabs setter",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "moveInto",
+    "handleDrop",
+    "handleDropRoot"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new t",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "moveInto",
+    "handleDrop",
+    "handleDropRoot"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new left id",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [
+    "moveInto",
+    "handleDrop",
+    "handleDropRoot"
+   ],
+   "journal": []
+  },
+  {
+   "step": "hover",
+   "state": {
+    "dragOverReorder": null,
+    "dragOverRoot": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "stopPropagation"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "document.removeEventListener",
+     "dragend"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@mnemosyne-workspace/widget-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The To-do and Agenda widget files, as pure arithmetic: the shapes, the ops, the snapshots, the plans — and a node entry that reads and writes them with no window and no Electron. Shared by the app's renderer, the app's main process and the headless MCP daemon so a task filed with the app shut is byte-identical to one filed with it open.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "_exports": "Source, deliberately — every consumer compiles TypeScript already (vite for the renderer and main, tsup for the MCP daemon), and a dist to keep in step is a dist that goes stale between them. `./node` is a separate entry so the renderer never pulls node:fs; `./todo/*` and `./agenda/*` are the ordinary doors, because the two clusters share a few names (appliedCount, dayKey, PlanOutcome) and a flat root would have to pick one.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts",
+    "./todo/*": "./src/todo/*.ts",
+    "./agenda/*": "./src/agenda/*.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.3",
+    "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

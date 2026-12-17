@@ -1,0 +1,669 @@
+{
+ "loading, failing, then the engine and its install": [
+  {
+   "label": "refused",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; min-width: 0px;",
+    "display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-radius: 12px; font-size: 12.5px; background: var(--bg-surface); border: 1.5px solid var(--border-subtle); color: var(--text-muted);",
+    "flex: 1 1 0%;",
+    "padding: 5px 12px; border-radius: 7px; font-size: 11.5px; cursor: pointer; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); color: var(--text-secondary);"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><span style=\"#3\">imageStudio.localLoadError</span><button style=\"#4\">theia.retry</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "call mnemo.forge.onProgress(\"ƒ\")",
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "setInterval 8000",
+    "resolve mnemo.forge.catalogue",
+    "resolve mnemo.forge.memory",
+    "clearTimeout (setTimeout 20000)",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,6-8",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "reject mnemo.forge.catalogue forge down",
+    "clearTimeout (setTimeout 20000)",
+    "console.error [STUDIO] forge catalogue failed: forge down"
+   ]
+  },
+  {
+   "label": "no engine",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; min-width: 0px; padding: 10px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);",
+    "font-size: 11px;",
+    "font-size: 11px; color: var(--text-secondary);"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#6\">imageStudio.localMachine</span></div><div style=\"#7\">imageStudio.localEngineHint</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,9-22",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "an install already running",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,9-22",
+   "journal": []
+  },
+  {
+   "label": "install died",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-radius: 12px; font-size: 12.5px; background: var(--bg-surface); border: 1.5px solid var(--border-subtle); color: var(--accent-danger-text, #ef4444);",
+    "display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 7px; cursor: pointer; font-size: 10.5px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary);"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#6\">imageStudio.localMachine</span></div><div style=\"#8\"><span style=\"#3\">pip failed</span><button style=\"#4\">theia.retry</button></div><button style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>imageStudio.localInstall</button></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,9-21,23-30",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "prop onChanged()",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "install 0",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#6\">imageStudio.localMachine</span></div><div style=\"#8\"><span style=\"#3\">FAILED</span><button style=\"#4\">theia.retry</button></div><button style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>imageStudio.localInstall</button></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,9-21,31-33,26,34-37",
+   "journal": [
+    "call mnemo.forge.install()",
+    "resolve mnemo.forge.install",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "install 1",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#6\">imageStudio.localMachine</span></div><div style=\"#8\"><span style=\"#3\">install down</span><button style=\"#4\">theia.retry</button></div><button style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>imageStudio.localInstall</button></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,9-21,38-40,26,41-44",
+   "journal": [
+    "call mnemo.forge.install()",
+    "reject mnemo.forge.install install down",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "install 2",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#6\">imageStudio.localMachine</span></div><button style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>imageStudio.localInstall</button></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,9-21,26,45-48",
+   "journal": [
+    "call mnemo.forge.install()",
+    "resolve mnemo.forge.install",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "the host job adopted",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#6\">imageStudio.localMachine</span></div><button style=\"#9\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>imageStudio.localInstalling torch</button></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,9-21,26,49-50",
+   "journal": [
+    "call mnemo.forge.install()",
+    "resolve mnemo.forge.install",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "unsub mnemo.forge.onProgress",
+    "clearInterval (setInterval 8000)"
+   ]
+  }
+ ],
+ "folded, the memory chip, releasing": [
+  {
+   "label": "folded with a chip",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; min-width: 0px; max-height: 40%; min-height: 0px;",
+    "display: flex; align-items: center; gap: 6px; width: 100%; flex-shrink: 0; padding: 6px 8px; border-radius: 8px; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);",
+    "display: flex; align-items: center; gap: 6px; flex: 1 1 0%; min-width: 0px; padding: 0px; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; text-align: left; background: transparent; border: medium; color: inherit;",
+    "flex: 1 1 0%; text-align: left;",
+    "display: flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; letter-spacing: 0px; text-transform: none; border: 1px solid var(--accent-warning-text, #e0a030); color: var(--accent-warning-text, #e0a030);",
+    "display: flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 2px 8px; border-radius: 7px; font-size: 10px; letter-spacing: 0px; text-transform: none; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); opacity: 1;"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"false\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#5\" title=\"imageStudio.localInMemoryHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-memory-stick\"><path d=\"M6 19v-3\"></path><path d=\"M10 19v-3\"></path><path d=\"M14 19v-3\"></path><path d=\"M18 19v-3\"></path><path d=\"M8 11V9\"></path><path d=\"M16 11V9\"></path><path d=\"M12 11V9\"></path><path d=\"M2 15h20\"></path><path d=\"M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z\"></path></svg>3.7 GB</span><button style=\"#6\">imageStudio.localRelease</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "call mnemo.forge.onProgress(\"ƒ\")",
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "setInterval 8000",
+    "resolve mnemo.forge.catalogue",
+    "resolve mnemo.forge.memory",
+    "clearTimeout (setTimeout 20000)",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "unknown",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"false\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#5\" title=\"imageStudio.localInMemoryHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-memory-stick\"><path d=\"M6 19v-3\"></path><path d=\"M10 19v-3\"></path><path d=\"M14 19v-3\"></path><path d=\"M18 19v-3\"></path><path d=\"M8 11V9\"></path><path d=\"M16 11V9\"></path><path d=\"M12 11V9\"></path><path d=\"M2 15h20\"></path><path d=\"M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z\"></path></svg>—</span><button style=\"#6\">imageStudio.localRelease</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19",
+   "journal": [
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.memory",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "release refused",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"false\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#5\" title=\"imageStudio.localInMemoryHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-memory-stick\"><path d=\"M6 19v-3\"></path><path d=\"M10 19v-3\"></path><path d=\"M14 19v-3\"></path><path d=\"M18 19v-3\"></path><path d=\"M8 11V9\"></path><path d=\"M16 11V9\"></path><path d=\"M12 11V9\"></path><path d=\"M2 15h20\"></path><path d=\"M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z\"></path></svg>imageStudio.localInMemory</span><button style=\"#6\">imageStudio.localRelease</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19",
+   "journal": [
+    "call mnemo.forge.unload()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.unload",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.memory",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "memory unread",
+   "styles": [
+    "color: var(--text-muted); text-transform: none; letter-spacing: 0px;"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"false\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#7\">imageStudio.localReadyCount</span></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,20",
+   "journal": [
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "reject mnemo.forge.memory memory down",
+    "clearTimeout (setTimeout 20000)",
+    "console.warn [STUDIO] memory read failed: {}"
+   ]
+  },
+  {
+   "label": "nothing held",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,20",
+   "journal": [
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.memory",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "unfolded",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 6px; min-height: 0px; overflow-y: auto; overflow-x: hidden;",
+    "display: flex; align-items: center; gap: 8px; min-width: 0px; padding: 10px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);",
+    "font-size: 11px;",
+    "display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-radius: 12px; font-size: 12.5px; background: var(--bg-surface); border: 1.5px solid var(--border-subtle); color: var(--accent-danger-text, #ef4444);",
+    "flex: 1 1 0%;",
+    "padding: 5px 12px; border-radius: 7px; font-size: 11.5px; cursor: pointer; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); color: var(--text-secondary);"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"true\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\"><path d=\"m6 9 6 6 6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#7\">imageStudio.localReadyCount</span></div><div style=\"#8\"><div style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#10\">imageStudio.localMachine</span></div><div style=\"#11\"><span style=\"#12\">BUSY</span><button style=\"#13\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:false,&quot;savedAt&quot;:null,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:false,&quot;savedAt&quot;:null,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4,21-22,7,20,23-50",
+   "journal": [
+    "localStorage.set mnemo_studio_local_open open"
+   ]
+  },
+  {
+   "label": "folded again",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"false\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#7\">imageStudio.localReadyCount</span></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4,51-52,7,20",
+   "journal": [
+    "localStorage.set mnemo_studio_local_open closed"
+   ]
+  },
+  {
+   "label": "nothing ready: open by itself",
+   "styles": [],
+   "dom": "<div></div><div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"false\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#5\" title=\"imageStudio.localInMemoryHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-memory-stick\"><path d=\"M6 19v-3\"></path><path d=\"M10 19v-3\"></path><path d=\"M14 19v-3\"></path><path d=\"M18 19v-3\"></path><path d=\"M8 11V9\"></path><path d=\"M16 11V9\"></path><path d=\"M12 11V9\"></path><path d=\"M2 15h20\"></path><path d=\"M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z\"></path></svg>1.0 GB</span><button style=\"#6\">imageStudio.localRelease</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,53-71",
+   "journal": [
+    "unsub mnemo.forge.onProgress",
+    "clearInterval (setInterval 8000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "call mnemo.forge.onProgress(\"ƒ\")",
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "setInterval 8000",
+    "resolve mnemo.forge.catalogue",
+    "resolve mnemo.forge.memory",
+    "clearTimeout (setTimeout 20000)",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "release thrown",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,53-71",
+   "journal": [
+    "call mnemo.forge.unload()",
+    "setTimeout 20000",
+    "reject mnemo.forge.unload unload down",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "folded by hand",
+   "styles": [],
+   "dom": "<div></div><div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><button aria-expanded=\"true\" style=\"#3\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\"><path d=\"m6 9 6 6 6-6\"></path></svg><span style=\"#4\">imageStudio.localSection</span></button><span style=\"#5\" title=\"imageStudio.localInMemoryHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-memory-stick\"><path d=\"M6 19v-3\"></path><path d=\"M10 19v-3\"></path><path d=\"M14 19v-3\"></path><path d=\"M18 19v-3\"></path><path d=\"M8 11V9\"></path><path d=\"M16 11V9\"></path><path d=\"M12 11V9\"></path><path d=\"M2 15h20\"></path><path d=\"M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z\"></path></svg>1.0 GB</span><button style=\"#6\">imageStudio.localRelease</button></div><div style=\"#8\"><div style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#10\">imageStudio.localMachine</span></div><div style=\"#11\"><span style=\"#12\">unload down</span><button style=\"#13\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:false,&quot;savedAt&quot;:null,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:false,&quot;savedAt&quot;:null,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,53-56,72-73,59-71,74-101",
+   "journal": [
+    "localStorage.set mnemo_studio_local_open open"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "unsub mnemo.forge.onProgress",
+    "clearInterval (setInterval 8000)"
+   ]
+  }
+ ],
+ "the catalogue: sorts, downloads, deletes, adds": [
+  {
+   "label": "categories",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; min-width: 0px;",
+    "display: flex; align-items: center; gap: 8px; min-width: 0px; padding: 10px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);",
+    "font-size: 11px;"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "call mnemo.forge.onProgress(\"ƒ\")",
+    "call mnemo.forge.memory()",
+    "setTimeout 20000",
+    "setInterval 8000",
+    "resolve mnemo.forge.catalogue",
+    "resolve mnemo.forge.memory",
+    "clearTimeout (setTimeout 20000)",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "sort machine",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;machine&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "localStorage.set mnemo_studio_model_sort machine"
+   ]
+  },
+  {
+   "label": "sort fast",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;fast&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "localStorage.set mnemo_studio_model_sort fast"
+   ]
+  },
+  {
+   "label": "sort quality",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;quality&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "localStorage.set mnemo_studio_model_sort quality"
+   ]
+  },
+  {
+   "label": "sort category",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "localStorage.set mnemo_studio_model_sort category"
+   ]
+  },
+  {
+   "label": "download 0",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-radius: 12px; font-size: 12.5px; background: var(--bg-surface); border: 1.5px solid var(--border-subtle); color: var(--accent-danger-text, #ef4444);",
+    "flex: 1 1 0%;",
+    "padding: 5px 12px; border-radius: 7px; font-size: 11.5px; cursor: pointer; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); color: var(--text-secondary);"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#4\"><span style=\"#5\">GATED</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,27-29,16-26",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.download(\"c\")",
+    "resolve mnemo.forge.download",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "download 1",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#4\"><span style=\"#5\">dl down</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,30-32,16-26",
+   "journal": [
+    "call mnemo.forge.download(\"c\")",
+    "reject mnemo.forge.download dl down",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "download 2",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "call mnemo.forge.download(\"c\")",
+    "resolve mnemo.forge.download",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "downloading",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:&quot;c&quot;,&quot;pct&quot;:42,&quot;stage&quot;:&quot;weights&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": []
+  },
+  {
+   "label": "cancel refused and thrown",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#4\"><span style=\"#5\">cancel down</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,33-35,16-26",
+   "journal": [
+    "call mnemo.forge.cancel()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.cancel",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()",
+    "call mnemo.forge.cancel()",
+    "setTimeout 20000",
+    "reject mnemo.forge.cancel cancel down",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "delete armed",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#4\"><span style=\"#5\">cancel down</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:&quot;a&quot;,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,33-35,16-26",
+   "journal": []
+  },
+  {
+   "label": "deleted",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; font-size: 11.5px; background: var(--bg-surface); border: 1.5px solid var(--border-subtle); color: var(--text-muted);"
+   ],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#7\"><span style=\"#5\">imageStudio.localDeleted</span><button style=\"#6\">imageStudio.close</button></div><div style=\"#4\"><span style=\"#5\">cancel down</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,36-38,33-35,16-26",
+   "journal": [
+    "call mnemo.forge.deleteModel(\"a\")",
+    "setTimeout 20000",
+    "resolve mnemo.forge.deleteModel",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "delete refused and thrown",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#4\"><span style=\"#5\">delete down</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,33-35,16-26",
+   "journal": [
+    "call mnemo.forge.deleteModel(\"a\")",
+    "setTimeout 20000",
+    "resolve mnemo.forge.deleteModel",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()",
+    "call mnemo.forge.deleteModel(\"a\")",
+    "setTimeout 20000",
+    "reject mnemo.forge.deleteModel delete down",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "add 0",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#4\"><span style=\"#5\">BAD_REPO</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;  org/new  &quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,39-41,16-26",
+   "journal": [
+    "call mnemo.forge.removeModel(\"mine\")",
+    "setTimeout 20000",
+    "resolve mnemo.forge.removeModel",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()",
+    "call mnemo.forge.removeModel(\"mine\")",
+    "setTimeout 20000",
+    "reject mnemo.forge.removeModel remove down",
+    "clearTimeout (setTimeout 20000)",
+    "console.error [STUDIO] removeModel failed: remove down",
+    "call mnemo.forge.addModel({\"source\":\"org/new\"})",
+    "setTimeout 20000",
+    "resolve mnemo.forge.addModel",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "add 1",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div style=\"#4\"><span style=\"#5\">add down</span><button style=\"#6\">theia.retry</button></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;  org/new  &quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15,42-44,16-26",
+   "journal": [
+    "call mnemo.forge.addModel({\"source\":\"org/new\"})",
+    "setTimeout 20000",
+    "reject mnemo.forge.addModel add down",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "add 2",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:true,&quot;savedAt&quot;:1,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:null,&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "call mnemo.forge.addModel({\"source\":\"org/new\"})",
+    "setTimeout 20000",
+    "resolve mnemo.forge.addModel",
+    "clearTimeout (setTimeout 20000)",
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)",
+    "prop onChanged()"
+   ]
+  },
+  {
+   "label": "a model failure stays on its row",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": []
+  },
+  {
+   "label": "an install failure is a banner",
+   "styles": [],
+   "dom": "<div><div style=\"#1\" data-testid=\"local-engine-panel\"><div style=\"#2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"#3\">imageStudio.localMachine</span></div><div data-probe=\"hf\" data-props=\"{&quot;hf&quot;:{&quot;present&quot;:false,&quot;savedAt&quot;:null,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;}}\"><button>hf.onChanged</button></div><div data-probe=\"catalogue\" data-props=\"{&quot;cat&quot;:{&quot;machine&quot;:{&quot;totalRamGb&quot;:32,&quot;vramGb&quot;:8},&quot;models&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;custom&quot;:[{&quot;id&quot;:&quot;mine&quot;,&quot;source&quot;:&quot;org/mine&quot;,&quot;label&quot;:&quot;Mine&quot;}],&quot;engineInstalled&quot;:true,&quot;depsReady&quot;:true,&quot;hf&quot;:{&quot;present&quot;:false,&quot;savedAt&quot;:null,&quot;seal&quot;:&quot;sealed&quot;,&quot;tokenUrl&quot;:&quot;u&quot;},&quot;activeJob&quot;:null,&quot;lastFailure&quot;:{&quot;kind&quot;:&quot;model&quot;,&quot;modelId&quot;:&quot;c&quot;,&quot;error&quot;:&quot;died&quot;},&quot;cancelledModel&quot;:null},&quot;busy&quot;:null,&quot;pct&quot;:0,&quot;stage&quot;:&quot;&quot;,&quot;sort&quot;:&quot;category&quot;,&quot;sorted&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;repo&quot;:&quot;org/a&quot;,&quot;label&quot;:&quot;a&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:2000000000,&quot;category&quot;:&quot;fast&quot;,&quot;ready&quot;:true,&quot;gated&quot;:false},{&quot;id&quot;:&quot;b&quot;,&quot;repo&quot;:&quot;org/b&quot;,&quot;label&quot;:&quot;b&quot;,&quot;fit&quot;:&quot;tight&quot;,&quot;approxBytes&quot;:6000000000,&quot;category&quot;:&quot;heavy&quot;,&quot;ready&quot;:false,&quot;gated&quot;:true},{&quot;id&quot;:&quot;c&quot;,&quot;repo&quot;:&quot;org/c&quot;,&quot;label&quot;:&quot;c&quot;,&quot;fit&quot;:&quot;slow&quot;,&quot;approxBytes&quot;:4000000000,&quot;category&quot;:&quot;general&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false},{&quot;id&quot;:&quot;d&quot;,&quot;repo&quot;:&quot;org/d&quot;,&quot;label&quot;:&quot;d&quot;,&quot;fit&quot;:&quot;comfortable&quot;,&quot;approxBytes&quot;:3000000000,&quot;category&quot;:&quot;photo&quot;,&quot;ready&quot;:false,&quot;gated&quot;:false}],&quot;confirmingDelete&quot;:null,&quot;source&quot;:&quot;&quot;}\"><button>catalogue.onSort</button><button>catalogue.onDownload</button><button>catalogue.onCancel</button><button>catalogue.onDelete</button><button>catalogue.onArmDelete</button><button>catalogue.onRemove</button><button>catalogue.onSource</button><button>catalogue.onAdd</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "call mnemo.forge.catalogue()",
+    "setTimeout 20000",
+    "resolve mnemo.forge.catalogue",
+    "clearTimeout (setTimeout 20000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "unsub mnemo.forge.onProgress",
+    "clearInterval (setInterval 8000)"
+   ]
+  }
+ ]
+}

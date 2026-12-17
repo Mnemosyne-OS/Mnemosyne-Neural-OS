@@ -1,0 +1,854 @@
+{
+ "compact, new: every field, the submit refused then accepted": [
+  {
+   "label": "empty",
+   "styles": [
+    "padding: 12px; border-top: 1px solid var(--border-subtle); background: rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 8px;",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 10px; font-size: 11px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; width: 150px;",
+    "background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: none; transition: transform 0.2s ease;",
+    "background: transparent; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: default;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" disabled=\"\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "body",
+   "identity": "1-12",
+   "journal": []
+  },
+  {
+   "label": "details open",
+   "styles": [
+    "background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: rotate(180deg); transition: transform 0.2s ease;",
+    "background: rgba(0, 255, 136, 0.15); border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "display: flex; flex-direction: column; gap: 8px; padding: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px;",
+    "display: flex; gap: 8px; align-items: center; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; flex: 1 1 0%;",
+    "display: flex; align-items: center; gap: 6px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); white-space: nowrap;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "display: flex; gap: 8px; flex: 0 0 auto;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"Dentist\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#9\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div class=\"fade-in\" style=\"#11\"><div style=\"#12\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#13\" value=\"\"><label style=\"#14\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#15\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#15\" value=\"\"><div style=\"#16\"><select data-testid=\"agenda-recurrence-select\" style=\"#13\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#13\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Dentist\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"15\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-35",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "filled",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"Dentist\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-12T09:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#9\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div class=\"fade-in\" style=\"#11\"><div style=\"#12\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#13\" value=\"2026-12-12T10:30\"><label style=\"#14\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#15\" value=\"  Rue X \"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#15\" value=\"Bring the card\"><div style=\"#16\"><select data-testid=\"agenda-recurrence-select\" style=\"#13\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#13\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Dentist\"",
+    "input[datetime-local] value=\"2026-12-12T09:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-12T10:30\"",
+    "input[checkbox] checked=true",
+    "input[agenda.locationPlaceholder|text] value=\"  Rue X \"",
+    "input[agenda.descPlaceholder|text] value=\"Bring the card\"",
+    "select value=\"weekly\"",
+    "select value=\"60\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-35",
+   "journal": []
+  },
+  {
+   "label": "refused: kept",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Dentist\"",
+    "input[datetime-local] value=\"2026-12-12T09:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-12T10:30\"",
+    "input[checkbox] checked=true",
+    "input[agenda.locationPlaceholder|text] value=\"  Rue X \"",
+    "input[agenda.descPlaceholder|text] value=\"Bring the card\"",
+    "select value=\"weekly\"",
+    "select value=\"60\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-35",
+   "journal": [
+    "prop onAdd({\"title\":\"Dentist\",\"startAt\":1797066000000,\"endAt\":1797071400000,\"allDay\":true,\"location\":\"  Rue X \",\"description\":\"Bring the card\",\"recurrence\":{\"kind\":\"weekly\",\"weekdays\":[]},\"alarmMinutesBefore\":60})"
+   ]
+  }
+ ],
+ "compact, new, accepted: the draft resets with the preference": [
+  {
+   "label": "accepted",
+   "styles": [
+    "padding: 12px; border-top: 1px solid var(--border-subtle); background: rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 8px;",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 10px; font-size: 11px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; width: 150px;",
+    "background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: none; transition: transform 0.2s ease;",
+    "background: transparent; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: default;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#7\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-12",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop onAdd({\"title\":\"Call\",\"startAt\":1797066000000,\"alarmMinutesBefore\":null})"
+   ]
+  },
+  {
+   "label": "a blank title is not sent",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"   \"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#7\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"   \"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-12",
+   "journal": []
+  },
+  {
+   "label": "no start: cannot submit",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"No start\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#7\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"No start\"",
+    "input[datetime-local] value=\"\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-12",
+   "journal": []
+  }
+ ],
+ "compact: presets, slot, range, disabled": [
+  {
+   "label": "a day preset",
+   "styles": [
+    "padding: 12px; border-top: 1px solid var(--border-subtle); background: rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 8px;",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 10px; font-size: 11px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; width: 150px;",
+    "background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: none; transition: transform 0.2s ease;",
+    "background: transparent; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: default;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-19T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" disabled=\"\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-19T10:00\""
+   ],
+   "focus": "body",
+   "identity": "1-12",
+   "journal": []
+  },
+  {
+   "label": "another day keeps the time",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-20T14:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" disabled=\"\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-20T14:30\""
+   ],
+   "focus": "body",
+   "identity": "1-12",
+   "journal": []
+  },
+  {
+   "label": "a range",
+   "styles": [
+    "background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: rotate(180deg); transition: transform 0.2s ease;",
+    "display: flex; flex-direction: column; gap: 8px; padding: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px;",
+    "display: flex; gap: 8px; align-items: center; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; flex: 1 1 0%;",
+    "display: flex; align-items: center; gap: 6px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); white-space: nowrap;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "display: flex; gap: 8px; flex: 0 0 auto;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-21T00:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#9\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" disabled=\"\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-23T23:59\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\" checked=\"\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-21T00:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-23T23:59\"",
+    "input[checkbox] checked=true",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"off\""
+   ],
+   "focus": "body",
+   "identity": "1-35",
+   "journal": []
+  },
+  {
+   "label": "a slot",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-11T11:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#9\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" disabled=\"\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-11T13:30\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\" checked=\"\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T13:30\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"off\""
+   ],
+   "focus": "body",
+   "identity": "1-35",
+   "journal": []
+  },
+  {
+   "label": "disabled",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\" disabled=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-11T11:30\" disabled=\"\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#9\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" disabled=\"\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-11T13:30\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\" checked=\"\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\" disabled",
+    "input[datetime-local] value=\"2026-12-11T11:30\" disabled",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T13:30\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"off\""
+   ],
+   "focus": "body",
+   "identity": "1-35",
+   "journal": []
+  }
+ ],
+ "compact, editing: simple, custom, kept; cancel and save": [
+  {
+   "label": "a simple series",
+   "styles": [
+    "padding: 12px; border-top: 1px solid var(--border-subtle); background: rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 10px; font-size: 11px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; width: 150px;",
+    "background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: rotate(180deg); transition: transform 0.2s ease;",
+    "background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "background: rgba(0, 255, 136, 0.15); border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "display: flex; flex-direction: column; gap: 8px; padding: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px;",
+    "display: flex; gap: 8px; align-items: center; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; flex: 1 1 0%;",
+    "display: flex; align-items: center; gap: 6px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); white-space: nowrap;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "display: flex; gap: 8px; flex: 0 0 auto;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"Fixed\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-11T11:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#7\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-11T12:30\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"Here\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"Notes\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Fixed\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T12:30\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"Here\"",
+    "input[agenda.descPlaceholder|text] value=\"Notes\"",
+    "select value=\"weekly\"",
+    "select value=\"off\""
+   ],
+   "focus": "body",
+   "identity": "1-39",
+   "journal": []
+  },
+  {
+   "label": "its details",
+   "styles": [
+    "background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: none; transition: transform 0.2s ease;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"Fixed\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-11T11:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#17\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Fixed\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-16",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "a custom series in the editor",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 6px;",
+    "display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 10px; color: var(--text-muted);",
+    "background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 3px 6px; font-size: 10px; color: var(--text-primary); font-family: inherit; width: 52px;",
+    "background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 3px 6px; font-size: 10px; color: var(--text-primary); font-family: inherit;",
+    "display: flex; gap: 4px; flex-wrap: wrap;",
+    "font-size: 10px; padding: 3px 7px; border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text-muted); background: transparent; border: 1px solid var(--border-subtle);",
+    "font-size: 10px; padding: 3px 7px; border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text-primary); background: color-mix(in srgb, var(--success) 20%, transparent); border: 1px solid color-mix(in srgb, var(--success) 60%, transparent);",
+    "display: flex; gap: 4px; flex-wrap: wrap; align-items: center;",
+    "font-size: 10px; color: var(--text-secondary, var(--text-muted));"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"Fixed\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-11T11:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#7\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-11T12:30\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-recurrence-editor\" style=\"#18\"><div style=\"#19\"><span>agenda.rrule.every</span><input type=\"number\" min=\"1\" max=\"99\" data-testid=\"agenda-rrule-interval\" aria-label=\"agenda.rrule.every\" style=\"#20\" value=\"2\"><select data-testid=\"agenda-rrule-unit\" style=\"#21\"><option value=\"DAILY\">agenda.rrule.unit.day</option><option value=\"WEEKLY\">agenda.rrule.unit.week</option><option value=\"MONTHLY\">agenda.rrule.unit.month</option><option value=\"YEARLY\">agenda.rrule.unit.year</option></select></div><div role=\"group\" aria-label=\"agenda.rrule.unit.week\" style=\"#22\"><button type=\"button\" aria-pressed=\"false\" data-weekday=\"0\" style=\"#23\">Sun</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"1\" style=\"#24\">Mon</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"2\" style=\"#23\">Tue</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"3\" style=\"#24\">Wed</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"4\" style=\"#23\">Thu</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"5\" style=\"#23\">Fri</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"6\" style=\"#23\">Sat</button></div><div role=\"radiogroup\" style=\"#25\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-end-mode=\"never\" style=\"#24\">agenda.rrule.end.never</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"until\" style=\"#23\">agenda.rrule.end.until</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"count\" style=\"#23\">agenda.rrule.end.count</button></div><div data-testid=\"agenda-rrule-summary\" style=\"#26\">agenda.rrule.everyN.week{\"n\":2} · Mon, Wed</div></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Fixed\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T12:30\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\"",
+    "input[agenda.rrule.every|number] value=\"2\"",
+    "select value=\"WEEKLY\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-16,40-84",
+   "journal": []
+  },
+  {
+   "label": "the editor touched",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"Fixed\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-11T11:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#7\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-11T12:30\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-recurrence-editor\" style=\"#18\"><div style=\"#19\"><span>agenda.rrule.every</span><input type=\"number\" min=\"1\" max=\"99\" data-testid=\"agenda-rrule-interval\" aria-label=\"agenda.rrule.every\" style=\"#20\" value=\"3\"><select data-testid=\"agenda-rrule-unit\" style=\"#21\"><option value=\"DAILY\">agenda.rrule.unit.day</option><option value=\"WEEKLY\">agenda.rrule.unit.week</option><option value=\"MONTHLY\">agenda.rrule.unit.month</option><option value=\"YEARLY\">agenda.rrule.unit.year</option></select></div><div role=\"group\" aria-label=\"agenda.rrule.unit.week\" style=\"#22\"><button type=\"button\" aria-pressed=\"false\" data-weekday=\"0\" style=\"#23\">Sun</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"1\" style=\"#24\">Mon</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"2\" style=\"#23\">Tue</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"3\" style=\"#24\">Wed</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"4\" style=\"#23\">Thu</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"5\" style=\"#23\">Fri</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"6\" style=\"#23\">Sat</button></div><div role=\"radiogroup\" style=\"#25\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-end-mode=\"never\" style=\"#24\">agenda.rrule.end.never</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"until\" style=\"#23\">agenda.rrule.end.until</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"count\" style=\"#23\">agenda.rrule.end.count</button></div><div data-testid=\"agenda-rrule-summary\" style=\"#26\">agenda.rrule.everyN.week{\"n\":3} · Mon, Wed</div></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Fixed\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T12:30\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\"",
+    "input[agenda.rrule.every|number] value=\"3\"",
+    "select value=\"WEEKLY\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-16,40-84",
+   "journal": []
+  },
+  {
+   "label": "saved",
+   "styles": [
+    "background: transparent; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: default;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#17\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#27\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-16",
+   "journal": [
+    "prop onSave(\"e2\", {\"title\":\"Fixed\",\"startAt\":1796988600000,\"endAt\":1796992200000,\"rrule\":\"FREQ=WEEKLY;INTERVAL=3;BYDAY=MO,WE\",\"alarmMinutesBefore\":null})"
+   ]
+  },
+  {
+   "label": "a series kept as it is",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--text-muted);",
+    "flex: 1 1 0%;",
+    "font-size: 10px; background: transparent; border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); cursor: pointer; padding: 2px 8px;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"Fixed\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-11T11:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#7\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-11T12:30\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-rrule-kept\" style=\"#28\"><span style=\"#29\">agenda.recurrence.yearly · agenda.rrule.nthDay{\"nth\":\"agenda.rrule.nth.2\",\"weekday\":\"Sunday\"} · Mar</span><button type=\"button\" style=\"#30\">agenda.edit</button></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Fixed\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T12:30\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-16,85-110",
+   "journal": []
+  },
+  {
+   "label": "kept series saved",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#17\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#27\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-16",
+   "journal": [
+    "prop onSave(\"e3\", {\"title\":\"Fixed\",\"startAt\":1796988600000,\"endAt\":1796992200000,\"rrule\":\"FREQ=YEARLY;BYMONTH=3;BYDAY=2SU\",\"alarmMinutesBefore\":null})"
+   ]
+  },
+  {
+   "label": "kept series opened in the editor",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div data-testid=\"agenda-editing-caption\" style=\"#2\">agenda.editing</div><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"Fixed\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-11T11:30\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#7\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"button\" title=\"agenda.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><button type=\"submit\" title=\"agenda.save\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button></div><div class=\"fade-in\" style=\"#10\"><div style=\"#11\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#12\" value=\"2026-12-11T12:30\"><label style=\"#13\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#14\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#14\" value=\"\"><div style=\"#15\"><select data-testid=\"agenda-recurrence-select\" style=\"#12\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#12\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-recurrence-editor\" style=\"#18\"><div style=\"#19\"><span>agenda.rrule.every</span><input type=\"number\" min=\"1\" max=\"99\" data-testid=\"agenda-rrule-interval\" aria-label=\"agenda.rrule.every\" style=\"#20\" value=\"1\"><select data-testid=\"agenda-rrule-unit\" style=\"#21\"><option value=\"DAILY\">agenda.rrule.unit.day</option><option value=\"WEEKLY\">agenda.rrule.unit.week</option><option value=\"MONTHLY\">agenda.rrule.unit.month</option><option value=\"YEARLY\">agenda.rrule.unit.year</option></select></div><div role=\"group\" aria-label=\"agenda.rrule.unit.week\" style=\"#22\"><button type=\"button\" aria-pressed=\"false\" data-weekday=\"0\" style=\"#23\">Sun</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"1\" style=\"#23\">Mon</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"2\" style=\"#23\">Tue</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"3\" style=\"#23\">Wed</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"4\" style=\"#23\">Thu</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"5\" style=\"#24\">Fri</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"6\" style=\"#23\">Sat</button></div><div role=\"radiogroup\" style=\"#25\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-end-mode=\"never\" style=\"#24\">agenda.rrule.end.never</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"until\" style=\"#23\">agenda.rrule.end.until</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"count\" style=\"#23\">agenda.rrule.end.count</button></div><div data-testid=\"agenda-rrule-summary\" style=\"#26\">agenda.recurrence.weekly</div></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Fixed\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T12:30\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\"",
+    "input[agenda.rrule.every|number] value=\"1\"",
+    "select value=\"WEEKLY\""
+   ],
+   "focus": "body",
+   "identity": "1-16,111-155",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "editing ended",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#5\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#17\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#27\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "body",
+   "identity": "1-2,4-9,14,156-158",
+   "journal": [
+    "setTimeout 0",
+    "prop onCancelEdit({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "compact: custom chosen fresh, quick entry read, kept as a title, reopened": [
+  {
+   "label": "custom from the start",
+   "styles": [
+    "padding: 12px; border-top: 1px solid var(--border-subtle); background: rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 8px;",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 10px; font-size: 11px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; width: 150px;",
+    "background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: rotate(180deg); transition: transform 0.2s ease;",
+    "background: transparent; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: default;",
+    "display: flex; flex-direction: column; gap: 8px; padding: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px;",
+    "display: flex; gap: 8px; align-items: center; min-width: 0px;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; flex: 1 1 0%;",
+    "display: flex; align-items: center; gap: 6px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); white-space: nowrap;",
+    "background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 5px 8px; font-size: 10px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "display: flex; gap: 8px; flex: 0 0 auto;",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 10px; color: var(--text-muted);",
+    "background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 3px 6px; font-size: 10px; color: var(--text-primary); font-family: inherit; width: 52px;",
+    "background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 3px 6px; font-size: 10px; color: var(--text-primary); font-family: inherit;",
+    "display: flex; gap: 4px; flex-wrap: wrap;",
+    "font-size: 10px; padding: 3px 7px; border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text-muted); background: transparent; border: 1px solid var(--border-subtle);",
+    "font-size: 10px; padding: 3px 7px; border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text-primary); background: color-mix(in srgb, var(--success) 20%, transparent); border: 1px solid color-mix(in srgb, var(--success) 60%, transparent);",
+    "display: flex; gap: 4px; flex-wrap: wrap; align-items: center;",
+    "font-size: 10px; color: var(--text-secondary, var(--text-muted));"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-14T09:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" disabled=\"\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div class=\"fade-in\" style=\"#8\"><div style=\"#9\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#10\" value=\"\"><label style=\"#11\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#12\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#12\" value=\"\"><div style=\"#13\"><select data-testid=\"agenda-recurrence-select\" style=\"#10\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#10\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-recurrence-editor\" style=\"#14\"><div style=\"#15\"><span>agenda.rrule.every</span><input type=\"number\" min=\"1\" max=\"99\" data-testid=\"agenda-rrule-interval\" aria-label=\"agenda.rrule.every\" style=\"#16\" value=\"1\"><select data-testid=\"agenda-rrule-unit\" style=\"#17\"><option value=\"DAILY\">agenda.rrule.unit.day</option><option value=\"WEEKLY\">agenda.rrule.unit.week</option><option value=\"MONTHLY\">agenda.rrule.unit.month</option><option value=\"YEARLY\">agenda.rrule.unit.year</option></select></div><div role=\"group\" aria-label=\"agenda.rrule.unit.week\" style=\"#18\"><button type=\"button\" aria-pressed=\"false\" data-weekday=\"0\" style=\"#19\">Sun</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"1\" style=\"#20\">Mon</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"2\" style=\"#19\">Tue</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"3\" style=\"#19\">Wed</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"4\" style=\"#19\">Thu</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"5\" style=\"#19\">Fri</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"6\" style=\"#19\">Sat</button></div><div role=\"radiogroup\" style=\"#21\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-end-mode=\"never\" style=\"#20\">agenda.rrule.end.never</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"until\" style=\"#19\">agenda.rrule.end.until</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"count\" style=\"#19\">agenda.rrule.end.count</button></div><div data-testid=\"agenda-rrule-summary\" style=\"#22\">agenda.recurrence.weekly</div></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-14T09:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\"",
+    "input[agenda.rrule.every|number] value=\"1\"",
+    "select value=\"WEEKLY\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-57",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "quick read",
+   "styles": [
+    "background: rgba(0, 255, 136, 0.15); border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; width: 28px; height: 28px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 10px; color: var(--text-muted);",
+    "color: var(--success);",
+    "color: var(--text-primary);",
+    "font-size: 9px; background: transparent; border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-muted); cursor: pointer; padding: 1px 6px;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"Dentist thursday 2pm\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-14T09:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#23\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div data-testid=\"agenda-quick-preview\" style=\"#24\"><span style=\"#25\">agenda.quick.understood</span><span style=\"#26\">Dentist · Thu, Dec 17 · 02:00 PM</span><button type=\"button\" data-testid=\"agenda-quick-keep\" style=\"#27\">agenda.quick.keep</button></div><div class=\"fade-in\" style=\"#8\"><div style=\"#9\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#10\" value=\"\"><label style=\"#11\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#12\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#12\" value=\"\"><div style=\"#13\"><select data-testid=\"agenda-recurrence-select\" style=\"#10\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#10\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-recurrence-editor\" style=\"#14\"><div style=\"#15\"><span>agenda.rrule.every</span><input type=\"number\" min=\"1\" max=\"99\" data-testid=\"agenda-rrule-interval\" aria-label=\"agenda.rrule.every\" style=\"#16\" value=\"1\"><select data-testid=\"agenda-rrule-unit\" style=\"#17\"><option value=\"DAILY\">agenda.rrule.unit.day</option><option value=\"WEEKLY\">agenda.rrule.unit.week</option><option value=\"MONTHLY\">agenda.rrule.unit.month</option><option value=\"YEARLY\">agenda.rrule.unit.year</option></select></div><div role=\"group\" aria-label=\"agenda.rrule.unit.week\" style=\"#18\"><button type=\"button\" aria-pressed=\"false\" data-weekday=\"0\" style=\"#19\">Sun</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"1\" style=\"#20\">Mon</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"2\" style=\"#19\">Tue</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"3\" style=\"#19\">Wed</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"4\" style=\"#19\">Thu</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"5\" style=\"#19\">Fri</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"6\" style=\"#19\">Sat</button></div><div role=\"radiogroup\" style=\"#21\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-end-mode=\"never\" style=\"#20\">agenda.rrule.end.never</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"until\" style=\"#19\">agenda.rrule.end.until</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"count\" style=\"#19\">agenda.rrule.end.count</button></div><div data-testid=\"agenda-rrule-summary\" style=\"#22\">agenda.recurrence.weekly</div></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Dentist thursday 2pm\"",
+    "input[datetime-local] value=\"2026-12-14T09:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\"",
+    "input[agenda.rrule.every|number] value=\"1\"",
+    "select value=\"WEEKLY\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-12,58-61,13-57",
+   "journal": []
+  },
+  {
+   "label": "quick series",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"Standup every monday at 9am for 30 minutes\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-14T09:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#6\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#23\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div data-testid=\"agenda-quick-preview\" style=\"#24\"><span style=\"#25\">agenda.quick.understood</span><span style=\"#26\">Standup · Mon, Dec 14 · 09:00 AM–09:30 AM · agenda.recurrence.weekly</span><button type=\"button\" data-testid=\"agenda-quick-keep\" style=\"#27\">agenda.quick.keep</button></div><div class=\"fade-in\" style=\"#8\"><div style=\"#9\"><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#10\" value=\"\"><label style=\"#11\"><input type=\"checkbox\" data-testid=\"agenda-allday-input\">AGENDA.ALLDAY</label></div><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#12\" value=\"\"><input type=\"text\" data-testid=\"agenda-description-input\" placeholder=\"agenda.descPlaceholder\" style=\"#12\" value=\"\"><div style=\"#13\"><select data-testid=\"agenda-recurrence-select\" style=\"#10\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#10\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-recurrence-editor\" style=\"#14\"><div style=\"#15\"><span>agenda.rrule.every</span><input type=\"number\" min=\"1\" max=\"99\" data-testid=\"agenda-rrule-interval\" aria-label=\"agenda.rrule.every\" style=\"#16\" value=\"1\"><select data-testid=\"agenda-rrule-unit\" style=\"#17\"><option value=\"DAILY\">agenda.rrule.unit.day</option><option value=\"WEEKLY\">agenda.rrule.unit.week</option><option value=\"MONTHLY\">agenda.rrule.unit.month</option><option value=\"YEARLY\">agenda.rrule.unit.year</option></select></div><div role=\"group\" aria-label=\"agenda.rrule.unit.week\" style=\"#18\"><button type=\"button\" aria-pressed=\"false\" data-weekday=\"0\" style=\"#19\">Sun</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"1\" style=\"#20\">Mon</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"2\" style=\"#19\">Tue</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"3\" style=\"#19\">Wed</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"4\" style=\"#19\">Thu</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"5\" style=\"#19\">Fri</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"6\" style=\"#19\">Sat</button></div><div role=\"radiogroup\" style=\"#21\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-end-mode=\"never\" style=\"#20\">agenda.rrule.end.never</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"until\" style=\"#19\">agenda.rrule.end.until</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"count\" style=\"#19\">agenda.rrule.end.count</button></div><div data-testid=\"agenda-rrule-summary\" style=\"#22\">agenda.recurrence.weekly</div></div></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Standup every monday at 9am for 30 minutes\"",
+    "input[datetime-local] value=\"2026-12-14T09:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[checkbox] checked=false",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "input[agenda.descPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\"",
+    "input[agenda.rrule.every|number] value=\"1\"",
+    "select value=\"WEEKLY\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-12,58-61,13-57",
+   "journal": []
+  },
+  {
+   "label": "quick sent",
+   "styles": [
+    "background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;",
+    "transform: none; transition: transform 0.2s ease;"
+   ],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#28\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#29\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#7\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "button[agenda.toggleDetails|button]",
+   "identity": "1-12",
+   "journal": [
+    "prop onAdd({\"title\":\"Standup\",\"startAt\":1797238800000,\"endAt\":1797240600000,\"recurrence\":{\"kind\":\"weekly\",\"weekdays\":[1]},\"alarmMinutesBefore\":null})"
+   ]
+  },
+  {
+   "label": "kept as a title",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"Lunch tomorrow at noon\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#28\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#29\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#23\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Lunch tomorrow at noon\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "body",
+   "identity": "1-12",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "reopened",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"Gym friday 6pm\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#28\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#29\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#23\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div><div data-testid=\"agenda-quick-preview\" style=\"#24\"><span style=\"#25\">agenda.quick.understood</span><span style=\"#26\">Gym · Fri, Dec 11 · 06:00 PM</span><button type=\"button\" data-testid=\"agenda-quick-keep\" style=\"#27\">agenda.quick.keep</button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Gym friday 6pm\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "body",
+   "identity": "1-12,62-65",
+   "journal": []
+  },
+  {
+   "label": "a daily one sent",
+   "styles": [],
+   "dom": "<div><form data-layout=\"compact\" style=\"#1\"><div style=\"#2\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#3\" value=\"\"><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#4\" value=\"2026-12-10T10:00\"><button type=\"button\" data-testid=\"agenda-details-toggle\" title=\"agenda.toggleDetails\" style=\"#28\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" style=\"#29\"><path d=\"m6 9 6 6 6-6\"></path></svg></button><button type=\"submit\" style=\"#7\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\""
+   ],
+   "focus": "body",
+   "identity": "1-12",
+   "journal": [
+    "prop onAdd({\"title\":\"Trip until\",\"startAt\":1796947200000,\"allDay\":true,\"recurrence\":{\"kind\":\"daily\"},\"alarmMinutesBefore\":null})"
+   ]
+  }
+ ],
+ "wide, new: chips, note pane, cancel, submit": [
+  {
+   "label": "wide empty",
+   "styles": [
+    "padding: 4px 20px 18px; display: flex; flex-direction: column; gap: 16px;",
+    "display: grid; gap: 20px; align-items: stretch; grid-template-columns: 1fr;",
+    "display: flex; flex-direction: column; gap: 16px; min-width: 0px;",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px 14px; font-size: 16px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; width: 100%; box-sizing: border-box; font-weight: 500;",
+    "display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;",
+    "display: flex; flex-direction: column; gap: 6px; min-width: 0px;",
+    "font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted);",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; flex: 1 1 0%;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); margin-right: 2px;",
+    "background: color-mix(in srgb, var(--text-primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 16%, transparent); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--text-primary); cursor: pointer; font-family: inherit; font-variant-numeric: tabular-nums; white-space: nowrap;",
+    "display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;",
+    "display: flex; align-items: center; gap: 10px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 500; font-family: inherit; color: var(--text-primary); cursor: pointer; background: color-mix(in srgb, var(--text-primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 16%, transparent);",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text-muted); cursor: default; background: color-mix(in srgb, var(--text-primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 16%, transparent);"
+   ],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-10T10:00\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"false\" style=\"#12\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" disabled=\"\" style=\"#17\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"5\""
+   ],
+   "focus": "input[agenda.add.titleHint|text]",
+   "identity": "1-51",
+   "journal": [
+    "setTimeout 0",
+    "prop onNoteOpenChange(false)"
+   ]
+  },
+  {
+   "label": "a duration picked",
+   "styles": [
+    "background: color-mix(in srgb, var(--success) 22%, color-mix(in srgb, var(--text-primary) 6%, transparent)); border: 1px solid color-mix(in srgb, var(--success) 60%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--success) 25%, transparent); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--text-primary); cursor: pointer; font-family: inherit; font-variant-numeric: tabular-nums; white-space: nowrap;",
+    "display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text-primary); cursor: pointer; background: color-mix(in srgb, var(--success) 22%, color-mix(in srgb, var(--text-primary) 6%, transparent)); border: 1px solid color-mix(in srgb, var(--success) 60%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--success) 25%, transparent);"
+   ],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"Review\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-15T10:00\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"2026-12-15T10:30\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"true\" style=\"#18\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"false\" style=\"#12\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#19\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"Review\"",
+    "input[datetime-local] value=\"2026-12-15T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-15T10:30\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"5\""
+   ],
+   "focus": "button[button] \"30 min\"",
+   "identity": "1-51",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "all day",
+   "styles": [],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"Review\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-15T10:00\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"2026-12-15T10:30\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"true\" style=\"#18\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#19\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"Review\"",
+    "input[datetime-local] value=\"2026-12-15T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-15T10:30\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"5\""
+   ],
+   "focus": "button[button] \"agenda.allDay\"",
+   "identity": "1-51",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "note open",
+   "styles": [
+    "display: grid; gap: 20px; align-items: stretch; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));",
+    "display: flex; flex-direction: column; min-width: 0px; min-height: 300px; contain: size; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden;",
+    "display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--border-subtle);",
+    "color: var(--text-muted);",
+    "flex: 1 1 0%; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted);",
+    "background: transparent; border: medium; border-radius: 6px; padding: 4px; display: flex; color: var(--text-muted); cursor: pointer;",
+    "background: var(--bg-surface); border: medium; border-radius: 0px; padding: 4px 14px 0px; font-size: 13px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; flex: 1 1 0%; min-height: 0px; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden;",
+    "display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 500; font-family: inherit; color: var(--text-primary); cursor: pointer; background: color-mix(in srgb, var(--text-primary) 13%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 16%, transparent);"
+   ],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#20\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"Review\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-15T10:00\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"2026-12-15T10:30\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"true\" style=\"#18\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div><section data-testid=\"agenda-note-pane\" aria-label=\"agenda.add.note\" style=\"#21\"><div style=\"#22\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\" style=\"#23\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg><span style=\"#24\">agenda.add.note</span><button type=\"button\" data-testid=\"agenda-note-close\" title=\"agenda.far.close\" aria-label=\"agenda.far.close\" style=\"#25\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div data-testid=\"agenda-description-editor\" style=\"#26\"><textarea data-testid=\"note-editor-stub\" data-title=\"Review\"></textarea></div></section></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"true\" style=\"#27\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#19\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"Review\"",
+    "input[datetime-local] value=\"2026-12-15T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-15T10:30\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"5\"",
+    "textarea value=\"\""
+   ],
+   "focus": "button[button] \"agenda.add.note\"",
+   "identity": "1-36,52-67,37-51",
+   "journal": [
+    "setTimeout 0",
+    "prop onNoteOpenChange(true)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "note closed, kept",
+   "styles": [],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"Review\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-15T10:00\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"2026-12-15T10:30\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"true\" style=\"#18\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#19\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"Review\"",
+    "input[datetime-local] value=\"2026-12-15T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-15T10:30\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"5\""
+   ],
+   "focus": "body",
+   "identity": "1-51",
+   "journal": [
+    "setTimeout 0",
+    "prop onNoteOpenChange(false)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "wide custom",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 10px;",
+    "display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted);",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; font-size: 12px; color: var(--text-primary); font-family: inherit; width: 52px;",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; font-size: 12px; color: var(--text-primary); font-family: inherit;",
+    "display: flex; gap: 4px; flex-wrap: wrap;",
+    "font-size: 12px; padding: 5px 9px; border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text-muted); background: transparent; border: 1px solid var(--border-subtle);",
+    "font-size: 12px; padding: 5px 9px; border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text-primary); background: color-mix(in srgb, var(--success) 20%, transparent); border: 1px solid color-mix(in srgb, var(--success) 60%, transparent);",
+    "display: flex; gap: 4px; flex-wrap: wrap; align-items: center;",
+    "font-size: 12px; color: var(--text-secondary, var(--text-muted));"
+   ],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"Review\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-15T10:00\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"2026-12-15T10:30\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"true\" style=\"#18\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-recurrence-editor\" style=\"#28\"><div style=\"#29\"><span>agenda.rrule.every</span><input type=\"number\" min=\"1\" max=\"99\" data-testid=\"agenda-rrule-interval\" aria-label=\"agenda.rrule.every\" style=\"#30\" value=\"1\"><select data-testid=\"agenda-rrule-unit\" style=\"#31\"><option value=\"DAILY\">agenda.rrule.unit.day</option><option value=\"WEEKLY\">agenda.rrule.unit.week</option><option value=\"MONTHLY\">agenda.rrule.unit.month</option><option value=\"YEARLY\">agenda.rrule.unit.year</option></select></div><div role=\"group\" aria-label=\"agenda.rrule.unit.week\" style=\"#32\"><button type=\"button\" aria-pressed=\"false\" data-weekday=\"0\" style=\"#33\">Sun</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"1\" style=\"#33\">Mon</button><button type=\"button\" aria-pressed=\"true\" data-weekday=\"2\" style=\"#34\">Tue</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"3\" style=\"#33\">Wed</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"4\" style=\"#33\">Thu</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"5\" style=\"#33\">Fri</button><button type=\"button\" aria-pressed=\"false\" data-weekday=\"6\" style=\"#33\">Sat</button></div><div role=\"radiogroup\" style=\"#35\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-end-mode=\"never\" style=\"#34\">agenda.rrule.end.never</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"until\" style=\"#33\">agenda.rrule.end.until</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-end-mode=\"count\" style=\"#33\">agenda.rrule.end.count</button></div><div data-testid=\"agenda-rrule-summary\" style=\"#36\">agenda.recurrence.weekly</div></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#19\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"Review\"",
+    "input[datetime-local] value=\"2026-12-15T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-15T10:30\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"5\"",
+    "input[agenda.rrule.every|number] value=\"1\"",
+    "select value=\"WEEKLY\""
+   ],
+   "focus": "body",
+   "identity": "1-36,68-89,37-51",
+   "journal": []
+  },
+  {
+   "label": "wide sent",
+   "styles": [],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-10T10:05\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"false\" style=\"#12\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#17\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:05\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"5\""
+   ],
+   "focus": "button[submit] \"agenda.add.submit\"",
+   "identity": "1-51",
+   "journal": [
+    "setTimeout 0",
+    "prop onCancelEdit({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000050,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop onAdd({\"title\":\"Review\",\"startAt\":1797328800000,\"endAt\":1797330600000,\"allDay\":true,\"description\":\"# Agenda\\n- point\",\"recurrence\":{\"kind\":\"weekly\",\"weekdays\":[2]},\"alarmMinutesBefore\":5})",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "wide: no start, editing, a kept series": [
+  {
+   "label": "no start: chips off",
+   "styles": [
+    "padding: 4px 20px 18px; display: flex; flex-direction: column; gap: 16px;",
+    "display: grid; gap: 20px; align-items: stretch; grid-template-columns: 1fr;",
+    "display: flex; flex-direction: column; gap: 16px; min-width: 0px;",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px 14px; font-size: 16px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; width: 100%; box-sizing: border-box; font-weight: 500;",
+    "display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;",
+    "display: flex; flex-direction: column; gap: 6px; min-width: 0px;",
+    "font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted);",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px;",
+    "background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--text-primary); outline: none; font-family: inherit; min-width: 0px; flex: 1 1 0%;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); margin-right: 2px;",
+    "background: color-mix(in srgb, var(--text-primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 16%, transparent); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--text-primary); cursor: pointer; font-family: inherit; font-variant-numeric: tabular-nums; white-space: nowrap;",
+    "display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;",
+    "display: flex; align-items: center; gap: 10px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 500; font-family: inherit; color: var(--text-primary); cursor: pointer; background: color-mix(in srgb, var(--text-primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 16%, transparent);",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text-muted); cursor: default; background: color-mix(in srgb, var(--text-primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 16%, transparent);"
+   ],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.add.titleHint\" style=\"#4\" value=\"\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\" disabled=\"\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\" disabled=\"\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\" disabled=\"\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\" disabled=\"\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"false\" style=\"#12\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" disabled=\"\" style=\"#17\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>agenda.add.submit</button></div></form></div>",
+   "controls": [
+    "input[agenda.add.titleHint|text] value=\"\"",
+    "input[datetime-local] value=\"\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"off\""
+   ],
+   "focus": "input[agenda.add.titleHint|text]",
+   "identity": "1-51",
+   "journal": [
+    "setTimeout 0",
+    "prop onNoteOpenChange(false)"
+   ]
+  },
+  {
+   "label": "wide editing, kept series",
+   "styles": [
+    "background: color-mix(in srgb, var(--success) 22%, color-mix(in srgb, var(--text-primary) 6%, transparent)); border: 1px solid color-mix(in srgb, var(--success) 60%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--success) 25%, transparent); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--text-primary); cursor: pointer; font-family: inherit; font-variant-numeric: tabular-nums; white-space: nowrap;",
+    "display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted);",
+    "font-size: 12px; background: transparent; border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); cursor: pointer; padding: 2px 8px;",
+    "display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text-primary); cursor: pointer; background: color-mix(in srgb, var(--success) 22%, color-mix(in srgb, var(--text-primary) 6%, transparent)); border: 1px solid color-mix(in srgb, var(--success) 60%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-on-accent) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--success) 25%, transparent);"
+   ],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"Edit me\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-11T11:30\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"2026-12-11T12:30\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"true\" style=\"#18\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"false\" style=\"#12\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div><div data-testid=\"agenda-rrule-kept\" style=\"#19\"><span style=\"#16\">agenda.recurrence.yearly · agenda.rrule.nthDay{\"nth\":\"agenda.rrule.nth.4\",\"weekday\":\"Thursday\"} · Nov</span><button type=\"button\" style=\"#20\">agenda.edit</button></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#21\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg>agenda.save</button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"Edit me\"",
+    "input[datetime-local] value=\"2026-12-11T11:30\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"2026-12-11T12:30\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"custom\"",
+    "select value=\"off\""
+   ],
+   "focus": "input[agenda.addPlaceholder|text]",
+   "identity": "1-36,52-54,37-48,55-56",
+   "journal": [
+    "prop onNoteOpenChange(false)"
+   ]
+  },
+  {
+   "label": "wide saved",
+   "styles": [],
+   "dom": "<div><form data-layout=\"wide\" style=\"#1\"><div style=\"#2\"><div style=\"#3\"><input type=\"text\" data-testid=\"agenda-title-input\" placeholder=\"agenda.addPlaceholder\" style=\"#4\" value=\"\"><div style=\"#5\"><label style=\"#6\"><span style=\"#7\">agenda.add.start</span><input type=\"datetime-local\" data-testid=\"agenda-start-input\" style=\"#8\" value=\"2026-12-10T10:00\"></label><label style=\"#6\"><span style=\"#7\">agenda.add.end</span><input type=\"datetime-local\" data-testid=\"agenda-end-input\" placeholder=\"agenda.endTime\" title=\"agenda.endTime\" style=\"#9\" value=\"\"></label></div><div data-testid=\"agenda-duration-chips\" role=\"group\" aria-label=\"agenda.add.duration\" style=\"#10\"><span style=\"#11\">agenda.add.duration</span><button type=\"button\" data-testid=\"agenda-duration-30\" aria-pressed=\"false\" style=\"#12\">30 min</button><button type=\"button\" data-testid=\"agenda-duration-60\" aria-pressed=\"false\" style=\"#12\">1 hr</button><button type=\"button\" data-testid=\"agenda-duration-90\" aria-pressed=\"false\" style=\"#12\">1.5 hr</button><button type=\"button\" data-testid=\"agenda-duration-120\" aria-pressed=\"false\" style=\"#12\">2 hr</button><button type=\"button\" data-testid=\"agenda-allday-input\" aria-pressed=\"false\" style=\"#12\">agenda.allDay</button></div><div style=\"#13\"><input type=\"text\" data-testid=\"agenda-location-input\" placeholder=\"agenda.locationPlaceholder\" style=\"#8\" value=\"\"><select data-testid=\"agenda-recurrence-select\" style=\"#9\"><option value=\"none\">agenda.recurrence.none</option><option value=\"daily\">agenda.recurrence.daily</option><option value=\"weekly\">agenda.recurrence.weekly</option><option value=\"monthly\">agenda.recurrence.monthly</option><option value=\"yearly\">agenda.recurrence.yearly</option><option value=\"custom\">agenda.recurrence.custom</option></select><select data-testid=\"agenda-alarm-select\" style=\"#9\"><option value=\"off\">agenda.alarm.none</option><option value=\"0\">agenda.alarm.atTime</option><option value=\"5\">agenda.alarm.minutesBefore{\"n\":5}</option><option value=\"15\">agenda.alarm.minutesBefore{\"n\":15}</option><option value=\"30\">agenda.alarm.minutesBefore{\"n\":30}</option><option value=\"60\">agenda.alarm.hourBefore</option><option value=\"1440\">agenda.alarm.dayBefore</option></select></div></div></div><div style=\"#14\"><button type=\"button\" data-testid=\"agenda-note-toggle\" aria-pressed=\"false\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-notebook-pen\"><path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"></path><path d=\"M2 6h4\"></path><path d=\"M2 10h4\"></path><path d=\"M2 14h4\"></path><path d=\"M2 18h4\"></path><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"></path></svg>agenda.add.note</button><span style=\"#16\"></span><button type=\"button\" style=\"#15\">agenda.cancel</button><button type=\"submit\" data-testid=\"agenda-submit\" style=\"#17\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg>agenda.save</button></div></form></div>",
+   "controls": [
+    "input[agenda.addPlaceholder|text] value=\"\"",
+    "input[datetime-local] value=\"2026-12-10T10:00\"",
+    "input[agenda.endTime|agenda.endTime|datetime-local] value=\"\"",
+    "input[agenda.locationPlaceholder|text] value=\"\"",
+    "select value=\"none\"",
+    "select value=\"off\""
+   ],
+   "focus": "button[submit] \"agenda.save\"",
+   "identity": "1-48,55-56",
+   "journal": [
+    "setTimeout 0",
+    "prop onSave(\"e1\", {\"title\":\"Edited\",\"startAt\":1796988600000,\"endAt\":1796992200000,\"rrule\":\"FREQ=YEARLY;BYMONTH=11;BYDAY=4TH\",\"alarmMinutesBefore\":null})",
+    "setTimeout 0"
+   ]
+  }
+ ]
+}

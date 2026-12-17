@@ -1,0 +1,1112 @@
+{
+ "nothing picked, a cancel, refusals, a throw": [
+  {
+   "label": "nothing picked",
+   "styles": [
+    "outline: none; outline-offset: -6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);",
+    "color: var(--text-secondary); font-size: 11px;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button></div><p style=\"#4\">chatImport.intro</p></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-6",
+   "journal": [
+    "call mnemo.profile.get()",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add mnemo:open-chat-import",
+    "resolve mnemo.profile.get",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "cancel says nothing",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"chatImport.pick\"",
+   "identity": "1-6",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.dialog.selectFile([{\"name\":\"Conversation export\",\"extensions\":[\"zip\",\"json\",\"txt\",\"md\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "refused with a report",
+   "styles": [
+    "color: var(--accent-danger-text); font-size: 11px;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button></div><p data-testid=\"chat-import-error\" style=\"#5\">chatImport.error.unknownFormat</p><div data-stub=\"report\" data-props=\"{&quot;shape&quot;:&quot;object&quot;,&quot;keys&quot;:[&quot;a&quot;,&quot;b&quot;]}\"></div></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chatImport.pick\"",
+   "identity": "1-5,7-8",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"Conversation export\",\"extensions\":[\"zip\",\"json\",\"txt\",\"md\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/x/odd.json\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "refused without a code",
+   "styles": [
+    "margin-left: 6px; opacity: 0.7;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button></div><p data-testid=\"chat-import-error\" style=\"#5\">chatImport.error.unknown<code style=\"#6\">unknown</code></p></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chatImport.pick\"",
+   "identity": "1-5,9-10",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"Conversation export\",\"extensions\":[\"zip\",\"json\",\"txt\",\"md\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/x/odd.json\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button></div><p data-testid=\"chat-import-error\" style=\"#5\">chatImport.error.unknown<code style=\"#6\">IPC_TIMEOUT</code></p></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chatImport.pick\"",
+   "identity": "1-5,11-12",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"Conversation export\",\"extensions\":[\"zip\",\"json\",\"txt\",\"md\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/x/odd.json\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "reject mnemo.chatImport.inspect worker died",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0",
+    "console.warn [chat-import] inspect failed: {}"
+   ]
+  },
+  {
+   "label": "refused, raw code",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button></div><p data-testid=\"chat-import-error\" style=\"#5\">chatImport.error.tooLarge</p></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chatImport.pick\"",
+   "identity": "1-5,13",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"Conversation export\",\"extensions\":[\"zip\",\"json\",\"txt\",\"md\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/x/huge.zip\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove mnemo:open-chat-import"
+   ]
+  }
+ ],
+ "read with a preview: scan, list, reader, pages, full text, gap": [
+  {
+   "label": "read, unverified, short",
+   "styles": [
+    "outline: none; outline-offset: -6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);",
+    "font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 5px; color: var(--bg-void); background: rgb(42, 171, 238);",
+    "color: var(--text-secondary); font-size: 11px;",
+    "color: var(--accent-warning-text); font-size: 11px;",
+    "display: flex; align-items: center; gap: 6px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent); font-variant-numeric: tabular-nums;",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle);",
+    "font-size: 12px;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 8px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle);"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55 · chatImport.forwarded{\"name\":\"Cy\"} · [photo]</div><div data-stub=\"md\">the long answer, cut</div><button type=\"button\" class=\"cib-btn cib-full\" data-testid=\"chat-import-show-full\">chatImport.showFull</button><div class=\"cib-link\">🔗 https://a.example</div></div></div><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren</div><div data-stub=\"md\">look at this one</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":2}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.pick\"",
+   "identity": "1-64",
+   "journal": [
+    "localStorage.set mnemo:chat-import:scan-folded 0",
+    "call mnemo.profile.get()",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add mnemo:open-chat-import",
+    "resolve mnemo.profile.get",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "call mnemo.dialog.selectFile([{\"name\":\"Conversation export\",\"extensions\":[\"zip\",\"json\",\"txt\",\"md\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/x/export.zip\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "scan folded",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55 · chatImport.forwarded{\"name\":\"Cy\"} · [photo]</div><div data-stub=\"md\">the long answer, cut</div><button type=\"button\" class=\"cib-btn cib-full\" data-testid=\"chat-import-show-full\">chatImport.showFull</button><div class=\"cib-link\">🔗 https://a.example</div></div></div><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren</div><div data-stub=\"md\">look at this one</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":2}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[chatImport.scanShow|chatImport.scanShow|button]",
+   "identity": "1-13,15-64",
+   "journal": [
+    "setTimeout 0",
+    "localStorage.set mnemo:chat-import:scan-folded 1",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "scan open again",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55 · chatImport.forwarded{\"name\":\"Cy\"} · [photo]</div><div data-stub=\"md\">the long answer, cut</div><button type=\"button\" class=\"cib-btn cib-full\" data-testid=\"chat-import-show-full\">chatImport.showFull</button><div class=\"cib-link\">🔗 https://a.example</div></div></div><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren</div><div data-stub=\"md\">look at this one</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":2}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[chatImport.scanHide|chatImport.scanHide|button]",
+   "identity": "1-13,65,15-64",
+   "journal": [
+    "localStorage.set mnemo:chat-import:scan-folded 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "second unticked",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "input[chatImport.keep|checkbox]",
+   "identity": "1-13,65,15-64",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "open one unticked",
+   "styles": [
+    "all: unset; cursor: default; opacity: 0.45; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55 · chatImport.forwarded{\"name\":\"Cy\"} · [photo]</div><div data-stub=\"md\">the long answer, cut</div><button type=\"button\" class=\"cib-btn cib-full\" data-testid=\"chat-import-show-full\">chatImport.showFull</button><div class=\"cib-link\">🔗 https://a.example</div></div></div><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren</div><div data-stub=\"md\">look at this one</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":2}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#14\" disabled=\"\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-13,65,15-64",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "open one ticked again",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55 · chatImport.forwarded{\"name\":\"Cy\"} · [photo]</div><div data-stub=\"md\">the long answer, cut</div><button type=\"button\" class=\"cib-btn cib-full\" data-testid=\"chat-import-show-full\">chatImport.showFull</button><div class=\"cib-link\">🔗 https://a.example</div></div></div><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren</div><div data-stub=\"md\">look at this one</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":2}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-13,65,15-64",
+   "journal": [
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "wide",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55 · chatImport.forwarded{\"name\":\"Cy\"} · [photo]</div><div data-stub=\"md\">the long answer, cut</div><button type=\"button\" class=\"cib-btn cib-full\" data-testid=\"chat-import-show-full\">chatImport.showFull</button><div class=\"cib-link\">🔗 https://a.example</div></div></div><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren</div><div data-stub=\"md\">look at this one</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":2}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[chatImport.readNarrow|chatImport.readNarrow|button]",
+   "identity": "1-13,65,15-64",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "full text",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">the long answer, whole</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":2}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1-13,65,15-50,57-64",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/x/export.zip\",\"conversationId\":\"c1\",\"offset\":0,\"limit\":1,\"gapMinutes\":30,\"fullText\":true})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "second page",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">the long answer, whole</div></div></div></div></div><div style=\"#10\"><div class=\"cib-day\">2026-08-16</div><div style=\"#10\"><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren · 16:55</div><div data-stub=\"md\">next day</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":1}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.more{\"n\":1}\"",
+   "identity": "1-13,65,15-50,66-72,57-64",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/x/export.zip\",\"conversationId\":\"c1\",\"offset\":1,\"limit\":8,\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "page refused",
+   "styles": [
+    "color: var(--accent-danger-text); font-size: 11px;",
+    "margin-left: 6px; opacity: 0.7;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">GONE</code></p><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">the long answer, whole</div></div></div></div></div><div style=\"#10\"><div class=\"cib-day\">2026-08-16</div><div style=\"#10\"><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren · 16:55</div><div data-stub=\"md\">next day</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":1}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.more{\"n\":1}\"",
+   "identity": "1-11,73-74,12-13,65,15-50,66-72,57-64",
+   "journal": [
+    "call mnemo.chatImport.bursts({\"path\":\"C:/x/export.zip\",\"conversationId\":\"c1\",\"offset\":2,\"limit\":8,\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "page thrown",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">IPC_TIMEOUT</code></p><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">the long answer, whole</div></div></div></div></div><div style=\"#10\"><div class=\"cib-day\">2026-08-16</div><div style=\"#10\"><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren · 16:55</div><div data-stub=\"md\">next day</div></div></div></div></div><button type=\"button\" style=\"#11\">chatImport.more{\"n\":1}</button></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.more{\"n\":1}\"",
+   "identity": "1-11,73-74,12-13,65,15-50,66-72,57-64",
+   "journal": [
+    "call mnemo.chatImport.bursts({\"path\":\"C:/x/export.zip\",\"conversationId\":\"c1\",\"offset\":2,\"limit\":8,\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "reject mnemo.chatImport.bursts slow",
+    "clearTimeout (setTimeout 330000)",
+    "console.warn [chat-import] next page failed: {}",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "second conversation",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">IPC_TIMEOUT</code></p><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\" aria-current=\"true\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"c2\">c2</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">chatImport.undated</div><div style=\"#10\"><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">c2 · 16:55</div><div data-stub=\"md\">undated</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[c2|button] \"c2chatImport.noDates · chatImport.turns{\"",
+   "identity": "1-11,73-74,12-13,65,15-43,75-81,58-64",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/x/export.zip\",\"conversationId\":\"c2\",\"limit\":8,\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "first refused",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><span style=\"#5\" data-testid=\"chat-import-members\" title=\"part1.json\npart2.json\">chatImport.zipMembers{\"n\":2}</span><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">NOPE</code></p><p data-testid=\"chat-import-unverified\" style=\"#6\">chatImport.unverified</p><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#8\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div><p style=\"#6\" data-testid=\"chat-import-short\">chatImport.short{\"seen\":10,\"kept\":8}</p></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\" aria-current=\"true\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"c2\">c2</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">chatImport.undated</div><div style=\"#10\"><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">c2 · 16:55</div><div data-stub=\"md\">undated</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[Bo Lindgren|button] \"Bo Lindgren2026-08-15 → 2026-08-16 · cha\"",
+   "identity": "1-11,73-74,12-13,65,15-43,75-81,58-64",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/x/export.zip\",\"conversationId\":\"c1\",\"limit\":8,\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "recount at 10 min, ticks kept",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"true\" title=\"chatImport.scanHide\" aria-label=\"chatImport.scanHide\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\"></path></svg></button></div><div class=\"cif-top\"><div data-stub=\"scan\" data-file=\"result.json\" data-self=\"chatImport.you\"></div><div style=\"#7\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"true\" style=\"#9\">10 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#8\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib wide\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\" aria-current=\"true\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"c2\">c2</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"true\" title=\"chatImport.readNarrow\" aria-label=\"chatImport.readNarrow\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#10\"><div class=\"cib-day\">2026-08-15</div><div style=\"#10\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55 · chatImport.forwarded{\"name\":\"Cy\"} · [photo]</div><div data-stub=\"md\">the long answer, cut</div><button type=\"button\" class=\"cib-btn cib-full\" data-testid=\"chat-import-show-full\">chatImport.showFull</button><div class=\"cib-link\">🔗 https://a.example</div></div></div><div class=\"cib-turn\" data-testid=\"chat-import-turn\" data-role=\"peer\"><div class=\"cib-bubble\"><div class=\"cib-who\">Bo Lindgren</div><div data-stub=\"md\">look at this one</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"10 min\"",
+   "identity": "1-10,13,65,15-21,23-43,82-94,58-64",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/x/export.zip\",\"gapMinutes\":10})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/x/export.zip\",\"conversationId\":\"c2\",\"limit\":8,\"gapMinutes\":10})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "same gap pressed again",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"10 min\"",
+   "identity": "1-10,13,65,15-21,23-43,82-94,58-64",
+   "journal": [
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove mnemo:open-chat-import"
+   ]
+  }
+ ],
+ "no preview, turns only, drops, a busy drop": [
+  {
+   "label": "no vault list",
+   "styles": [
+    "outline: none; outline-offset: -6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);",
+    "color: var(--text-secondary); font-size: 11px;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button></div><p style=\"#4\">chatImport.intro</p></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-6",
+   "journal": [
+    "call mnemo.profile.get()",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add mnemo:open-chat-import",
+    "reject mnemo.profile.get no profile",
+    "reject mnemo.capture.destinations no list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [chat-import] could not read the profile name: {}",
+    "console.warn [chat-import] could not list vaults: {}"
+   ]
+  },
+  {
+   "label": "dropped without a path",
+   "styles": [
+    "color: var(--accent-danger-text); font-size: 11px;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button></div><p data-testid=\"chat-import-error\" style=\"#5\">chatImport.error.noPath</p></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,7",
+   "journal": []
+  },
+  {
+   "label": "two read paths, first opened, one left",
+   "styles": [
+    "font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 5px; color: var(--bg-void); background: rgb(42, 171, 238);",
+    "color: var(--accent-warning-text); font-size: 11px;",
+    "display: flex; align-items: center; gap: 6px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent); font-variant-numeric: tabular-nums;",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-size: 12px;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 8px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle);"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#6\">TG</span><span style=\"#4\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><span style=\"#7\" data-testid=\"chat-import-dropped-extra\">chatImport.droppedExtra{\"n\":1}</span><p style=\"#4\">chatImport.turnsOnly</p><div class=\"cif-top\"><div style=\"#8\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#4\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#9\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#10\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#9\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#9\">3 h</button><span style=\"#4\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Session 1\"><span class=\"cib-row-title\">Session 1</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"Session 2\"><span class=\"cib-row-title\">Session 2</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Session 1\">Session 1</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#11\"><div class=\"cib-day\">2026-08-15</div><div style=\"#11\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">Ada · 16:55</div><div data-stub=\"md\">hi</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#4\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1-5,8-57",
+   "journal": [
+    "call mnemo.chatImport.inspect({\"path\":\"C:/d/a.json\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/d/a.json\",\"conversationId\":\"s1\",\"limit\":8,\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "session 1 unticked",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "input[chatImport.keep|checkbox]",
+   "identity": "1-5,8-57",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "recount pending",
+   "styles": [
+    "all: unset; cursor: default; opacity: 0.45; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);",
+    "all: unset; cursor: default; opacity: 0.45; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "all: unset; cursor: default; opacity: 0.45; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent); font-variant-numeric: tabular-nums;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#14\" disabled=\"\">chatImport.reading</button><span data-testid=\"chatimport-mark\" style=\"#6\">TG</span><span style=\"#4\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><span style=\"#7\" data-testid=\"chat-import-dropped-extra\">chatImport.droppedExtra{\"n\":1}</span><p style=\"#4\">chatImport.turnsOnly</p><div class=\"cif-top\"><div style=\"#8\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#4\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#15\" disabled=\"\">10 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#15\" disabled=\"\">30 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#16\" disabled=\"\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#15\" disabled=\"\">3 h</button><span style=\"#4\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Session 1\"><span class=\"cib-row-title\">Session 1</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"Session 2\"><span class=\"cib-row-title\">Session 2</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Session 1\">Session 1</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#11\"><div class=\"cib-day\">2026-08-15</div><div style=\"#11\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">Ada · 16:55</div><div data-stub=\"md\">hi</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#4\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#14\" disabled=\"\">chatImport.importing</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"1 h\"",
+   "identity": "1-5,8-57",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/d/a.json\",\"gapMinutes\":60})",
+    "setTimeout 330000",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "busy drop refused",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#14\" disabled=\"\">chatImport.reading</button><span data-testid=\"chatimport-mark\" style=\"#6\">TG</span><span style=\"#4\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><span style=\"#7\" data-testid=\"chat-import-dropped-extra\">chatImport.droppedExtra{\"n\":1}</span><p data-testid=\"chat-import-error\" style=\"#5\">chatImport.error.busy</p><p style=\"#4\">chatImport.turnsOnly</p><div class=\"cif-top\"><div style=\"#8\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#4\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#15\" disabled=\"\">10 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#15\" disabled=\"\">30 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#16\" disabled=\"\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#15\" disabled=\"\">3 h</button><span style=\"#4\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Session 1\"><span class=\"cib-row-title\">Session 1</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"Session 2\"><span class=\"cib-row-title\">Session 2</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Session 1\">Session 1</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#11\"><div class=\"cib-day\">2026-08-15</div><div style=\"#11\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">Ada · 16:55</div><div data-stub=\"md\">hi</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#4\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#14\" disabled=\"\">chatImport.importing</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"1 h\"",
+   "identity": "1-5,8-13,58,14-57",
+   "journal": []
+  },
+  {
+   "label": "recount done: only t3 ticked, first opened, busy cleared",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#6\">TG</span><span style=\"#4\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><span style=\"#7\" data-testid=\"chat-import-dropped-extra\">chatImport.droppedExtra{\"n\":1}</span><p style=\"#4\">chatImport.turnsOnly</p><div class=\"cif-top\"><div style=\"#8\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#4\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#9\">10 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#10\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#9\">3 h</button><span style=\"#4\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":6}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"T1\"><span class=\"cib-row-title\">T1</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\"><button type=\"button\" class=\"cib-row-main\" title=\"T2\"><span class=\"cib-row-title\">T2</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"T3\"><span class=\"cib-row-title\">T3</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"T1\">T1</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#11\"><div class=\"cib-day\">2026-08-15</div><div style=\"#11\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">Ada · 16:55</div><div data-stub=\"md\">again</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#4\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[chatImport.keep|checkbox] checked=false",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"1 h\"",
+   "identity": "1-5,8-25,59-73,36-57",
+   "journal": [
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/d/a.json\",\"conversationId\":\"t1\",\"limit\":8,\"gapMinutes\":60})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "recount to nothing",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#6\">TG</span><span style=\"#4\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><span style=\"#7\" data-testid=\"chat-import-dropped-extra\">chatImport.droppedExtra{\"n\":1}</span><div class=\"cif-top\"><div style=\"#8\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#4\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#9\">10 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#9\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#9\">1 h</button><button type=\"button\" aria-pressed=\"true\" style=\"#10\">3 h</button><span style=\"#4\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":0}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#12\">chatImport.vault</span><strong style=\"#12\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#4\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#13\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#14\" disabled=\"\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"3 h\"",
+   "identity": "1-5,8-13,15-25,51-57",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/d/a.json\",\"gapMinutes\":180})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove mnemo:open-chat-import"
+   ]
+  }
+ ],
+ "import: assisted, landing, provisional card, expert, new vault": [
+  {
+   "label": "assisted: the platform vault, provisional",
+   "styles": [
+    "outline: none; outline-offset: -6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);",
+    "font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 5px; color: var(--bg-void); background: rgb(42, 171, 238);",
+    "color: var(--text-secondary); font-size: 11px;",
+    "display: flex; align-items: center; gap: 6px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent); font-variant-numeric: tabular-nums;",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-size: 12px;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 8px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle);"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.pick\"",
+   "identity": "1-53",
+   "journal": [
+    "call mnemo.profile.get()",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add mnemo:open-chat-import",
+    "resolve mnemo.profile.get",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "call mnemo.dialog.selectFile([{\"name\":\"Conversation export\",\"extensions\":[\"zip\",\"json\",\"txt\",\"md\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/x/result.json\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "landed: the landing view, conflicts said",
+   "styles": [
+    "color: var(--accent-warning-text); font-size: 11px;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div data-stub=\"landing\" data-props=\"{&quot;vaultName&quot;:&quot;chatImport.platformVault{\\&quot;platform\\&quot;:\\&quot;Telegram\\&quot;}&quot;,&quot;ids&quot;:[&quot;c2&quot;],&quot;messages&quot;:40}\"><button type=\"button\" class=\"s-landing-close\">close</button></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\">chatImport.destProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><div data-stub=\"provisional\" data-name=\"chatImport.platformVault{&quot;platform&quot;:&quot;Telegram&quot;}\"><button type=\"button\" class=\"s-kept\">kept</button><button type=\"button\" class=\"s-dropped\">dropped</button></div><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chatImport.import\"",
+   "identity": "1-19,54-55,47-53,56-60",
+   "journal": [
+    "setTimeout 0",
+    "prop createWatchedVault({\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\",\"caller\":\"ChatImport\",\"target\":{\"path\":\"\",\"extensions\":[\".md\"],\"depth\":3,\"enabled\":true,\"lastSyncAt\":null},\"watchOwnFolder\":true,\"provisional\":true,\"icon\":\"💬\"})",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "call mnemo.chatImport.ingest({\"path\":\"C:/x/result.json\",\"workspaceId\":\"ws-tg\",\"conversationIds\":[\"c1\",\"c2\"],\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.ingest",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "back to the list",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\">chatImport.destProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><div data-stub=\"provisional\" data-name=\"chatImport.platformVault{&quot;platform&quot;:&quot;Telegram&quot;}\"><button type=\"button\" class=\"s-kept\">kept</button><button type=\"button\" class=\"s-dropped\">dropped</button></div><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1-19,61-87,47-53,56-60",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "kept",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.kept{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\"}</p><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1-19,61-87,47-53,56,88,60",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "expert, nothing chosen",
+   "styles": [
+    "font-size: 12px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 3px 6px;",
+    "all: unset; cursor: default; opacity: 0.45; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"__new__\">chatImport.destNew</option></select><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#14\" disabled=\"\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.kept{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\"}</p><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"\""
+   ],
+   "focus": "button[button] \"chatImport.destBackToSuggested\"",
+   "identity": "1-19,61-87,47-49,89-93,52-53,56,88,60",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "ingest refused",
+   "styles": [
+    "color: var(--accent-danger-text); font-size: 11px;",
+    "margin-left: 6px; opacity: 0.7;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">DISK_FULL</code></p><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"__new__\">chatImport.destNew</option></select><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.kept{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\"}</p><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"ws-agents\""
+   ],
+   "focus": "button[button] \"chatImport.import\"",
+   "identity": "1-10,94-95,11-19,61-87,47-49,89-93,52-53,56,88,60",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "call mnemo.chatImport.ingest({\"path\":\"C:/x/result.json\",\"workspaceId\":\"ws-agents\",\"conversationIds\":[\"c1\",\"c2\"],\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.ingest",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "ingest refused without a code",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">unknown</code></p><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"__new__\">chatImport.destNew</option></select><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.kept{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\"}</p><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"ws-agents\""
+   ],
+   "focus": "button[button] \"chatImport.import\"",
+   "identity": "1-10,96-97,11-19,61-87,47-49,89-93,52-53,56,88,60",
+   "journal": [
+    "call mnemo.chatImport.ingest({\"path\":\"C:/x/result.json\",\"workspaceId\":\"ws-agents\",\"conversationIds\":[\"c1\",\"c2\"],\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.ingest",
+    "clearTimeout (setTimeout 330000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "new vault, no name",
+   "styles": [
+    "font-size: 12px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 3px 6px; min-width: 160px;",
+    "display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12px;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">unknown</code></p><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"__new__\">chatImport.destNew</option></select><input type=\"text\" data-testid=\"chat-import-dest-new-name\" placeholder=\"chatImport.platformVault{&quot;platform&quot;:&quot;Telegram&quot;}\" aria-label=\"chatImport.destNewName\" style=\"#17\" value=\"\"><label style=\"#18\"><input type=\"checkbox\" data-testid=\"chat-import-dest-provisional\" checked=\"\">chatImport.destProvisionalToggle</label><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#14\" disabled=\"\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.kept{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\"}</p><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"__new__\"",
+    "input[chatImport.destNewName|chatImport.platformVault{\"platform\":\"Telegram\"}|text] value=\"\"",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "select \"chatImport.destPickAgent MemorychatImpor\"",
+   "identity": "1-10,96-97,11-19,61-87,47-49,89-93,98-100,52-53,56,88,60",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "new vault named, kept for good",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">unknown</code></p><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"__new__\">chatImport.destNew</option></select><input type=\"text\" data-testid=\"chat-import-dest-new-name\" placeholder=\"chatImport.platformVault{&quot;platform&quot;:&quot;Telegram&quot;}\" aria-label=\"chatImport.destNewName\" style=\"#17\" value=\"Old chats\"><label style=\"#18\"><input type=\"checkbox\" data-testid=\"chat-import-dest-provisional\" checked=\"\">chatImport.destProvisionalToggle</label><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":2,\"bursts\":3} · chatImport.partial{\"n\":1} · chatImport.capped · chatImport.failed{\"n\":1}</p><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.kept{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\"}</p><p data-testid=\"chat-import-gap-conflicts\" style=\"#12\">chatImport.gapConflict{\"n\":1,\"gap\":\"1 h\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"__new__\"",
+    "input[chatImport.destNewName|chatImport.platformVault{\"platform\":\"Telegram\"}|text] value=\"Old chats\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-10,96-97,11-19,61-87,47-49,89-93,98-100,52-53,56,88,60",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "created after one wait, nothing written",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"ws-old\">Old chats</option><option value=\"__new__\">chatImport.destNew</option></select><input type=\"text\" data-testid=\"chat-import-dest-new-name\" placeholder=\"chatImport.platformVault{&quot;platform&quot;:&quot;Telegram&quot;}\" aria-label=\"chatImport.destNewName\" style=\"#17\" value=\"Old chats\"><label style=\"#18\"><input type=\"checkbox\" data-testid=\"chat-import-dest-provisional\" checked=\"\">chatImport.destProvisionalToggle</label><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.doneNothing</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"__new__\"",
+    "input[chatImport.destNewName|chatImport.platformVault{\"platform\":\"Telegram\"}|text] value=\"Old chats\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"chatImport.import\"",
+   "identity": "1-19,61-87,47-49,89-92,101,93,98-100,52-53,56",
+   "journal": [
+    "setTimeout 0",
+    "prop createWatchedVault({\"name\":\"Old chats\",\"caller\":\"ChatImport\",\"target\":{\"path\":\"\",\"extensions\":[\".md\"],\"depth\":3,\"enabled\":true,\"lastSyncAt\":null},\"watchOwnFolder\":true,\"provisional\":false,\"icon\":\"💬\"})",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "setTimeout 400",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.chatImport.ingest({\"path\":\"C:/x/result.json\",\"workspaceId\":\"ws-old\",\"conversationIds\":[\"c1\",\"c2\"],\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.ingest",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "the new vault never came",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.vaultNotReady</p><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"__new__\">chatImport.destNew</option></select><input type=\"text\" data-testid=\"chat-import-dest-new-name\" placeholder=\"chatImport.platformVault{&quot;platform&quot;:&quot;Telegram&quot;}\" aria-label=\"chatImport.destNewName\" style=\"#17\" value=\"Never\"><label style=\"#18\"><input type=\"checkbox\" data-testid=\"chat-import-dest-provisional\" checked=\"\">chatImport.destProvisionalToggle</label><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.doneNothing</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"__new__\"",
+    "input[chatImport.destNewName|chatImport.platformVault{\"platform\":\"Telegram\"}|text] value=\"Never\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"chatImport.import\"",
+   "identity": "1-10,102,11-19,61-87,47-49,89-93,98-100,52-53,56",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop createWatchedVault({\"name\":\"Never\",\"caller\":\"ChatImport\",\"target\":{\"path\":\"\",\"extensions\":[\".md\"],\"depth\":3,\"enabled\":true,\"lastSyncAt\":null},\"watchOwnFolder\":true,\"provisional\":false,\"icon\":\"💬\"})",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "setTimeout 400",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 400",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 400",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 400",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 400",
+    "console.warn [chat-import] ingest failed: {}"
+   ]
+  },
+  {
+   "label": "create threw, said as a timeout",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">IPC_TIMEOUT</code></p><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><select data-testid=\"chat-import-dest-select\" style=\"#13\"><option value=\"\">chatImport.destPick</option><option value=\"ws-agents\">Agent Memory</option><option value=\"ws-conv\">chatImport.platformVault · chatImport.destProvisional</option><option value=\"__new__\">chatImport.destNew</option></select><input type=\"text\" data-testid=\"chat-import-dest-new-name\" placeholder=\"chatImport.platformVault{&quot;platform&quot;:&quot;Telegram&quot;}\" aria-label=\"chatImport.destNewName\" style=\"#17\" value=\"Never\"><label style=\"#18\"><input type=\"checkbox\" data-testid=\"chat-import-dest-provisional\" checked=\"\">chatImport.destProvisionalToggle</label><button type=\"button\" style=\"#11\">chatImport.destBackToSuggested</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.doneNothing</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"__new__\"",
+    "input[chatImport.destNewName|chatImport.platformVault{\"platform\":\"Telegram\"}|text] value=\"Never\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"chatImport.import\"",
+   "identity": "1-10,103-104,11-19,61-87,47-49,89-93,98-100,52-53,56",
+   "journal": [
+    "prop createWatchedVault({\"name\":\"Never\",\"caller\":\"ChatImport\",\"target\":{\"path\":\"\",\"extensions\":[\".md\"],\"depth\":3,\"enabled\":true,\"lastSyncAt\":null},\"watchOwnFolder\":true,\"provisional\":false,\"icon\":\"💬\"})",
+    "console.warn [chat-import] ingest failed: {}",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "back to the suggestion",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><p data-testid=\"chat-import-error\" style=\"#15\">chatImport.error.unknown<code style=\"#16\">IPC_TIMEOUT</code></p><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">chatImport.you · 16:55</div><div data-stub=\"md\">mine</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.doneNothing</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.destChooseOther\"",
+   "identity": "1-10,103-104,11-19,61-87,47-49,105-106,52-53,56",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove mnemo:open-chat-import"
+   ]
+  }
+ ],
+ "assisted creation, dropped card, handoff from the board, unmount": [
+  {
+   "label": "opened on the board drop, a new vault proposed",
+   "styles": [
+    "outline: none; outline-offset: -6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);",
+    "font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 5px; color: var(--bg-void); background: rgb(42, 171, 238);",
+    "color: var(--text-secondary); font-size: 11px;",
+    "display: flex; align-items: center; gap: 6px; flex-wrap: wrap;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent); font-variant-numeric: tabular-nums;",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-size: 12px;",
+    "all: unset; cursor: pointer; opacity: 1; padding: 2px 8px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle);"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">Ada · 16:55</div><div data-stub=\"md\">from the board</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"WhatsApp\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1-53",
+   "journal": [
+    "window.dispatch mnemo:open-chat-import {\"path\":\"C:/board/result.json\"}",
+    "call mnemo.profile.get()",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/board/result.json\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "window.add mnemo:open-chat-import",
+    "resolve mnemo.profile.get",
+    "resolve mnemo.capture.destinations",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "created and landed",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div data-stub=\"landing\" data-props=\"{&quot;vaultName&quot;:&quot;chatImport.platformVault{\\&quot;platform\\&quot;:\\&quot;WhatsApp\\&quot;}&quot;,&quot;ids&quot;:[&quot;c1&quot;,&quot;c2&quot;],&quot;messages&quot;:1}\"><button type=\"button\" class=\"s-landing-close\">close</button></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"WhatsApp\"}</strong><span style=\"#5\">chatImport.destProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":1,\"bursts\":1}</p><div data-stub=\"provisional\" data-name=\"chatImport.platformVault{&quot;platform&quot;:&quot;WhatsApp&quot;}\"><button type=\"button\" class=\"s-kept\">kept</button><button type=\"button\" class=\"s-dropped\">dropped</button></div></div></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chatImport.import\"",
+   "identity": "1-19,54-55,47-53,56-59",
+   "journal": [
+    "setTimeout 0",
+    "prop createWatchedVault({\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"WhatsApp\\\"}\",\"caller\":\"ChatImport\",\"target\":{\"path\":\"\",\"extensions\":[\".md\"],\"depth\":3,\"enabled\":true,\"lastSyncAt\":null},\"watchOwnFolder\":true,\"provisional\":true,\"icon\":\"💬\"})",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "call mnemo.chatImport.ingest({\"path\":\"C:/board/result.json\",\"workspaceId\":\"ws-wa\",\"conversationIds\":[\"c1\",\"c2\"],\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.ingest",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "dropped",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div data-stub=\"landing\" data-props=\"{&quot;vaultName&quot;:&quot;chatImport.platformVault{\\&quot;platform\\&quot;:\\&quot;WhatsApp\\&quot;}&quot;,&quot;ids&quot;:[&quot;c1&quot;,&quot;c2&quot;],&quot;messages&quot;:1}\"><button type=\"button\" class=\"s-landing-close\">close</button></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"WhatsApp\"}</strong><span style=\"#5\">chatImport.destProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p data-testid=\"chat-import-done\" style=\"#5\">chatImport.done{\"files\":1,\"bursts\":1}</p><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.dropped{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"WhatsApp\\\"}\"}</p></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19,54-55,47-53,56,60",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "second board drop while open",
+   "styles": [],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#3\">chatImport.pick</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#7\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#8\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#7\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">Ada · 16:55</div><div data-stub=\"md\">second drop</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#3\">chatImport.import</button></div><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.dropped{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"WhatsApp\\\"}\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1-19,61-87,47-53,60",
+   "journal": [
+    "window.dispatch mnemo:open-chat-import {\"path\":\"C:/board/second.json\"}",
+    "call mnemo.chatImport.inspect({\"path\":\"C:/board/second.json\",\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.inspect",
+    "clearTimeout (setTimeout 330000)",
+    "call mnemo.chatImport.bursts({\"path\":\"C:/board/second.json\",\"conversationId\":\"c1\",\"limit\":8,\"gapMinutes\":30})",
+    "setTimeout 330000",
+    "resolve mnemo.chatImport.bursts",
+    "clearTimeout (setTimeout 330000)"
+   ]
+  },
+  {
+   "label": "importing",
+   "styles": [
+    "all: unset; cursor: default; opacity: 0.45; padding: 5px 12px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent);",
+    "all: unset; cursor: default; opacity: 0.45; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "all: unset; cursor: default; opacity: 0.45; padding: 2px 9px; border-radius: 6px; font-size: 12px; color: var(--text-primary); background: var(--accent-soft); border: 1px solid var(--accent); font-variant-numeric: tabular-nums;"
+   ],
+   "dom": "<div><div data-stub=\"shell\" data-title=\"chatImport.title\"><div data-testid=\"chat-import-body\" class=\"cif\" style=\"#1\"><div style=\"#2\"><button type=\"button\" style=\"#12\" disabled=\"\">chatImport.reading</button><span data-testid=\"chatimport-mark\" style=\"#4\">TG</span><span style=\"#5\">Telegram (Desktop export, result.json) · 4.0 KB</span><button type=\"button\" class=\"cif-fold\" aria-expanded=\"false\" title=\"chatImport.scanShow\" aria-label=\"chatImport.scanShow\" data-testid=\"chat-import-scan-fold\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\"></path></svg></button></div><div class=\"cif-top\"><div style=\"#6\" role=\"group\" aria-label=\"chatImport.gap\" data-testid=\"chat-import-gap\"><span style=\"#5\">chatImport.gap</span><button type=\"button\" aria-pressed=\"false\" style=\"#13\" disabled=\"\">10 min</button><button type=\"button\" aria-pressed=\"true\" style=\"#14\" disabled=\"\">30 min</button><button type=\"button\" aria-pressed=\"false\" style=\"#13\" disabled=\"\">1 h</button><button type=\"button\" aria-pressed=\"false\" style=\"#13\" disabled=\"\">3 h</button><span style=\"#5\" data-testid=\"chat-import-exchanges\">chatImport.exchanges{\"n\":4}</span></div></div><div class=\"cib-scope\"><div class=\"cib\"><div class=\"cib-list\" data-testid=\"chat-import-list\"><div class=\"cib-row open\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" aria-current=\"true\" title=\"Bo Lindgren\"><span class=\"cib-row-title\">Bo Lindgren</span><span class=\"cib-row-meta\">2026-08-15 → 2026-08-16 · chatImport.turns{\"n\":4}</span></button></div><div class=\"cib-row\"><input type=\"checkbox\" aria-label=\"chatImport.keep\" checked=\"\"><button type=\"button\" class=\"cib-row-main\" title=\"c2\"><span class=\"cib-row-title\">c2</span><span class=\"cib-row-meta\">chatImport.noDates · chatImport.turns{\"n\":4}</span></button></div></div><div class=\"cib-reader\" data-testid=\"chat-import-reader\"><div class=\"cib-reader-head\"><span class=\"cib-reader-title\" title=\"Bo Lindgren\">Bo Lindgren</span><button type=\"button\" class=\"cif-fold\" data-testid=\"chat-import-wide\" aria-pressed=\"false\" title=\"chatImport.readWide\" aria-label=\"chatImport.readWide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4\"></path></svg></button><label class=\"cib-keep\"><input type=\"checkbox\" data-testid=\"chat-import-keep-open\" checked=\"\">chatImport.keep</label></div><div style=\"#9\"><div class=\"cib-day\">2026-08-15</div><div style=\"#9\"><div class=\"cib-turn self\" data-testid=\"chat-import-turn\" data-role=\"self\"><div class=\"cib-bubble\"><div class=\"cib-who\">Ada · 16:55</div><div data-stub=\"md\">second drop</div></div></div></div></div></div></div></div><div class=\"cif-bottom\"><div style=\"#2\" data-testid=\"chat-import-destination\"><span style=\"#10\">chatImport.vault</span><strong style=\"#10\" data-testid=\"chat-import-dest-name\">chatImport.platformVault{\"platform\":\"Telegram\"}</strong><span style=\"#5\" data-testid=\"chat-import-dest-new\">chatImport.destNewProvisional</span><button type=\"button\" style=\"#11\" data-testid=\"chat-import-dest-expert\">chatImport.destChooseOther</button><button type=\"button\" data-testid=\"chat-import-run\" style=\"#12\" disabled=\"\">chatImport.importing</button></div><p style=\"#5\" data-testid=\"chat-import-landed-note\">chatImport.provisional.dropped{\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"WhatsApp\\\"}\"}</p></div></div></div></div>",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.importing\"",
+   "identity": "1-19,61-87,47-53,60",
+   "journal": [
+    "setTimeout 0",
+    "prop createWatchedVault({\"name\":\"chatImport.platformVault{\\\"platform\\\":\\\"Telegram\\\"}\",\"caller\":\"ChatImport\",\"target\":{\"path\":\"\",\"extensions\":[\".md\"],\"depth\":3,\"enabled\":true,\"lastSyncAt\":null},\"watchOwnFolder\":true,\"provisional\":true,\"icon\":\"💬\"})",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "second press while busy",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[chatImport.keep|checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "button[button] \"chatImport.importing\"",
+   "identity": "1-19,61-87,47-53,60",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove mnemo:open-chat-import"
+   ]
+  }
+ ]
+}

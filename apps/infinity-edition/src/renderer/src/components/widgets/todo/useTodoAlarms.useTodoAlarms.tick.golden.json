@@ -1,0 +1,2363 @@
+{
+ "store not ready: nothing, then ready": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "ready",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599000,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599000,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979602000
+    ],
+    [
+     "ringing published",
+     [
+      "a"
+     ]
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  }
+ ],
+ "a secondary window: inert": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "no reminder anywhere: the clock is not published": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "a reminder in the future: the clock runs, it rings when due, chimes on its repeat up to the cap": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979601500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979601500,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979602000
+    ],
+    [
+     "ringing published",
+     [
+      "a"
+     ]
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tick 19000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979601500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979621000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979601500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979622000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979601500,
+     0.4
+    ]
+   ]
+  },
+  {
+   "step": "tick 20000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979601500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979642000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979601500,
+     0.6
+    ]
+   ]
+  },
+  {
+   "step": "tick 20000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979601500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979662000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979601500,
+     0.8
+    ]
+   ]
+  },
+  {
+   "step": "tick 20000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979601500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979682000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979601500,
+     1
+    ]
+   ]
+  },
+  {
+   "step": "tick 20000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979601500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979702000
+   },
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  }
+ ],
+ "a silent reminder: rings with no chime": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599995,
+        "sound": false
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979600000
+    ],
+    [
+     "ringing published",
+     [
+      "a"
+     ]
+    ],
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tick 20000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599995,
+        "sound": false
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979620000
+   },
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  }
+ ],
+ "answered: off the screen at once, the same instant never rung twice, a moved schedule rings again": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "perso",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979598000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599000,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979600000
+    ],
+    [
+     "playRing",
+     1796979598000,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task b",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "b",
+     1796979600000
+    ],
+    [
+     "ringing published",
+     [
+      "a",
+      "b"
+     ]
+    ],
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "ack a",
+   "state": {
+    "ringing": [
+     {
+      "tab": "perso",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979598000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     [
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "ack a",
+   "state": {
+    "ringing": [
+     {
+      "tab": "perso",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979598000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "ack ghost",
+   "state": {
+    "ringing": [
+     {
+      "tab": "perso",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979598000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "perso",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979598000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "a rescheduled, still past",
+   "state": {
+    "ringing": [
+     {
+      "tab": "perso",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979598000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979600500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     },
+     {
+      "tab": "perso",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979598000,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979600500,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979602000
+    ],
+    [
+     "ringing published",
+     [
+      "a",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "ack b",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979600500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     [
+      "a"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979600500,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979603000
+   },
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  }
+ ],
+ "a ring ends when the task is finished, switched off, or deleted": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979600000
+    ],
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task b",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "b",
+     1796979600000
+    ],
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task c",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "c",
+     1796979600000
+    ],
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task d",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "d",
+     1796979600000
+    ],
+    [
+     "ringing published",
+     [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    ],
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a finished",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": true,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979601000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     [
+      "b",
+      "c",
+      "d"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "b switched off",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": false,
+        "due": 1796979599999
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     [
+      "c",
+      "d"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "c alarm removed",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979603000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     [
+      "d"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "ack d",
+   "state": {
+    "ringing": [],
+    "now": 1796979603000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     []
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "d deleted",
+   "state": {
+    "ringing": [],
+    "now": 1796979603000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979604000
+   },
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "deleted mid-ring, and an answered task deleted then brought back at the same instant": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979600000
+    ],
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task b",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "b",
+     1796979600000
+    ],
+    [
+     "ringing published",
+     [
+      "a",
+      "b"
+     ]
+    ],
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a deleted while ringing",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979601000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     [
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "ack b",
+   "state": {
+    "ringing": [],
+    "now": 1796979601000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     []
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "b deleted",
+   "state": {
+    "ringing": [],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "b back, same instant",
+   "state": {
+    "ringing": [],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979603000
+     }
+    ],
+    "now": 1796979603000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task b",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "b",
+     1796979603000
+    ],
+    [
+     "ringing published",
+     [
+      "b"
+     ]
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  }
+ ],
+ "a finished task with an alarm does not ring": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "the OS toast: switched off, denied, missing, throwing": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979600000
+    ],
+    [
+     "ringing published",
+     [
+      "a"
+     ]
+    ],
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "toast on, denied",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979601000
+     }
+    ],
+    "now": 1796979601000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "markAlarmFired",
+     "b",
+     1796979601000
+    ],
+    [
+     "ringing published",
+     [
+      "a",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "no Notification",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979601000
+     }
+    ],
+    "now": 1796979601000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979601000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "markAlarmFired",
+     "c",
+     1796979602000
+    ],
+    [
+     "ringing published",
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "a throwing Notification",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979601000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     }
+    ],
+    "now": 1796979602000
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "b",
+       "text": "task b",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979601000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "c",
+       "text": "task c",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979602000
+     },
+     {
+      "tab": "wip",
+      "task": {
+       "id": "d",
+       "text": "task d",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979603000
+     }
+    ],
+    "now": 1796979603000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "console.warn",
+     "[TodoAlarm] OS notification unavailable:",
+     "Error: no toast service"
+    ],
+    [
+     "markAlarmFired",
+     "d",
+     1796979603000
+    ],
+    [
+     "ringing published",
+     [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  }
+ ],
+ "the taskbar flash: on while ringing, gated by its switch, cleared when silent": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979600000
+    ],
+    [
+     "ringing published",
+     [
+      "a"
+     ]
+    ],
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "flash switched off",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "flash switched on",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "ack a",
+   "state": {
+    "ringing": [],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "ringing published",
+     []
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "closed mid-ring: the timer stops and the sound with it": [
+  {
+   "step": "mount",
+   "state": {
+    "ringing": [
+     {
+      "tab": "wip",
+      "task": {
+       "id": "a",
+       "text": "task a",
+       "completed": false,
+       "alarm": {
+        "enabled": true,
+        "due": 1796979599999,
+        "sound": true
+       }
+      },
+      "since": 1796979600000
+     }
+    ],
+    "now": 1796979600000
+   },
+   "journal": [
+    [
+     "playRing",
+     1796979599999,
+     0
+    ],
+    [
+     "new Notification",
+     "Rappel",
+     {
+      "body": "task a",
+      "silent": true
+     }
+    ],
+    [
+     "markAlarmFired",
+     "a",
+     1796979600000
+    ],
+    [
+     "ringing published",
+     [
+      "a"
+     ]
+    ],
+    [
+     "onRingAcknowledged.subscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "stopRing"
+    ],
+    [
+     "onRingAcknowledged.unsubscribe"
+    ],
+    [
+     "holdWindowAttention",
+     "todo",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "tick 20000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

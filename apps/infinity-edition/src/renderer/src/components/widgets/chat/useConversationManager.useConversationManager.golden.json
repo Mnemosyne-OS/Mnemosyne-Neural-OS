@@ -1,0 +1,4433 @@
+{
+ "mount: the list, the history closed": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "mount: a list that fails, the history stored open, then toggled with a storage that refuses": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [],
+    "showHistory": true,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "1"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "1"
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "console.error",
+     "[conversations] list refresh failed:",
+     "Error: ipc"
+    ]
+   ]
+  },
+  {
+   "step": "close",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ]
+   ]
+  },
+  {
+   "step": "storage refuses, open",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [],
+    "showHistory": true,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "1"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "mount: a storage that cannot be read": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "another window changed the list": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "broadcast",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "autosave: debounced, titled from the first question, mirrored live": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "messages: 2",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question qui est assez longue pour dépasser soixante caractères sans aucun doute ici"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 200",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question qui est assez longue pour dépasser soixante caractères sans aucun doute ici"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "messages: 3",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "…",
+       "streaming": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Ma question qui est assez longue pour dépasser soixante cara",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "…",
+       "streaming": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Ma question qui est assez longue pour dépasser soixante cara",
+      "messages": [
+       {
+        "role": "mnemosyne",
+        "content": "Bonjour",
+        "timestamp": "2026-12-11T09:00:01.100Z",
+        "activeTab": "current"
+       },
+       {
+        "role": "user",
+        "content": "Ma question qui est assez longue pour dépasser soixante caractères sans aucun doute ici",
+        "timestamp": "2026-12-11T09:00:01.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.100Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "messages: 3",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Ma question qui est assez longue pour dépasser soixante cara",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "ragScope": "NOTES",
+       "imageResults": [
+        {
+         "thumbDataUrl": "data:x",
+         "path": "p"
+        }
+       ],
+       "spoken": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 499",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Ma question qui est assez longue pour dépasser soixante cara",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "ragScope": "NOTES",
+       "imageResults": [
+        {
+         "thumbDataUrl": "data:x",
+         "path": "p"
+        }
+       ],
+       "spoken": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Ma question qui est assez longue pour dépasser soixante cara",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "ragScope": "NOTES",
+       "imageResults": [
+        {
+         "thumbDataUrl": "data:x",
+         "path": "p"
+        }
+       ],
+       "spoken": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Ma question qui est assez longue pour dépasser soixante cara",
+      "messages": [
+       {
+        "role": "mnemosyne",
+        "content": "Bonjour",
+        "timestamp": "2026-12-11T09:00:01.900Z",
+        "activeTab": "current"
+       },
+       {
+        "role": "user",
+        "content": "Ma question",
+        "timestamp": "2026-12-11T09:00:01.900Z",
+        "activeTab": "current"
+       },
+       {
+        "role": "mnemosyne",
+        "content": "Réponse",
+        "timestamp": "2026-12-11T09:00:01.900Z",
+        "ragScope": "NOTES",
+        "activeTab": "current",
+        "spoken": true,
+        "imageResults": [
+         {
+          "path": "p",
+          "thumbDataUrl": null
+         }
+        ]
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.900Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "tick 10",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Ma question qui est assez longue pour dépasser soixante cara",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "ragScope": "NOTES",
+       "imageResults": [
+        {
+         "thumbDataUrl": "data:x",
+         "path": "p"
+        }
+       ],
+       "spoken": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "messages: 3",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Ma question qui est assez longue pour dépasser soixante cara",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "ragScope": "NOTES",
+       "imageResults": [
+        {
+         "thumbDataUrl": "data:x",
+         "path": "p"
+        }
+       ],
+       "spoken": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Ma question qui est assez longue pour dépasser soixante cara",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Ma question"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "ragScope": "NOTES",
+       "imageResults": [
+        {
+         "thumbDataUrl": "data:x",
+         "path": "p"
+        }
+       ],
+       "spoken": true
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "autosave: refused, thrown, and the live mirror failing": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.500Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.500Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "console.error",
+     "[CONV] autosave refused by main — the conversation is not on disk yet:",
+     "conv-1"
+    ]
+   ]
+  },
+  {
+   "step": "messages: 2",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:01.100Z",
+        "activeTab": "current"
+       },
+       {
+        "role": "mnemosyne",
+        "content": "Deux",
+        "timestamp": "2026-12-11T09:00:01.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.100Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "console.error",
+     "[CONV] autosave failed — the conversation is not on disk yet:",
+     "Error: disk"
+    ]
+   ]
+  },
+  {
+   "step": "messages: 2",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Trois"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Trois"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:01.700Z",
+        "activeTab": "current"
+       },
+       {
+        "role": "mnemosyne",
+        "content": "Trois",
+        "timestamp": "2026-12-11T09:00:01.700Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.700Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ],
+    [
+     "console.warn",
+     "[LIVE-MEMORY] live vectorization failed:",
+     "Error: embed"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "autosave: no mirror while streaming or in manual mode, a target vault given": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "target",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "streaming true",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.500Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.500Z",
+      "vectorizationMode": "live",
+      "targetVaultId": "NOTES"
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "streaming false",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "manual",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "messages: 2",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:01.700Z",
+        "activeTab": "current"
+       },
+       {
+        "role": "mnemosyne",
+        "content": "Deux",
+        "timestamp": "2026-12-11T09:00:01.700Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.700Z",
+      "vectorizationMode": "manual",
+      "targetVaultId": "NOTES"
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "scope",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "scope one",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": [
+      "A"
+     ]
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Deux"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": [
+      "A"
+     ]
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "new conversation: refused while streaming, then flushing the pending save": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "streaming true",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "streaming false",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 100",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "new",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "deleteConversation",
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.100Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "setVecMode",
+     "live"
+    ],
+    [
+     "setRagScopeVaultIds",
+     []
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ],
+    [
+     "setMessages",
+     []
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a save that answers after the switch does not stamp the new conversation": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.500Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.500Z",
+      "vectorizationMode": "live"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "new",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "deleteConversation",
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.600Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.600Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "setVecMode",
+     "live"
+    ],
+    [
+     "setRagScopeVaultIds",
+     []
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "setMessages",
+     []
+    ]
+   ]
+  },
+  {
+   "step": "release save",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-2",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:01.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.100Z",
+      "vectorizationMode": "live"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "load: refused while streaming, missing, then a full conversation": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "streaming true",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "load",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "streaming false",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Avant"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 100",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Avant"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "load missing",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Avant",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Avant"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Avant",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Avant",
+        "timestamp": "2026-12-11T09:00:00.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.100Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.get",
+     "nope"
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "convId": "conv-x",
+    "convTitle": "Stockée",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "protectedLock": {
+     "vaults": [
+      "JOURNAL"
+     ],
+     "since": "2026-12-01T00:00:00Z"
+    },
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Q",
+       "activeTab": "current",
+       "spoken": true
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "activeTab": "alt",
+       "imageResults": [
+        {
+         "id": "i"
+        }
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1
+       }
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   "changed": [
+    "deleteConversation",
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.get",
+     "conv-x"
+    ],
+    [
+     "setVecMode",
+     "manual"
+    ],
+    [
+     "setTargetVaultId",
+     "NOTES"
+    ],
+    [
+     "setRagScopeVaultIds",
+     [
+      "A",
+      "B"
+     ]
+    ],
+    [
+     "resolvePending",
+     null
+    ],
+    [
+     "resolvePending",
+     {
+      "status": "pending",
+      "startedAt": 1
+     }
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "Q",
+       "activeTab": "current",
+       "spoken": true
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "activeTab": "alt",
+       "imageResults": [
+        {
+         "id": "i"
+        }
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1
+       }
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-x",
+    "convTitle": "Stockée",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "protectedLock": {
+     "vaults": [
+      "JOURNAL"
+     ],
+     "since": "2026-12-01T00:00:00Z"
+    },
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Q",
+       "activeTab": "current",
+       "spoken": true
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "activeTab": "alt",
+       "imageResults": [
+        {
+         "id": "i"
+        }
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1
+       }
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "manual",
+     "targetVaultId": "NOTES",
+     "ragScopeVaultIds": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "load: a conversation saved with no target, no list scope": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "convId": "conv-y",
+    "convTitle": "Y",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Q",
+       "activeTab": "current"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": [
+      "NOTES"
+     ]
+    }
+   },
+   "changed": [
+    "deleteConversation",
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.get",
+     "conv-y"
+    ],
+    [
+     "setVecMode",
+     "live"
+    ],
+    [
+     "setRagScopeVaultIds",
+     [
+      "NOTES"
+     ]
+    ],
+    [
+     "resolvePending",
+     null
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "Q",
+       "activeTab": "current"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-y",
+    "convTitle": "Y",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Q",
+       "activeTab": "current"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": [
+      "NOTES"
+     ]
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the protected lock: added, merged, unchanged, lifted": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "none",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "lock",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "protectedLock": {
+     "vaults": [
+      "JOURNAL"
+     ],
+     "since": "2026-12-11T09:00:00Z"
+    },
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "same",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "protectedLock": {
+     "vaults": [
+      "JOURNAL"
+     ],
+     "since": "2026-12-11T09:00:00Z"
+    },
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "more",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "protectedLock": {
+     "vaults": [
+      "JOURNAL",
+      "SANTE"
+     ],
+     "since": "2026-12-11T09:00:00Z"
+    },
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "protectedLock": {
+     "vaults": [
+      "JOURNAL",
+      "SANTE"
+     ],
+     "since": "2026-12-11T09:00:00Z"
+    },
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "protectedLock": {
+     "vaults": [
+      "JOURNAL",
+      "SANTE"
+     ],
+     "since": "2026-12-11T09:00:00Z"
+    },
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.500Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.500Z",
+      "vectorizationMode": "live",
+      "protectedLock": {
+       "vaults": [
+        "JOURNAL",
+        "SANTE"
+       ],
+       "since": "2026-12-11T09:00:00Z"
+      }
+     }
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "lift",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "console.warn",
+     "[VAULT-GOV] conversation lock LIFTED by the user — later turns may go to the cloud"
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Un",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:01.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.100Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "delete: the active one while streaming, the active one, another one": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "streaming true",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "delete active",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": true,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "streaming false",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "newConversation",
+    "loadConversation",
+    "deleteConversation"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 100",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "delete active, forget",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "deleteConversation",
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.delete",
+     "conv-1",
+     true
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "setVecMode",
+     "live"
+    ],
+    [
+     "setRagScopeVaultIds",
+     []
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "setMessages",
+     []
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "delete other",
+   "state": {
+    "convId": "conv-2",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.delete",
+     "conv-other",
+     null
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "rename: empty, the active one saved, refused, thrown, another, a missing one": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "empty",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 100",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "rename active",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Nouveau",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Nouveau",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.100Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "rename refused",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Encore",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Encore",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.100Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.100Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "console.error",
+     "[CONV] immediate save refused by main — re-arming the autosave:",
+     "conv-1"
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Encore",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Encore",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.600Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.600Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "console.error",
+     "[CONV] autosave failed — the conversation is not on disk yet:",
+     "Error: ipc"
+    ]
+   ]
+  },
+  {
+   "step": "rename thrown",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Toujours",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Toujours",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.700Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.700Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "console.error",
+     "[CONV] immediate save threw:",
+     "Error: ipc"
+    ],
+    [
+     "console.error",
+     "[CONV] immediate save refused by main — re-arming the autosave:",
+     "conv-1"
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Toujours",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Toujours",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:01.200Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:01.200Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ],
+    [
+     "conversation.vectorize",
+     "conv-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "rename other",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Toujours",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.get",
+     "o"
+    ],
+    [
+     "conversation.save",
+     {
+      "id": "o",
+      "title": "Autre",
+      "messages": []
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "rename missing",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "Toujours",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.get",
+     "m"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "colour and pin: the active one, another, a missing one": [
+  {
+   "step": "mount",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:chat_history_open",
+     "0"
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "messages: 1",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": []
+  },
+  {
+   "step": "colour active",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.000Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.000Z",
+      "vectorizationMode": "live",
+      "color": "#0f0"
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "clear colour active",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.000Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.000Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "colour other",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.get",
+     "o"
+    ],
+    [
+     "conversation.save",
+     {
+      "id": "o",
+      "title": "O",
+      "messages": [],
+      "color": "#00f"
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "colour missing",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.get",
+     "m"
+    ]
+   ]
+  },
+  {
+   "step": "pin active",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.000Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.000Z",
+      "vectorizationMode": "live",
+      "pinned": true
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "unpin active",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [
+    "renameConversation",
+    "setConversationColor",
+    "togglePinned"
+   ],
+   "journal": [
+    [
+     "conversation.save",
+     {
+      "id": "conv-1",
+      "title": "Un",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Un",
+        "timestamp": "2026-12-11T09:00:00.000Z",
+        "activeTab": "current"
+       }
+      ],
+      "updatedAt": "2026-12-11T09:00:00.000Z",
+      "vectorizationMode": "live"
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "pin other",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.get",
+     "o"
+    ],
+    [
+     "conversation.save",
+     {
+      "id": "o",
+      "title": "O",
+      "pinned": false,
+      "messages": []
+     }
+    ],
+    [
+     "conversation.list"
+    ]
+   ]
+  },
+  {
+   "step": "pin missing",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "conversation.get",
+     "m"
+    ]
+   ]
+  },
+  {
+   "step": "tick 600",
+   "state": {
+    "convId": "conv-1",
+    "convTitle": "",
+    "convList": [
+     {
+      "id": "conv-a",
+      "title": "A"
+     }
+    ],
+    "showHistory": false,
+    "widget": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Un"
+      }
+     ],
+     "isStreaming": false,
+     "vecMode": "live",
+     "targetVaultId": "",
+     "ragScopeVaultIds": []
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

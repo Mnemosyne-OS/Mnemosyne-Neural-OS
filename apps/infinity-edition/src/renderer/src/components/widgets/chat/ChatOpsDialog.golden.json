@@ -1,0 +1,313 @@
+{
+ "pick, apply, verdicts beside the lines": [
+  {
+   "label": "open, destructive unticked",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 10px; padding: 16px 20px 10px;",
+    "display: flex; color: var(--accent);",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600;",
+    "font-size: 11px; color: var(--text-muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto;",
+    "display: flex; flex-direction: column; min-height: 0px; flex: 1 1 0%;",
+    "flex: 1 1 0%; min-height: 0px; overflow-y: auto; padding: 4px 20px 8px; display: flex; flex-direction: column; gap: 6px;",
+    "display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 9px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle); opacity: 1;",
+    "accent-color: var(--accent); margin: 2px 0px 0px;",
+    "display: flex; margin-top: 1px; color: var(--text-muted); flex: 0 0 auto;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; line-height: 1.45;",
+    "color: var(--accent); font-weight: 600;",
+    "color: var(--text-primary);",
+    "color: var(--text-secondary);",
+    "display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 9px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--accent-danger); opacity: 1;",
+    "color: var(--accent-danger); font-weight: 600;",
+    "display: flex; gap: 6px; align-items: flex-start; font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-top: 2px;",
+    "margin-top: 1px; flex: 0 0 auto;",
+    "padding: 12px 20px 18px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border-subtle);",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 9px; background: rgba(0, 255, 136, 0.14); border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-mono); cursor: pointer;",
+    "flex: 0 0 auto; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-radius: 9px; cursor: pointer;"
+   ],
+   "dom": "<div></div><div data-testid=\"chat-ops-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"chat.ops.title\" data-testid=\"chat-ops-dialog\" style=\"#2\"><div style=\"#3\"><span style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wand-sparkles\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"></path><path d=\"m14 7 3 3\"></path><path d=\"M5 6v4\"></path><path d=\"M19 14v4\"></path><path d=\"M10 2v2\"></path><path d=\"M7 8H3\"></path><path d=\"M21 16h-4\"></path><path d=\"M11 3H9\"></path></svg></span><div style=\"#5\"><div style=\"#6\">chat.ops.title</div><div style=\"#7\">« tidy my day »</div></div><button type=\"button\" title=\"chat.ops.cancel\" aria-label=\"chat.ops.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><form style=\"#9\"><div style=\"#10\"><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-a\" style=\"#12\" checked=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.complete</span> <span style=\"#16\">Buy milk</span></span></label><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-b\" style=\"#12\" checked=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-clock\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"></path><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h5\"></path><path d=\"M17.5 17.5 16 16.3V14\"></path><circle cx=\"16\" cy=\"16\" r=\"6\"></circle></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.move</span> <span style=\"#16\">Dentist</span><span style=\"#17\"> · Friday 10:00</span></span></label><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-c\" style=\"#12\" checked=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.add</span> <span style=\"#16\">Call Bob</span></span></label><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-d\" style=\"#12\" checked=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-clock\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"></path><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h5\"></path><path d=\"M17.5 17.5 16 16.3V14\"></path><circle cx=\"16\" cy=\"16\" r=\"6\"></circle></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.add</span> <span style=\"#16\">Lunch</span></span></label><label data-testid=\"chat-ops-change\" style=\"#18\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-e\" style=\"#12\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#19\">chat.ops.verb.delete</span> <span style=\"#16\">Old task</span></span></label><div data-testid=\"chat-ops-dropped\" style=\"#20\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\" style=\"#21\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>chat.ops.dropped{\"n\":2}</div></div><div style=\"#22\"><div style=\"#23\"><button type=\"submit\" data-testid=\"chat-ops-apply\" style=\"#24\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg>chat.ops.apply{\"count\":4}</button><button type=\"button\" data-testid=\"chat-ops-close\" style=\"#25\">chat.ops.cancel</button></div></div></form></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-97",
+   "journal": [
+    "document.add pointerdown",
+    "document.add keydown"
+   ]
+  },
+  {
+   "label": "e ticked, a unticked",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=false",
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-97",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "busy",
+   "styles": [
+    "flex: 1 1 0%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 9px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-mono); cursor: default;"
+   ],
+   "dom": "<div></div><div data-testid=\"chat-ops-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"chat.ops.title\" data-testid=\"chat-ops-dialog\" style=\"#2\"><div style=\"#3\"><span style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wand-sparkles\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"></path><path d=\"m14 7 3 3\"></path><path d=\"M5 6v4\"></path><path d=\"M19 14v4\"></path><path d=\"M10 2v2\"></path><path d=\"M7 8H3\"></path><path d=\"M21 16h-4\"></path><path d=\"M11 3H9\"></path></svg></span><div style=\"#5\"><div style=\"#6\">chat.ops.title</div><div style=\"#7\">« tidy my day »</div></div><button type=\"button\" title=\"chat.ops.cancel\" aria-label=\"chat.ops.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><form style=\"#9\"><div style=\"#10\"><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-a\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.complete</span> <span style=\"#16\">Buy milk</span></span></label><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-b\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-clock\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"></path><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h5\"></path><path d=\"M17.5 17.5 16 16.3V14\"></path><circle cx=\"16\" cy=\"16\" r=\"6\"></circle></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.move</span> <span style=\"#16\">Dentist</span><span style=\"#17\"> · Friday 10:00</span></span></label><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-c\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.add</span> <span style=\"#16\">Call Bob</span></span></label><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-d\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-clock\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"></path><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h5\"></path><path d=\"M17.5 17.5 16 16.3V14\"></path><circle cx=\"16\" cy=\"16\" r=\"6\"></circle></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.add</span> <span style=\"#16\">Lunch</span></span></label><label data-testid=\"chat-ops-change\" style=\"#18\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-e\" style=\"#12\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#19\">chat.ops.verb.delete</span> <span style=\"#16\">Old task</span></span></label><div data-testid=\"chat-ops-dropped\" style=\"#20\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\" style=\"#21\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>chat.ops.dropped{\"n\":2}</div></div><div style=\"#22\"><div style=\"#23\"><button type=\"submit\" data-testid=\"chat-ops-apply\" style=\"#26\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg>chat.ops.applying</button><button type=\"button\" data-testid=\"chat-ops-close\" style=\"#25\">chat.ops.cancel</button></div></div></form></div></div>",
+   "controls": [
+    "input[checkbox] checked=false disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled"
+   ],
+   "focus": "button[submit] \"chat.ops.applying\"",
+   "identity": "1-97",
+   "journal": [
+    "setTimeout 0",
+    "prop onApply([{\"key\":\"b\",\"kind\":\"agendaOp\",\"verb\":\"move\",\"subject\":\"Dentist\",\"detail\":\"Friday 10:00\"},{\"key\":\"c\",\"kind\":\"newTask\",\"verb\":\"add\",\"subject\":\"Call Bob\",\"list\":\"wip\"},{\"key\":\"d\",\"kind\":\"newEvent\",\"verb\":\"add\",\"subject\":\"Lunch\"},{\"key\":\"e\",\"kind\":\"todoOp\",\"verb\":\"delete\",\"subject\":\"Old task\",\"destructive\":true}])",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "report",
+   "styles": [
+    "display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 9px; cursor: default; background: var(--bg-surface); border: 1px solid var(--border-subtle); opacity: 0.45;",
+    "display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 9px; cursor: default; background: var(--bg-surface); border: 1px solid var(--border-subtle); opacity: 1;",
+    "display: block; margin-top: 3px; font-size: 11px; font-family: var(--font-mono); color: var(--accent);",
+    "display: block; margin-top: 3px; font-size: 11px; font-family: var(--font-mono); color: var(--accent-danger);",
+    "display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 9px; cursor: default; background: var(--bg-surface); border: 1px solid var(--accent-danger); opacity: 1;",
+    "font-size: 11px; color: var(--text-secondary); line-height: 1.4;",
+    "flex: 1 1 0%; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-radius: 9px; cursor: pointer;"
+   ],
+   "dom": "<div></div><div data-testid=\"chat-ops-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"chat.ops.title\" data-testid=\"chat-ops-dialog\" style=\"#2\"><div style=\"#3\"><span style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wand-sparkles\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"></path><path d=\"m14 7 3 3\"></path><path d=\"M5 6v4\"></path><path d=\"M19 14v4\"></path><path d=\"M10 2v2\"></path><path d=\"M7 8H3\"></path><path d=\"M21 16h-4\"></path><path d=\"M11 3H9\"></path></svg></span><div style=\"#5\"><div style=\"#6\">chat.ops.title</div><div style=\"#7\">« tidy my day »</div></div><button type=\"button\" title=\"chat.ops.cancel\" aria-label=\"chat.ops.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><form style=\"#9\"><div style=\"#10\"><label data-testid=\"chat-ops-change\" style=\"#27\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-a\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.complete</span> <span style=\"#16\">Buy milk</span></span></label><label data-testid=\"chat-ops-change\" style=\"#28\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-b\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-clock\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"></path><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h5\"></path><path d=\"M17.5 17.5 16 16.3V14\"></path><circle cx=\"16\" cy=\"16\" r=\"6\"></circle></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.move</span> <span style=\"#16\">Dentist</span><span style=\"#17\"> · Friday 10:00</span><span data-testid=\"chat-ops-verdict\" style=\"#29\">chat.ops.applied</span></span></label><label data-testid=\"chat-ops-change\" style=\"#28\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-c\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.add</span> <span style=\"#16\">Call Bob</span><span data-testid=\"chat-ops-verdict\" style=\"#29\">chat.ops.applied · Call Bob now</span></span></label><label data-testid=\"chat-ops-change\" style=\"#28\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-d\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-clock\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"></path><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h5\"></path><path d=\"M17.5 17.5 16 16.3V14\"></path><circle cx=\"16\" cy=\"16\" r=\"6\"></circle></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.add</span> <span style=\"#16\">Lunch</span><span data-testid=\"chat-ops-verdict\" style=\"#30\">chat.ops.refused · todo.assist.capRefused</span></span></label><label data-testid=\"chat-ops-change\" style=\"#31\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-e\" style=\"#12\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#19\">chat.ops.verb.delete</span> <span style=\"#16\">Old task</span><span data-testid=\"chat-ops-verdict\" style=\"#30\">chat.ops.refused · TASK_NOT_FOUND</span></span></label><div data-testid=\"chat-ops-dropped\" style=\"#20\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\" style=\"#21\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>chat.ops.dropped{\"n\":2}</div></div><div style=\"#22\"><div data-testid=\"chat-ops-summary\" style=\"#32\">chat.ops.summary{\"applied\":2,\"failed\":2}</div><div style=\"#23\"><button type=\"button\" data-testid=\"chat-ops-close\" style=\"#33\">chat.ops.close</button></div></div></form></div></div>",
+   "controls": [
+    "input[checkbox] checked=false disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled"
+   ],
+   "focus": "body",
+   "identity": "1-49,98,50-61,99,62-74,100,75-86,101,87-92,102,93,97",
+   "journal": []
+  },
+  {
+   "label": "locked after the report",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=false disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled"
+   ],
+   "focus": "body",
+   "identity": "1-49,98,50-61,99,62-74,100,75-86,101,87-92,102,93,97",
+   "journal": [
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "closed",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=false disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled",
+    "input[checkbox] checked=true disabled"
+   ],
+   "focus": "button[button] \"chat.ops.close\"",
+   "identity": "1-49,98,50-61,99,62-74,100,75-86,101,87-92,102,93,97",
+   "journal": [
+    "setTimeout 0",
+    "prop onClose({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "document.remove pointerdown",
+    "document.remove keydown"
+   ]
+  }
+ ],
+ "a verdict without error, nothing chosen, submit by form": [
+  {
+   "label": "one line, no request",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 10px; padding: 16px 20px 10px;",
+    "display: flex; color: var(--accent);",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600;",
+    "font-size: 11px; color: var(--text-muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto;",
+    "display: flex; flex-direction: column; min-height: 0px; flex: 1 1 0%;",
+    "flex: 1 1 0%; min-height: 0px; overflow-y: auto; padding: 4px 20px 8px; display: flex; flex-direction: column; gap: 6px;",
+    "display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 9px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle); opacity: 1;",
+    "accent-color: var(--accent); margin: 2px 0px 0px;",
+    "display: flex; margin-top: 1px; color: var(--text-muted); flex: 0 0 auto;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; line-height: 1.45;",
+    "color: var(--accent); font-weight: 600;",
+    "color: var(--text-primary);",
+    "padding: 12px 20px 18px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border-subtle);",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 9px; background: rgba(0, 255, 136, 0.14); border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-mono); cursor: pointer;",
+    "flex: 0 0 auto; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-radius: 9px; cursor: pointer;"
+   ],
+   "dom": "<div></div><div data-testid=\"chat-ops-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"chat.ops.title\" data-testid=\"chat-ops-dialog\" style=\"#2\"><div style=\"#3\"><span style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wand-sparkles\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"></path><path d=\"m14 7 3 3\"></path><path d=\"M5 6v4\"></path><path d=\"M19 14v4\"></path><path d=\"M10 2v2\"></path><path d=\"M7 8H3\"></path><path d=\"M21 16h-4\"></path><path d=\"M11 3H9\"></path></svg></span><div style=\"#5\"><div style=\"#6\">chat.ops.title</div><div style=\"#7\">chat.ops.subtitle</div></div><button type=\"button\" title=\"chat.ops.cancel\" aria-label=\"chat.ops.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><form style=\"#9\"><div style=\"#10\"><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-x\" style=\"#12\" checked=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.rename</span> <span style=\"#16\">X</span></span></label></div><div style=\"#17\"><div style=\"#18\"><button type=\"submit\" data-testid=\"chat-ops-apply\" style=\"#19\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg>chat.ops.apply{\"count\":1}</button><button type=\"button\" data-testid=\"chat-ops-close\" style=\"#20\">chat.ops.cancel</button></div></div></form></div></div>",
+   "controls": [
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1-41",
+   "journal": [
+    "document.add pointerdown",
+    "document.add keydown"
+   ]
+  },
+  {
+   "label": "nothing chosen",
+   "styles": [
+    "flex: 1 1 0%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 9px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-mono); cursor: default;"
+   ],
+   "dom": "<div></div><div data-testid=\"chat-ops-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"chat.ops.title\" data-testid=\"chat-ops-dialog\" style=\"#2\"><div style=\"#3\"><span style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wand-sparkles\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"></path><path d=\"m14 7 3 3\"></path><path d=\"M5 6v4\"></path><path d=\"M19 14v4\"></path><path d=\"M10 2v2\"></path><path d=\"M7 8H3\"></path><path d=\"M21 16h-4\"></path><path d=\"M11 3H9\"></path></svg></span><div style=\"#5\"><div style=\"#6\">chat.ops.title</div><div style=\"#7\">chat.ops.subtitle</div></div><button type=\"button\" title=\"chat.ops.cancel\" aria-label=\"chat.ops.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><form style=\"#9\"><div style=\"#10\"><label data-testid=\"chat-ops-change\" style=\"#11\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-x\" style=\"#12\" checked=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.rename</span> <span style=\"#16\">X</span></span></label></div><div style=\"#17\"><div style=\"#18\"><button type=\"submit\" data-testid=\"chat-ops-apply\" style=\"#21\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg>chat.ops.apply{\"count\":0}</button><button type=\"button\" data-testid=\"chat-ops-close\" style=\"#20\">chat.ops.cancel</button></div></div></form></div></div>",
+   "controls": [
+    "input[checkbox] checked=false"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-41",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "submit refused",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=false"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-41",
+   "journal": []
+  },
+  {
+   "label": "refused without a code",
+   "styles": [
+    "display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 9px; cursor: default; background: var(--bg-surface); border: 1px solid var(--border-subtle); opacity: 1;",
+    "display: block; margin-top: 3px; font-size: 11px; font-family: var(--font-mono); color: var(--accent-danger);",
+    "font-size: 11px; color: var(--text-secondary); line-height: 1.4;",
+    "flex: 1 1 0%; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-radius: 9px; cursor: pointer;"
+   ],
+   "dom": "<div></div><div data-testid=\"chat-ops-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"chat.ops.title\" data-testid=\"chat-ops-dialog\" style=\"#2\"><div style=\"#3\"><span style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wand-sparkles\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"></path><path d=\"m14 7 3 3\"></path><path d=\"M5 6v4\"></path><path d=\"M19 14v4\"></path><path d=\"M10 2v2\"></path><path d=\"M7 8H3\"></path><path d=\"M21 16h-4\"></path><path d=\"M11 3H9\"></path></svg></span><div style=\"#5\"><div style=\"#6\">chat.ops.title</div><div style=\"#7\">chat.ops.subtitle</div></div><button type=\"button\" title=\"chat.ops.cancel\" aria-label=\"chat.ops.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><form style=\"#9\"><div style=\"#10\"><label data-testid=\"chat-ops-change\" style=\"#22\"><input type=\"checkbox\" data-testid=\"chat-ops-pick-x\" style=\"#12\" checked=\"\" disabled=\"\"><span style=\"#13\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-todo\"><rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg></span><span style=\"#14\"><span style=\"#15\">chat.ops.verb.rename</span> <span style=\"#16\">X</span><span data-testid=\"chat-ops-verdict\" style=\"#23\">chat.ops.refused · </span></span></label></div><div style=\"#17\"><div data-testid=\"chat-ops-summary\" style=\"#24\">chat.ops.summary{\"applied\":0,\"failed\":1}</div><div style=\"#18\"><button type=\"button\" data-testid=\"chat-ops-close\" style=\"#25\">chat.ops.close</button></div></div></form></div></div>",
+   "controls": [
+    "input[checkbox] checked=true disabled"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-35,42,36,43,37,41",
+   "journal": [
+    "setTimeout 0",
+    "prop onApply([{\"key\":\"x\",\"kind\":\"todoOp\",\"verb\":\"rename\",\"subject\":\"X\"}])"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "document.remove pointerdown",
+    "document.remove keydown"
+   ]
+  }
+ ],
+ "empty draft, dismiss": [
+  {
+   "label": "empty",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 10px; padding: 16px 20px 10px;",
+    "display: flex; color: var(--accent);",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600;",
+    "font-size: 11px; color: var(--text-muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto;",
+    "display: flex; flex-direction: column; min-height: 0px; flex: 1 1 0%;",
+    "flex: 1 1 0%; min-height: 0px; overflow-y: auto; padding: 4px 20px 8px; display: flex; flex-direction: column; gap: 6px;",
+    "font-size: 12px; color: var(--text-secondary); padding: 12px 0px; line-height: 1.5;",
+    "padding: 12px 20px 18px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border-subtle);",
+    "display: flex; gap: 8px;",
+    "flex: 1 1 0%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 9px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-mono); cursor: default;",
+    "flex: 0 0 auto; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-radius: 9px; cursor: pointer;"
+   ],
+   "dom": "<div><div><button type=\"button\" class=\"outside\">x</button></div></div><div data-testid=\"chat-ops-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"chat.ops.title\" data-testid=\"chat-ops-dialog\" style=\"#2\"><div style=\"#3\"><span style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wand-sparkles\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"></path><path d=\"m14 7 3 3\"></path><path d=\"M5 6v4\"></path><path d=\"M19 14v4\"></path><path d=\"M10 2v2\"></path><path d=\"M7 8H3\"></path><path d=\"M21 16h-4\"></path><path d=\"M11 3H9\"></path></svg></span><div style=\"#5\"><div style=\"#6\">chat.ops.title</div><div style=\"#7\">« ? »</div></div><button type=\"button\" title=\"chat.ops.cancel\" aria-label=\"chat.ops.cancel\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><form style=\"#9\"><div style=\"#10\"><div data-testid=\"chat-ops-empty\" style=\"#11\">chat.ops.empty</div></div><div style=\"#12\"><div style=\"#13\"><button type=\"submit\" disabled=\"\" data-testid=\"chat-ops-apply\" style=\"#14\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg>chat.ops.apply{\"count\":0}</button><button type=\"button\" data-testid=\"chat-ops-close\" style=\"#15\">chat.ops.cancel</button></div></div></form></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-32",
+   "journal": [
+    "document.add pointerdown",
+    "document.add keydown"
+   ]
+  },
+  {
+   "label": "cross, inside, escape, outside",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[chat.ops.cancel|chat.ops.cancel|button]",
+   "identity": "1-32",
+   "journal": [
+    "setTimeout 0",
+    "prop onClose({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0",
+    "document.dispatch keydown",
+    "prop onClose()",
+    "prop onClose()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "document.remove pointerdown",
+    "document.remove keydown"
+   ]
+  }
+ ]
+}

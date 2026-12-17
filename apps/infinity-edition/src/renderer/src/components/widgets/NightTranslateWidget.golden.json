@@ -1,0 +1,1271 @@
+{
+ "loading, then the pass and its report": [
+  {
+   "label": "loading",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "color: var(--text-muted); font-size: 12px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><div style=\"#2\">nightTranslate.loading</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000"
+   ]
+  },
+  {
+   "label": "data",
+   "styles": [
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#3\">nightTranslate.intro</p><div style=\"#4\"><label style=\"#5\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#6\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#7\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#8\" disabled=\"\">nightTranslate.save</button></div><label style=\"#9\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#10\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#11\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#12\"><button type=\"button\" style=\"#13\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#8\">nightTranslate.runAll</button></div></div><div style=\"#14\"><span style=\"#5\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#15\"><thead><tr style=\"#16\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#5\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#5\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#17\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.saved{\"n\":\"12,500\"}</span><span style=\"#18\">nightTranslate.firstPass</span></div><div style=\"#14\"><div style=\"#19\"><span style=\"#5\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#8\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#14\"><div style=\"#20\"><span style=\"#5\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#21\"><span style=\"#22\">fr</span><div style=\"#23\"><span style=\"#24\" title=\"flagged\">flagged</span><span style=\"#25\">Save flagged</span><span style=\"#26\">Enregistrer flagged</span><span style=\"#27\">nightTranslate.rule.same-as-source</span><div style=\"#28\"><button type=\"button\" style=\"#13\">nightTranslate.accept</button><button type=\"button\" style=\"#8\">nightTranslate.fix</button><button type=\"button\" style=\"#8\">nightTranslate.reject</button><button type=\"button\" style=\"#8\">nightTranslate.keep</button></div></div></div></div><div style=\"#29\"><button type=\"button\" style=\"#13\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-3,5-64",
+   "journal": [
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "idle poll",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-3,5-64",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "an unreadable state, then a state with no data": [
+  {
+   "label": "refused",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "color: var(--accent-danger-text); font-size: 12px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><div role=\"alert\" style=\"#2\">nightTranslate.error{\"error\":\"boom\"}</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "no data",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><div role=\"alert\" style=\"#2\">nightTranslate.error{\"error\":\"no data\"}</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "recovered",
+   "styles": [
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#3\">nightTranslate.intro</p><div style=\"#4\"><label style=\"#5\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#6\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#7\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#8\" disabled=\"\">nightTranslate.save</button></div><label style=\"#9\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#10\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#11\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#12\"><button type=\"button\" style=\"#13\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#8\">nightTranslate.runAll</button></div></div><div style=\"#14\"><span style=\"#5\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#15\"><thead><tr style=\"#16\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#5\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#5\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#17\">nightTranslate.cost</span><span style=\"#18\">nightTranslate.firstPass</span></div><div style=\"#14\"><div style=\"#19\"><span style=\"#5\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#8\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#14\"><div style=\"#20\"><span style=\"#5\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#21\"><span style=\"#22\">fr</span><div style=\"#23\"><span style=\"#24\" title=\"flagged\">flagged</span><span style=\"#25\">Save flagged</span><span style=\"#26\">Enregistrer flagged</span><span style=\"#27\">nightTranslate.rule.same-as-source</span><div style=\"#28\"><button type=\"button\" style=\"#13\">nightTranslate.accept</button><button type=\"button\" style=\"#8\">nightTranslate.fix</button><button type=\"button\" style=\"#8\">nightTranslate.reject</button><button type=\"button\" style=\"#8\">nightTranslate.keep</button></div></div></div></div><div style=\"#29\"><button type=\"button\" style=\"#13\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-3,5-63",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "a main that never answers": [
+  {
+   "label": "waiting",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "color: var(--text-muted); font-size: 12px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><div style=\"#2\">nightTranslate.loading</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000"
+   ]
+  },
+  {
+   "label": "timed out",
+   "styles": [
+    "color: var(--accent-danger-text); font-size: 12px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><div role=\"alert\" style=\"#3\">nightTranslate.error{\"error\":\"getState: no answer after 15s\"}</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-3,5",
+   "journal": [
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "getState throws a string, proposals refused, no folder": [
+  {
+   "label": "thrown string",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "color: var(--accent-danger-text); font-size: 12px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><div role=\"alert\" style=\"#2\">nightTranslate.error{\"error\":\"plain\"}</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "reject mnemo.i18nNight.getState \"plain\"",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "flagged unreadable",
+   "styles": [
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#3\">nightTranslate.intro</p><div style=\"#4\"><label style=\"#5\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#6\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#7\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#8\" disabled=\"\">nightTranslate.save</button></div><label style=\"#9\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#10\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#11\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#12\"><button type=\"button\" style=\"#13\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#8\">nightTranslate.runAll</button></div></div><div style=\"#14\"><span style=\"#5\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#15\"><thead><tr style=\"#16\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#5\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#5\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#17\">nightTranslate.cost</span><span style=\"#18\">nightTranslate.firstPass</span></div><div style=\"#14\"><div style=\"#19\"><span style=\"#5\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#8\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#14\"><div style=\"#20\"><span style=\"#5\">nightTranslate.flaggedTitle{\"n\":0}</span></div></div><div style=\"#21\"><button type=\"button\" style=\"#13\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-3,5-51",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [NIGHT-TRANSLATE] flagged list unreadable: locked"
+   ]
+  },
+  {
+   "label": "no folder, no model, no report",
+   "styles": [
+    "font-size: 12px; color: var(--accent-warning-text);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#3\">nightTranslate.intro</p><div style=\"#4\"><label style=\"#5\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#6\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#7\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#8\">nightTranslate.save</button></div><label style=\"#9\"><input type=\"checkbox\" disabled=\"\">nightTranslate.enabled<span style=\"#10\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#22\">nightTranslate.noModel</span><div style=\"#12\"><button type=\"button\" style=\"#13\" disabled=\"\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#8\" disabled=\"\">nightTranslate.runAll</button></div></div><div style=\"#14\"><span style=\"#18\">nightTranslate.noReport</span></div><div style=\"#14\"><div style=\"#19\"><span style=\"#5\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#8\" disabled=\"\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#14\"><div style=\"#20\"><span style=\"#5\">nightTranslate.flaggedTitle{\"n\":0}</span></div></div><div style=\"#21\"><button type=\"button\" style=\"#13\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false disabled"
+   ],
+   "focus": "body",
+   "identity": "1-3,5-19,43-51",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "a running pass: fast poll, progress, stop": [
+  {
+   "label": "running",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "font-size: 12px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\" disabled=\"\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><span style=\"#11\">nightTranslate.interrupted</span><div style=\"#12\"><button type=\"button\" style=\"#7\">nightTranslate.stop</button></div><span style=\"#10\">nightTranslate.running{\"lang\":\"fr\",\"batch\":2,\"batches\":5,\"proposed\":7,\"failed\":1}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#28\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#29\"><button type=\"button\" style=\"#28\" disabled=\"\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false disabled"
+   ],
+   "focus": "body",
+   "identity": "1-63",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)",
+    "clearInterval (setInterval 30000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 4000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "fast poll",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false disabled"
+   ],
+   "focus": "body",
+   "identity": "1-63",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "stop refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\" disabled=\"\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><span style=\"#11\">nightTranslate.interrupted</span><div style=\"#12\"><button type=\"button\" style=\"#7\">nightTranslate.stop</button></div><span style=\"#10\">nightTranslate.running{\"lang\":\"fr\",\"batch\":2,\"batches\":5,\"proposed\":7,\"failed\":1}</span><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"busy\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#28\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#29\"><button type=\"button\" style=\"#28\" disabled=\"\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false disabled"
+   ],
+   "focus": "button[button] \"nightTranslate.stop\"",
+   "identity": "1-17,64,18-63",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.stop()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.stop",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "stopped",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#12\"><button type=\"button\" style=\"#28\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.stoppedBy{\"why\":\"user\"}</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#28\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#29\"><button type=\"button\" style=\"#28\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.trial{\"n\":20}\"",
+   "identity": "1-13,15-16,65,18-40,43-63",
+   "journal": [
+    "call mnemo.i18nNight.stop()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.stop",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)",
+    "clearInterval (setInterval 4000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "the folder, the switch, trial and full run": [
+  {
+   "label": "typed folder",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales  D:/loc  \"><button type=\"button\" style=\"#7\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales  D:/loc  \"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "input[night-translate-folder|nightTranslate.folderHint]",
+   "identity": "1-62",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "saved folder",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales  D:/loc  \"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.save\"",
+   "identity": "1-62",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.setConfig({\"localesDir\":\"C:/repo/locales  D:/loc\"})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.setConfig",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "switch throws",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales  D:/loc  \"><button type=\"button\" style=\"#7\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"disk full\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales  D:/loc  \"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "input[checkbox]",
+   "identity": "1-16,63,17-62",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.setConfig({\"enabled\":true})",
+    "setTimeout 15000",
+    "reject mnemo.i18nNight.setConfig disk full",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "trial",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales  D:/loc  \"><button type=\"button\" style=\"#7\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales  D:/loc  \"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.trial{\"n\":20}\"",
+   "identity": "1-62",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.run({\"trial\":true})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.run",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "run all",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales  D:/loc  \"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.runAll\"",
+   "identity": "1-62",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.run({\"trial\":false})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.run",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "the random check and its answers": [
+  {
+   "label": "drawn",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":42}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"a\">a</span><span style=\"#23\">Save a</span><span style=\"#24\">Enregistrer a</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"b\">b</span><span style=\"#23\">Save b</span><span style=\"#24\">Enregistrer b</span><span style=\"#26\">nightTranslate.rule.length · nightTranslate.rule.selfCheck{\"why\":\"meaning drifts\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"c\">c</span><span style=\"#23\">Save c</span><span style=\"#24\">Enregistrer c</span><span style=\"#26\">nightTranslate.rule.selfCheck{\"why\":\"—\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#13\"><div style=\"#27\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"flagged\">flagged</span><span style=\"#23\">Save flagged</span><span style=\"#24\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.spotDraw{\"n\":5}\"",
+   "identity": "1-95",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "call mnemo.i18nNight.spotCheck({\"n\":5})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.spotCheck",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "accepted a",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":42}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"b\">b</span><span style=\"#23\">Save b</span><span style=\"#24\">Enregistrer b</span><span style=\"#26\">nightTranslate.rule.length · nightTranslate.rule.selfCheck{\"why\":\"meaning drifts\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"c\">c</span><span style=\"#23\">Save c</span><span style=\"#24\">Enregistrer c</span><span style=\"#26\">nightTranslate.rule.selfCheck{\"why\":\"—\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#13\"><div style=\"#27\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"flagged\">flagged</span><span style=\"#23\">Save flagged</span><span style=\"#24\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-46,57-95",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.decide([{\"lang\":\"fr\",\"key\":\"a\",\"decision\":\"accepted\"}])",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.decide",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "editing b",
+   "styles": [
+    "font-size: 13px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":42}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"b\">b</span><span style=\"#23\">Save b</span><textarea rows=\"2\" style=\"#29\">Sauver b</textarea><span style=\"#26\">nightTranslate.rule.length · nightTranslate.rule.selfCheck{\"why\":\"meaning drifts\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.saveFix</button><button type=\"button\" style=\"#7\">nightTranslate.cancel</button></div></div></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"c\">c</span><span style=\"#23\">Save c</span><span style=\"#24\">Enregistrer c</span><span style=\"#26\">nightTranslate.rule.selfCheck{\"why\":\"—\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#13\"><div style=\"#27\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"flagged\">flagged</span><span style=\"#23\">Save flagged</span><span style=\"#24\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false",
+    "textarea value=\"Sauver b\""
+   ],
+   "focus": "textarea \"Sauver b\"",
+   "identity": "1-46,57-61,96,63-66,68-95",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "fix refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.fixRefused{\"why\":\"placeholder lost\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":42}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"b\">b</span><span style=\"#23\">Save b</span><span style=\"#24\">Enregistrer b</span><span style=\"#26\">nightTranslate.rule.length · nightTranslate.rule.selfCheck{\"why\":\"meaning drifts\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"c\">c</span><span style=\"#23\">Save c</span><span style=\"#24\">Enregistrer c</span><span style=\"#26\">nightTranslate.rule.selfCheck{\"why\":\"—\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#13\"><div style=\"#27\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"flagged\">flagged</span><span style=\"#23\">Save flagged</span><span style=\"#24\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.accept\"",
+   "identity": "1-16,97,17-46,57-61,98,63-66,99,68-95",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.decide([{\"lang\":\"fr\",\"key\":\"b\",\"decision\":\"fixed\",\"fixedText\":\"Sauver b\"}])",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.decide",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "reject refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"locked\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":42}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"b\">b</span><span style=\"#23\">Save b</span><span style=\"#24\">Enregistrer b</span><span style=\"#26\">nightTranslate.rule.length · nightTranslate.rule.selfCheck{\"why\":\"meaning drifts\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"c\">c</span><span style=\"#23\">Save c</span><span style=\"#24\">Enregistrer c</span><span style=\"#26\">nightTranslate.rule.selfCheck{\"why\":\"—\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#13\"><div style=\"#27\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"flagged\">flagged</span><span style=\"#23\">Save flagged</span><span style=\"#24\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.reject\"",
+   "identity": "1-16,97,17-46,57-61,98,63-66,99,68-95",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.decide([{\"lang\":\"fr\",\"key\":\"b\",\"decision\":\"rejected\"}])",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.decide",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "edit cancelled",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.fix\"",
+   "identity": "1-16,97,17-46,57-61,100,63-66,101,68-95",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "keep throws",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"gone\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":42}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"b\">b</span><span style=\"#23\">Save b</span><span style=\"#24\">Enregistrer b</span><span style=\"#26\">nightTranslate.rule.length · nightTranslate.rule.selfCheck{\"why\":\"meaning drifts\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"c\">c</span><span style=\"#23\">Save c</span><span style=\"#24\">Enregistrer c</span><span style=\"#26\">nightTranslate.rule.selfCheck{\"why\":\"—\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#13\"><div style=\"#27\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"flagged\">flagged</span><span style=\"#23\">Save flagged</span><span style=\"#24\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.keep\"",
+   "identity": "1-16,97,17-46,57-61,100,63-66,101,68-95",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.decide([{\"lang\":\"fr\",\"key\":\"flagged\",\"decision\":\"keep\"}])",
+    "setTimeout 15000",
+    "reject mnemo.i18nNight.decide gone",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "rejected b",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":42}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"b\">b</span><span style=\"#23\">Save b</span><span style=\"#24\">Enregistrer b</span><span style=\"#26\">nightTranslate.rule.length · nightTranslate.rule.selfCheck{\"why\":\"meaning drifts\"}</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#13\"><div style=\"#27\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#19\"><span style=\"#20\">fr</span><div style=\"#21\"><span style=\"#22\" title=\"flagged\">flagged</span><span style=\"#23\">Save flagged</span><span style=\"#24\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#25\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-46,57-61,100,63-66,101,79-95",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.decide([{\"lang\":\"fr\",\"key\":\"c\",\"decision\":\"rejected\"}])",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.decide",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "an empty check, a refused draw, a thrown draw": [
+  {
+   "label": "empty",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":7}</span></div><span style=\"#17\">nightTranslate.spotEmpty</span></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.spotDraw{\"n\":5}\"",
+   "identity": "1-64",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "call mnemo.i18nNight.spotCheck({\"n\":5})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.spotCheck",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"no proposals\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":7}</span></div><span style=\"#17\">nightTranslate.spotEmpty</span></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.spotDraw{\"n\":5}\"",
+   "identity": "1-16,65,17-64",
+   "journal": [
+    "call mnemo.i18nNight.spotCheck({\"n\":5})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.spotCheck",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"nothing\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button><span style=\"#4\">nightTranslate.spotSeed{\"seed\":7}</span></div><span style=\"#17\">nightTranslate.spotEmpty</span></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "button[button] \"nightTranslate.spotDraw{\"n\":5}\"",
+   "identity": "1-16,65,17-64",
+   "journal": [
+    "call mnemo.i18nNight.spotCheck({\"n\":5})",
+    "setTimeout 15000",
+    "reject mnemo.i18nNight.spotCheck \"nothing\"",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "flagged: keep all the same-as-source, then none flagged": [
+  {
+   "label": "three flagged",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":3}</span><button type=\"button\" style=\"#7\">nightTranslate.keepAllSame{\"n\":2}</button></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"x\">x</span><span style=\"#24\">Save x</span><span style=\"#25\">Enregistrer x</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div><div style=\"#20\"><span style=\"#21\">de</span><div style=\"#22\"><span style=\"#23\" title=\"y\">y</span><span style=\"#24\">Save y</span><span style=\"#25\">Enregistrer y</span><span style=\"#26\">nightTranslate.rule.same-as-source · nightTranslate.rule.brand</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"z\">z</span><span style=\"#24\">Save z</span><span style=\"#25\">Enregistrer z</span><span style=\"#26\">nightTranslate.rule.newlines</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-86",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "kept, none left",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":0}</span></div><span style=\"#17\">nightTranslate.flaggedEmpty</span></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-48,87,85-86",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.i18nNight.decide([{\"lang\":\"fr\",\"key\":\"x\",\"decision\":\"keep\"},{\"lang\":\"de\",\"key\":\"y\",\"decision\":\"keep\"}])",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.decide",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ],
+ "apply: cancel, refused, partly refused, thrown": [
+  {
+   "label": "confirm",
+   "styles": [
+    "height: 100%; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;",
+    "margin: 0px; font-size: 12px; color: var(--text-secondary);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; gap: 6px;",
+    "flex: 1 1 0%; min-width: 0px; font-size: 12px; padding: 4px 8px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 0px;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary);",
+    "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-primary);",
+    "color: var(--text-muted);",
+    "font-size: 12px; color: var(--text-secondary);",
+    "display: flex; gap: 6px; flex-wrap: wrap;",
+    "padding: 4px 10px; font-size: 12px; cursor: pointer; border-radius: 0px; background: transparent; color: var(--accent-success-text); border-color: var(--accent-success-text);",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 12px; border-collapse: collapse; color: var(--text-primary);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-align: left;",
+    "font-size: 12px; color: var(--accent-success-text);",
+    "font-size: 12px; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 8px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 6px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px;",
+    "display: flex; flex-direction: column; gap: 3px; min-width: 0px;",
+    "font-family: var(--font-mono); font-size: 10px; letter-spacing: 0px; text-transform: none; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "color: var(--text-secondary); font-size: 12px;",
+    "color: var(--text-primary); font-size: 13px;",
+    "font-size: 11px; color: var(--accent-warning-text);",
+    "display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;",
+    "border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;",
+    "font-size: 12px; color: var(--text-primary);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><span style=\"#29\">nightTranslate.applyConfirm{\"n\":3}</span><button type=\"button\" style=\"#12\">nightTranslate.applyYes</button><button type=\"button\" style=\"#7\">nightTranslate.cancel</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-64",
+   "journal": [
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "setInterval 30000",
+    "resolve mnemo.i18nNight.getState",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "cancelled",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-61,65",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "apply refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"dirty tree\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-16,66,17-61,67",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "call mnemo.i18nNight.apply()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.apply",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "applied, one refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.applied{\"n\":2,\"files\":1,\"kept\":0} · nightTranslate.refusedN{\"n\":1}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-16,66,17-61,68",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "call mnemo.i18nNight.apply()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.apply",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "apply thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"NIGHTTRANSLATE.TITLE\"><div style=\"#1\"><p style=\"#2\">nightTranslate.intro</p><div style=\"#3\"><label style=\"#4\" for=\"night-translate-folder\">nightTranslate.folder</label><div style=\"#5\"><input id=\"night-translate-folder\" placeholder=\"nightTranslate.folderHint\" style=\"#6\" value=\"C:/repo/locales\"><button type=\"button\" style=\"#7\" disabled=\"\">nightTranslate.save</button></div><label style=\"#8\"><input type=\"checkbox\">nightTranslate.enabled<span style=\"#9\">· nightTranslate.window{\"start\":1,\"end\":6,\"idle\":20}</span></label><span style=\"#10\">nightTranslate.model{\"model\":\"qwen\"}</span><div style=\"#11\"><button type=\"button\" style=\"#12\">nightTranslate.trial{\"n\":20}</button><button type=\"button\" style=\"#7\">nightTranslate.runAll</button></div><span role=\"status\" style=\"#10\">nightTranslate.refused{\"why\":\"EPERM\"}</span></div><div style=\"#13\"><span style=\"#4\">nightTranslate.lastPass{\"date\":\"11/3/2026, 5:00:00 AM\"} · nightTranslate.finished</span><table style=\"#14\"><thead><tr style=\"#15\"><th>nightTranslate.colLang</th><th>nightTranslate.colProposed</th><th>nightTranslate.colFlagged</th><th>nightTranslate.colFailed</th><th>nightTranslate.colPending</th></tr></thead><tbody><tr><td style=\"#4\">fr</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td style=\"#4\">de</td><td>model gone</td><td>0</td><td>3</td><td>4</td></tr></tbody></table><span style=\"#16\">nightTranslate.cost</span><span style=\"#17\">nightTranslate.firstPass</span></div><div style=\"#13\"><div style=\"#18\"><span style=\"#4\">nightTranslate.spotTitle</span><button type=\"button\" style=\"#7\">nightTranslate.spotDraw{\"n\":5}</button></div></div><div style=\"#13\"><div style=\"#19\"><span style=\"#4\">nightTranslate.flaggedTitle{\"n\":1}</span></div><div style=\"#20\"><span style=\"#21\">fr</span><div style=\"#22\"><span style=\"#23\" title=\"flagged\">flagged</span><span style=\"#24\">Save flagged</span><span style=\"#25\">Enregistrer flagged</span><span style=\"#26\">nightTranslate.rule.same-as-source</span><div style=\"#27\"><button type=\"button\" style=\"#12\">nightTranslate.accept</button><button type=\"button\" style=\"#7\">nightTranslate.fix</button><button type=\"button\" style=\"#7\">nightTranslate.reject</button><button type=\"button\" style=\"#7\">nightTranslate.keep</button></div></div></div></div><div style=\"#28\"><button type=\"button\" style=\"#12\">nightTranslate.apply{\"n\":3}</button></div></div></div></div>",
+   "controls": [
+    "input[night-translate-folder|nightTranslate.folderHint] value=\"C:/repo/locales\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-16,66,17-61,69",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "call mnemo.i18nNight.apply()",
+    "setTimeout 15000",
+    "reject mnemo.i18nNight.apply EPERM",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.getState()",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.getState",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.i18nNight.proposals({\"check\":\"flag\",\"decision\":\"pending\",\"limit\":50})",
+    "setTimeout 15000",
+    "resolve mnemo.i18nNight.proposals",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearInterval (setInterval 30000)"
+   ]
+  }
+ ]
+}

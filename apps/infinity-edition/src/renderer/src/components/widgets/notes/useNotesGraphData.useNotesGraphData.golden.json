@@ -1,0 +1,2126 @@
+{
+ "no roots yet: nothing asked, then the folder arrives": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "null folder",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "the folder",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [
+    "loadSemanticTopology",
+    "resyncTopology"
+   ],
+   "journal": []
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "loaded with linked roots, resynced, links streamed": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes",
+       "D:/linked",
+       "E:/more"
+      ],
+      "requester": "R1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "resync",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes",
+       "D:/linked",
+       "E:/more"
+      ],
+      "requester": "R1",
+      "fresh": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "links pushed",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n2",
+       "target": "n1"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "links pushed",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": []
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "load fresh",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes",
+       "D:/linked",
+       "E:/more"
+      ],
+      "requester": "R1",
+      "fresh": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "not ready yet: refused, empty, thrown, retried until it gives up": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     "VAULT_MOUNTING"
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Failed to fetch semantic topology:",
+     "Error: main busy"
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ],
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "empty",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "empty",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "empty",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "a retry pending is replaced by a newer one, then the map arrives and the count resets": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "an answer for the roots of a moment ago is dropped": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "load, held",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "another root",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [
+    "loadSemanticTopology",
+    "resyncTopology"
+   ],
+   "journal": []
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes",
+       "D:/x"
+      ],
+      "requester": "R1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "release topo",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 8000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "a resync answered with a failure keeps the map and stops spinning": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "resync, held",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": true
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1",
+      "fresh": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "release topo",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[NotesApp] Failed to fetch semantic topology:",
+     "Error: late"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "unmounted while the map is asked, and with a retry pending": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "load",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Semantic topology not available yet:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "load, held",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  },
+  {
+   "step": "release topo",
+   "journal": []
+  },
+  {
+   "step": "tick 8000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "idle polls: busy, away once, away still, back, away again, probes that fail": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ],
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1",
+      "fresh": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ],
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1",
+      "fresh": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] idle probe failed:",
+     "Error: probe"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [
+      {
+       "id": "n1"
+      },
+      {
+       "id": "n2"
+      }
+     ],
+     "links": [
+      {
+       "source": "n1",
+       "target": "n2"
+      }
+     ]
+    },
+    "semanticMapState": "ready",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "system.idleSeconds"
+    ],
+    [
+     "neural.getTopologyMap",
+     {
+      "limit": 1000,
+      "threshold": 0.65,
+      "pathRoots": [
+       "C:/ws/notes"
+      ],
+      "requester": "R1",
+      "fresh": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "backlinks: known contents, reads in batches, unreadable notes, duplicates": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "scan",
+   "state": {
+    "backlinksMap": {
+     "alpha": [
+      "C:/ws/notes/k1.md",
+      "C:/ws/notes/r1.md",
+      "C:/ws/notes/r5.md",
+      "C:/ws/notes/r6.md",
+      "C:/ws/notes/r7.md",
+      "C:/ws/notes/r8.md",
+      "C:/ws/notes/r9.md"
+     ],
+     "gamma": [
+      "C:/ws/notes/k1.md",
+      "C:/ws/notes/k2.md"
+     ],
+     "beta": [
+      "C:/ws/notes/r1.md",
+      "C:/ws/notes/r5.md",
+      "C:/ws/notes/r6.md",
+      "C:/ws/notes/r7.md",
+      "C:/ws/notes/r8.md",
+      "C:/ws/notes/r9.md"
+     ]
+    },
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r2.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r3.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r4.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r5.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r6.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r7.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r8.md"
+    ],
+    [
+     "console.error",
+     "Error reading file for backlinks scan:",
+     "C:/ws/notes/r4.md",
+     "Error: locked"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r9.md"
+    ]
+   ]
+  },
+  {
+   "step": "scan with nothing known",
+   "state": {
+    "backlinksMap": {
+     "alpha": [
+      "C:/ws/notes/r1.md"
+     ],
+     "beta": [
+      "C:/ws/notes/r1.md"
+     ]
+    },
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r1.md"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "backlinks: a newer scan supersedes one in flight, and an unmount stops the rest": [
+  {
+   "step": "mount",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "neural.onLinksProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "scan, held",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r0.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r2.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r3.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r4.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r5.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r6.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/r7.md"
+    ]
+   ]
+  },
+  {
+   "step": "a newer scan",
+   "state": {
+    "backlinksMap": {
+     "new": [
+      "C:/ws/notes/n.md"
+     ]
+    },
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release readFile:C:/ws/notes/r0.md",
+   "state": {
+    "backlinksMap": {
+     "new": [
+      "C:/ws/notes/n.md"
+     ]
+    },
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "scan, held at its last batch",
+   "state": {
+    "backlinksMap": {
+     "new": [
+      "C:/ws/notes/n.md"
+     ]
+    },
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readFile",
+     "C:/ws/notes/u0.md"
+    ]
+   ]
+  },
+  {
+   "step": "a newer scan, nothing to read",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release readFile:C:/ws/notes/u0.md",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "scan, held again",
+   "state": {
+    "backlinksMap": {},
+    "semanticTopology": {
+     "nodes": [],
+     "links": []
+    },
+    "semanticMapState": "loading",
+    "resyncing": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readFile",
+     "C:/ws/notes/u0.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/v1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/v2.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/v3.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/v4.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/v5.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/v6.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/v7.md"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "neural.onLinksProgress.unsubscribe"
+    ]
+   ]
+  },
+  {
+   "step": "release readFile:C:/ws/notes/u0.md",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

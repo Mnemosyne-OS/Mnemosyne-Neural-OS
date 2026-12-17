@@ -1,0 +1,295 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * The P2P chat view (doc 107, Lot 8). Theme variables of the app only
+ * (style-cartouche §0), no fallback colour: this is an internal window.
+ *
+ * One scroll per pane (§10): the thread list scrolls, the thread scrolls,
+ * the header and the composer stay put. List + detail side by side from
+ * 600 px of WINDOW width; below, the thread replaces the list and ← returns (§12).
+ */
+
+.p2p-chat {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  container-type: inline-size;
+}
+
+.p2p-chat__notices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.p2p-chat__fine { font-size: 11px; color: var(--text-secondary); margin: 0; }
+.p2p-chat__warn { font-size: 11px; color: var(--accent-warning-text); margin: 0; }
+.p2p-chat__mono { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); word-break: break-all; }
+
+.p2p-chat__split {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+/* ── Thread list ─────────────────────────────────────────────────────────── */
+
+.p2p-chat__list {
+  min-height: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+}
+
+.p2p-chat__thread-btn {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  padding: 8px 12px;
+  min-height: 52px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.p2p-chat__thread-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.p2p-chat__thread-btn:hover::after { opacity: 0.08; }
+.p2p-chat__thread-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.p2p-chat__thread-btn[aria-current='true'] {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.p2p-chat__thread-name {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p2p-chat__thread-btn[data-unread='true'] .p2p-chat__thread-name { font-weight: 700; }
+.p2p-chat__thread-time { font-size: 11px; color: var(--text-muted); justify-self: end; }
+.p2p-chat__thread-last {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p2p-chat__count {
+  justify-self: end;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+/* ── Thread ──────────────────────────────────────────────────────────────── */
+
+.p2p-chat__thread {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.p2p-chat__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.p2p-chat__head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.p2p-chat__head-name { font-size: 13px; font-weight: 600; color: var(--text-primary); margin: 0; }
+.p2p-chat__presence { font-size: 11px; margin: 0; color: var(--text-secondary); }
+.p2p-chat__presence[data-presence='reachable'] { color: var(--accent-success-text); }
+.p2p-chat__presence[data-presence='away'],
+.p2p-chat__presence[data-presence='nodeOffline'] { color: var(--accent-warning-text); }
+
+.p2p-chat__icon-btn {
+  position: relative;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex: none;
+}
+.p2p-chat__icon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.p2p-chat__icon-btn:hover::after { opacity: 0.08; }
+.p2p-chat__icon-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.p2p-chat__icon-btn[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--text-primary); }
+.p2p-chat__icon-btn:disabled { opacity: 0.38; cursor: default; }
+.p2p-chat__icon-btn:disabled::after { display: none; }
+
+/* ← exists only where the thread replaces the list. */
+.p2p-chat__back { display: none; }
+
+.p2p-chat__archive {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.p2p-chat__archive-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.p2p-chat__scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.p2p-chat__empty {
+  margin: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Bubbles ─────────────────────────────────────────────────────────────── */
+
+.p2p-chat__row { display: flex; flex-direction: column; gap: 2px; max-width: 78%; }
+.p2p-chat__row[data-mine='true'] { align-self: flex-end; align-items: flex-end; }
+.p2p-chat__row[data-mine='false'] { align-self: flex-start; align-items: flex-start; }
+
+.p2p-chat__bubble {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.p2p-chat__row[data-mine='true'] .p2p-chat__bubble {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-bottom-right-radius: 4px;
+}
+.p2p-chat__row[data-mine='false'] .p2p-chat__bubble { border-bottom-left-radius: 4px; }
+.p2p-chat__row[data-state='held'] .p2p-chat__bubble,
+.p2p-chat__row[data-state='failed'] .p2p-chat__bubble { border-color: var(--accent-danger-text); }
+.p2p-chat__row[data-state='sending'] .p2p-chat__bubble,
+.p2p-chat__row[data-state='pending'] .p2p-chat__bubble { border-style: dashed; }
+
+.p2p-chat__subject { display: block; font-weight: 600; margin-bottom: 2px; }
+
+.p2p-chat__meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.p2p-chat__meta[data-state='pending'] { color: var(--accent-warning-text); }
+.p2p-chat__meta[data-state='held'],
+.p2p-chat__meta[data-state='failed'] { color: var(--accent-danger-text); }
+
+/* The two actions of a bubble show on hover or keyboard focus, never move the layout. */
+.p2p-chat__actions { display: inline-flex; gap: 2px; opacity: 0; }
+.p2p-chat__row:hover .p2p-chat__actions,
+.p2p-chat__row:focus-within .p2p-chat__actions { opacity: 1; }
+.p2p-chat__actions .p2p-chat__icon-btn { width: 24px; height: 24px; }
+
+/* ── Composer ────────────────────────────────────────────────────────────── */
+
+.p2p-chat__composer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+.p2p-chat__reply {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+.p2p-chat__reply span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p2p-chat__compose-row { display: flex; gap: 8px; align-items: flex-end; }
+.p2p-chat__input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 32px;
+  max-height: 120px;
+  field-sizing: content;
+  resize: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+}
+.p2p-chat__input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.p2p-chat__send {
+  width: 32px;
+  height: 32px;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+@container (max-width: 599px) {
+  .p2p-chat__split { grid-template-columns: minmax(0, 1fr); }
+  .p2p-chat__list { border-right: none; }
+  .p2p-chat[data-open='thread'] .p2p-chat__list { display: none; }
+  .p2p-chat[data-open='list'] .p2p-chat__thread { display: none; }
+  .p2p-chat__back { display: inline-grid; }
+  .p2p-chat__row { max-width: 88%; }
+}
+
+@media (pointer: coarse) {
+  .p2p-chat__icon-btn::before { content: ''; position: absolute; inset: -8px; }
+}

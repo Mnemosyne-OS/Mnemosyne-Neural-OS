@@ -1,0 +1,3236 @@
+{
+ "not due: nothing": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "switched off: nothing": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "on time, with a voice: card, recorded, spoken, never twice": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:01)"
+    ]
+   ]
+  },
+  {
+   "step": "given now",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     "2026-12-11",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "late: proposed, My Day opened at the hour": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.proposed",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.proposed"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "autoOpenDue",
+     true,
+     "2026-12-11",
+     "shown-before"
+    ],
+    [
+     "writeMyDayShownDay",
+     "2026-12-11"
+    ],
+    [
+     "openMyDay"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "on time with no voice: said unavailable, My Day not due": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.noVoice",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.noVoice"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "autoOpenDue",
+     true,
+     "2026-12-11",
+     "shown-before"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "on time with no voice, My Day due": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.noVoice",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.noVoice"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "autoOpenDue",
+     true,
+     "2026-12-11",
+     "shown-before"
+    ],
+    [
+     "writeMyDayShownDay",
+     "2026-12-11"
+    ],
+    [
+     "openMyDay"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "the orb is talking: the voice waits, polled, then reads the briefing as it is now": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.waitingOrb",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.waitingOrb"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.waitingOrb"
+     },
+     "briefing.status.waitingOrb"
+    ]
+   ]
+  },
+  {
+   "step": "tick 5000",
+   "journal": []
+  },
+  {
+   "step": "tick 5000",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990470000",
+     [
+      "line of title@1796990470000"
+     ],
+     "briefing.status.waitingOrb",
+     "briefing.more(3)",
+     1796990470000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.waitingOrb"
+     },
+     "briefing.status.waitingOrb"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990470000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.waitingOrb"
+     },
+     "briefing.status.spoken(08:01)"
+    ]
+   ]
+  },
+  {
+   "step": "tick 5000",
+   "journal": []
+  },
+  {
+   "step": "a meeting moved",
+   "journal": []
+  },
+  {
+   "step": "tick 5000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "quiet at the hour: first seen on time, delivered when the quiet ends, then quiet holds the voice": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990490000",
+     [
+      "line of title@1796990490000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990490000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": []
+  },
+  {
+   "step": "tick 5000",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990525000",
+     [
+      "line of title@1796990525000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990525000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990525000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:02)"
+    ]
+   ]
+  },
+  {
+   "step": "tick 5000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "Telegram: sent, then a refusal": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting · briefing.telegram.sending",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting · briefing.telegram.sending"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "telegram",
+     "telegram title@1796990460000"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting · briefing.telegram.sending",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting · briefing.telegram.sending"
+     },
+     "briefing.status.starting · briefing.telegram.sending"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting · briefing.telegram.sending"
+     },
+     "briefing.status.starting · briefing.telegram.sent"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting · briefing.telegram.sending"
+     },
+     "briefing.status.spoken(08:01) · briefing.telegram.sent"
+    ]
+   ]
+  },
+  {
+   "step": "another day",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     "2026-12-11",
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990490000",
+     [
+      "line of title@1796990490000"
+     ],
+     "briefing.status.proposed · briefing.telegram.sending",
+     "briefing.more(3)",
+     1796990490000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-12"
+    ],
+    [
+     "publish",
+     "2026-12-12",
+     {
+      "status": "briefing.status.proposed · briefing.telegram.sending"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-12"
+    ],
+    [
+     "autoOpenDue",
+     true,
+     "2026-12-12",
+     "shown-before"
+    ],
+    [
+     "telegram",
+     "telegram title@1796990490000"
+    ],
+    [
+     "restatus",
+     "2026-12-12",
+     {
+      "status": "briefing.status.proposed · briefing.telegram.sending"
+     },
+     "briefing.status.proposed · briefing.telegram.GATEWAY_NOT_RUNNING"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "refused by the board: not recorded, tried again; then dismissed by the person": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990490000",
+     [
+      "line of title@1796990490000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990490000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990520000,
+     "08:00",
+     "2026-12-11",
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990520000",
+     [
+      "line of title@1796990520000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990520000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "the inbox: read once per day, a failure said as unread, an empty answer": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readMail"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990490000",
+     [
+      "line of title@1796990490000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990490000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990490000",
+     [
+      "line of title@1796990490000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990490000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990490000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:01)"
+    ]
+   ]
+  },
+  {
+   "step": "another day, the inbox throws",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990520000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "readMail"
+    ],
+    [
+     "console.warn",
+     "[BRIEFING] inbox not read:",
+     "IMAP"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990520000",
+     [
+      "line of title@1796990520000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990520000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-12"
+    ],
+    [
+     "publish",
+     "2026-12-12",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-12"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990520000",
+     [
+      "line of title@1796990520000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990520000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-12",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-12",
+     "spoken title@1796990520000"
+    ],
+    [
+     "restatus",
+     "2026-12-12",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:02)"
+    ]
+   ]
+  },
+  {
+   "step": "another day, the inbox says nothing",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990550000,
+     "08:00",
+     "2026-12-12",
+     null
+    ],
+    [
+     "readMail"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990550000",
+     [
+      "line of title@1796990550000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990550000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-13"
+    ],
+    [
+     "publish",
+     "2026-12-13",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-13"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990550000",
+     [
+      "line of title@1796990550000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990550000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-13",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-13",
+     "spoken title@1796990550000"
+    ],
+    [
+     "restatus",
+     "2026-12-13",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:02)"
+    ]
+   ]
+  },
+  {
+   "step": "another day, the inbox throws raw",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990580000,
+     "08:00",
+     "2026-12-13",
+     null
+    ],
+    [
+     "readMail"
+    ],
+    [
+     "console.warn",
+     "[BRIEFING] inbox not read:",
+     "raw"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990580000",
+     [
+      "line of title@1796990580000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990580000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-14"
+    ],
+    [
+     "publish",
+     "2026-12-14",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-14"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990580000",
+     [
+      "line of title@1796990580000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990580000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": {
+       "status": "ready",
+       "count": 2
+      },
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-14",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-14",
+     "spoken title@1796990580000"
+    ],
+    [
+     "restatus",
+     "2026-12-14",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:03)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "stores still loading: held, then given with what is unread": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990520000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990550000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990580000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990580000",
+     [
+      "line of title@1796990580000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990580000,
+     {
+      "agenda": {
+       "status": "unread"
+      },
+      "todo": {
+       "status": "unread"
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990580000",
+     [
+      "line of title@1796990580000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990580000,
+     {
+      "agenda": {
+       "status": "unread"
+      },
+      "todo": {
+       "status": "unread"
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990580000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:03)"
+    ]
+   ]
+  },
+  {
+   "step": "todo absent",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990610000,
+     "08:00",
+     "2026-12-11",
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990610000",
+     [
+      "line of title@1796990610000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990610000,
+     {
+      "agenda": {
+       "status": "unread"
+      },
+      "todo": {
+       "status": "absent"
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990610000",
+     [
+      "line of title@1796990610000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990610000,
+     {
+      "agenda": {
+       "status": "unread"
+      },
+      "todo": {
+       "status": "absent"
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990610000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:03)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "a store settling re-ticks at once": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "due and settled",
+   "journal": []
+  },
+  {
+   "step": "rerender",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "unread"
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "unread"
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:01)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "the publisher cannot load: said, tried again next tick": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "console.error",
+     "[BRIEFING] not delivered, tried again next tick:",
+     "chunk"
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "console.error",
+     "[BRIEFING] not delivered, tried again next tick:",
+     "raw"
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990520000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990520000",
+     [
+      "line of title@1796990520000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990520000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990520000",
+     [
+      "line of title@1796990520000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990520000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990520000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:02)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "a tick while a delivery runs is skipped": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": []
+  },
+  {
+   "step": "release speak",
+   "journal": [
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.voiceSilent"
+    ]
+   ]
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990520000,
+     "08:00",
+     "2026-12-11",
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990520000",
+     [
+      "line of title@1796990520000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990520000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990520000",
+     [
+      "line of title@1796990520000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990520000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990520000"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "Écouter: served, mismatched, no day, no voice; then the automatic reading is not repeated": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "listen null",
+   "journal": []
+  },
+  {
+   "step": "listen 2026-12-01",
+   "journal": [
+    [
+     "deps.load"
+    ],
+    [
+     "readBoard"
+    ]
+   ]
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ]
+   ]
+  },
+  {
+   "step": "quiet ends",
+   "journal": []
+  },
+  {
+   "step": "quiet off",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": [
+    [
+     "briefingDue",
+     1796990490000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990490000",
+     [
+      "line of title@1796990490000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990490000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.spoken(08:01)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "Écouter: no voice, a voice that stays silent, a publisher that fails": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "deps.load"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "console.warn",
+     "[BRIEFING] no voice to read the briefing"
+    ]
+   ]
+  },
+  {
+   "step": "a voice",
+   "journal": []
+  },
+  {
+   "step": "silent next",
+   "journal": []
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ]
+   ]
+  },
+  {
+   "step": "publisher fails",
+   "journal": []
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ]
+   ]
+  },
+  {
+   "step": "publisher fails raw",
+   "journal": []
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "Écouter while a delivered card is on the board restates it": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.proposed",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.proposed"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "autoOpenDue",
+     true,
+     "2026-12-11",
+     "shown-before"
+    ]
+   ]
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.proposed"
+     },
+     "briefing.status.spoken(08:01)"
+    ]
+   ]
+  },
+  {
+   "step": "silent",
+   "journal": []
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  }
+ ],
+ "closed while the voice waits for the orb, and while an Écouter is answered": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.waitingOrb",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.waitingOrb"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.waitingOrb"
+     },
+     "briefing.status.waitingOrb"
+    ]
+   ]
+  },
+  {
+   "step": "tick 5000",
+   "journal": []
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": [
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990465000"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  },
+  {
+   "step": "tick 5000",
+   "journal": []
+  },
+  {
+   "step": "release speak",
+   "journal": []
+  },
+  {
+   "step": "listen 2026-12-11",
+   "journal": []
+  },
+  {
+   "step": "tick 30000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "closed while the publisher loads, and while the inbox is read": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ]
+   ]
+  },
+  {
+   "step": "release deps",
+   "journal": [
+    [
+     "readMail"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  },
+  {
+   "step": "release mail",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "closed while the publisher loads": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  },
+  {
+   "step": "release deps",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "closed while the voice speaks": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "briefingDue",
+     1796990460000,
+     "08:00",
+     null,
+     null
+    ],
+    [
+     "deps.load"
+    ],
+    [
+     "setInterval",
+     30000
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "voice.available"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "retireOld",
+     "2026-12-11"
+    ],
+    [
+     "publish",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     }
+    ],
+    [
+     "writeGivenDay",
+     "2026-12-11"
+    ],
+    [
+     "readBoard"
+    ],
+    [
+     "card",
+     "title@1796990460000",
+     [
+      "line of title@1796990460000"
+     ],
+     "briefing.status.starting",
+     "briefing.more(3)",
+     1796990460000,
+     {
+      "agenda": {
+       "status": "ready",
+       "data": []
+      },
+      "todo": {
+       "status": "ready",
+       "data": {
+        "wip": []
+       }
+      },
+      "mail": null,
+      "board": [],
+      "lang": "fr"
+     }
+    ],
+    [
+     "restatus",
+     "2026-12-11",
+     {
+      "status": "briefing.status.starting"
+     },
+     "briefing.status.starting"
+    ],
+    [
+     "voice.speak",
+     "briefing:2026-12-11",
+     "spoken title@1796990460000"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "clearInterval"
+    ]
+   ]
+  },
+  {
+   "step": "release speak",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

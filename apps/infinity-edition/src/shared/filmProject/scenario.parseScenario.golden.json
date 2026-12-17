@@ -1,0 +1,437 @@
+{
+ "null": {
+  "ok": false,
+  "error": "NOT_AN_OBJECT"
+ },
+ "a list": {
+  "ok": false,
+  "error": "NOT_AN_OBJECT"
+ },
+ "no parts": {
+  "ok": false,
+  "error": "NO_PARTS"
+ },
+ "parts empty": {
+  "ok": false,
+  "error": "NO_PARTS"
+ },
+ "good, full": {
+  "ok": true,
+  "scenario": {
+   "title": "Film",
+   "parts": [
+    {
+     "id": "a",
+     "title": "Part",
+     "note": "pn",
+     "sequences": [
+      {
+       "title": "Open",
+       "music": "m",
+       "note": "sn",
+       "list": [
+        {
+         "n": "1",
+         "kinds": [
+          "screen"
+         ],
+         "min": 5,
+         "max": 5,
+         "image": "a.png",
+         "lines": [
+          {
+           "who": "Tony",
+           "text": "Bonjour"
+          }
+         ],
+         "note": "n",
+         "start": 0
+        },
+        {
+         "n": "2",
+         "kinds": [
+          "cam"
+         ],
+         "min": 3,
+         "max": 8,
+         "image": "",
+         "lines": [],
+         "start": 5
+        }
+       ],
+       "min": 8,
+       "max": 13,
+       "unknown": 0,
+       "shots": 2
+      }
+     ],
+     "min": 8,
+     "max": 13,
+     "unknown": 0,
+     "shots": 2
+    },
+    {
+     "id": "p2",
+     "title": "Part",
+     "sequences": [
+      {
+       "title": "Unknown length",
+       "list": [
+        {
+         "n": "1",
+         "kinds": [
+          "cam"
+         ],
+         "min": null,
+         "max": null,
+         "image": "",
+         "lines": [],
+         "start": 8
+        },
+        {
+         "n": "2",
+         "kinds": [
+          "cam"
+         ],
+         "min": 5,
+         "max": 5,
+         "image": "",
+         "lines": [],
+         "start": null
+        }
+       ],
+       "min": 5,
+       "max": 5,
+       "unknown": 1,
+       "shots": 2
+      }
+     ],
+     "min": 5,
+     "max": 5,
+     "unknown": 1,
+     "shots": 2
+    }
+   ],
+   "todo": [
+    {
+     "text": "cut",
+     "state": "done"
+    },
+    {
+     "text": "mix",
+     "state": "risk"
+    }
+   ],
+   "min": 13,
+   "max": 18,
+   "unknown": 1,
+   "shots": 4
+  }
+ },
+ "no title, no todo": {
+  "ok": true,
+  "scenario": {
+   "parts": [
+    {
+     "id": "a",
+     "title": "Part",
+     "sequences": [
+      {
+       "title": "S",
+       "list": [
+        {
+         "n": "1",
+         "kinds": [
+          "cam"
+         ],
+         "min": 5,
+         "max": 5,
+         "image": "",
+         "lines": [],
+         "start": 0
+        }
+       ],
+       "min": 5,
+       "max": 5,
+       "unknown": 0,
+       "shots": 1
+      }
+     ],
+     "min": 5,
+     "max": 5,
+     "unknown": 0,
+     "shots": 1
+    }
+   ],
+   "todo": [],
+   "min": 5,
+   "max": 5,
+   "unknown": 0,
+   "shots": 1
+  }
+ },
+ "part not an object": {
+  "ok": false,
+  "error": "BAD_PART",
+  "where": "p1"
+ },
+ "part without title": {
+  "ok": false,
+  "error": "BAD_PART",
+  "where": "x"
+ },
+ "part sequences not a list": {
+  "ok": false,
+  "error": "BAD_PART",
+  "where": "a"
+ },
+ "part with no sequences": {
+  "ok": true,
+  "scenario": {
+   "title": "Film",
+   "parts": [
+    {
+     "id": "a",
+     "title": "Part",
+     "sequences": [],
+     "min": null,
+     "max": null,
+     "unknown": 0,
+     "shots": 0
+    }
+   ],
+   "todo": [],
+   "min": null,
+   "max": null,
+   "unknown": 0,
+   "shots": 0
+  }
+ },
+ "sequence without shots": {
+  "ok": false,
+  "error": "BAD_SEQUENCE",
+  "where": "a/1"
+ },
+ "sequence without title": {
+  "ok": false,
+  "error": "BAD_SEQUENCE",
+  "where": "a/1"
+ },
+ "shot not an object": {
+  "ok": false,
+  "error": "BAD_SHOT",
+  "where": "a/1"
+ },
+ "shot without number": {
+  "ok": false,
+  "error": "SHOT_WITHOUT_NUMBER",
+  "where": "a/1"
+ },
+ "shot without kind": {
+  "ok": false,
+  "error": "SHOT_WITHOUT_KIND",
+  "where": "a/1#1"
+ },
+ "shot bad kind": {
+  "ok": false,
+  "error": "BAD_KIND",
+  "where": "a/1#1"
+ },
+ "shot lines not a list": {
+  "ok": false,
+  "error": "BAD_LINE",
+  "where": "a/1#1"
+ },
+ "shot image not a string": {
+  "ok": false,
+  "error": "BAD_SHOT",
+  "where": "a/1#1"
+ },
+ "shot bad line": {
+  "ok": false,
+  "error": "BAD_LINE",
+  "where": "a/1#1/2"
+ },
+ "shot bad seconds": {
+  "ok": false,
+  "error": "BAD_SECONDS",
+  "where": "a/1#1"
+ },
+ "shot negative seconds": {
+  "ok": false,
+  "error": "BAD_SECONDS",
+  "where": "a/1#1"
+ },
+ "shot twice in a sequence": {
+  "ok": false,
+  "error": "DUPLICATE_SHOT",
+  "where": "a/1#1"
+ },
+ "same shot number in two sequences": {
+  "ok": true,
+  "scenario": {
+   "title": "Film",
+   "parts": [
+    {
+     "id": "a",
+     "title": "Part",
+     "sequences": [
+      {
+       "title": "S",
+       "list": [
+        {
+         "n": "1",
+         "kinds": [
+          "cam"
+         ],
+         "min": 5,
+         "max": 5,
+         "image": "",
+         "lines": [],
+         "start": 0
+        }
+       ],
+       "min": 5,
+       "max": 5,
+       "unknown": 0,
+       "shots": 1
+      },
+      {
+       "title": "T",
+       "list": [
+        {
+         "n": "1",
+         "kinds": [
+          "cam"
+         ],
+         "min": 5,
+         "max": 5,
+         "image": "",
+         "lines": [],
+         "start": 5
+        }
+       ],
+       "min": 5,
+       "max": 5,
+       "unknown": 0,
+       "shots": 1
+      }
+     ],
+     "min": 10,
+     "max": 10,
+     "unknown": 0,
+     "shots": 2
+    }
+   ],
+   "todo": [],
+   "min": 10,
+   "max": 10,
+   "unknown": 0,
+   "shots": 2
+  }
+ },
+ "sequence twice in a part": {
+  "ok": false,
+  "error": "DUPLICATE_SEQUENCE",
+  "where": "a/S"
+ },
+ "part twice": {
+  "ok": false,
+  "error": "DUPLICATE_PART",
+  "where": "a"
+ },
+ "default part ids collide": {
+  "ok": false,
+  "error": "DUPLICATE_PART",
+  "where": "p1"
+ },
+ "todo not a list": {
+  "ok": false,
+  "error": "BAD_TODO"
+ },
+ "todo bad state": {
+  "ok": false,
+  "error": "BAD_TODO",
+  "where": "2"
+ },
+ "todo blank text": {
+  "ok": false,
+  "error": "BAD_TODO",
+  "where": "1"
+ },
+ "clock stops at the first unknown length": {
+  "ok": true,
+  "scenario": {
+   "title": "Film",
+   "parts": [
+    {
+     "id": "a",
+     "title": "Part",
+     "sequences": [
+      {
+       "title": "S",
+       "list": [
+        {
+         "n": "1",
+         "kinds": [
+          "cam"
+         ],
+         "min": 5,
+         "max": 5,
+         "image": "",
+         "lines": [],
+         "start": 0
+        },
+        {
+         "n": "2",
+         "kinds": [
+          "cam"
+         ],
+         "min": null,
+         "max": null,
+         "image": "",
+         "lines": [],
+         "start": 5
+        },
+        {
+         "n": "3",
+         "kinds": [
+          "cam"
+         ],
+         "min": 5,
+         "max": 5,
+         "image": "",
+         "lines": [],
+         "start": null
+        }
+       ],
+       "min": 10,
+       "max": 10,
+       "unknown": 1,
+       "shots": 3
+      }
+     ],
+     "min": 10,
+     "max": 10,
+     "unknown": 1,
+     "shots": 3
+    }
+   ],
+   "todo": [],
+   "min": 10,
+   "max": 10,
+   "unknown": 1,
+   "shots": 3
+  }
+ },
+ "bad shot before a duplicate part": {
+  "ok": false,
+  "error": "SHOT_WITHOUT_KIND",
+  "where": "a/1#1"
+ },
+ "bad todo after a duplicate part": {
+  "ok": false,
+  "error": "DUPLICATE_PART",
+  "where": "a"
+ }
+}

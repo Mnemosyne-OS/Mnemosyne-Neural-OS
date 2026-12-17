@@ -1,0 +1,1851 @@
+{
+ "both answer at once": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "switched off from the start": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  }
+ ],
+ "a sample with no process block, cores from the renderer": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "whisper"
+      }
+     ],
+     "cloudCalls": null,
+     "cores": 6
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "no cores known anywhere": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": null
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "both thrown: an error": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "error",
+    "reason": "worker gone"
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.error",
+     "[DevLogs] process sample failed:",
+     "Error: worker gone"
+    ]
+   ]
+  }
+ ],
+ "both thrown, a raw reason": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "error",
+    "reason": "raw"
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.error",
+     "[DevLogs] process sample failed:",
+     "raw"
+    ]
+   ]
+  }
+ ],
+ "metrics thrown, the list read": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 8
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] metrics not read:",
+     "Error: wmi"
+    ]
+   ]
+  }
+ ],
+ "metrics thrown and the list refused: both said": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": null,
+     "cloudCalls": null,
+     "cores": 8
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] metrics not read:",
+     "Error: wmi"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] runtimes refused:",
+     "NOPE"
+    ]
+   ]
+  }
+ ],
+ "metrics thrown and the list thrown late": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": null,
+     "cloudCalls": null,
+     "cores": 8
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] metrics not read:",
+     "Error: wmi"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] runtimes refused:",
+     "no reason given"
+    ]
+   ]
+  }
+ ],
+ "the list thrown, metrics read": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": null,
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] runtimes not read:",
+     "Error: list"
+    ]
+   ]
+  }
+ ],
+ "the list refused, with and without a reason, then absent": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": null,
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] runtimes refused:",
+     "NOPE"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": null,
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] runtimes refused:",
+     "no reason given"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": null,
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] runtimes refused:",
+     "no reason given"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": null,
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "the machine sample is slow: the list is drawn first": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": null
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": null
+    }
+   },
+   "journal": []
+  },
+  {
+   "step": "release metrics.get",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "slow machine sample after a ready one: the early list merges": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "whisper"
+      }
+     ],
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "release metrics.get",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "whisper"
+      }
+     ],
+     "cloudCalls": null,
+     "cores": 8
+    }
+   },
+   "journal": []
+  }
+ ],
+ "a read still in flight: the next tick reads the list alone": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "whisper"
+      }
+     ],
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "whisper"
+      }
+     ],
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "whisper"
+      }
+     ],
+     "cloudCalls": null,
+     "cores": 4
+    }
+   },
+   "journal": []
+  },
+  {
+   "step": "release runtime.list",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 8
+    }
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ],
+    [
+     "console.warn",
+     "[DevLogs] metrics not read:",
+     "Error: metrics.get timed out"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 8
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "release metrics.get",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": null,
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 8
+    }
+   },
+   "journal": []
+  }
+ ],
+ "list alone before anything was ready": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "hidden: forgets, asks nothing; shown: reads at once": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "hide",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "show",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": []
+  }
+ ],
+ "an answer from a showing that is over is dropped": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "hide",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "show",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "release runtime.list",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": []
+  },
+  {
+   "step": "release metrics.get",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "a list-alone answer from a showing that is over is dropped": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "hide",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "show",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "release runtime.list",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": []
+  }
+ ],
+ "switched off and on again": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "off",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "on",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "ready",
+    "sample": {
+     "processes": {
+      "rows": [
+       {
+        "pid": 1,
+        "kind": "main",
+        "cpu": 3
+       }
+      ],
+      "total": 1
+     },
+     "runtimes": [
+      {
+       "id": "llama",
+       "busy": false
+      }
+     ],
+     "cloudCalls": [
+      {
+       "model": "claude",
+       "at": 1
+      }
+     ],
+     "cores": 4
+    }
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  }
+ ],
+ "unmounted with reads in flight": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "state": null,
+   "journal": []
+  },
+  {
+   "step": "release runtime.list",
+   "state": null,
+   "journal": []
+  },
+  {
+   "step": "release metrics.get",
+   "state": null,
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": null,
+   "journal": []
+  }
+ ],
+ "unmounted before the first tick": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "unmount",
+   "state": null,
+   "journal": []
+  },
+  {
+   "step": "tick 4000",
+   "state": null,
+   "journal": []
+  }
+ ],
+ "main never answers: the ceiling": [
+  {
+   "step": "mount",
+   "state": {
+    "status": "loading"
+   },
+   "journal": []
+  },
+  {
+   "step": "tick 0",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "metrics.get"
+    ],
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "loading"
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "status": "error",
+    "reason": "metrics.get timed out"
+   },
+   "journal": [
+    [
+     "runtime.list"
+    ],
+    [
+     "console.error",
+     "[DevLogs] process sample failed:",
+     "Error: metrics.get timed out"
+    ]
+   ]
+  }
+ ]
+}

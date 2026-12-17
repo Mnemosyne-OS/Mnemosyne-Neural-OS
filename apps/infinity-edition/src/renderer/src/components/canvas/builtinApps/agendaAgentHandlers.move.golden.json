@@ -1,0 +1,781 @@
+{
+ "the file could not be read": {
+  "result": {
+   "ok": false,
+   "error": "FILE_ERROR: the calendar file could not be read"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "idle"
+   ],
+   [
+    "loadAgenda"
+   ],
+   [
+    "readAgendaState",
+    "error"
+   ]
+  ]
+ },
+ "the file is read first": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-17T13:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"samedi 17 octobre\\\",\\\"time\\\":\\\"15:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "idle"
+   ],
+   [
+    "loadAgenda"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792242000000,
+     "endAt": 1792245600000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "neither a day nor a time": {
+  "result": {
+   "ok": false,
+   "error": "BAD_ARG: say the new day or the new time"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "no appointment by that name": {
+  "result": {
+   "ok": false,
+   "error": "NO_EVENT: no appointment matches \"plombier\"; appointments: Dentiste, Appel banque, Réunion équipe, Réunion client, Anniversaire Léa, Yoga, Natation, Pilates, Cours ICS"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "two appointments by that name": {
+  "result": {
+   "ok": false,
+   "error": "AMBIGUOUS: \"réunion\" names several appointments: Réunion équipe, Réunion client; say which"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "an unreadable time": {
+  "result": {
+   "ok": false,
+   "error": "BAD_TIME: \"bientôt\" is not a time the app can read; say « 3 pm », « 9:30 » or « 15 h »"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "an unreadable day": {
+  "result": {
+   "ok": false,
+   "error": "BAD_DAY: \"bientôt\" is not a day the app can read; say « tomorrow », « thursday », « october 16 » (or the same in the person's language) or YYYY-MM-DD"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a one-off to another day, same time and length": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-17T13:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"samedi 17 octobre\\\",\\\"time\\\":\\\"15:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792242000000,
+     "endAt": 1792245600000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a one-off to another time, same day": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-16T09:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"11:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792141200000,
+     "endAt": 1792144800000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a one-off to another day and time": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-19T07:30:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 19 octobre\\\",\\\"time\\\":\\\"09:30\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792395000000,
+     "endAt": 1792398600000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "next week, from its own day": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-23T13:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 23 octobre\\\",\\\"time\\\":\\\"15:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792760400000,
+     "endAt": 1792764000000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "next week with a time": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-23T15:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 23 octobre\\\",\\\"time\\\":\\\"17:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792767600000,
+     "endAt": 1792771200000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a one-off without an end": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Appel banque",
+    "start": "2026-10-20T09:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Appel banque\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"mardi 20 octobre\\\",\\\"time\\\":\\\"11:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "call",
+    {
+     "startAt": 1792486800000,
+     "endAt": null
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a whole day to another day: stays whole": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Anniversaire Léa",
+    "start": "2026-10-16T22:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Anniversaire Léa\",\"when\":\"samedi 17 octobre\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "bday",
+    {
+     "startAt": 1792188000000,
+     "endAt": null
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a whole day given a time": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Anniversaire Léa",
+    "start": "2026-10-17T12:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Anniversaire Léa\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"samedi 17 octobre\\\",\\\"time\\\":\\\"14:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "bday",
+    {
+     "startAt": 1792238400000,
+     "endAt": null,
+     "allDay": false
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a series, no day said: the time moved out comes first": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Yoga",
+    "start": "2026-10-21T16:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Yoga\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"mercredi 21 octobre\\\",\\\"time\\\":\\\"18:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "yoga-20",
+    {
+     "startAt": 1792598400000,
+     "endAt": 1792602000000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a series, the day said is the one moved out": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Yoga",
+    "start": "2026-10-22T16:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Yoga\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"jeudi 22 octobre\\\",\\\"time\\\":\\\"18:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "yoga-20",
+    {
+     "startAt": 1792684800000,
+     "endAt": 1792688400000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a series, the day said holds an occurrence": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Yoga",
+    "from": "2026-10-26T17:00:00.000Z",
+    "start": "2026-10-27T18:00:00.000Z",
+    "thisTimeOnly": true,
+    "say": "voiceAgent.builtin.agendaMovedOnce {\"title\":\"Yoga\",\"from\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 26 octobre\\\",\\\"time\\\":\\\"18:00\\\"}\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"mardi 27 octobre\\\",\\\"time\\\":\\\"19:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "detachAndMove",
+    "yoga",
+    1793034000000,
+    {
+     "startAt": 1793124000000,
+     "endAt": 1793127600000
+    }
+   ]
+  ]
+ },
+ "a series, the day said holds nothing": {
+  "result": {
+   "ok": false,
+   "error": "NO_OCCURRENCE: \"Yoga\" does not happen on lundi 19 octobre"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a series, the day said unreadable": {
+  "result": {
+   "ok": false,
+   "error": "BAD_DAY: \"bientôt\" is not a day the app can read; say « tomorrow », « thursday », « october 16 » (or the same in the person's language) or YYYY-MM-DD"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a series with no time moved out, next occurrence": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Pilates",
+    "from": "2026-10-19T10:00:00.000Z",
+    "start": "2026-10-19T11:00:00.000Z",
+    "thisTimeOnly": true,
+    "say": "voiceAgent.builtin.agendaMovedOnce {\"title\":\"Pilates\",\"from\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 19 octobre\\\",\\\"time\\\":\\\"12:00\\\"}\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 19 octobre\\\",\\\"time\\\":\\\"13:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "detachAndMove",
+    "pilates",
+    1792404000000,
+    {
+     "startAt": 1792407600000,
+     "endAt": 1792411200000
+    }
+   ]
+  ]
+ },
+ "a series over: no coming occurrence": {
+  "result": {
+   "ok": false,
+   "error": "NO_OCCURRENCE: \"Natation\" has no coming occurrence"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "a series moved once: the write failed": {
+  "result": {
+   "ok": false,
+   "error": "WRITE_FAILED: this time of \"Pilates\" could not be moved"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "detachAndMove",
+    "pilates",
+    1792404000000,
+    {
+     "startAt": 1792490400000,
+     "endAt": 1792494000000
+    }
+   ]
+  ]
+ },
+ "from a calendar only read": {
+  "result": {
+   "ok": false,
+   "error": "READ_ONLY: \"Cours ICS\" comes from a calendar the person only reads; it moves in that calendar"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "the write failed": {
+  "result": {
+   "ok": false,
+   "error": "WRITE_FAILED: \"Dentiste\" could not be moved"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792242000000,
+     "endAt": 1792245600000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "the write said yes, the file kept the old time": {
+  "result": {
+   "ok": false,
+   "error": "WRITE_FAILED: \"Dentiste\" could not be moved"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792242000000,
+     "endAt": 1792245600000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ },
+ "english": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-17T08:00:00.000Z",
+    "say": "voiceAgent.builtin.agendaMoved {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"Saturday, October 17\\\",\\\"time\\\":\\\"10:00 AM\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgenda"
+   ],
+   [
+    "editEvent",
+    "dent",
+    {
+     "startAt": 1792224000000,
+     "endAt": 1792227600000
+    }
+   ],
+   [
+    "readAgenda"
+   ]
+  ]
+ }
+}

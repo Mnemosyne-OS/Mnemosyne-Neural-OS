@@ -1,0 +1,140 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * The Sentinel screen (doc 152 §21.2): the night of the avatar stage, a HUD of
+ * light around the face. Night whatever the theme, like the Studio's stage:
+ * the particles are light and the ground is where they read.
+ * Every colour is a token of .sn-root, declared once here.
+ */
+.sn-root {
+  --sn-ground: #03060c;
+  --sn-hud: #5fe3ff;
+  --sn-hud-soft: color-mix(in srgb, var(--sn-hud) 55%, transparent);
+  --sn-hud-faint: color-mix(in srgb, var(--sn-hud) 14%, transparent);
+  --sn-ok: #3ef0a0;
+  --sn-alert: #ff3b55;
+  --sn-alert-soft: color-mix(in srgb, var(--sn-alert) 40%, transparent);
+  --sn-text: #e8f6ff;
+  --sn-muted: color-mix(in srgb, var(--sn-text) 62%, transparent);
+  /* The face's ground: darker than the screen's, so the lines read around it. */
+  --sn-stage-ground: #04070d;
+  position: fixed;
+  inset: 0;
+  z-index: 2147482900;
+  background: var(--sn-ground);
+  color: var(--sn-text);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+  user-select: none;
+}
+
+/* The Studio's stage (AvatarStage) reads the board's ground from where it sits: here, the night.
+   Its loading line wears the screen's light, the Studio's own wears the app's theme (doc 181 §14). */
+.sn-stage { position: absolute; inset: 0; --brain-ground: var(--sn-stage-ground); }
+.sn-root .as-empty { color: color-mix(in srgb, var(--sn-hud) 70%, var(--sn-text)); }
+
+/* Corner brackets, lit. */
+.sn-bracket { position: absolute; width: 64px; height: 64px; border: 0 solid var(--sn-hud-soft); pointer-events: none; }
+.sn-bracket.tl { top: 22px; left: 22px; border-top-width: 2px; border-left-width: 2px; }
+.sn-bracket.tr { top: 22px; right: 22px; border-top-width: 2px; border-right-width: 2px; }
+.sn-bracket.bl { bottom: 22px; left: 22px; border-bottom-width: 2px; border-left-width: 2px; }
+.sn-bracket.br { bottom: 22px; right: 22px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.sn-top { position: absolute; top: 34px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.sn-title { font-size: 15px; letter-spacing: 0.6em; color: var(--sn-hud); text-shadow: 0 0 14px var(--sn-hud-soft); padding-left: 0.6em; }
+.sn-state { font-size: clamp(18px, 2.6vw, 30px); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.sn-tag { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sn-muted); }
+
+.sn-side { position: absolute; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; font-size: 11px; letter-spacing: 0.12em; color: var(--sn-muted); pointer-events: none; }
+.sn-side.left { left: 44px; }
+.sn-side.right { right: 44px; text-align: right; }
+.sn-readout { color: var(--sn-text); font-size: 13px; font-variant-numeric: tabular-nums; }
+.sn-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sn-ok); box-shadow: 0 0 8px var(--sn-ok); margin-right: 8px; vertical-align: 1px; }
+
+.sn-meter { width: 160px; height: 4px; background: var(--sn-hud-faint); position: relative; }
+.sn-meter > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--sn-hud); box-shadow: 0 0 8px var(--sn-hud-soft); }
+.sn-meter > b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--sn-alert); }
+
+.sn-bottom { position: absolute; bottom: 36px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 0 16px; }
+.sn-btn {
+  font: inherit; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 9px 20px; border-radius: 2px; cursor: pointer;
+  background: color-mix(in srgb, var(--sn-ground) 70%, transparent);
+  color: var(--sn-text); border: 1px solid var(--sn-hud-soft);
+}
+.sn-btn:hover, .sn-btn:focus-visible { border-color: var(--sn-hud); box-shadow: 0 0 12px var(--sn-hud-faint); outline: none; }
+.sn-btn.danger { border-color: var(--sn-alert-soft); }
+.sn-btn.danger:hover, .sn-btn.danger:focus-visible { border-color: var(--sn-alert); box-shadow: 0 0 12px var(--sn-alert-soft); }
+.sn-hint { width: 100%; text-align: center; font-size: 11px; color: var(--sn-muted); letter-spacing: 0.04em; }
+
+/* The lock (§21.6): the pad under the face. */
+.sn-lock { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(520px, 100%); }
+.sn-lock-title { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sn-hud); }
+.sn-lock-pad { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sn-lock-input {
+  font: inherit; font-size: 18px; letter-spacing: 0.3em; text-align: center; width: 220px; padding: 8px 12px;
+  background: color-mix(in srgb, var(--sn-ground) 80%, transparent); color: var(--sn-text);
+  border: 1px solid var(--sn-hud-soft); border-radius: 2px; outline: none;
+}
+.sn-lock-input:focus { border-color: var(--sn-hud); box-shadow: 0 0 14px var(--sn-hud-faint); }
+.sn-lock-watch { font-size: 12px; color: var(--sn-alert); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.sn-lock-msg { font-size: 12px; color: var(--sn-alert); }
+.sn-root.is-locked .sn-bracket { border-color: var(--sn-alert-soft); }
+
+/* The sweep of the watch: a thin line crossing the screen, slowly. */
+.sn-sweep { position: absolute; left: 0; right: 0; height: 1px; top: 0; background: linear-gradient(90deg, transparent, var(--sn-hud-soft), transparent); animation: sn-sweep 7s linear infinite; pointer-events: none; }
+@keyframes sn-sweep { from { transform: translateY(0); } to { transform: translateY(100vh); } }
+
+/* The banner: what Sentinel says to whoever is in the room. */
+.sn-banner {
+  position: absolute; left: 50%; top: 20%; transform: translateX(-50%);
+  width: min(720px, calc(100vw - 32px)); text-align: center;
+  padding: 18px 22px; border: 1px solid var(--sn-alert); background: color-mix(in srgb, var(--sn-ground) 78%, transparent);
+  box-shadow: 0 0 40px var(--sn-alert-soft);
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.sn-banner h1 { margin: 0; font-size: clamp(24px, 4.4vw, 46px); color: var(--sn-alert); letter-spacing: 0.04em; font-family: inherit; }
+.sn-banner p { margin: 0; font-size: clamp(14px, 2vw, 20px); line-height: 1.4; }
+.sn-banner small { color: var(--sn-muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ── Effects (§21.4) ── */
+.sn-fx { position: absolute; inset: 0; pointer-events: none; }
+.sn-root.fx-pulse .sn-fx { box-shadow: inset 0 0 0 3px var(--sn-alert), inset 0 0 120px var(--sn-alert-soft); animation: sn-pulse 0.9s ease-in-out infinite; }
+@keyframes sn-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+.sn-root.fx-alarm .sn-fx { background: var(--sn-alert-soft); animation: sn-flash 0.5s steps(2, jump-none) infinite; }
+.sn-root.fx-alarm .sn-beacon { display: block; }
+@keyframes sn-flash { 0% { opacity: 0; } 100% { opacity: 1; } }
+.sn-beacon {
+  display: none; position: absolute; left: 50%; top: -50vmax; width: 100vmax; height: 100vmax; margin-left: -50vmax;
+  background: conic-gradient(from 0deg, transparent 0deg, var(--sn-alert-soft) 18deg, transparent 40deg);
+  animation: sn-spin 1.2s linear infinite; pointer-events: none; mix-blend-mode: screen;
+}
+@keyframes sn-spin { to { transform: rotate(360deg); } }
+
+.sn-root.fx-scan .sn-fx {
+  background: repeating-linear-gradient(0deg, transparent 0 3px, var(--sn-hud-faint) 3px 4px);
+  animation: sn-glitch 0.35s steps(3) infinite;
+}
+.sn-root.fx-scan .sn-top { animation: sn-jitter 0.25s steps(2) infinite; }
+@keyframes sn-glitch { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(4px); } }
+@keyframes sn-jitter { 0% { transform: translate(0, 0); } 50% { transform: translate(3px, -1px); } 100% { transform: translate(-2px, 1px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-sweep, .sn-beacon { animation: none; display: none; }
+  .sn-root .sn-fx, .sn-root.fx-scan .sn-top { animation: none !important; }
+  .sn-root.fx-pulse .sn-fx, .sn-root.fx-alarm .sn-fx, .sn-root.fx-scan .sn-fx { opacity: 0.6; }
+}
+
+@media (max-width: 640px) {
+  .sn-side { display: none; }
+  .sn-bracket { width: 36px; height: 36px; }
+}
+
+/* The light window of a display with no board (§21.7): the page itself is night. */
+html.sn-window { --sn-window-ground: #03060c; }
+html.sn-window, html.sn-window body, html.sn-window #root { background: var(--sn-window-ground); overflow: hidden; }

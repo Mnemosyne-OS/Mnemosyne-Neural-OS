@@ -1,0 +1,538 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * Settings › Agents › remote agents (doc 167 §12, redesigned 2026-11-27).
+ * Theme variables only (style-cartouche §0): no colour of its own, no fallback.
+ * What is chosen shows in the app's accent with a ✓ (§2); icons, not words (§3).
+ */
+
+/* --- Agent cards --------------------------------------------------------- */
+.ra-agents {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 10px;
+}
+
+.ra-agent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  min-width: 0;
+}
+
+.ra-agent.own {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.ra-agent-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ra-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ra-agent-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ra-agent-name strong {
+  font-size: 13px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ra-agent-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ra-agent-meta code {
+  font-size: 10.5px;
+}
+
+/* --- Small icon buttons -------------------------------------------------- */
+.ra-icon-btn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ra-icon-btn:hover:not(:disabled) {
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.ra-icon-btn.danger:hover:not(:disabled) {
+  color: var(--accent-danger-text);
+}
+
+.ra-icon-btn[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* --- Picto summary ------------------------------------------------------- */
+.ra-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.ra-picto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
+.ra-picto.on {
+  opacity: 1;
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.ra-picto.on svg {
+  color: var(--accent);
+}
+
+.ra-picto.warn.on svg {
+  color: var(--accent-warning-text);
+}
+
+.ra-picto.count {
+  opacity: 1;
+  color: var(--text-secondary);
+}
+
+/* --- Segmented control (agent mode, consent mode, driving level) -------- */
+.ra-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  max-width: 100%;
+  align-self: flex-start;
+}
+
+.ra-seg label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.ra-seg label:hover {
+  color: var(--text-primary);
+}
+
+.ra-seg label.chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.ra-seg label.chosen svg {
+  color: var(--accent);
+}
+
+/* Driving levels below the chosen one are part of it: a fainter tint. */
+.ra-seg label.within {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+
+/* --- Toggle tiles -------------------------------------------------------- */
+.ra-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ra-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ra-tile:hover {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+.ra-tile.chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.ra-tile.chosen > svg:first-of-type {
+  color: var(--accent);
+}
+
+.ra-tile.chosen::after {
+  content: '✓';
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ra-tile .ra-mark {
+  color: var(--accent-warning-text);
+}
+
+/* Native inputs stay in the tree (keyboard, roles), out of sight. */
+.ra-hidden-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.ra-tile:has(.ra-hidden-input:focus-visible),
+.ra-seg label:has(.ra-hidden-input:focus-visible) {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+.ra-tile:has(.ra-hidden-input:disabled),
+.ra-seg label:has(.ra-hidden-input:disabled) {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* --- One block of the editor --------------------------------------------- */
+.ra-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ra-block-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ra-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* --- Vault picker -------------------------------------------------------- */
+.ra-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ra-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 4px 0 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  max-width: 100%;
+}
+
+.ra-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ra-chip.locked {
+  padding-right: 8px;
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.ra-chip button,
+.ra-chip-more {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+}
+
+.ra-chip button:hover:not(:disabled) {
+  color: var(--accent-danger-text);
+}
+
+.ra-chip-more {
+  width: auto;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  border: 1px dashed var(--border-subtle);
+}
+
+.ra-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  max-width: 360px;
+}
+
+.ra-search:focus-within {
+  border-color: var(--border-focus);
+}
+
+.ra-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.ra-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ra-suggest button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ra-suggest button:hover:not(:disabled) {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+
+/* --- The door's card ---------------------------------------------------- */
+/* The one action of the card: tinted with the accent, never a solid block (§1). */
+.ra-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.ra-primary svg {
+  color: var(--accent);
+}
+
+.ra-primary:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.ra-primary:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.ra-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.ra-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.ra-state.on {
+  color: var(--accent-success-text);
+  border-color: color-mix(in srgb, var(--accent-success-text) 40%, transparent);
+}
+
+.ra-state.on .ra-state-dot {
+  background: var(--accent-success-text);
+}
+
+.ra-state.starting .ra-state-dot {
+  background: var(--accent-info-text);
+}
+
+.ra-state.failed {
+  color: var(--accent-danger-text);
+}
+
+.ra-state.failed .ra-state-dot {
+  background: var(--accent-danger-text);
+}
+
+/* --- The Connection tab's layout (2026-11-27) ----------------------------- */
+/* Named areas, so each column keeps its own height: the tab grid's rows left a
+   hole under every short card at three columns. Connect and the door are one
+   stack, never two rows. The host spans the tab grid and is the container the
+   queries below read. */
+.ra-layout-host {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.ra-layout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'stack' 'agents' 'default';
+}
+
+.ra-area-stack {
+  grid-area: stack;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ra-area-connect,
+.ra-area-door {
+  min-width: 0;
+}
+
+.ra-area-agents { grid-area: agents; min-width: 0; }
+.ra-area-default { grid-area: default; min-width: 0; }
+
+/* Two columns: the default under the stack, the agents alone on the right.
+   The last row takes the spare height, so the default stays packed. */
+@container (min-width: 896px) {
+  .ra-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'stack agents'
+      'default agents';
+  }
+
+  .ra-layout.no-agents {
+    grid-template-rows: auto;
+    grid-template-areas: 'stack default';
+  }
+}
+
+/* Three columns: one row, three independent columns. */
+@container (min-width: 1352px) {
+  .ra-layout,
+  .ra-layout.no-agents {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas: 'stack agents default';
+  }
+}

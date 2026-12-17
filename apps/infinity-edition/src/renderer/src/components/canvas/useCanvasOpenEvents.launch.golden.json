@@ -1,0 +1,2451 @@
+{
+ "a first launch: the primary windows land, staggered when relocated, fitted to the view": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1000,
+      "h": 700
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 1500,
+      "h": 300
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 1000,
+      "h": 300
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "plugin-mol-side",
+     {
+      "w": 1000,
+      "h": 300,
+      "mini": true
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "chat",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "notes",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": false,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 200,
+       "y": 100,
+       "w": 1000,
+       "h": 700,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "pluginIcon": "M",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 1000,
+       "h": 300,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a first launch far off: the second window is staggered from the landing point": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 800,
+      "h": 600
+     },
+     {
+      "x": 50,
+      "y": 60
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 50,
+      "y": 60,
+      "w": 900,
+      "h": 600
+     },
+     {
+      "x": 50,
+      "y": 60,
+      "w": 900,
+      "h": 600
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 800,
+      "h": 300
+     },
+     {
+      "x": 50,
+      "y": 60
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 90,
+      "y": 100,
+      "w": 800,
+      "h": 300
+     },
+     {
+      "x": 90,
+      "y": 100,
+      "w": 800,
+      "h": 300
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-main",
+       "x": 50,
+       "y": 60,
+       "w": 900,
+       "h": 600,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "@p/mol",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 90,
+       "y": 100,
+       "w": 800,
+       "h": 300,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "@p/mol",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "relaunch: an open window keeps its place and is flown to, a hidden one lands, a board mark is cleared": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 3000,
+      "y": 100,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 50,
+      "y": 60
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 50,
+      "y": 60,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 50,
+      "y": 60,
+      "w": 640,
+      "h": 480
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-side",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "chat",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 50,
+       "y": 60,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "pluginIcon": "M"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 400,
+       "y": 100,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "relaunch: only hidden windows, one with a remembered size that fits": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 100,
+      "y": 100,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 100,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 100,
+      "y": 100,
+      "w": 800,
+      "h": 500
+     },
+     {
+      "x": 100,
+      "y": 100,
+      "w": 800,
+      "h": 500
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 2500,
+      "y": 100,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 50,
+      "y": 60
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 50,
+      "y": 60,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 50,
+      "y": 60,
+      "w": 640,
+      "h": 480
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-main",
+       "x": 100,
+       "y": 100,
+       "w": 800,
+       "h": 500,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "pluginIcon": "M"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 50,
+       "y": 60,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "an arrange moves an open window to its share of the view": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "arrange",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "setZCounter",
+     11
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-main",
+       "x": 1,
+       "y": 2,
+       "w": 3,
+       "h": 4,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "pluginIcon": "M",
+       "boardOf": "mol"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "arrange, no rect",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     11
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 1,
+      "y": 2,
+      "w": 3,
+      "h": 4
+     },
+     {
+      "x": 1,
+      "y": 2
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 1,
+      "y": 2,
+      "w": 3,
+      "h": 4
+     },
+     {
+      "x": 1,
+      "y": 2,
+      "w": 3,
+      "h": 4
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     13
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-main",
+       "x": 1,
+       "y": 2,
+       "w": 3,
+       "h": 4,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "pluginIcon": "M",
+       "boardOf": "mol"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 400,
+       "h": 600,
+       "visible": true,
+       "zIndex": 13,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a board: its windows at their rects, a declared one not on the board left out, an open one left in place": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "board",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "setZCounter",
+     13
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-side",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-side",
+       "x": 777,
+       "y": 100,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side",
+       "boardOf": "mol"
+      },
+      {
+       "id": "plugin-mol-extra",
+       "x": 5,
+       "y": 6,
+       "w": 7,
+       "h": 8,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Extra",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=extra",
+       "boardOf": "mol"
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 10,
+       "y": 20,
+       "w": 30,
+       "h": 40,
+       "visible": true,
+       "zIndex": 13,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "pluginIcon": "M",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "boardOf": "mol"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a quiet launch never moves the camera and takes nothing from other desktops": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "quiet",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 100,
+      "y": 100,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 100,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 100,
+      "y": 100,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 100,
+      "y": 100,
+      "w": 640,
+      "h": 480
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-main",
+       "x": 100,
+       "y": 100,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "pluginIcon": "M"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 400,
+       "h": 600,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "windows taken from other desktops keep the size they had": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "takeFromOtherDesktops",
+     "mol"
+    ],
+    [
+     "console.info",
+     "[CANVAS] mol: 2 window(s) brought here from another desktop"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 700,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 700,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100,
+      "w": 700,
+      "h": 700
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 650
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 650
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 650
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "chat",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 200,
+       "y": 100,
+       "w": 700,
+       "h": 700,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "pluginIcon": "M",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 400,
+       "h": 650,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "other desktops hold nothing": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "takeFromOtherDesktops",
+     "mol"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1000,
+      "h": 700
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-main",
+       "x": 200,
+       "y": 100,
+       "w": 1000,
+       "h": 700,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "pluginIcon": "M",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 400,
+       "h": 600,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "beside an orb: new and hidden windows land beside her, the others listed": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "beside",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "landBesideOrb",
+     {
+      "w": 640,
+      "h": 480
+     },
+     [
+      "orb-1"
+     ]
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 900,
+      "y": 40,
+      "w": 640,
+      "h": 480
+     },
+     {
+      "x": 900,
+      "y": 40,
+      "w": 640,
+      "h": 480
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-side",
+     {
+      "besideOrb": true
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "orb-1",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "hidden",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": false,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 900,
+       "y": 40,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "pluginIcon": "M"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 100,
+       "y": 100,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "beside an orb with no room: the usual landing": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "beside",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "landBesideOrb",
+     {
+      "w": 1200,
+      "h": 900
+     },
+     [
+      "orb-1"
+     ]
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1000,
+      "h": 700
+     }
+    ],
+    [
+     "landBesideOrb",
+     {
+      "w": 400,
+      "h": 600
+     },
+     [
+      "orb-1"
+     ]
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {
+      "besideOrb": true
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "orb-1",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 200,
+       "y": 100,
+       "w": 1000,
+       "h": 700,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "pluginIcon": "M",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 400,
+       "h": 600,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "beside an orb, but a board: the board places its own": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "board beside",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "setZCounter",
+     11
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-side",
+     {
+      "besideOrb": true
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "orb-1",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 9,
+       "y": 9,
+       "w": 9,
+       "h": 9,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side",
+       "boardOf": "mol"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a cartridge with no widgets changes nothing": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "empty",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "setZCounter",
+     10
+    ],
+    [
+     "setWidgets",
+     "unchanged"
+    ]
+   ]
+  },
+  {
+   "step": "all closed by default",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 800,
+      "h": 600
+     },
+     {
+      "x": 200,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-only"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 800,
+      "h": 600
+     },
+     {
+      "x": 200,
+      "y": 100,
+      "w": 800,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     11
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-only",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "chat",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-only",
+       "x": 200,
+       "y": 100,
+       "w": 800,
+       "h": 600,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "n",
+       "widgetName": "Only",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=only"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "from a fullscreen window: given back first, the launch waits for the plane": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "requestWidgetMode",
+     "hub",
+     "normal"
+    ],
+    [
+     "requestAnimationFrame",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "frame",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "frame",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     3
+    ]
+   ]
+  },
+  {
+   "step": "frame",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     false
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1200,
+      "h": 900
+     },
+     {
+      "x": 200,
+      "y": 100,
+      "w": 1000,
+      "h": 700
+     }
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "hub",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 200,
+       "y": 100,
+       "w": 1000,
+       "h": 700,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "pluginIcon": "M",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 400,
+       "h": 600,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "nothing left",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "from a fullscreen window that never lets go: the wait is bounded": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "requestWidgetMode",
+     "hub",
+     "normal"
+    ],
+    [
+     "requestAnimationFrame",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "frame 1",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "frame 2",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     3
+    ]
+   ]
+  },
+  {
+   "step": "frame 3",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     4
+    ]
+   ]
+  },
+  {
+   "step": "frame 4",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     5
+    ]
+   ]
+  },
+  {
+   "step": "frame 5",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     6
+    ]
+   ]
+  },
+  {
+   "step": "frame 6",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     7
+    ]
+   ]
+  },
+  {
+   "step": "frame 7",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     8
+    ]
+   ]
+  },
+  {
+   "step": "frame 8",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     9
+    ]
+   ]
+  },
+  {
+   "step": "frame 9",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     10
+    ]
+   ]
+  },
+  {
+   "step": "frame 10",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     11
+    ]
+   ]
+  },
+  {
+   "step": "frame 11",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     12
+    ]
+   ]
+  },
+  {
+   "step": "frame 12",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     13
+    ]
+   ]
+  },
+  {
+   "step": "frame 13",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     14
+    ]
+   ]
+  },
+  {
+   "step": "frame 14",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     15
+    ]
+   ]
+  },
+  {
+   "step": "frame 15",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     16
+    ]
+   ]
+  },
+  {
+   "step": "frame 16",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     17
+    ]
+   ]
+  },
+  {
+   "step": "frame 17",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     18
+    ]
+   ]
+  },
+  {
+   "step": "frame 18",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     19
+    ]
+   ]
+  },
+  {
+   "step": "frame 19",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     20
+    ]
+   ]
+  },
+  {
+   "step": "frame 20",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     21
+    ]
+   ]
+  },
+  {
+   "step": "frame 21",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     22
+    ]
+   ]
+  },
+  {
+   "step": "frame 22",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     23
+    ]
+   ]
+  },
+  {
+   "step": "frame 23",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     24
+    ]
+   ]
+  },
+  {
+   "step": "frame 24",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     25
+    ]
+   ]
+  },
+  {
+   "step": "frame 25",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     26
+    ]
+   ]
+  },
+  {
+   "step": "frame 26",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     27
+    ]
+   ]
+  },
+  {
+   "step": "frame 27",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     28
+    ]
+   ]
+  },
+  {
+   "step": "frame 28",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     29
+    ]
+   ]
+  },
+  {
+   "step": "frame 29",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     30
+    ]
+   ]
+  },
+  {
+   "step": "frame 30",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "requestAnimationFrame",
+     31
+    ]
+   ]
+  },
+  {
+   "step": "frame 31",
+   "journal": [
+    [
+     "isCanvasNeutralized",
+     true
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 800,
+      "h": 600
+     },
+     {
+      "x": 200,
+      "y": 100
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-main"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 200,
+      "y": 100,
+      "w": 800,
+      "h": 600
+     },
+     {
+      "x": 200,
+      "y": 100,
+      "w": 800,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     11
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "hub",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      },
+      {
+       "id": "plugin-mol-main",
+       "x": 200,
+       "y": 100,
+       "w": 800,
+       "h": 600,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "frame 32",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the cartridge's own window is the fullscreen one: launched at once": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "currentZ",
+     10
+    ],
+    [
+     "ensureVisiblePosition",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140
+     }
+    ],
+    [
+     "loadWidgetGeometry",
+     "plugin-mol-side"
+    ],
+    [
+     "fitInCurrentView",
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     },
+     {
+      "x": 240,
+      "y": 140,
+      "w": 400,
+      "h": 600
+     }
+    ],
+    [
+     "setZCounter",
+     12
+    ],
+    [
+     "requestWidgetFocus",
+     "plugin-mol-main",
+     {}
+    ],
+    [
+     "setWidgets",
+     [
+      {
+       "id": "plugin-mol-main",
+       "x": 100,
+       "y": 100,
+       "w": 640,
+       "h": 480,
+       "visible": true,
+       "zIndex": 11,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Main",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=main",
+       "pluginIcon": "M"
+      },
+      {
+       "id": "plugin-mol-side",
+       "x": 240,
+       "y": 140,
+       "w": 400,
+       "h": 600,
+       "visible": true,
+       "zIndex": 12,
+       "isPlugin": true,
+       "pluginId": "mol",
+       "pluginName": "Molecule",
+       "widgetName": "Side",
+       "entrypointUrl": "mnemo-plugin://mol-e79e7f1b/index.html?widget=side"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted while waiting on the plane: the frame is cancelled": [
+  {
+   "step": "mount",
+   "journal": []
+  },
+  {
+   "step": "launch",
+   "journal": [
+    [
+     "getFullscreenWidgetId"
+    ],
+    [
+     "requestWidgetMode",
+     "hub",
+     "normal"
+    ],
+    [
+     "requestAnimationFrame",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "cancelAnimationFrame",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "after unmount",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

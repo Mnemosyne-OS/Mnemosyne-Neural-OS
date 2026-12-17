@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 'wasm-unsafe-eval' — the gesture engine's MediaPipe WASM module (doc 106):
+         Chromium refuses WebAssembly.instantiate under a script-src that lacks it,
+         even with no eval() anywhere in the loader. Does not relax 'unsafe-eval'
+         itself — a JS eval is still blocked.
+         mnemo-creation: — the Création screen frames the app as it grows (doc 270 §5.3,
+         main/creation/creationProtocol); the page carries its own CSP, network closed. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://api.qrserver.com mnemo-media:; media-src 'self' blob: mnemo-media:; frame-src 'self' mnemo-plugin: mnemo-creation: http://localhost:5174 http://localhost:* https://www.youtube-nocookie.com;" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <title>Mnemosyne Infinity</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

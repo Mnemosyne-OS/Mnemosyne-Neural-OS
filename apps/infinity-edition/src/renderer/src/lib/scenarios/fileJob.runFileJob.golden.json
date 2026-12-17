@@ -1,0 +1,1496 @@
+{
+ "no rows": {
+  "result": {
+   "receiptId": null,
+   "moved": [],
+   "left": [],
+   "created": [],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 0,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "only unplaced rows": {
+  "result": {
+   "receiptId": null,
+   "moved": [],
+   "left": [],
+   "created": [],
+   "subjectErrors": [],
+   "unplaced": 2,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 0,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "the parent vault is refused (an Error)": {
+  "result": {
+   "receiptId": null,
+   "moved": [],
+   "left": [
+    {
+     "path": "D:/in/Maths-0.pdf",
+     "reason": "subject-failed",
+     "error": "COURS is read by another vault"
+    },
+    {
+     "path": "D:/in/Maths-1.pdf",
+     "reason": "subject-failed",
+     "error": "COURS is read by another vault"
+    },
+    {
+     "path": "D:/in/Physics-0.pdf",
+     "reason": "subject-failed",
+     "error": "COURS is read by another vault"
+    }
+   ],
+   "created": [],
+   "subjectErrors": [
+    {
+     "subject": "Maths",
+     "error": "COURS is read by another vault"
+    },
+    {
+     "subject": "Physics",
+     "error": "COURS is read by another vault"
+    }
+   ],
+   "unplaced": 1,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 3,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ]
+  ]
+ },
+ "the parent vault is refused (a string)": {
+  "result": {
+   "receiptId": null,
+   "moved": [],
+   "left": [
+    {
+     "path": "D:/in/Maths-0.pdf",
+     "reason": "subject-failed",
+     "error": "EPERM"
+    }
+   ],
+   "created": [],
+   "subjectErrors": [
+    {
+     "subject": "Maths",
+     "error": "EPERM"
+    }
+   ],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 1,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ]
+  ]
+ },
+ "two subjects, three chunks, one existing, one chunk unchecked": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [
+    {
+     "from": "D:/in/Maths-0.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-0.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-1.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-1.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-2.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-2.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-3.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-3.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-4.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-4.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-5.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-5.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-6.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-6.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-7.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-7.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-8.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-8.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-9.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-9.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-10.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-10.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-11.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-11.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-12.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-12.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-13.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-13.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-14.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-14.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-15.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-15.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-16.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-16.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-17.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-17.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-18.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-18.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Physics-0.pdf",
+     "to": "D:/Vault/COURS/Physics/2026-12-11/Physics-0.pdf",
+     "subject": "Physics"
+    },
+    {
+     "from": "D:/in/Physics-1.pdf",
+     "to": "D:/Vault/COURS/Physics/2026-12-11/Physics-1.pdf",
+     "subject": "Physics"
+    },
+    {
+     "from": "D:/in/Physics-2.pdf",
+     "to": "D:/Vault/COURS/Physics/2026-12-11/Physics-2.pdf",
+     "subject": "Physics"
+    }
+   ],
+   "left": [],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 1,
+   "cloud": "unchecked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 22,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 22,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf",
+     "D:/in/Maths-2.pdf",
+     "D:/in/Maths-3.pdf",
+     "D:/in/Maths-4.pdf",
+     "D:/in/Maths-5.pdf",
+     "D:/in/Maths-6.pdf",
+     "D:/in/Maths-7.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 8,
+     "total": 22,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-8.pdf",
+     "D:/in/Maths-9.pdf",
+     "D:/in/Maths-10.pdf",
+     "D:/in/Maths-11.pdf",
+     "D:/in/Maths-12.pdf",
+     "D:/in/Maths-13.pdf",
+     "D:/in/Maths-14.pdf",
+     "D:/in/Maths-15.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 16,
+     "total": 22,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-16.pdf",
+     "D:/in/Maths-17.pdf",
+     "D:/in/Maths-18.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 19,
+     "total": 22,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "progress",
+    {
+     "done": 19,
+     "total": 22,
+     "subject": "Physics"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Physics",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "move",
+    [
+     "D:/in/Physics-0.pdf",
+     "D:/in/Physics-1.pdf",
+     "D:/in/Physics-2.pdf"
+    ],
+    "D:/Vault/COURS/Physics/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 22,
+     "total": 22,
+     "subject": "Physics"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 22,
+     "total": 22,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "one subject refused, the others go on": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [
+    {
+     "from": "D:/in/Maths-0.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-0.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-1.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-1.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Art-0.pdf",
+     "to": "D:/Vault/COURS/Art/2026-12-11/Art-0.pdf",
+     "subject": "Art"
+    }
+   ],
+   "left": [
+    {
+     "path": "D:/in/Bad-0.pdf",
+     "reason": "subject-failed",
+     "error": "name refused by Windows"
+    },
+    {
+     "path": "D:/in/Bad-1.pdf",
+     "reason": "subject-failed",
+     "error": "name refused by Windows"
+    }
+   ],
+   "created": [
+    "Maths",
+    "Art"
+   ],
+   "subjectErrors": [
+    {
+     "subject": "Bad",
+     "error": "name refused by Windows"
+    }
+   ],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 5,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 5,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 2,
+     "total": 5,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 2,
+     "total": 5,
+     "subject": "Bad"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Bad",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 4,
+     "total": 5,
+     "subject": "Bad"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 4,
+     "total": 5,
+     "subject": "Art"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Art",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Art-0.pdf"
+    ],
+    "D:/Vault/COURS/Art/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 5,
+     "total": 5,
+     "subject": "Art"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 5,
+     "total": 5,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "a subject refused with a string, no progress listener": {
+  "result": {
+   "receiptId": null,
+   "moved": [],
+   "left": [
+    {
+     "path": "D:/in/Bad-0.pdf",
+     "reason": "subject-failed",
+     "error": "42"
+    },
+    {
+     "path": "D:/in/Bad-1.pdf",
+     "reason": "subject-failed",
+     "error": "42"
+    }
+   ],
+   "created": [],
+   "subjectErrors": [
+    {
+     "subject": "Bad",
+     "error": "42"
+    }
+   ],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "ensureSubject",
+    "Bad",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ]
+  ]
+ },
+ "stop heard before the second subject": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [
+    {
+     "from": "D:/in/Maths-0.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-0.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-1.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-1.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-2.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-2.pdf",
+     "subject": "Maths"
+    }
+   ],
+   "left": [
+    {
+     "path": "D:/in/Physics-0.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Physics-1.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Art-0.pdf",
+     "reason": "stopped"
+    }
+   ],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": true
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 6,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 6,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf",
+     "D:/in/Maths-2.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 3,
+     "total": 6,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "shouldStop",
+    true
+   ],
+   [
+    "shouldStop",
+    true
+   ],
+   [
+    "progress",
+    {
+     "done": 3,
+     "total": 6,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "stop heard between two chunks": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [
+    {
+     "from": "D:/in/Maths-0.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-0.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-1.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-1.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-2.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-2.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-3.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-3.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-4.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-4.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-5.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-5.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-6.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-6.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-7.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-7.pdf",
+     "subject": "Maths"
+    }
+   ],
+   "left": [
+    {
+     "path": "D:/in/Maths-8.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-9.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-10.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-11.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-12.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-13.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-14.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-15.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-16.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-17.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-18.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-19.pdf",
+     "reason": "stopped"
+    }
+   ],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": true
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 20,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 20,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "shouldStop",
+    false
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf",
+     "D:/in/Maths-2.pdf",
+     "D:/in/Maths-3.pdf",
+     "D:/in/Maths-4.pdf",
+     "D:/in/Maths-5.pdf",
+     "D:/in/Maths-6.pdf",
+     "D:/in/Maths-7.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 8,
+     "total": 20,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "shouldStop",
+    true
+   ],
+   [
+    "progress",
+    {
+     "done": 8,
+     "total": 20,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "stop heard at once": {
+  "result": {
+   "receiptId": null,
+   "moved": [],
+   "left": [
+    {
+     "path": "D:/in/Maths-0.pdf",
+     "reason": "stopped"
+    },
+    {
+     "path": "D:/in/Maths-1.pdf",
+     "reason": "stopped"
+    }
+   ],
+   "created": [],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": true
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 2,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "shouldStop",
+    true
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 2,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "a refusal that moved some and named some": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [
+    {
+     "from": "D:/in/Maths-0.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-0.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-1.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-1.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-2.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-2.pdf",
+     "subject": "Maths"
+    }
+   ],
+   "left": [
+    {
+     "path": "D:/in/Maths-3.pdf",
+     "reason": "cloud"
+    },
+    {
+     "path": "D:/in/Maths-4.pdf",
+     "reason": "missing",
+     "error": "ENOENT"
+    },
+    {
+     "path": "D:/in/Maths-5.pdf",
+     "reason": "failed",
+     "error": "disk full"
+    },
+    {
+     "path": "D:/in/Maths-6.pdf",
+     "reason": "failed",
+     "error": "disk full"
+    },
+    {
+     "path": "D:/in/Maths-7.pdf",
+     "reason": "failed",
+     "error": "disk full"
+    }
+   ],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 8,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 8,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf",
+     "D:/in/Maths-2.pdf",
+     "D:/in/Maths-3.pdf",
+     "D:/in/Maths-4.pdf",
+     "D:/in/Maths-5.pdf",
+     "D:/in/Maths-6.pdf",
+     "D:/in/Maths-7.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 8,
+     "total": 8,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 8,
+     "total": 8,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "a refusal with no data at all": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [],
+   "left": [
+    {
+     "path": "D:/in/Maths-0.pdf",
+     "reason": "failed",
+     "error": "bridge refused"
+    },
+    {
+     "path": "D:/in/Maths-1.pdf",
+     "reason": "failed",
+     "error": "bridge refused"
+    },
+    {
+     "path": "D:/in/Maths-2.pdf",
+     "reason": "failed",
+     "error": "bridge refused"
+    }
+   ],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 3,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 3,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf",
+     "D:/in/Maths-2.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 3,
+     "total": 3,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 3,
+     "total": 3,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "a success that left some": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [
+    {
+     "from": "D:/in/Maths-0.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-0.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-1.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-1.pdf",
+     "subject": "Maths"
+    }
+   ],
+   "left": [
+    {
+     "path": "D:/in/Maths-2.pdf",
+     "reason": "not-a-file"
+    },
+    {
+     "path": "D:/in/Maths-3.pdf",
+     "reason": "failed",
+     "error": "EBUSY"
+    }
+   ],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 4,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 4,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf",
+     "D:/in/Maths-2.pdf",
+     "D:/in/Maths-3.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 4,
+     "total": 4,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 4,
+     "total": 4,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "a chunk past its deadline, then one that moves": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [
+    {
+     "from": "D:/in/Maths-8.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-8.pdf",
+     "subject": "Maths"
+    },
+    {
+     "from": "D:/in/Maths-9.pdf",
+     "to": "D:/Vault/COURS/Maths/2026-12-11/Maths-9.pdf",
+     "subject": "Maths"
+    }
+   ],
+   "left": [
+    {
+     "path": "D:/in/Maths-0.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    },
+    {
+     "path": "D:/in/Maths-1.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    },
+    {
+     "path": "D:/in/Maths-2.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    },
+    {
+     "path": "D:/in/Maths-3.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    },
+    {
+     "path": "D:/in/Maths-4.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    },
+    {
+     "path": "D:/in/Maths-5.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    },
+    {
+     "path": "D:/in/Maths-6.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    },
+    {
+     "path": "D:/in/Maths-7.pdf",
+     "reason": "unknown",
+     "error": "timeout after 120000 ms"
+    }
+   ],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 10,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 10,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf",
+     "D:/in/Maths-1.pdf",
+     "D:/in/Maths-2.pdf",
+     "D:/in/Maths-3.pdf",
+     "D:/in/Maths-4.pdf",
+     "D:/in/Maths-5.pdf",
+     "D:/in/Maths-6.pdf",
+     "D:/in/Maths-7.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 8,
+     "total": 10,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-8.pdf",
+     "D:/in/Maths-9.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 10,
+     "total": 10,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 10,
+     "total": 10,
+     "subject": null
+    }
+   ]
+  ]
+ },
+ "a chunk that throws a string": {
+  "result": {
+   "receiptId": "rcpt-1",
+   "moved": [],
+   "left": [
+    {
+     "path": "D:/in/Maths-0.pdf",
+     "reason": "unknown",
+     "error": "gone"
+    }
+   ],
+   "created": [
+    "Maths"
+   ],
+   "subjectErrors": [],
+   "unplaced": 0,
+   "cloud": "checked",
+   "stopped": false
+  },
+  "journal": [
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 1,
+     "subject": null
+    }
+   ],
+   [
+    "newReceiptId"
+   ],
+   [
+    "ensureParent"
+   ],
+   [
+    "progress",
+    {
+     "done": 0,
+     "total": 1,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "ensureSubject",
+    "Maths",
+    {
+     "id": "COURS",
+     "absolutePath": "D:/Vault/COURS"
+    }
+   ],
+   [
+    "move",
+    [
+     "D:/in/Maths-0.pdf"
+    ],
+    "D:/Vault/COURS/Maths/2026-12-11",
+    "rcpt-1"
+   ],
+   [
+    "progress",
+    {
+     "done": 1,
+     "total": 1,
+     "subject": "Maths"
+    }
+   ],
+   [
+    "progress",
+    {
+     "done": 1,
+     "total": 1,
+     "subject": null
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+  The avatar film page (doc 205): drawn in a hidden, offscreen window by main
+  (main/avatarFilm/avatarFilmWindow.ts), never shown. It holds the avatar engine
+  and the film CLI's own scene; main hands the film over and steps it frame by frame.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;" />
+    <title>Mnemosyne OS avatar film</title>
+    <style>
+      html, body { margin: 0; overflow: hidden; background: #000; }
+      #stage { position: absolute; inset: 0; background: #0e0f13; }
+      #faces { position: absolute; inset: 0; }
+      .faceLayer { position: absolute; left: 0; top: 0; opacity: 0; }
+      .faceLayer canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><div id="faces"></div></div>
+    <script type="module" src="./filmRender/main.ts"></script>
+  </body>
+</html>

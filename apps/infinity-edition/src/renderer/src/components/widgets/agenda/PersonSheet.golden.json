@@ -1,0 +1,457 @@
+{
+ "everything loading": [
+  {
+   "label": "loading",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9400; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg-void) 55%, transparent);",
+    "max-height: min(560px, calc(100vh - 48px)); overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: var(--text-primary);",
+    "display: flex; align-items: flex-start; gap: 8px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600; overflow-wrap: anywhere;",
+    "background: none; border: medium; color: var(--text-muted); cursor: pointer; display: flex; padding: 2px;",
+    "font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;",
+    "font-size: 11px; color: var(--text-muted);"
+   ],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">only@example.org</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div data-testid=\"person-memory-loading\" style=\"#8\">person.memoryLoading</div><div style=\"#7\">promises.sheetTitle</div><div style=\"#8\">promises.sheetLoading</div><div style=\"#7\">person.meetingsTitle</div><div style=\"#8\">person.meetingsLoading</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-16",
+   "journal": [
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"email\":\"only@example.org\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "timed out",
+   "styles": [
+    "font-size: 11px; color: var(--accent-danger);"
+   ],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">only@example.org</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div role=\"alert\" data-testid=\"person-memory-error\" style=\"#9\">person.memoryError{\"code\":\"memory.recallLocal timed out\"}</div><div style=\"#7\">promises.sheetTitle</div><div style=\"#8\">promises.sheetLoading</div><div style=\"#7\">person.meetingsTitle</div><div style=\"#8\">person.meetingsLoading</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11,17,13-16",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [MEETING-PREP] recordings unreadable: recorder.list timed out"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "everything read: lines, promises, meetings; ticks and closes": [
+  {
+   "label": "ready",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9400; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg-void) 55%, transparent);",
+    "max-height: min(560px, calc(100vh - 48px)); overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: var(--text-primary);",
+    "display: flex; align-items: flex-start; gap: 8px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600; overflow-wrap: anywhere;",
+    "font-size: 10px; font-family: var(--font-mono); color: var(--text-muted);",
+    "background: none; border: medium; color: var(--text-muted); cursor: pointer; display: flex; padding: 2px;",
+    "font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;",
+    "display: flex; flex-direction: column; gap: 2px;",
+    "font-size: 9px; font-family: var(--font-mono); color: var(--text-muted);",
+    "font-size: 11px; line-height: 1.45; color: var(--text-secondary);",
+    "display: flex; align-items: flex-start; gap: 6px; cursor: pointer;",
+    "accent-color: var(--accent); margin: 2px 0px 0px;",
+    "display: flex; flex-direction: column; gap: 2px; min-width: 0px;",
+    "color: var(--accent);",
+    "color: var(--text-muted);",
+    "font-size: 11px; color: var(--text-secondary);",
+    "font-family: var(--font-mono); font-size: 9px; color: var(--text-muted);"
+   ],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">Ana</div><div style=\"#6\">ana@example.org</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#8\">person.memoryTitle</div><div data-testid=\"person-memory-line\" style=\"#9\"><div data-testid=\"person-memory-source\" style=\"#10\">NOTES · ana.md · Nov 2, 2026</div><div style=\"#11\">Ana leads the design team.</div></div><div data-testid=\"person-memory-line\" style=\"#9\"><div data-testid=\"person-memory-source\" style=\"#10\">MAIL</div><div style=\"#11\">Ana asked for the deck.</div></div><div data-testid=\"person-memory-line\" style=\"#9\"><div data-testid=\"person-memory-source\" style=\"#10\">NOTES · x.md</div><div style=\"#11\">Undated.</div></div><div style=\"#8\">promises.sheetTitle</div><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">prep.src.recording{\"date\":\"Dec 9, 2026\"} — Review</span><span style=\"#11\"><span style=\"#15\">promises.sheetMine</span> Send the deck<span style=\"#16\"> · promises.sheetDue{\"date\":\"Dec 11, 2026\"}</span></span></span></label><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">promises.srcRecording — Call</span><span style=\"#11\"><span style=\"#15\">promises.sheetTheirs</span> Book the room</span></span></label><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">promises.srcTodo</span><span style=\"#11\"><span style=\"#15\">promises.sheetMine</span> Call back</span></span></label><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">promises.srcRecording</span><span style=\"#11\"><span style=\"#15\">promises.sheetTheirs</span> Plain</span></span></label><div style=\"#8\">person.meetingsTitle</div><div data-testid=\"person-meeting\" style=\"#17\"><span style=\"#18\">prep.src.recording{\"date\":\"Dec 7, 2026\"}</span> Review</div><div data-testid=\"person-meeting\" style=\"#17\"><span style=\"#18\">prep.src.agendaOn{\"date\":\"Nov 30, 2026\"}</span> Kickoff</div></div></div>",
+   "controls": [
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-52",
+   "journal": [
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"Ana\",\"email\":\"ana@example.org\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.memory.recallLocal",
+    "resolve mnemo.recorder.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "three ticks",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false"
+   ],
+   "focus": "input[promises.keep|checkbox]",
+   "identity": "1-52",
+   "journal": [
+    "setTimeout 0",
+    "prop toggleComplete(\"p1\")",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop toggleComplete(\"p2\")",
+    "console.error [PersonSheet] promise not ticked: disk full",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop toggleComplete(\"p3\")",
+    "console.error [PersonSheet] promise not ticked: plain",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "closing gestures",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false"
+   ],
+   "focus": "button[person.close|person.close|button]",
+   "identity": "1-52",
+   "journal": [
+    "window.dispatch keydown",
+    "window.dispatch keydown",
+    "prop onClose()",
+    "prop onClose()",
+    "setTimeout 0",
+    "prop onClose({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "another person",
+   "styles": [],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">Bob</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#8\">person.memoryTitle</div><div data-testid=\"person-memory-line\" style=\"#9\"><div data-testid=\"person-memory-source\" style=\"#10\">NOTES · ana.md · Nov 2, 2026</div><div style=\"#11\">Ana leads the design team.</div></div><div data-testid=\"person-memory-line\" style=\"#9\"><div data-testid=\"person-memory-source\" style=\"#10\">MAIL</div><div style=\"#11\">Ana asked for the deck.</div></div><div data-testid=\"person-memory-line\" style=\"#9\"><div data-testid=\"person-memory-source\" style=\"#10\">NOTES · x.md</div><div style=\"#11\">Undated.</div></div><div style=\"#8\">promises.sheetTitle</div><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">prep.src.recording{\"date\":\"Dec 9, 2026\"} — Review</span><span style=\"#11\"><span style=\"#15\">promises.sheetMine</span> Send the deck<span style=\"#16\"> · promises.sheetDue{\"date\":\"Dec 11, 2026\"}</span></span></span></label><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">promises.srcRecording — Call</span><span style=\"#11\"><span style=\"#15\">promises.sheetTheirs</span> Book the room</span></span></label><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">promises.srcTodo</span><span style=\"#11\"><span style=\"#15\">promises.sheetMine</span> Call back</span></span></label><label data-testid=\"person-promise\" style=\"#12\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#13\"><span style=\"#14\"><span data-testid=\"person-promise-source\" style=\"#10\">promises.srcRecording</span><span style=\"#11\"><span style=\"#15\">promises.sheetTheirs</span> Plain</span></span></label></div></div>",
+   "controls": [
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false"
+   ],
+   "focus": "button[person.close|person.close|button]",
+   "identity": "1-6,8-12,53-61,22-47",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"Bob\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.memory.recallLocal",
+    "resolve mnemo.recorder.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "nothing known, nothing open, no meeting": [
+  {
+   "label": "silences",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9400; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg-void) 55%, transparent);",
+    "max-height: min(560px, calc(100vh - 48px)); overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: var(--text-primary);",
+    "display: flex; align-items: flex-start; gap: 8px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600; overflow-wrap: anywhere;",
+    "background: none; border: medium; color: var(--text-muted); cursor: pointer; display: flex; padding: 2px;",
+    "font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;",
+    "font-size: 11px; color: var(--text-secondary);"
+   ],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">Nobody</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div data-testid=\"person-memory-nothing\" style=\"#8\">person.memoryNothing</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-12",
+   "journal": [
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"Nobody\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.memory.recallLocal",
+    "resolve mnemo.recorder.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [MEETING-PREP] recordings unreadable: NO_ENGINE"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "refusals: named, raw, thrown, unreadable stores": [
+  {
+   "label": "named refusal, stores unreadable",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9400; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg-void) 55%, transparent);",
+    "max-height: min(560px, calc(100vh - 48px)); overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: var(--text-primary);",
+    "display: flex; align-items: flex-start; gap: 8px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600; overflow-wrap: anywhere;",
+    "background: none; border: medium; color: var(--text-muted); cursor: pointer; display: flex; padding: 2px;",
+    "font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;",
+    "font-size: 11px; color: var(--accent-danger);"
+   ],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">A</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div role=\"alert\" data-testid=\"person-memory-error\" style=\"#8\">person.recallError.EMBED_UNAVAILABLE</div><div style=\"#7\">promises.sheetTitle</div><div role=\"alert\" data-testid=\"person-promises-error\" style=\"#8\">promises.sheetUnreadable</div><div style=\"#7\">person.meetingsTitle</div><div role=\"alert\" style=\"#8\">person.agendaUnreadable</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-16",
+   "journal": [
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"A\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.memory.recallLocal",
+    "reject mnemo.recorder.list recorder gone",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [MEETING-PREP] recordings unreadable: recorder gone"
+   ]
+  },
+  {
+   "label": "person B",
+   "styles": [],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">B</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div role=\"alert\" data-testid=\"person-memory-error\" style=\"#8\">person.memoryError{\"code\":\"WEIRD\"}</div><div style=\"#7\">promises.sheetTitle</div><div role=\"alert\" data-testid=\"person-promises-error\" style=\"#8\">promises.sheetUnreadable</div><div style=\"#7\">person.meetingsTitle</div><div role=\"alert\" style=\"#8\">person.agendaUnreadable</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11,17,13-16",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"B\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.memory.recallLocal",
+    "reject mnemo.recorder.list recorder gone",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [MEETING-PREP] recordings unreadable: recorder gone"
+   ]
+  },
+  {
+   "label": "person C",
+   "styles": [],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">C</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div role=\"alert\" data-testid=\"person-memory-error\" style=\"#8\">person.memoryError{\"code\":\"NO_DATA\"}</div><div style=\"#7\">promises.sheetTitle</div><div role=\"alert\" data-testid=\"person-promises-error\" style=\"#8\">promises.sheetUnreadable</div><div style=\"#7\">person.meetingsTitle</div><div role=\"alert\" style=\"#8\">person.agendaUnreadable</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11,18,13-16",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"C\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.memory.recallLocal",
+    "reject mnemo.recorder.list recorder gone",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [MEETING-PREP] recordings unreadable: recorder gone"
+   ]
+  },
+  {
+   "label": "person D",
+   "styles": [],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">D</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div role=\"alert\" data-testid=\"person-memory-error\" style=\"#8\">person.memoryError{\"code\":\"ipc down\"}</div><div style=\"#7\">promises.sheetTitle</div><div role=\"alert\" data-testid=\"person-promises-error\" style=\"#8\">promises.sheetUnreadable</div><div style=\"#7\">person.meetingsTitle</div><div role=\"alert\" style=\"#8\">person.agendaUnreadable</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11,19,13-16",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"D\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "reject mnemo.memory.recallLocal ipc down",
+    "reject mnemo.recorder.list recorder gone",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [MEETING-PREP] recordings unreadable: recorder gone"
+   ]
+  },
+  {
+   "label": "person E",
+   "styles": [],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">E</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#7\">person.memoryTitle</div><div role=\"alert\" data-testid=\"person-memory-error\" style=\"#8\">person.memoryError{\"code\":\"RECALL_FAILED\"}</div><div style=\"#7\">promises.sheetTitle</div><div role=\"alert\" data-testid=\"person-promises-error\" style=\"#8\">promises.sheetUnreadable</div><div style=\"#7\">person.meetingsTitle</div><div role=\"alert\" style=\"#8\">person.agendaUnreadable</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11,20,13-16",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"E\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "reject mnemo.memory.recallLocal \"plain\"",
+    "reject mnemo.recorder.list recorder gone",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [MEETING-PREP] recordings unreadable: recorder gone"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "an answer after the person changed is dropped": [
+  {
+   "label": "first asked",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9400; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg-void) 55%, transparent);",
+    "max-height: min(560px, calc(100vh - 48px)); overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: var(--text-primary);",
+    "display: flex; align-items: flex-start; gap: 8px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 14px; font-weight: 600; overflow-wrap: anywhere;",
+    "font-size: 10px; font-family: var(--font-mono); color: var(--text-muted);",
+    "background: none; border: medium; color: var(--text-muted); cursor: pointer; display: flex; padding: 2px;",
+    "font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;",
+    "font-size: 11px; color: var(--text-muted);",
+    "display: flex; align-items: flex-start; gap: 6px; cursor: pointer;",
+    "accent-color: var(--accent); margin: 2px 0px 0px;",
+    "display: flex; flex-direction: column; gap: 2px; min-width: 0px;",
+    "font-size: 9px; font-family: var(--font-mono); color: var(--text-muted);",
+    "font-size: 11px; line-height: 1.45; color: var(--text-secondary);",
+    "color: var(--accent);",
+    "color: var(--text-muted);"
+   ],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">Ana</div><div style=\"#6\">ana@example.org</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#8\">person.memoryTitle</div><div data-testid=\"person-memory-loading\" style=\"#9\">person.memoryLoading</div><div style=\"#8\">promises.sheetTitle</div><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">prep.src.recording{\"date\":\"Dec 9, 2026\"} — Review</span><span style=\"#14\"><span style=\"#15\">promises.sheetMine</span> Send the deck<span style=\"#16\"> · promises.sheetDue{\"date\":\"Dec 11, 2026\"}</span></span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcRecording — Call</span><span style=\"#14\"><span style=\"#15\">promises.sheetTheirs</span> Book the room</span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcTodo</span><span style=\"#14\"><span style=\"#15\">promises.sheetMine</span> Call back</span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcRecording</span><span style=\"#14\"><span style=\"#15\">promises.sheetTheirs</span> Plain</span></span></label><div style=\"#8\">person.meetingsTitle</div><div style=\"#9\">person.meetingsLoading</div></div></div>",
+   "controls": [
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-41",
+   "journal": [
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"Ana\",\"email\":\"ana@example.org\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "second asked",
+   "styles": [],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">Zed</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#8\">person.memoryTitle</div><div data-testid=\"person-memory-loading\" style=\"#9\">person.memoryLoading</div><div style=\"#8\">promises.sheetTitle</div><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">prep.src.recording{\"date\":\"Dec 9, 2026\"} — Review</span><span style=\"#14\"><span style=\"#15\">promises.sheetMine</span> Send the deck<span style=\"#16\"> · promises.sheetDue{\"date\":\"Dec 11, 2026\"}</span></span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcRecording — Call</span><span style=\"#14\"><span style=\"#15\">promises.sheetTheirs</span> Book the room</span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcTodo</span><span style=\"#14\"><span style=\"#15\">promises.sheetMine</span> Call back</span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcRecording</span><span style=\"#14\"><span style=\"#15\">promises.sheetTheirs</span> Plain</span></span></label></div></div>",
+   "controls": [
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-6,8-39",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"Zed\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "late answers dropped",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 2px;"
+   ],
+   "dom": "<div></div><div data-testid=\"person-sheet-backdrop\" style=\"#1\"><div role=\"dialog\" aria-label=\"person.title\" data-testid=\"person-sheet\" style=\"#2\"><div style=\"#3\"><div style=\"#4\"><div style=\"#5\">Yan</div></div><button type=\"button\" aria-label=\"person.close\" title=\"person.close\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div style=\"#8\">person.memoryTitle</div><div data-testid=\"person-memory-line\" style=\"#17\"><div data-testid=\"person-memory-source\" style=\"#13\">NOTES · ana.md · Nov 2, 2026</div><div style=\"#14\">Ana leads the design team.</div></div><div data-testid=\"person-memory-line\" style=\"#17\"><div data-testid=\"person-memory-source\" style=\"#13\">MAIL</div><div style=\"#14\">Ana asked for the deck.</div></div><div data-testid=\"person-memory-line\" style=\"#17\"><div data-testid=\"person-memory-source\" style=\"#13\">NOTES · x.md</div><div style=\"#14\">Undated.</div></div><div style=\"#8\">promises.sheetTitle</div><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">prep.src.recording{\"date\":\"Dec 9, 2026\"} — Review</span><span style=\"#14\"><span style=\"#15\">promises.sheetMine</span> Send the deck<span style=\"#16\"> · promises.sheetDue{\"date\":\"Dec 11, 2026\"}</span></span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcRecording — Call</span><span style=\"#14\"><span style=\"#15\">promises.sheetTheirs</span> Book the room</span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcTodo</span><span style=\"#14\"><span style=\"#15\">promises.sheetMine</span> Call back</span></span></label><label data-testid=\"person-promise\" style=\"#10\"><input type=\"checkbox\" aria-label=\"promises.keep\" data-testid=\"person-promise-done\" style=\"#11\"><span style=\"#12\"><span data-testid=\"person-promise-source\" style=\"#13\">promises.srcRecording</span><span style=\"#14\"><span style=\"#15\">promises.sheetTheirs</span> Plain</span></span></label></div></div>",
+   "controls": [
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false",
+    "input[promises.keep|checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1-6,8-12,42-50,14-39",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.memory.recallLocal({\"kind\":\"person\",\"name\":\"Yan\",\"limit\":8})",
+    "setTimeout 15000",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.memory.recallLocal",
+    "resolve mnemo.recorder.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "resolve mnemo.memory.recallLocal",
+    "resolve mnemo.recorder.list",
+    "reject mnemo.memory.recallLocal late",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove keydown"
+   ]
+  }
+ ]
+}

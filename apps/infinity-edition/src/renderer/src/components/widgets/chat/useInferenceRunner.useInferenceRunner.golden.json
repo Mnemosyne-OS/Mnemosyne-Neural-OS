@@ -1,0 +1,4898 @@
+{
+ "an answer that did not stream, archived as a document with an open code block": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "runArchiver",
+     "question",
+     "Voici\n```js\nx\n```"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "<think>hm</think>Voici\n```js\nx\n```\n\n\n📄 saved",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "an answer that did not stream, a document request with closed blocks and no report": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "runArchiver",
+     "question",
+     "Voici\n```\nx\n```"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Voici\n```\nx\n```",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "streamed: stages, chunks, a cut, then main answers": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "stage searching",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "pipelineStage": "searching"
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "stage freeing",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "pipelineStage": "freeing",
+       "gpuFreed": [
+        "llama"
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "stage empty",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "pipelineStage": "empty",
+       "gpuFreed": [
+        "llama"
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Bon\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Bon",
+       "streaming": true,
+       "gpuFreed": [
+        "llama"
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": []
+  },
+  {
+   "step": "chunk {\"text\":\"jour\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour",
+       "streaming": true,
+       "gpuFreed": [
+        "llama"
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"\",\"done\":true,\"cut\":\"length\",\"finishReason\":\"max_tokens\"}",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour",
+       "streaming": true,
+       "gpuFreed": [
+        "llama"
+       ],
+       "cut": {
+        "kind": "length",
+        "reason": "max_tokens"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour",
+       "streaming": false,
+       "gpuFreed": [
+        "llama"
+       ],
+       "cut": {
+        "kind": "length",
+        "reason": "max_tokens"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "unsub chunk",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "streamed: done with a cut of no reason, a document not asked": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Salut\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Salut",
+       "streaming": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"\",\"done\":true,\"cut\":\"safety\"}",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Salut",
+       "streaming": true,
+       "cut": {
+        "kind": "safety",
+        "reason": "safety"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Salut",
+       "streaming": false,
+       "cut": {
+        "kind": "safety",
+        "reason": "safety"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "unsub chunk",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "streamed then refused: the words stand": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Moitié\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Moitié",
+       "streaming": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Moitié",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "refusals, one per code": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "protectedBlock": {
+        "vaults": [
+         "JOURNAL",
+         "SANTE"
+        ]
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorProtectedVaultCloud{\"vaults\":\"JOURNAL · SANTE\"}",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": [
+         "JOURNAL",
+         "SANTE"
+        ]
+       },
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorProtectedVaultCloud{\"vaults\":\"JOURNAL · SANTE\"}",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorProtectedVaultCloud{\"vaults\":\"chat.protectedVaultUnnamed\"}",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     5
+    ],
+    [
+     "model.onStage",
+     6
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     5
+    ],
+    [
+     "unsub chunk",
+     5
+    ],
+    [
+     "unsub stage",
+     6
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCloudQuota",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     7
+    ],
+    [
+     "model.onStage",
+     8
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     7
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCloudQuota",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "exhausted"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "unsub chunk",
+     7
+    ],
+    [
+     "unsub stage",
+     8
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCreditsExhausted",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "exhausted"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     9
+    ],
+    [
+     "model.onStage",
+     10
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     9
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCreditsExhausted",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "unsub chunk",
+     9
+    ],
+    [
+     "unsub stage",
+     10
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCreditsNoAccount",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     11
+    ],
+    [
+     "model.onStage",
+     12
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     11
+    ],
+    [
+     "unsub chunk",
+     11
+    ],
+    [
+     "unsub stage",
+     12
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCloudAuth",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     13
+    ],
+    [
+     "model.onStage",
+     14
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     13
+    ],
+    [
+     "unsub chunk",
+     13
+    ],
+    [
+     "unsub stage",
+     14
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCloudTimeout",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     15
+    ],
+    [
+     "model.onStage",
+     16
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     15
+    ],
+    [
+     "unsub chunk",
+     15
+    ],
+    [
+     "unsub stage",
+     16
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCloudRateLimited",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     17
+    ],
+    [
+     "model.onStage",
+     18
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     17
+    ],
+    [
+     "unsub chunk",
+     17
+    ],
+    [
+     "unsub stage",
+     18
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorCloudRateLimited",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     19
+    ],
+    [
+     "model.onStage",
+     20
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     19
+    ],
+    [
+     "unsub chunk",
+     19
+    ],
+    [
+     "unsub stage",
+     20
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ localized([ERR] SOMETHING_ELSE)",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     21
+    ],
+    [
+     "model.onStage",
+     22
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     21
+    ],
+    [
+     "unsub chunk",
+     21
+    ],
+    [
+     "unsub stage",
+     22
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ localized(Unknown model error)",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": []
+       },
+       "error": true,
+       "creditBlock": {
+        "reason": "no_account"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a protected refusal replayed with consent, then once more": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "protectedBlock": {
+        "vaults": [
+         "JOURNAL"
+        ]
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorProtectedVaultCloud{\"vaults\":\"JOURNAL\"}",
+       "streaming": false,
+       "protectedBlock": {
+        "vaults": [
+         "JOURNAL"
+        ]
+       },
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "retry 1",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "error": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "allowProtectedCloud": true,
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "OK",
+       "streaming": false,
+       "error": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "retry →",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "retry 1",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "retry →",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "retry 0",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "retry →",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "infer throws before and after chunks": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ localized(ipc gone)",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Déjà\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ localized(ipc gone)Déjà",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Déjà",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the 300 s net with nothing, then the 60 s stall after a word": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 300000",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorLocalTimeout",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Un\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorLocalTimeoutUn",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 59000",
+   "changed": [],
+   "slot": "held",
+   "journal": []
+  },
+  {
+   "step": "chunk {\"text\":\" deux\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorLocalTimeoutUn deux",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Un deux",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the stall net after a stop does nothing": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Un\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Un",
+       "streaming": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.abort"
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Un",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": false
+      }
+     ]
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "console.warn",
+     "[chat] model abort failed:",
+     "Error: abort failed"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "tick 300000",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "stop()",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Un",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": false
+      }
+     ]
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the stall net before any word fires 300 s in": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 299000",
+   "changed": [],
+   "slot": "held",
+   "journal": []
+  },
+  {
+   "step": "chunk {\"text\":\"\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "⚠ chat.errorLocalTimeout",
+       "streaming": false,
+       "error": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a grounded answer with sources, comets and a verdict": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "conversationId": "conv-a",
+      "verify": true
+     }
+    ],
+    [
+     "onGrounding",
+     [
+      "JOURNAL"
+     ]
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "ragSources": [
+        {
+         "id": "r1"
+        }
+       ],
+       "imageResults": [
+        {
+         "id": "i1"
+        },
+        {
+         "id": "i2"
+        }
+       ],
+       "imageAllPaths": [
+        "a.png"
+       ],
+       "withheldVaults": [
+        "W"
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "announceMemoryServed",
+     {
+      "widgetId": "chat-1",
+      "memory": 1,
+      "images": 2
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "ragSources": [
+        {
+         "id": "r1"
+        }
+       ],
+       "imageResults": [
+        {
+         "id": "i1"
+        },
+        {
+         "id": "i2"
+        }
+       ],
+       "imageAllPaths": [
+        "a.png"
+       ],
+       "withheldVaults": [
+        "W"
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "model.verifyAnswer",
+     "tok",
+     "Réponse"
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "<think>x</think>Réponse",
+       "streaming": false,
+       "ragSources": [
+        {
+         "id": "r1"
+        }
+       ],
+       "imageResults": [
+        {
+         "id": "i1"
+        },
+        {
+         "id": "i2"
+        }
+       ],
+       "imageAllPaths": [
+        "a.png"
+       ],
+       "withheldVaults": [
+        "W"
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "rememberOutcome",
+     1796979600000,
+     {
+      "status": "done",
+      "result": {
+       "score": 0.9
+      },
+      "ms": 0,
+      "sourceLabels": [
+       "L"
+      ],
+      "sourceKinds": [
+       "memory"
+      ],
+      "at": 1796979600000
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "<think>x</think>Réponse",
+       "streaming": false,
+       "ragSources": [
+        {
+         "id": "r1"
+        }
+       ],
+       "imageResults": [
+        {
+         "id": "i1"
+        },
+        {
+         "id": "i2"
+        }
+       ],
+       "imageAllPaths": [
+        "a.png"
+       ],
+       "withheldVaults": [
+        "W"
+       ],
+       "verification": {
+        "status": "done",
+        "result": {
+         "score": 0.9
+        },
+        "ms": 0,
+        "sourceLabels": [
+         "L"
+        ],
+        "sourceKinds": [
+         "memory"
+        ],
+        "at": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a verdict that comes back once the conversation was switched, with a detail": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "conversationId": "conv-a",
+      "verify": true
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "provisionalVaults": [
+        "P"
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "provisionalVaults": [
+        "P"
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "model.verifyAnswer",
+     "tok",
+     "Réponse"
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "streaming": false,
+       "provisionalVaults": [
+        "P"
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "conversation conv-b on screen",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "release verify",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "rememberOutcome",
+     1796979600000,
+     {
+      "status": "failed",
+      "code": "VERIFY_REFUSED",
+      "detail": "429"
+     }
+    ],
+    [
+     "persistOutcome",
+     "conv-a",
+     1796979600000,
+     {
+      "status": "failed",
+      "code": "VERIFY_REFUSED",
+      "detail": "429"
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Réponse",
+       "streaming": false,
+       "provisionalVaults": [
+        "P"
+       ],
+       "verification": {
+        "status": "failed",
+        "code": "VERIFY_REFUSED",
+        "detail": "429"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a verdict that fails, one that throws, one that never comes": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "verify": true
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "inactiveVaults": [
+        "I"
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "inactiveVaults": [
+        "I"
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "model.verifyAnswer",
+     "tok",
+     "R"
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "inactiveVaults": [
+        "I"
+       ],
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "rememberOutcome",
+     1796979600000,
+     {
+      "status": "failed",
+      "code": "NO_MODEL"
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "inactiveVaults": [
+        "I"
+       ],
+       "verification": {
+        "status": "failed",
+        "code": "NO_MODEL"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "conversationId": "conv-a",
+      "verify": true
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "imagesOutOfScope": 2,
+       "verification": {
+        "status": "failed",
+        "code": "NO_MODEL"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "imagesOutOfScope": 2,
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "model.verifyAnswer",
+     "tok",
+     "R"
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "imagesOutOfScope": 2,
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "console.error",
+     "[VERIFY] the verification call failed:",
+     "Error: bridge"
+    ],
+    [
+     "rememberOutcome",
+     1796979600000,
+     {
+      "status": "failed",
+      "code": "VERIFY_FAILED"
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "imagesOutOfScope": 2,
+       "verification": {
+        "status": "failed",
+        "code": "VERIFY_FAILED"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     5
+    ],
+    [
+     "model.onStage",
+     6
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "conversationId": "conv-z",
+      "verify": true
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "memoryTrimmed": {
+        "kept": 1,
+        "found": 3,
+        "windowTokens": 100,
+        "declared": true
+       },
+       "verification": {
+        "status": "failed",
+        "code": "VERIFY_FAILED"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "memoryTrimmed": {
+        "kept": 1,
+        "found": 3,
+        "windowTokens": 100,
+        "declared": true
+       },
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "model.verifyAnswer",
+     "tok",
+     "R"
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     5
+    ],
+    [
+     "unsub chunk",
+     5
+    ],
+    [
+     "unsub stage",
+     6
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "memoryTrimmed": {
+        "kept": 1,
+        "found": 3,
+        "windowTokens": 100,
+        "declared": true
+       },
+       "verification": {
+        "status": "pending",
+        "startedAt": 1796979600000
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "tick 100000",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "rememberOutcome",
+     1796979600000,
+     {
+      "status": "failed",
+      "code": "VERIFY_TIMEOUT"
+     }
+    ],
+    [
+     "persistOutcome",
+     "conv-z",
+     1796979600000,
+     {
+      "status": "failed",
+      "code": "VERIFY_TIMEOUT"
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "memoryTrimmed": {
+        "kept": 1,
+        "found": 3,
+        "windowTokens": 100,
+        "declared": true
+       },
+       "verification": {
+        "status": "failed",
+        "code": "VERIFY_TIMEOUT"
+       }
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a verify turn with no token, and org results": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "verify": true
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": true,
+       "orgNotRead": [
+        {
+         "space": "s",
+         "reason": "r"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "orgNotRead": [
+        {
+         "space": "s",
+         "reason": "r"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "orgTrimmed": 2
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false,
+       "orgTrimmed": 2
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the manual locale is sent when the harness asks": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES",
+      "vaultIds": [
+       "A",
+       "B"
+      ],
+      "orgSpaces": [
+       "o"
+      ],
+      "disableRAG": true,
+      "disableImageRecall": true,
+      "manualLocale": "fr",
+      "images": [
+       {
+        "mimeType": "image/png",
+        "data": "x"
+       }
+      ]
+     }
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "main answers nothing, then done arrives": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Tard\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Tard",
+       "streaming": true
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"\",\"done\":true}",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Tard",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ],
+    [
+     "unsub chunk",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a newer turn keeps its subscriptions when the older one ends": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "startInfer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "startInfer #3",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "chatManualLocale",
+     "question",
+     "fr"
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "P",
+      "ragQuery": "question",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "receiptSurface": "chat",
+      "temperature": 0.72,
+      "maxTokens": 16384,
+      "topK": 5,
+      "queryMode": "HYBRID",
+      "vaultId": "NOTES"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "detectCreateDocRequest",
+     "question"
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Vieux",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "model.abort"
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "Vieux",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": false
+      }
+     ]
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "stop with nothing running": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "stop()",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "user",
+       "content": "q"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "",
+       "streaming": false
+      },
+      {
+       "role": "user",
+       "content": "q2"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "old",
+       "streaming": false
+      }
+     ]
+    ],
+    [
+     "requestAnimationFrame"
+    ],
+    [
+     "input.focus"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the language changes": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "to english",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "rerender",
+   "changed": [
+    "startInfer",
+    "retryWithProtectedConsent"
+   ],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

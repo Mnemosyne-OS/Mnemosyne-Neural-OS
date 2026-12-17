@@ -1,0 +1,2080 @@
+{
+ "nothing waiting": [
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "offer, yes, a site": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "je veux faire un site web"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Vitrine.",
+    "act": {
+     "app": "@mnemosyne-plugins/vitrine",
+     "at": {
+      "locale": "fr",
+      "page": "manual/create",
+      "node": "choice",
+      "branch": "site"
+     }
+    }
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:site",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "offer, a yes phrase, the music, no, the choice again": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "pourquoi pas"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "une chanson"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Muse ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "muse"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "non pas du tout"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "Irina, une app"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Autre chemin. Laquelle ?"
+   },
+   "waiting": {
+    "guide": "other-path",
+    "node": "q"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     },
+     {
+      "kind": "option.preferred",
+      "key": "choice:app",
+      "at": 1000004000,
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "offer, no: the offer is kept declined": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "non merci"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Pas de souci."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@offer",
+      "at": 1000001000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": null,
+    "why": "offer-made-this-session"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@offer",
+      "at": 1000001000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "wait",
+    1
+   ],
+   "out": null,
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@offer",
+      "at": 1000001000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": null,
+    "why": "offer-made-this-session"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@offer",
+      "at": 1000001000
+     }
+    ]
+   }
+  }
+ ],
+ "offer, a no phrase": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "pas vraiment"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Pas de souci."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@offer",
+      "at": 1000001000
+     }
+    ]
+   }
+  }
+ ],
+ "offer, a refusal on the offer itself": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "ça ne m'intéresse pas"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Pas de souci."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@offer",
+      "at": 1000001000
+     }
+    ]
+   }
+  }
+ ],
+ "skip on the entry question is taken, not kept": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "passe"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "On passe. Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  }
+ ],
+ "skip on the choice is kept, then passed on arrival": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "je sais déjà"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Autre chose ?",
+    "learned": "question.skipped choice"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "end"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Super."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "wait",
+    1
+   ],
+   "out": null,
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "store",
+    "reset-walk"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "open",
+    "@mnemosyne-plugins/muse"
+   ],
+   "out": "Je te montre Muse ?",
+   "waiting": {
+    "guide": "create-apps",
+    "node": "museOpen"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "non"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Ok."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     },
+     {
+      "kind": "door.refused",
+      "key": "@open:@mnemosyne-plugins/muse",
+      "at": 1000007001
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": null,
+    "why": "offer-made-this-session"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     },
+     {
+      "kind": "door.refused",
+      "key": "@open:@mnemosyne-plugins/muse",
+      "at": 1000007001
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "ok"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     },
+     {
+      "kind": "door.refused",
+      "key": "@open:@mnemosyne-plugins/muse",
+      "at": 1000007001
+     }
+    ]
+   }
+  }
+ ],
+ "skip that ends the path is taken, not kept": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "musique"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Muse ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "muse"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "passe"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Bon."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "a refusal of the app the node offers": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "musique"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Muse ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "muse"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "ça ne m'intéresse pas"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.refused(Muse)",
+    "learned": "door.refused @mnemosyne-plugins/muse"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     },
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1000003000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": null,
+    "why": "offer-made-this-session"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     },
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1000003000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     },
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1000003000
+     }
+    ]
+   }
+  }
+ ],
+ "a refusal naming an app at the choice, then the choice without it": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "ne me propose plus Muse"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.refused(Muse) Tu peux créer plusieurs choses. Tu veux faire un site, une app, un agent ou un chemin éteint ?",
+    "learned": "door.refused @mnemosyne-plugins/muse"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "musique"
+   ],
+   "out": {
+    "kind": "released"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "web"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1000002000
+     }
+    ]
+   }
+  }
+ ],
+ "a refusal naming two apps at the choice": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "ne me propose plus Muse ni Vitrine Studio"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.ok"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "a refusal naming no app at the choice": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "ça ne m'intéresse pas"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.ok"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "an offer on opening an app, then a refusal: a no to the company": [
+  {
+   "step": [
+    "open",
+    "@mnemosyne-plugins/muse"
+   ],
+   "out": "Je te montre Muse ?",
+   "waiting": {
+    "guide": "create-apps",
+    "node": "museOpen"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "ça ne m'intéresse pas"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Ok."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@open:@mnemosyne-plugins/muse",
+      "at": 1000001000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "open",
+    "@mnemosyne-plugins/muse"
+   ],
+   "out": null,
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@open:@mnemosyne-plugins/muse",
+      "at": 1000001000
+     }
+    ]
+   }
+  }
+ ],
+ "an offer on opening an app, then yes": [
+  {
+   "step": [
+    "open",
+    "@mnemosyne-plugins/muse"
+   ],
+   "out": "Je te montre Muse ?",
+   "waiting": {
+    "guide": "create-apps",
+    "node": "museOpen"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "vas-y"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Voilà."
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "an offer on opening an app, then no": [
+  {
+   "step": [
+    "open",
+    "@mnemosyne-plugins/muse"
+   ],
+   "out": "Je te montre Muse ?",
+   "waiting": {
+    "guide": "create-apps",
+    "node": "museOpen"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "non"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Ok."
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@open:@mnemosyne-plugins/muse",
+      "at": 1000001000
+     }
+    ]
+   }
+  }
+ ],
+ "an option named by its app name": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "vitrine studio"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Vitrine.",
+    "act": {
+     "app": "@mnemosyne-plugins/vitrine",
+     "at": {
+      "locale": "fr",
+      "page": "manual/create",
+      "node": "choice",
+      "branch": "site"
+     }
+    }
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:site",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "two options named at once": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "site ou musique"
+   ],
+   "out": {
+    "kind": "released"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "an option and a word it does not know": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "un site pour ma boulangerie"
+   ],
+   "out": {
+    "kind": "released"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "the settings option, then the switched-off path": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "un agent"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.ok",
+    "settings": {
+     "page": "harness",
+     "tab": "paths"
+    }
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:agent",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": null,
+    "why": "offer-made-this-session"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:agent",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:agent",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "another path, and a refusal it may not keep": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "une application"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Autre chemin. Laquelle ?"
+   },
+   "waiting": {
+    "guide": "other-path",
+    "node": "q"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:app",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "ça ne m'intéresse pas atlas"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.ok"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:app",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "another path: its skip may not be kept, its option is": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/other"
+    ]
+   ],
+   "out": {
+    "line": "Laquelle ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "other-path",
+    "node": "q"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "passe"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Encore ?"
+   },
+   "waiting": {
+    "guide": "other-path",
+    "node": "q2"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Laquelle ?"
+   },
+   "waiting": {
+    "guide": "other-path",
+    "node": "q"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "atlas"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.ok",
+    "act": {
+     "app": "@mnemosyne-plugins/atlas"
+    }
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:other-path": [
+     {
+      "kind": "option.preferred",
+      "key": "q:a",
+      "at": 1000003000,
+      "count": 1
+     }
+    ]
+   }
+  }
+ ],
+ "a node with no no: a no ends the path": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "je sais"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Autre chose ?",
+    "learned": "question.skipped choice"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "end"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "non"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "guide.line.ok"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "question.skipped",
+      "key": "choice",
+      "at": 1000002000
+     }
+    ]
+   }
+  }
+ ],
+ "a sentence about something else lets the path go": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "quelle heure est-il"
+   ],
+   "out": {
+    "kind": "released"
+   },
+   "waiting": null,
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "the question expires": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "wait",
+    120001
+   ],
+   "out": null,
+   "waiting": null,
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "another language": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "yes"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": null,
+    "why": "offer-made-this-session"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "si"
+   ],
+   "out": {
+    "kind": "released"
+   },
+   "waiting": null,
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "ja"
+   ],
+   "out": {
+    "kind": "none"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ],
+ "a preference after three choices reorders the choice": [
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "musique"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Muse ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "muse"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "non"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000002000,
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "musique"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Muse ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "muse"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000004000,
+      "count": 2
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "non"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire un site, une musique, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000004000,
+      "count": 2
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "musique"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "J'ouvre Muse ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "muse"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000006000,
+      "count": 3
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "non"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Tu veux faire une musique, un site, une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "option.preferred",
+      "key": "choice:music",
+      "at": 1000006000,
+      "count": 3
+     }
+    ]
+   }
+  }
+ ],
+ "every app of the choice refused before": [
+  {
+   "step": [
+    "store",
+    "mnemo:guide-learned:create-apps"
+   ],
+   "out": null,
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/vitrine",
+      "at": 1
+     },
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "offer",
+    [
+     "manual/create"
+    ]
+   ],
+   "out": {
+    "line": "Tu veux que je t'explique ?",
+    "why": "offer"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "offer"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/vitrine",
+      "at": 1
+     },
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "step",
+    "say": "Tu peux créer plusieurs choses. Je ne te propose pas Vitrine Studio. Je ne te propose pas Muse. Tu veux faire une app, un agent ou un chemin éteint ?"
+   },
+   "waiting": {
+    "guide": "create-apps",
+    "node": "choice"
+   },
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/vitrine",
+      "at": 1
+     },
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "step": [
+    "say",
+    "web"
+   ],
+   "out": {
+    "kind": "released"
+   },
+   "waiting": null,
+   "learned": {
+    "mnemo:guide-learned:create-apps": [
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/vitrine",
+      "at": 1
+     },
+     {
+      "kind": "door.refused",
+      "key": "@mnemosyne-plugins/muse",
+      "at": 1
+     }
+    ]
+   }
+  }
+ ],
+ "a node that leads nowhere": [
+  {
+   "step": [
+    "store",
+    "walk-broken"
+   ],
+   "out": {
+    "line": null,
+    "why": "top-not-trigger"
+   },
+   "waiting": {
+    "guide": "broken",
+    "node": "missing"
+   },
+   "learned": {}
+  },
+  {
+   "step": [
+    "say",
+    "oui"
+   ],
+   "out": {
+    "kind": "released"
+   },
+   "waiting": null,
+   "learned": {}
+  }
+ ]
+}

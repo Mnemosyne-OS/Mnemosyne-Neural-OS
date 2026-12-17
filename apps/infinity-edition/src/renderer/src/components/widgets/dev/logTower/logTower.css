@@ -1,0 +1,628 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * logTower.css — the Log viewer, up close.
+ *
+ * THEME (style-cartouche §0). Every colour is a variable of globals.css, with
+ * no fallback: the window has no palette, no ground and no look of its own.
+ * The person picks dark, light, Tokyo Night, Glass or HUD in Settings.
+ *
+ * MOTION (style-cartouche §7). Nothing moves at rest. Ten things move, each
+ * for a state that is true right now, all at the bottom of this file:
+ *   - a source that failed in the last two minutes: the halo that leaves its
+ *     icon or pulses around its process, and the dashes of its path on the map
+ *     (lt-ping, lt-pulse, lt-march);
+ *   - a problem that happened in the last two minutes: the light on its card
+ *     (lt-glow). The dashes of its chain are still: moving them repainted;
+ *   - a count that just went up on such a source: one bump, once (lt-bump);
+ *   - an engine that is working: its stripe, in the list and on its chip
+ *     (lt-slide-12), and the dashes along its link on the map (lt-march);
+ *   - a main-loop freeze that just happened: its mark (lt-blink);
+ *   - an engine that just came into memory: its chip slides in and its link is
+ *     drawn, once (lt-dock-in, lt-draw);
+ *   - an engine that just left memory: its link withdraws, once (lt-dock-out,
+ *     lt-undraw);
+ *   - a process that just went from calm to at work: one wave, once (lt-wake);
+ *   - a source that wrote a line in the last five seconds: quiet dots along its
+ *     path on the map (lt-march, tone « write »). Asked by Tony on 2026-11-18;
+ *     until then a plain line moved nothing. Nothing else moves for a plain
+ *     line: no tile, no card, no count;
+ *   - a remote model being called: its chip comes, dashes run on its link while
+ *     the answer is awaited, it withdraws (the engines' own motions).
+ * A process that STAYS at work moves nothing: its bar says it.
+ * `prefers-reduced-motion` leaves every state readable and stops all of it.
+ *
+ * WHAT A MOTION THAT LASTS MAY COST. A failure stays « now » for two minutes
+ * and an engine can work for an hour, so these motions run for long, and this
+ * screen measures the process that draws them (the map marks it « at work »
+ * from half a core). Measured on 2026-11-18 in a Chromium composited by a
+ * graphics card, their first version cost 1.40 core with fresh errors (0.49 in
+ * the process that draws, 0.91 in the GPU process): a box-shadow, a
+ * background-position and a stroke-dashoffset are each REPAINTED at every
+ * frame, sixty times a second. So, for every motion that lasts:
+ *   - it is painted once and only its `transform` and its `opacity` change,
+ *     which the compositor does without repainting;
+ *   - it steps ten times a second (`steps()`), not sixty: every frame drawn
+ *     is one more the GPU process composites;
+ *   - dashes along a path cannot be moved by a transform, and stroking the
+ *     curve again at each step was the dearest of all (0.17 core for eight
+ *     paths). They are four still drawings, shown in turn (FlowLayers).
+ * A motion that plays once (a bump, an arrival, a wave) is free to repaint.
+ */
+
+.lt-root {
+  --lt-fs: 13px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 13px;
+  background: transparent;
+}
+.lt-root[data-font='0'] { --lt-fs: 11.5px; }
+.lt-root[data-font='2'] { --lt-fs: 15px; }
+.lt-root * { scrollbar-width: thin; scrollbar-color: var(--border-focus) transparent; }
+
+/* From three panels up, the apps are a column of their own beside them. */
+.lt-root[data-rail='column'] {
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.lt-root[data-rail='column'] .lt-head { grid-column: 1 / -1; }
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.lt-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+.lt-title {
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  font-size: 16px; font-weight: 600; white-space: nowrap; color: var(--text-primary);
+}
+.lt-title svg { color: var(--accent-success-text); flex-shrink: 0; }
+.lt-fact { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+.lt-totals { display: flex; align-items: baseline; gap: 14px; margin-left: auto; }
+/* The two labels are the distant view's keys, written "Errors" and "warnings":
+   side by side they read as one line, so they share one case. */
+.lt-total { color: var(--text-muted); font-size: 13px; white-space: nowrap; text-transform: lowercase; }
+.lt-total b {
+  margin-right: 3px; font-size: 21px; font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--text-secondary);
+}
+.lt-total[data-on][data-level='error'] b { color: var(--accent-danger-text); }
+.lt-total[data-on][data-level='warn'] b { color: var(--accent-warning-text); }
+/* Why the journal could not be read: a line of its own under the header's row,
+   above every panel, so it is there whichever tab is open. */
+.lt-alert {
+  flex-basis: 100%; min-width: 0; margin: 0;
+  color: var(--accent-danger-text); font-size: 13px; overflow-wrap: anywhere;
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+
+.lt-seg {
+  display: inline-flex; flex-shrink: 0; overflow: hidden;
+  border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface);
+}
+/* 34 px controls and 13 px text: the house size, readable without leaning in
+   (orbNotebook.css, doc 196 §18). */
+.lt-icon-btn {
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border: 0; background: transparent; color: var(--text-muted); cursor: pointer;
+}
+.lt-icon-btn + .lt-icon-btn { border-left: 1px solid var(--border-subtle); }
+.lt-icon-btn:hover { color: var(--text-primary); background: var(--bg-surface-hover); }
+.lt-icon-btn:focus-visible { outline: 2px solid var(--border-active); outline-offset: -2px; }
+/* What is chosen sits on the app's accent (§2), its icon in the text colour: the
+   accent itself measured 2.93:1 on its own tint under the dark theme. A level
+   keeps its own colour, as the ground and the ring. */
+/* Copy the errors alone, copy the warnings alone: the same glyph twice, so the
+   level's colour is what tells them apart. Kept on hover for the same reason. */
+.lt-icon-btn[data-copy='error'] { color: var(--accent-danger-text); }
+.lt-icon-btn[data-copy='warn'] { color: var(--accent-warning-text); }
+/* The copy that just landed: a check in the success colour for a moment, on the
+   icon buttons and on a card's « Copy ». A swap, not an animation. The pointer
+   is still on the button it clicked, so the colour holds under hover too. */
+.lt-icon-btn[data-copied], .lt-icon-btn[data-copied]:hover,
+.lt-btn[data-copied], .lt-btn[data-copied]:hover { color: var(--accent-success-text); }
+/* Nothing of that level to copy: the place is kept, the header does not shift. */
+.lt-icon-btn:disabled { color: var(--text-muted); opacity: 0.4; cursor: default; background: transparent; }
+/* The distant view's controls (DevLogsFar): the same segment, beside the counts
+   it acts on. Each button's size is set inline, from the unit that sizes them. */
+.lt-far-controls { align-self: center; }
+.lt-icon-btn[data-chosen] {
+  color: var(--text-primary); background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.lt-icon-btn[data-level='warn'][data-chosen] {
+  background: color-mix(in srgb, var(--accent-warning-text) 22%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent-warning-text);
+}
+.lt-icon-btn[data-level='error'][data-chosen] {
+  background: color-mix(in srgb, var(--accent-danger-text) 22%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent-danger-text);
+}
+
+.lt-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--border-subtle); border-radius: 7px; background: var(--bg-surface);
+  color: var(--text-secondary); font: inherit; font-size: 13px; cursor: pointer;
+}
+.lt-btn:hover { color: var(--text-primary); background: var(--bg-surface-hover); }
+.lt-btn:focus-visible { outline: 2px solid var(--border-active); outline-offset: 1px; }
+
+.lt-filter {
+  flex: 1 1 140px; min-width: 110px; height: 34px; padding: 0 10px;
+  border: 1px solid var(--border-subtle); border-radius: 8px; outline: none;
+  background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 13px;
+}
+.lt-filter::placeholder { color: var(--text-muted); }
+.lt-filter:focus-visible { border-color: var(--border-active); }
+
+/* ── A source's icon, and the counts beside it ──────────────────────────── */
+
+.lt-face {
+  --lt-icon: 18px;
+  position: relative; display: inline-grid; place-items: center; flex-shrink: 0;
+  width: calc(var(--lt-icon) * 1.55); height: calc(var(--lt-icon) * 1.55);
+  border-radius: 30%; background: var(--bg-input); color: var(--text-secondary);
+  font-size: calc(var(--lt-icon) * 0.82); line-height: 1;
+}
+.lt-face img { display: block; }
+.lt-face[data-face='more'] { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+/* The colour a hot source, hub or side wears. Read by the ring and its motion. */
+[data-heat='error'] { --lt-heat: var(--accent-danger-text); }
+[data-heat='warn'] { --lt-heat: var(--accent-warning-text); }
+[data-heat='error'] > .lt-face, [data-heat='warn'] > .lt-face { box-shadow: 0 0 0 1.5px var(--lt-heat); }
+
+.lt-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+  font-size: 12px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+/*
+ * A count is a filled pill: the theme's own pair (its danger text on its solid
+ * panel), turned inside out. Tinted, the same red on 16 % of itself measured
+ * 4.07:1 under Tokyo Night and 4.23:1 under HUD, and less on a chosen tile.
+ * Filled, the contrast is the pair's, whatever the pill sits on.
+ */
+.lt-badge[data-level='error'] { color: var(--widget-panel-solid); background: var(--accent-danger-text); }
+.lt-badge[data-level='warn'] { color: var(--widget-panel-solid); background: var(--accent-warning-text); }
+
+/* ── The rail ───────────────────────────────────────────────────────────── */
+
+.lt-rail {
+  display: flex; gap: 6px; min-width: 0;
+  /* Room for the chosen mark, which sits on the tile's corner. */
+  padding: 7px 8px 3px 0; overflow-x: auto; overflow-y: hidden;
+}
+.lt-rail[data-column] { flex-direction: column; overflow-x: hidden; overflow-y: auto; min-height: 0; }
+
+.lt-tile {
+  position: relative; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  max-width: 250px; padding: 5px 9px 5px 5px; text-align: left;
+  border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-surface);
+  color: var(--text-primary); font: inherit; cursor: pointer;
+}
+.lt-rail[data-column] .lt-tile { width: 100%; max-width: none; }
+.lt-tile:hover { background: var(--bg-surface-hover); }
+.lt-tile:focus-visible { outline: 2px solid var(--border-active); outline-offset: 1px; }
+.lt-tile[data-chosen] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.lt-tile[data-chosen]::after {
+  content: '✓'; position: absolute; top: -6px; right: -6px;
+  display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent); color: var(--text-on-accent); font-size: 10px; font-weight: 700;
+}
+.lt-tile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.lt-rail[data-column] .lt-tile-name { flex: 1; }
+.lt-tile-counts { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; margin-left: auto; }
+.lt-tile-lines { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* On the accent ground of a chosen tile the muted grey measured 4.16:1 (Tokyo Night). */
+.lt-tile[data-chosen] .lt-tile-lines { color: var(--text-secondary); }
+
+/* ── Panels ─────────────────────────────────────────────────────────────── */
+
+.lt-panels { display: flex; gap: 10px; min-width: 0; min-height: 0; }
+.lt-panel {
+  display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden;
+  border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-surface);
+}
+/* One column per app needs the room of two panels. */
+.lt-panel[data-wide] { flex-grow: 2; }
+.lt-panel-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; flex-shrink: 0; min-width: 0;
+  min-height: 49px; padding: 7px 10px; border-bottom: 1px solid var(--border-subtle);
+}
+.lt-panel-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.lt-panel-fact { font-size: 13px; color: var(--text-muted); }
+.lt-panel-body { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: auto; }
+.lt-panel[data-panel='stream'] .lt-panel-body { overflow: hidden; }
+/* The map is drawn to the size of this box. A scrollbar that came or went with
+   the drawing changed that size, and the map was drawn again for it: it
+   trembled under a hand resizing the window. So the scrollbar's place is kept
+   whether it shows or not, and the map never scrolls sideways (it is as wide
+   as the box by construction). */
+.lt-panel[data-panel='map'] .lt-panel-body { overflow-x: hidden; scrollbar-gutter: stable both-edges; }
+
+/* The map seen from across the board (the window's distant view): alone, with
+   no frame of its own, enlarged from its top left corner, and never scrolled. */
+.lt-root[data-far] { display: flex; padding: 0; }
+.lt-panel[data-far] { border: 0; border-radius: 0; background: transparent; }
+.lt-panel[data-far] .lt-panel-body { overflow: hidden; scrollbar-gutter: auto; }
+.lt-panel[data-far] .lt-map { transform-origin: top left; }
+
+.lt-empty {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 14px;
+  color: var(--text-muted); font-size: 13px; font-family: var(--font-family);
+}
+.lt-empty[data-calm] svg { flex-shrink: 0; color: var(--accent-success-text); }
+.lt-empty[data-failed] { color: var(--accent-danger-text); }
+.lt-empty-fact { color: var(--text-muted); }
+
+/* ── The stream ─────────────────────────────────────────────────────────── */
+
+/*
+ * No ground of its own: the stream sits on its panel's. On `--bg-input`, which
+ * is lighter, the red of `[ERROR]` measured 4.42:1 under the dark theme and
+ * 3.86:1 under Glass; on the panel it clears 4.5:1 in all five.
+ */
+.lt-stream {
+  display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; overflow-y: auto;
+  padding: 8px 10px; background: transparent;
+  font-family: var(--font-mono); font-size: var(--lt-fs); line-height: 1.45;
+}
+/* A row flows like a terminal line: what it carries wraps under its own start,
+   so a narrow column keeps its whole width for the message. */
+.lt-row { flex-shrink: 0; padding-left: 6px; white-space: pre-wrap; word-break: break-word; }
+.lt-row[data-level='error'] { box-shadow: inset 2px 0 0 var(--accent-danger-text); }
+.lt-row[data-level='warn'] { box-shadow: inset 2px 0 0 var(--accent-warning-text); }
+.lt-row-time { margin-right: 0.7ch; color: var(--text-muted); }
+.lt-row-src { display: inline-flex; margin-right: 0.7ch; vertical-align: middle; }
+.lt-row-level { margin-right: 0.7ch; font-weight: 700; color: var(--accent-success-text); }
+.lt-row[data-level='error'] .lt-row-level { color: var(--accent-danger-text); }
+.lt-row[data-level='warn'] .lt-row-level { color: var(--accent-warning-text); }
+.lt-row[data-level='info'] .lt-row-level { color: var(--accent-info-text); }
+.lt-row[data-level='debug'] .lt-row-level,
+.lt-row[data-level='debug'] .lt-row-text { color: var(--text-muted); }
+.lt-row-text { color: var(--text-primary); }
+.lt-row-repeat { margin-left: 0.7ch; font-weight: 700; color: var(--text-muted); }
+.lt-row-more {
+  margin-left: 0.7ch; padding: 0 6px; border: 1px solid var(--border-subtle); border-radius: 8px;
+  background: var(--bg-surface); color: var(--text-muted); font: inherit; font-size: 0.85em; cursor: pointer;
+}
+.lt-row-more:hover { color: var(--text-primary); border-color: var(--border-focus); }
+.lt-older {
+  align-self: center; margin-bottom: 4px; padding: 2px 10px; border: 0; border-radius: 9px;
+  background: var(--bg-surface); color: var(--text-muted); font: inherit; font-size: 13px;
+  font-family: var(--font-family); cursor: pointer;
+}
+.lt-older:hover { color: var(--text-primary); }
+/* What the lane view does not draw, said in words: the older lines of a lane
+   (a fact, nothing to click), and the apps that have lines and no lane (one
+   click shows them all in one stream). */
+.lt-lane-older {
+  align-self: center; flex-shrink: 0; margin: 0 0 4px;
+  color: var(--text-muted); font-family: var(--font-family); font-size: 13px;
+}
+.lt-lanes-more { flex-shrink: 0; margin: 6px 0; }
+
+/*
+ * A lane has no ground of its own either, and its rule is a border. Painting
+ * the gaps with the border colour under a lane's own surface stacked two
+ * tints: under HUD the red of [ERROR] fell to 4.12:1 in this view alone.
+ */
+.lt-lanes {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr);
+  flex: 1; min-height: 0; overflow-x: auto;
+}
+.lt-lane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.lt-lane + .lt-lane { border-left: 1px solid var(--border-subtle); }
+.lt-lane-head {
+  display: flex; align-items: center; gap: 7px; flex-shrink: 0; min-width: 0;
+  padding: 6px 8px; border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ── A problem ──────────────────────────────────────────────────────────── */
+
+.lt-cards { gap: 8px; padding: 8px; }
+[data-level='error'] { --lt-level: var(--accent-danger-text); }
+[data-level='warn'] { --lt-level: var(--accent-warning-text); }
+
+.lt-card {
+  position: relative; flex-shrink: 0; overflow: hidden;
+  border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-panel);
+}
+.lt-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--lt-level);
+}
+/* Recent, with or without motion: the border carries it. */
+.lt-card[data-fresh] { border-color: color-mix(in srgb, var(--lt-level) 50%, var(--border-subtle)); }
+.lt-card-head {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 10px 10px 14px;
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+/* Hovered, the card answers with its border: a lighter ground under the count
+   took its red to 4.16:1 under Glass. */
+.lt-card:hover { border-color: var(--border-focus); }
+.lt-card[data-fresh]:hover { border-color: var(--lt-level); }
+.lt-card-head:focus-visible { outline: 2px solid var(--border-active); outline-offset: -2px; }
+.lt-card-main { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.lt-card-msg {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-family: var(--font-mono); font-size: var(--lt-fs); line-height: 1.4; word-break: break-word;
+  color: var(--text-primary);
+}
+.lt-card[data-open] .lt-card-msg { -webkit-line-clamp: 8; }
+.lt-card-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: var(--text-muted); }
+.lt-card-who { font-weight: 600; color: var(--text-secondary); }
+.lt-card-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.lt-card-count {
+  font-size: 19px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--lt-level);
+}
+.lt-when { display: flex; align-items: flex-end; gap: 1px; width: 76px; height: 18px; }
+.lt-when-bar { flex: 1; border-radius: 1px; background: var(--border-subtle); }
+.lt-when-bar[data-on] { background: var(--lt-level); }
+
+.lt-card-body { display: flex; flex-direction: column; gap: 9px; padding: 2px 10px 10px 14px; }
+.lt-card-text {
+  margin: 0; padding: 8px; max-height: 260px; overflow: auto;
+  border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-input);
+  font-family: var(--font-mono); font-size: var(--lt-fs); line-height: 1.4;
+  white-space: pre-wrap; word-break: break-word; color: var(--text-secondary);
+}
+.lt-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* The chain from the process to the failing place, the failure last. */
+.lt-trail { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px 0; margin: 0; padding: 0; list-style: none; }
+.lt-trail-node {
+  position: relative; display: inline-flex; flex-direction: column; justify-content: center; gap: 1px;
+  margin-left: 22px; padding: 6px 10px;
+  border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface);
+  font-size: 13px; color: var(--text-secondary);
+}
+.lt-trail-node:first-child { margin-left: 0; }
+.lt-trail-node[data-role='side'],
+.lt-trail-node[data-role='source'],
+.lt-trail-node[data-role='gap'] { flex-direction: row; align-items: center; gap: 6px; }
+.lt-trail-node + .lt-trail-node::before {
+  content: ''; position: absolute; right: 100%; top: 50%; width: 22px; height: 2px; margin-top: -1px;
+  background: var(--border-focus);
+}
+.lt-trail-name { font-weight: 600; white-space: nowrap; color: var(--text-primary); }
+.lt-trail-file { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; color: var(--text-muted); }
+.lt-trail-node[data-role='culprit'] {
+  --lt-heat: var(--lt-level);
+  border-color: var(--lt-level);
+  background: color-mix(in srgb, var(--lt-level) 13%, var(--bg-surface));
+}
+.lt-trail[data-fresh] .lt-trail-node + .lt-trail-node::before {
+  background: repeating-linear-gradient(90deg, var(--lt-level) 0 5px, transparent 5px 10px);
+}
+
+/* ── The map ────────────────────────────────────────────────────────────── */
+
+.lt-map { position: relative; flex-shrink: 0; width: 100%; margin: 12px 0; }
+.lt-map-edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.lt-edge { fill: none; stroke: var(--border-focus); stroke-width: 1.2; }
+/* A path that failed: a faint track in its colour. The dashes that run on it
+   are drawn over it, on layers of their own. */
+.lt-edge[data-heat='error'], .lt-edge[data-heat='warn'] {
+  stroke: color-mix(in srgb, var(--lt-heat) 38%, transparent); stroke-width: 2;
+}
+/* Dashes that run along a path: the same paths drawn four times, a quarter of
+   a period (11 px) apart, each drawing on its own layer. One layer shows at a
+   time; without motion, the first one, still. */
+/* --lt-phase is the drawing's turn, 0 to 3: each layer is given its own inline
+     (FlowLayers). The value here is only what a layer without one would read. */
+.lt-flow { --lt-phase: 0; opacity: 0; }
+.lt-flow[data-phase='0'] { opacity: 1; }
+.lt-flow-path {
+  fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 6;
+  stroke-dashoffset: calc(var(--lt-phase) * -2.75px);
+}
+.lt-flow-path[data-tone='error'] { stroke: var(--accent-danger-text); }
+.lt-flow-path[data-tone='warn'] { stroke: var(--accent-warning-text); }
+.lt-flow-path[data-tone='work'] { stroke: var(--accent-info-text); stroke-dasharray: 4 7; }
+/* A source writing lines now: short, thin dots, the quietest thing that runs
+   (same 11 px period as the others, they share the four layers). */
+.lt-flow-path[data-tone='write'] { stroke: var(--accent-info-text); stroke-dasharray: 2 9; }
+.lt-node {
+  position: absolute; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 4px 2px 0; border: 0; background: transparent;
+  color: var(--text-secondary); font: inherit; cursor: pointer;
+}
+.lt-node[data-more] { cursor: default; }
+.lt-node:focus-visible { outline: 2px solid var(--border-active); outline-offset: -2px; border-radius: 8px; }
+.lt-node-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.lt-node:hover .lt-node-name { color: var(--text-primary); }
+/* Writing lines now: a still ring, and its name comes forward. What moves is
+   on its path. A half that failed keeps its failure's ring. */
+.lt-node[data-writing]:not([data-heat='error']):not([data-heat='warn']) > .lt-face { box-shadow: 0 0 0 1.5px var(--accent-info-text); }
+.lt-node[data-writing] .lt-node-name { color: var(--text-primary); }
+/* The chosen one is said by the accent RING and by weight; its name stays in
+   the text colour. Written in the accent itself it measured 3.40:1 under the
+   dark theme (the trap of the chosen button above, met a second time). */
+.lt-node[data-chosen] > .lt-face { box-shadow: 0 0 0 2px var(--accent); }
+.lt-node[data-chosen] .lt-node-name { color: var(--text-primary); font-weight: 600; }
+.lt-node-badge { position: absolute; top: -3px; left: calc(50% + 11px); }
+.lt-hub {
+  position: absolute; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 8px;
+  border: 1px solid var(--border-focus); border-radius: 12px; background: var(--bg-panel);
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+}
+.lt-hub[data-heat='error'], .lt-hub[data-heat='warn'] { border-color: var(--lt-heat); }
+.lt-hub-head { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; }
+.lt-hub-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* What the process costs right now: its bar is full at one whole core. */
+.lt-hub-load { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lt-hub-load > .lt-bar { flex: 1; min-width: 24px; }
+.lt-hub-cpu {
+  font-size: 13px; font-weight: 400; white-space: nowrap;
+  font-variant-numeric: tabular-nums; color: var(--text-muted);
+}
+/* At work: said by the figure's weight and colour. The wave is the moment it began. */
+.lt-hub[data-active] .lt-hub-cpu { font-weight: 600; color: var(--accent-info-text); }
+.lt-wake { position: absolute; inset: -1px; border-radius: 12px; pointer-events: none; }
+
+/* The engines held in memory, plugged into the main process. Their flanks are
+   the one band of the map no path crosses. */
+.lt-link { fill: none; stroke: var(--border-focus); stroke-width: 1.2; }
+.lt-link[data-unread] { stroke-dasharray: 2 4; }
+.lt-link[data-busy] { stroke: color-mix(in srgb, var(--accent-info-text) 45%, transparent); }
+.lt-link[data-phase='out'] { opacity: 0.35; }
+.lt-model {
+  --lt-flank: 1;
+  position: absolute; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 34px; min-width: 34px; padding: 0 7px; overflow: hidden;
+  border: 1px solid var(--border-focus); border-radius: 9px; background: var(--bg-panel);
+  color: var(--text-secondary); white-space: nowrap;
+}
+.lt-model[data-flank='left'] { --lt-flank: -1; }
+.lt-model > svg { flex-shrink: 0; }
+/* A code, like a count: a pill's 12 px, in capitals. */
+.lt-model-code { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+/* The bolt of an engine on a graphics card: a mark, smaller than its glyph. */
+.lt-model-gpu { margin-left: -1px; color: var(--text-muted); }
+.lt-model-detail {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  font-size: 13px; color: var(--text-muted);
+}
+.lt-model[data-more], .lt-model[data-unread] {
+  justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-muted);
+}
+.lt-model[data-unread] { border-style: dashed; }
+.lt-model[data-busy] { border-color: var(--accent-info-text); color: var(--text-primary); }
+.lt-model[data-busy] > svg { color: var(--accent-info-text); }
+/* At work: a stripe along the chip's bottom edge. It is one period longer than
+   the chip that clips it, so sliding it by that period is one `transform`. */
+.lt-model[data-busy]::after {
+  content: ''; position: absolute; bottom: 0; left: -12px; right: 0; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent-info-text) 0 6px, transparent 6px 12px);
+}
+/* Leaving: dimmed for as long as its exit is drawn, with or without motion. */
+.lt-model[data-phase='out'] { opacity: 0.35; }
+
+/* ── What is running ────────────────────────────────────────────────────── */
+
+.lt-procs { gap: 6px; padding: 10px; }
+/* The network journal (doc 284 §12.4): the shared view brings its own layout, the panel only its margin. */
+.lt-egress { padding: 10px; gap: 14px; }
+/* The internet cut sits at the far end of the Network panel's header. */
+.lt-panel[data-panel='egress'] .lt-panel-head > :last-child { margin-left: auto; }
+.lt-sides { display: flex; flex-wrap: wrap; gap: 8px; }
+.lt-side {
+  position: relative; display: flex; align-items: center; gap: 7px; flex: 1 1 220px; min-width: 0; padding: 8px 10px;
+  border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-panel);
+  color: var(--text-secondary);
+}
+.lt-side[data-heat='error'], .lt-side[data-heat='warn'] { border-color: var(--lt-heat); }
+.lt-side-name {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+}
+.lt-sub { margin: 8px 0 2px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.lt-proc {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 5px 8px;
+  padding: 7px 9px; border: 1px solid var(--border-subtle); border-radius: 9px;
+  background: var(--bg-panel); color: var(--text-secondary);
+}
+.lt-proc-name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; color: var(--text-primary);
+}
+.lt-proc-pid { font-size: 13px; color: var(--text-muted); }
+.lt-proc-cost { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.lt-proc-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; grid-column: 1 / -1; }
+.lt-bar { height: 4px; overflow: hidden; border-radius: 2px; background: var(--border-subtle); }
+.lt-bar-fill { display: block; height: 100%; border-radius: 2px; background: var(--accent-info-text); }
+.lt-bar[data-kind='mem'] .lt-bar-fill { background: var(--text-muted); }
+.lt-bar-fill[data-hot] { background: var(--accent-warning-text); }
+.lt-proc-note {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1;
+  font-size: 13px; color: var(--accent-warning-text);
+}
+.lt-proc-note[data-busy] { color: var(--accent-info-text); }
+/* An engine's stripe is one period longer than the box that clips it: sliding
+   it by that period is one `transform`, and still, it is the same stripe. */
+.lt-busy { position: relative; width: 46px; height: 4px; overflow: hidden; border-radius: 2px; }
+.lt-busy::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -12px; right: 0;
+  background: repeating-linear-gradient(90deg, var(--accent-info-text) 0 6px, transparent 6px 12px);
+}
+
+/* ── Motion: only what is happening now ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A failure of the last two minutes: a halo, painted once. It leaves an icon
+     growing, and pulses around a box (a box is too wide to grow evenly). */
+  [data-heat='error'] > .lt-face::after, [data-heat='warn'] > .lt-face::after,
+  .lt-hub[data-heat='error']::after, .lt-hub[data-heat='warn']::after,
+  .lt-side[data-heat='error']::after, .lt-side[data-heat='warn']::after,
+  .lt-trail[data-fresh] .lt-trail-node[data-role='culprit']::after {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lt-heat) 55%, transparent);
+    animation: lt-pulse 1.5s steps(15) infinite;
+  }
+  [data-heat='error'] > .lt-face::after, [data-heat='warn'] > .lt-face::after { animation-name: lt-ping; }
+  /* Dashes along a path: each of the four drawings shows for a tenth of a
+     second, one after the other (the delay is the drawing's turn). */
+  .lt-flow { animation: lt-march 0.4s steps(1) infinite; animation-delay: calc(var(--lt-phase) * 0.1s); }
+
+  [data-heat='error'] .lt-tile-counts > .lt-badge[data-level='error'],
+  [data-heat='warn'] .lt-tile-counts > .lt-badge[data-level='warn'],
+  .lt-card[data-fresh] .lt-card-count { animation: lt-bump 0.45s ease-out; }
+
+  /* A problem of the last two minutes: a light along the top of its card, that
+     glows and fades. */
+  .lt-card[data-fresh]::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--lt-level), transparent);
+    animation: lt-glow 1.5s steps(15) infinite;
+  }
+  .lt-busy::before, .lt-model[data-busy]::after { animation: lt-slide-12 0.6s steps(6) infinite; }
+  .lt-proc-note[data-fresh] svg { animation: lt-blink 0.8s steps(4) infinite alternate; }
+
+  /* An engine that comes into memory, or leaves it: once. The link is one unit
+     long (pathLength), so one dash of 1 is the whole of it. */
+  .lt-model[data-phase='in'] { animation: lt-dock-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .lt-model[data-phase='out'] { animation: lt-dock-out 0.5s ease-in forwards; }
+  .lt-link[data-phase='in'] { stroke-dasharray: 1; animation: lt-draw 0.6s ease-out; }
+  .lt-link[data-phase='out'] { stroke-dasharray: 1; animation: lt-undraw 0.5s ease-in forwards; }
+  /* A process that went from calm to at work: one wave. */
+  .lt-wake { animation: lt-wake 0.9s ease-out; }
+}
+
+/* 1.3 and no more: on a rail tile the grown halo stays inside the tile's own
+   border, so it never lengthens what the rail can scroll. */
+@keyframes lt-ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.3); } }
+@keyframes lt-pulse { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.03, 1.12); } }
+/* One drawing in four shows: for the first quarter of the cycle, this one. */
+@keyframes lt-march { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes lt-bump { from { transform: scale(1.45); } }
+@keyframes lt-glow { from { opacity: 1; } to { opacity: 0.15; } }
+/* One period (12 px) of an engine's stripe. */
+@keyframes lt-slide-12 { to { transform: translateX(12px); } }
+@keyframes lt-blink { to { opacity: 0.35; } }
+/* A chip comes in from outside the map, towards the process. */
+@keyframes lt-dock-in { from { opacity: 0; transform: translateX(calc(var(--lt-flank) * 22px)) scale(0.92); } }
+@keyframes lt-dock-out { to { opacity: 0; transform: translateX(calc(var(--lt-flank) * 22px)) scale(0.92); } }
+@keyframes lt-draw { from { stroke-dashoffset: 1; } }
+@keyframes lt-undraw { to { stroke-dashoffset: 1; } }
+@keyframes lt-wake {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-info-text) 60%, transparent); }
+  to { box-shadow: 0 0 0 14px transparent; }
+}

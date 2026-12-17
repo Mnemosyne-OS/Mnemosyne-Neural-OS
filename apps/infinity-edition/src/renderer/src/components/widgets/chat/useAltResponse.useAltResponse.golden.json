@@ -1,0 +1,3578 @@
+{
+ "nothing to do: no message, a question, while streaming": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 42",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 1",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "nothing to do while streaming": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "nothing to do without a notes vault": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "grounded in notes: asked again without the filter, streamed to the end": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "stage searching",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "pipelineStage": "searching"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Al\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "pipelineStage": "searching",
+       "altContent": "Al"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": []
+  },
+  {
+   "step": "chunk {\"text\":\"ter\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "pipelineStage": "searching",
+       "altContent": "Alter"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"\",\"done\":true}",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "pipelineStage": "searching",
+       "altContent": "Alter"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ],
+    [
+     "unsub chunk",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "pipelineStage": "searching",
+       "altContent": "Alter",
+       "altRagSources": [
+        {
+         "id": "s1"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "grounded elsewhere: asked of the notes, answered without streaming": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 4",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       }
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Deuxième"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour",
+      "Première",
+      "R1"
+     ],
+     "Deuxième",
+     null
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Deuxième",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "vaultId": "V-NOTES",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       }
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "",
+       "altRagSources": [
+        {
+         "id": "s2"
+        }
+       ]
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "no question before it, no answer object": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 0",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Seul",
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": ""
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [],
+     "",
+     null
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "vaultId": "V-NOTES",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Seul",
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": ""
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "refusals: protected with and without vaults, credit, unknown, nothing said": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorProtectedVaultCloudAlt{\"vaults\":\"JOURNAL · SANTE\"}"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorProtectedVaultCloudAlt{\"vaults\":\"JOURNAL · SANTE\"}"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorProtectedVaultCloudAlt{\"vaults\":\"chat.protectedVaultUnnamed\"}"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorProtectedVaultCloudAlt{\"vaults\":\"chat.protectedVaultUnnamed\"}"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     5
+    ],
+    [
+     "model.onStage",
+     6
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     5
+    ],
+    [
+     "unsub chunk",
+     5
+    ],
+    [
+     "unsub stage",
+     6
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ localized(E)",
+       "altCreditBlock": {
+        "reason": "exhausted"
+       }
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "altContent": "⚠ localized(E)",
+       "altCreditBlock": {
+        "reason": "exhausted"
+       }
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     7
+    ],
+    [
+     "model.onStage",
+     8
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     7
+    ],
+    [
+     "unsub chunk",
+     7
+    ],
+    [
+     "unsub stage",
+     8
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ localized(boom)"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "generate 4",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ localized(boom)"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Deuxième"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour",
+      "Première",
+      "R1"
+     ],
+     "Deuxième",
+     null
+    ],
+    [
+     "model.onChunk",
+     9
+    ],
+    [
+     "model.onStage",
+     10
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Deuxième",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "vaultId": "V-NOTES",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     9
+    ],
+    [
+     "unsub chunk",
+     9
+    ],
+    [
+     "unsub stage",
+     10
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ localized(boom)"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ localized(Unknown error)"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "refused after words arrived": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Mot\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "altContent": "Mot"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "Mot"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "infer throws": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ Error: ipc"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the 300 s net, then the 60 s stall": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 300000",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorLocalTimeout"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "generate 4",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorLocalTimeout"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Deuxième"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour",
+      "Première",
+      "R1"
+     ],
+     "Deuxième",
+     null
+    ],
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Deuxième",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "vaultId": "V-NOTES",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Un\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorLocalTimeout"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "altContent": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 59000",
+   "changed": [],
+   "slot": "held",
+   "journal": []
+  },
+  {
+   "step": "chunk {\"text\":\"Deux\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorLocalTimeout"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "altContent": "UnDeux"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "⚠ chat.errorLocalTimeout"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": "UnDeux"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the nets after a stop do nothing": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "the stop clears the slot",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "tick 300000",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 4",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Deuxième"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour",
+      "Première",
+      "R1"
+     ],
+     "Deuxième",
+     null
+    ],
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Deuxième",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "vaultId": "V-NOTES",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "chunk {\"text\":\"Un\",\"done\":false}",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt",
+       "altContent": "Un"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "the stop clears the slot",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "tick 60000",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "an older alternative ends after a newer one took the slot": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "generate 2",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "generate 4",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Deuxième"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour",
+      "Première",
+      "R1"
+     ],
+     "Deuxième",
+     null
+    ],
+    [
+     "model.onChunk",
+     3
+    ],
+    [
+     "model.onStage",
+     4
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Deuxième",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "vaultId": "V-NOTES",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "held",
+   "journal": [
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": ""
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "release infer",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "unsub chunk",
+     3
+    ],
+    [
+     "unsub stage",
+     4
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": ""
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": ""
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "tabs: alt asks, alt shown, current shown, generating, unknown, a question": [
+  {
+   "step": "mount",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "switch 99 → alt",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "switch 1 → alt",
+   "changed": [],
+   "slot": "empty",
+   "journal": []
+  },
+  {
+   "step": "switch 5 → alt",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       }
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà",
+       "activeTab": "alt"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "switch 5 → current",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       }
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà",
+       "activeTab": "current"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "switch 6 → alt",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       }
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà",
+       "activeTab": "current"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "switch 2 → alt",
+   "changed": [],
+   "slot": "empty",
+   "journal": [
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà",
+       "activeTab": "current"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     true
+    ],
+    [
+     "composeTurnSystemPrompt",
+     {
+      "profile": {
+       "name": "Tony"
+      },
+      "lang": "fr",
+      "thinkingMode": "auto",
+      "openMind": true,
+      "voiceMode": false,
+      "companionVoice": false,
+      "personaBlock": "PERSONA",
+      "lensBlock": "LENS(INTJ)",
+      "hasExternalContext": false,
+      "question": "Première"
+     }
+    ],
+    [
+     "buildContextPrompt",
+     [
+      "Bonjour"
+     ],
+     "Première",
+     "n1"
+    ],
+    [
+     "model.onChunk",
+     1
+    ],
+    [
+     "model.onStage",
+     2
+    ],
+    [
+     "model.infer",
+     {
+      "prompt": "PROMPT",
+      "ragQuery": "Première",
+      "systemPrompt": "SYS",
+      "stream": true,
+      "temperature": 0.72,
+      "maxTokens": 8192,
+      "topK": 7,
+      "queryMode": "HYBRID",
+      "disableRAG": false,
+      "rerank": {
+       "lambda": 0.6
+      },
+      "conversationLockVaults": [
+       "JOURNAL"
+      ]
+     }
+    ],
+    [
+     "unsub chunk",
+     1
+    ],
+    [
+     "unsub stage",
+     2
+    ],
+    [
+     "setMessages",
+     [
+      {
+       "role": "mnemosyne",
+       "content": "Bonjour"
+      },
+      {
+       "role": "user",
+       "content": "Première",
+       "focusedNode": "n1"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R1",
+       "ragScope": {
+        "vaultId": "V-NOTES"
+       },
+       "isGeneratingAlt": false,
+       "activeTab": "alt",
+       "altContent": ""
+      },
+      {
+       "role": "user",
+       "content": "Deuxième"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R2",
+       "ragScope": {
+        "vaultId": "V-CODE"
+       }
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R3",
+       "altContent": "déjà",
+       "activeTab": "current"
+      },
+      {
+       "role": "mnemosyne",
+       "content": "R4",
+       "isGeneratingAlt": true,
+       "activeTab": "alt"
+      }
+     ]
+    ],
+    [
+     "setIsStreaming",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

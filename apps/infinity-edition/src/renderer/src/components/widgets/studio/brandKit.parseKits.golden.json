@@ -1,0 +1,665 @@
+{
+ "null": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": true,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "an empty string": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": true,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "rotted JSON": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": true,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "JSON null": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": true,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "a JSON number": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "a JSON string": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "an empty object": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "kits not a list": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "every field, right and wrong": {
+  "state": {
+   "kits": [
+    {
+     "id": "kit-a",
+     "name": "Brand A",
+     "picks": [
+      {
+       "filePath": "C:\\pics\\logo.png",
+       "name": "Logo",
+       "workspaceId": "ws1"
+      },
+      {
+       "filePath": "/home/u/pics/face.jpg",
+       "name": "face.jpg"
+      },
+      {
+       "filePath": "a/b/c.png",
+       "name": "c.png"
+      },
+      {
+       "filePath": "noslash.png",
+       "name": "noslash.png"
+      }
+     ],
+     "browse": {
+      "workspaceId": "ws1",
+      "spine": "design",
+      "pinnedOnly": true
+     },
+     "charterVaultId": "v1",
+     "by": "agent-x"
+    },
+    {
+     "id": "kit-b",
+     "name": "kit-b",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    },
+    {
+     "id": "kit-c",
+     "name": "kit-c",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    }
+   ],
+   "activeId": "kit-b",
+   "enabled": false,
+   "composerSystemPrompt": "Write like a poet.",
+   "pushedSeen": {
+    "kit-a": 100,
+    "kit-b": 200
+   }
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled",
+   "composerSystemPrompt",
+   "pushedSeen"
+  ],
+  "kitKeys": [
+   [
+    "id",
+    "name",
+    "picks",
+    "browse",
+    "charterVaultId",
+    "by"
+   ],
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ],
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ]
+  ],
+  "pickKeys": [
+   [
+    [
+     "filePath",
+     "name",
+     "workspaceId"
+    ],
+    [
+     "filePath",
+     "name"
+    ],
+    [
+     "filePath",
+     "name"
+    ],
+    [
+     "filePath",
+     "name"
+    ]
+   ],
+   [],
+   []
+  ]
+ },
+ "an active id that names no kit": {
+  "state": {
+   "kits": [
+    {
+     "id": "kit-a",
+     "name": "Brand A",
+     "picks": [
+      {
+       "filePath": "C:\\pics\\logo.png",
+       "name": "Logo",
+       "workspaceId": "ws1"
+      },
+      {
+       "filePath": "/home/u/pics/face.jpg",
+       "name": "face.jpg"
+      },
+      {
+       "filePath": "a/b/c.png",
+       "name": "c.png"
+      },
+      {
+       "filePath": "noslash.png",
+       "name": "noslash.png"
+      }
+     ],
+     "browse": {
+      "workspaceId": "ws1",
+      "spine": "design",
+      "pinnedOnly": true
+     },
+     "charterVaultId": "v1",
+     "by": "agent-x"
+    },
+    {
+     "id": "kit-b",
+     "name": "kit-b",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    },
+    {
+     "id": "kit-c",
+     "name": "kit-c",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    }
+   ],
+   "activeId": "kit-a",
+   "enabled": false,
+   "composerSystemPrompt": "Write like a poet.",
+   "pushedSeen": {
+    "kit-a": 100,
+    "kit-b": 200
+   }
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled",
+   "composerSystemPrompt",
+   "pushedSeen"
+  ],
+  "kitKeys": [
+   [
+    "id",
+    "name",
+    "picks",
+    "browse",
+    "charterVaultId",
+    "by"
+   ],
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ],
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ]
+  ],
+  "pickKeys": [
+   [
+    [
+     "filePath",
+     "name",
+     "workspaceId"
+    ],
+    [
+     "filePath",
+     "name"
+    ],
+    [
+     "filePath",
+     "name"
+    ],
+    [
+     "filePath",
+     "name"
+    ]
+   ],
+   [],
+   []
+  ]
+ },
+ "an active id that is not a string": {
+  "state": {
+   "kits": [
+    {
+     "id": "kit-a",
+     "name": "Brand A",
+     "picks": [
+      {
+       "filePath": "C:\\pics\\logo.png",
+       "name": "Logo",
+       "workspaceId": "ws1"
+      },
+      {
+       "filePath": "/home/u/pics/face.jpg",
+       "name": "face.jpg"
+      },
+      {
+       "filePath": "a/b/c.png",
+       "name": "c.png"
+      },
+      {
+       "filePath": "noslash.png",
+       "name": "noslash.png"
+      }
+     ],
+     "browse": {
+      "workspaceId": "ws1",
+      "spine": "design",
+      "pinnedOnly": true
+     },
+     "charterVaultId": "v1",
+     "by": "agent-x"
+    },
+    {
+     "id": "kit-b",
+     "name": "kit-b",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    },
+    {
+     "id": "kit-c",
+     "name": "kit-c",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    }
+   ],
+   "activeId": "kit-a",
+   "enabled": false,
+   "composerSystemPrompt": "Write like a poet.",
+   "pushedSeen": {
+    "kit-a": 100,
+    "kit-b": 200
+   }
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled",
+   "composerSystemPrompt",
+   "pushedSeen"
+  ],
+  "kitKeys": [
+   [
+    "id",
+    "name",
+    "picks",
+    "browse",
+    "charterVaultId",
+    "by"
+   ],
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ],
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ]
+  ],
+  "pickKeys": [
+   [
+    [
+     "filePath",
+     "name",
+     "workspaceId"
+    ],
+    [
+     "filePath",
+     "name"
+    ],
+    [
+     "filePath",
+     "name"
+    ],
+    [
+     "filePath",
+     "name"
+    ]
+   ],
+   [],
+   []
+  ]
+ },
+ "no kits and an active id": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "enabled absent, true, and a string": {
+  "state": {
+   "kits": [
+    {
+     "id": "k",
+     "name": "k",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    }
+   ],
+   "activeId": "k",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ]
+  ],
+  "pickKeys": [
+   []
+  ]
+ },
+ "enabled true": {
+  "state": {
+   "kits": [
+    {
+     "id": "k",
+     "name": "k",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    }
+   ],
+   "activeId": "k",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ]
+  ],
+  "pickKeys": [
+   []
+  ]
+ },
+ "a blank system prompt": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "a system prompt of the wrong type": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "pushedSeen a list": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "pushedSeen a number": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "pushedSeen with nothing numeric": {
+  "state": {
+   "kits": [],
+   "activeId": "",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [],
+  "pickKeys": []
+ },
+ "a kit whose browse is a string": {
+  "state": {
+   "kits": [
+    {
+     "id": "k",
+     "name": "k",
+     "picks": [],
+     "browse": {
+      "workspaceId": "",
+      "spine": "",
+      "pinnedOnly": false
+     }
+    }
+   ],
+   "activeId": "k",
+   "enabled": true
+  },
+  "isEmptyState": false,
+  "keys": [
+   "kits",
+   "activeId",
+   "enabled"
+  ],
+  "kitKeys": [
+   [
+    "id",
+    "name",
+    "picks",
+    "browse"
+   ]
+  ],
+  "pickKeys": [
+   []
+  ]
+ }
+}

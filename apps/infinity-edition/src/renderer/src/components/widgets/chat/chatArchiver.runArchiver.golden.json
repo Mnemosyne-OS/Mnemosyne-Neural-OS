@@ -1,0 +1,856 @@
+{
+ "prose only: nothing to archive": {
+  "report": "",
+  "journal": []
+ },
+ "an empty fence: nothing to archive": {
+  "report": "",
+  "journal": []
+ },
+ "the whole reply is a document (H1)": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [concepts/architecture-of-the-api.md](file://C:/Vault/Main/notes/concepts/architecture-of-the-api.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/concepts"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/concepts/architecture-of-the-api.md",
+    "# Architecture of the API\n\nBody."
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/concepts/architecture-of-the-api.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/concepts/architecture-of-the-api.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "the whole reply is a document (frontmatter)": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [document-1796979600000-1.md](file://C:/Vault/Main/notes/document-1796979600000-1.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/document-1796979600000-1.md",
+    "---\ntitle: x\n---\nText"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/document-1796979600000-1.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/document-1796979600000-1.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "two fenced blocks, one with no title, routed by keyword": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [sessions/resume-de-reunion.md](file://C:/Vault/Main/notes/sessions/resume-de-reunion.md)\n📄 **[chat.archiveArchived]** [sessions/document-1796979600000-2.md](file://C:/Vault/Main/notes/sessions/document-1796979600000-2.md)\n📄 **[chat.archiveArchived]** [sessions/guide-utilisateur.md](file://C:/Vault/Main/notes/sessions/guide-utilisateur.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/sessions"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/sessions/resume-de-reunion.md",
+    "# Résumé de réunion\nA"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/sessions/resume-de-reunion.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/sessions/resume-de-reunion.md"
+    }
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/sessions"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/sessions/document-1796979600000-2.md",
+    "No title here"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/sessions/document-1796979600000-2.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/sessions/document-1796979600000-2.md"
+    }
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/sessions"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/sessions/guide-utilisateur.md",
+    "# Guide utilisateur\nB"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/sessions/guide-utilisateur.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/sessions/guide-utilisateur.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "no config": {
+  "report": "",
+  "journal": [
+   [
+    "vault.getConfig"
+   ]
+  ]
+ },
+ "a config with no root": {
+  "report": "",
+  "journal": [
+   [
+    "vault.getConfig"
+   ]
+  ]
+ },
+ "the config read throws": {
+  "report": "",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "console.error",
+    "[ChatWidget] Error during auto-archiving:",
+    "Error: bridge down"
+   ]
+  ]
+ },
+ "update: the last note still exists, it is overwritten": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveUpdated]** [sessions/old.md](file://C:/Vault/Main/notes/sessions/old.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.readFile",
+    "C:/Vault/Main/notes/sessions/old.md"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/sessions"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/sessions/old.md",
+    "# New title\nUpdated"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/sessions/old.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/sessions/old.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "update: the last note is gone, it is forgotten and a new one made": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [research/research-study.md](file://C:/Vault/Main/notes/research/research-study.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.readFile",
+    "C:/Vault/Main/notes/gone.md"
+   ],
+   [
+    "localStorage.removeItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/research"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/research/research-study.md",
+    "# Research study\nUpdated"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/research/research-study.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/research/research-study.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "update: reading the last note throws, and forgetting it throws too": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [plain.md](file://C:/Vault/Main/notes/plain.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.readFile",
+    "C:/Vault/Main/notes/x.md"
+   ],
+   [
+    "localStorage.removeItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/plain.md",
+    "# Plain\nUpdated"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/plain.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/plain.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "update of two blocks: the last note is checked but not reused": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [one.md](file://C:/Vault/Main/notes/one.md)\n📄 **[chat.archiveArchived]** [two.md](file://C:/Vault/Main/notes/two.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.readFile",
+    "C:/Vault/Main/notes/one.md"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/one.md",
+    "# One"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/one.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/one.md"
+    }
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/two.md",
+    "# Two"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/two.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/two.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "update with nothing stored": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [fresh.md](file://C:/Vault/Main/notes/fresh.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/fresh.md",
+    "# Fresh"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/fresh.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/fresh.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "a named file found two folders down": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveUpdated]** [b/RAA-10-Protocole.MD](file://C:/Vault/Main/notes/b/RAA-10-Protocole.MD)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/a"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/a/deep"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/b"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/b"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/b/RAA-10-Protocole.MD",
+    "# Whatever\nNew"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/b/RAA-10-Protocole.MD"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/b/RAA-10-Protocole.MD"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "a named file not found: created under an explicit folder": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [agriculture/notes.md](file://C:/Vault/Main/notes/agriculture/notes.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes/agriculture"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/agriculture/notes.md",
+    "# Champs"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/agriculture/notes.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/agriculture/notes.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "a named file too deep to be found": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [deep.md](file://C:/Vault/Main/notes/deep.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/d"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/d/d"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/d/d/d"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/d/d/d/d"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/d/d/d/d/d"
+   ],
+   [
+    "dialog.readDir",
+    "C:/Vault/Main/notes/d/d/d/d/d/d"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/deep.md",
+    "# Deep"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/deep.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/deep.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "a named file with two blocks is not a target": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [a.md](file://C:/Vault/Main/notes/a.md)\n📄 **[chat.archiveArchived]** [b.md](file://C:/Vault/Main/notes/b.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/a.md",
+    "# A"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/a.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/a.md"
+    }
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/b.md",
+    "# B"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/b.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/b.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "writes fail, with and without a reason": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n⚠️ **[chat.archiveErrorLabel]** chat.archiveErrorMessage{\"error\":\"EACCES\"}\n⚠️ **[chat.archiveErrorLabel]** chat.archiveErrorMessage{\"error\":\"\"}\n📄 **[chat.archiveArchived]** [third.md](file://C:/Vault/Main/notes/third.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/first.md",
+    "# First"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/second.md",
+    "# Second"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/third.md",
+    "# Third"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/third.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/third.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "every write fails: still a report and the meta event": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n⚠️ **[chat.archiveErrorLabel]** chat.archiveErrorMessage{\"error\":\"EROFS\"}",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/only.md",
+    "# Only"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "a write throws: the error is logged and nothing is returned": {
+  "report": "",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/good.md",
+    "# Good"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/good.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/good.md"
+    }
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/bad.md",
+    "# Bad"
+   ],
+   [
+    "console.error",
+    "[ChatWidget] Error during auto-archiving:",
+    "Error: disk gone"
+   ]
+  ]
+ },
+ "storage that throws on read and on write": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [stored.md](file://C:/Vault/Main/notes/stored.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "C:/Vault/Main/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "C:/Vault/Main/notes/stored.md",
+    "# Stored"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "C:/Vault/Main/notes/stored.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "C:/Vault/Main/notes/stored.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ },
+ "a root with backslashes and doubled slashes": {
+  "report": "\n\n---\n\n💾 **chat.archiveReportHeader**\n📄 **[chat.archiveArchived]** [D:/Vaults/Two/notes/slashes.md](file://D:/Vaults/Two/notes/slashes.md)",
+  "journal": [
+   [
+    "vault.getConfig"
+   ],
+   [
+    "localStorage.getItem",
+    "mnemo:last-archived-note"
+   ],
+   [
+    "dialog.mkdir",
+    "D:/Vaults/Two/notes"
+   ],
+   [
+    "dialog.writeFile",
+    "D:/Vaults/Two/notes/slashes.md",
+    "# Slashes"
+   ],
+   [
+    "localStorage.setItem",
+    "mnemo:last-archived-note",
+    "D:/Vaults/Two/notes/slashes.md"
+   ],
+   [
+    "dispatchEvent",
+    "mnemo:note-updated",
+    {
+     "path": "D:/Vaults/Two/notes/slashes.md"
+    }
+   ],
+   [
+    "dispatchEvent",
+    "mnemo-notes-meta-change",
+    null
+   ]
+  ]
+ }
+}

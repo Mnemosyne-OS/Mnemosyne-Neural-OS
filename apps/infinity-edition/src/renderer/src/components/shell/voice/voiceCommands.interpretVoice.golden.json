@@ -1,0 +1,606 @@
+{
+ "nothing said": [
+  {
+   "sentence": "",
+   "result": {
+    "kind": "ask",
+    "text": ""
+   },
+   "keys": []
+  },
+  {
+   "sentence": "   ",
+   "result": {
+    "kind": "ask",
+    "text": "   "
+   },
+   "keys": []
+  },
+  {
+   "sentence": "merci",
+   "result": {
+    "kind": "ask",
+    "text": "merci"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "s'il te plaît",
+   "result": {
+    "kind": "ask",
+    "text": "s'il te plaît"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "please, thanks",
+   "result": {
+    "kind": "ask",
+    "text": "please, thanks"
+   },
+   "keys": []
+  }
+ ],
+ "taught phrases come first": [
+  {
+   "sentence": "Quel temps fait-il à Paris ?",
+   "result": {
+    "kind": "action",
+    "id": "cartridge:@mnemosyne-plugins/meteo",
+    "spoken": "Météo",
+    "appId": "@mnemosyne-plugins/meteo"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "mode cinéma s'il te plaît",
+   "result": {
+    "kind": "window",
+    "op": "fullscreen",
+    "spoken": "Plein écran"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "lance spotify",
+   "result": {
+    "kind": "launch",
+    "path": "spotify",
+    "spoken": "Spotify"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ma routine du matin",
+   "result": {
+    "kind": "routine",
+    "id": "r1",
+    "spoken": "Routine"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "range le bureau",
+   "result": {
+    "kind": "action",
+    "id": "cmd.grid",
+    "spoken": "Grille"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ferme ça",
+   "result": {
+    "kind": "window",
+    "op": "close",
+    "spoken": "Fermé",
+    "id": "cartridge:@mnemosyne-plugins/atlas",
+    "appId": "@mnemosyne-plugins/atlas"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, mode cinéma",
+   "result": {
+    "kind": "window",
+    "op": "fullscreen",
+    "spoken": "Plein écran"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ajoute une tâche mode cinéma",
+   "result": {
+    "kind": "task",
+    "text": "mode cinéma",
+    "spoken": "Tâche ajoutée : mode cinéma"
+   },
+   "keys": []
+  }
+ ],
+ "weather, screen and pictures, with and without the name": [
+  {
+   "sentence": "quel temps fait-il à Lyon",
+   "result": {
+    "kind": "weather",
+    "place": "Lyon"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, quel temps fait-il demain",
+   "result": {
+    "kind": "weather",
+    "place": null
+   },
+   "keys": []
+  },
+  {
+   "sentence": "what is the weather in London",
+   "result": {
+    "kind": "weather",
+    "place": "London"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "qu'est-ce que je regarde",
+   "result": {
+    "kind": "screen",
+    "text": "qu'est-ce que je regarde"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, qu'est-ce que je regarde ?",
+   "result": {
+    "kind": "screen",
+    "text": "qu'est-ce que je regarde"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "what am I looking at",
+   "result": {
+    "kind": "screen",
+    "text": "what am I looking at"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "crée une image de chat",
+   "result": {
+    "kind": "hermes",
+    "text": "crée une image de chat"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, crée une image de chat",
+   "result": {
+    "kind": "hermes",
+    "text": "crée une image de chat"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "dibuja un perro",
+   "result": {
+    "kind": "hermes",
+    "text": "dibuja un perro"
+   },
+   "keys": []
+  }
+ ],
+ "said to the assistant": [
+  {
+   "sentence": "Irina, ouvre l'agenda",
+   "result": {
+    "kind": "action",
+    "id": "agenda",
+    "spoken": "Agenda"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, ferme la fenêtre",
+   "result": {
+    "kind": "window",
+    "op": "close",
+    "spoken": "T:voiceAgent.cmd.closed"
+   },
+   "keys": [
+    "voiceAgent.cmd.closed"
+   ]
+  },
+  {
+   "sentence": "Irina, ma routine du matin",
+   "result": {
+    "kind": "routine",
+    "id": "r1",
+    "spoken": "Routine"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, nouvelle conversation",
+   "result": {
+    "kind": "action",
+    "id": "cmd.newChat",
+    "spoken": "T:voiceAgent.cmd.newChat"
+   },
+   "keys": [
+    "voiceAgent.cmd.newChat"
+   ]
+  },
+  {
+   "sentence": "Irina, ouvre l'agenda et dis-moi ce que j'ai demain matin avec mon équipe",
+   "result": {
+    "kind": "hermes",
+    "text": "ouvre l'agenda et dis-moi ce que j'ai demain matin avec mon équipe"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, c'est quoi la capitale de la France ?",
+   "result": {
+    "kind": "ask",
+    "text": "Irina, c'est quoi la capitale de la France ?"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, réserve-moi une table pour ce soir",
+   "result": {
+    "kind": "hermes",
+    "text": "réserve-moi une table pour ce soir"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Hermes ajoute une tâche acheter du pain",
+   "result": {
+    "kind": "hermes",
+    "text": "ajoute une tâche acheter du pain"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Hermes, open my notes",
+   "result": {
+    "kind": "action",
+    "id": "notes",
+    "spoken": "Notes"
+   },
+   "keys": []
+  }
+ ],
+ "another assistant name": [
+  {
+   "sentence": "Nova, ouvre les notes",
+   "result": {
+    "kind": "action",
+    "id": "notes",
+    "spoken": "Notes"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Nova, quelle heure est-il",
+   "result": {
+    "kind": "ask",
+    "text": "Nova, quelle heure est-il"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "Irina, ouvre les notes",
+   "result": {
+    "kind": "action",
+    "id": "notes",
+    "spoken": "Notes"
+   },
+   "keys": []
+  }
+ ],
+ "tasks": [
+  {
+   "sentence": "ajoute une tâche acheter du pain",
+   "result": {
+    "kind": "task",
+    "text": "acheter du pain",
+    "spoken": "Tâche ajoutée : acheter du pain"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "add a task call mom",
+   "result": {
+    "kind": "task",
+    "text": "call mom",
+    "spoken": "Task added: call mom"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "añade una tarea comprar leche",
+   "result": {
+    "kind": "task",
+    "text": "comprar leche",
+    "spoken": "Tarea añadida: comprar leche"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ajoute une tâche",
+   "result": {
+    "kind": "ask",
+    "text": "ajoute une tâche"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "crée une tâche : appeler le plombier demain matin avant dix heures sans faute",
+   "result": {
+    "kind": "task",
+    "text": "appeler le plombier demain matin avant dix heures sans faute",
+    "spoken": "Tâche ajoutée : appeler le plombier demain matin avant dix heures sans faute"
+   },
+   "keys": []
+  }
+ ],
+ "long sentences, with and without an opening": [
+  {
+   "sentence": "est-ce que tu peux ouvrir mon agenda et me montrer les rendez-vous que j'ai pour aujourd'hui",
+   "result": {
+    "kind": "action",
+    "id": "agenda",
+    "spoken": "Agenda",
+    "alsoAsk": "est-ce que tu peux ouvrir mon agenda et me montrer les rendez-vous que j'ai pour aujourd'hui"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ouvre les notes, puis explique-moi comment on écrit une liste à puces",
+   "result": {
+    "kind": "action",
+    "id": "notes",
+    "spoken": "Notes",
+    "alsoAsk": "ouvre les notes, puis explique-moi comment on écrit une liste à puces"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "je me demande vraiment ce que je vais manger ce soir avec les enfants",
+   "result": {
+    "kind": "ask",
+    "text": "je me demande vraiment ce que je vais manger ce soir avec les enfants"
+   },
+   "keys": []
+  }
+ ],
+ "window operations against system intents": [
+  {
+   "sentence": "ferme l'agenda",
+   "result": {
+    "kind": "window",
+    "op": "close",
+    "id": "agenda",
+    "spoken": "T:voiceAgent.cmd.closed"
+   },
+   "keys": [
+    "voiceAgent.cmd.closed"
+   ]
+  },
+  {
+   "sentence": "ferme la fenêtre",
+   "result": {
+    "kind": "window",
+    "op": "close",
+    "spoken": "T:voiceAgent.cmd.closed"
+   },
+   "keys": [
+    "voiceAgent.cmd.closed"
+   ]
+  },
+  {
+   "sentence": "plein écran",
+   "result": {
+    "kind": "window",
+    "op": "fullscreen",
+    "spoken": "T:voiceAgent.cmd.fullscreen"
+   },
+   "keys": [
+    "voiceAgent.cmd.fullscreen"
+   ]
+  },
+  {
+   "sentence": "organise en grille",
+   "result": {
+    "kind": "action",
+    "id": "cmd.grid",
+    "spoken": "T:voiceAgent.cmd.grid"
+   },
+   "keys": [
+    "voiceAgent.cmd.grid"
+   ]
+  },
+  {
+   "sentence": "ferme la grille",
+   "result": {
+    "kind": "action",
+    "id": "cmd.grid",
+    "spoken": "T:voiceAgent.cmd.grid"
+   },
+   "keys": [
+    "voiceAgent.cmd.grid"
+   ]
+  },
+  {
+   "sentence": "nouvelle conversation",
+   "result": {
+    "kind": "action",
+    "id": "cmd.newChat",
+    "spoken": "T:voiceAgent.cmd.newChat"
+   },
+   "keys": [
+    "voiceAgent.cmd.newChat"
+   ]
+  },
+  {
+   "sentence": "active la sentinelle",
+   "result": {
+    "kind": "action",
+    "id": "cmd.guardArm",
+    "spoken": "T:voiceAgent.cmd.guardArm"
+   },
+   "keys": [
+    "voiceAgent.cmd.guardArm"
+   ]
+  },
+  {
+   "sentence": "désactive la garde",
+   "result": {
+    "kind": "action",
+    "id": "cmd.guardDisarm",
+    "spoken": "T:voiceAgent.cmd.guardDisarm"
+   },
+   "keys": [
+    "voiceAgent.cmd.guardDisarm"
+   ]
+  },
+  {
+   "sentence": "gouvernance",
+   "result": {
+    "kind": "action",
+    "id": "cmd.governance",
+    "spoken": "T:voiceAgent.cmd.governance"
+   },
+   "keys": [
+    "voiceAgent.cmd.governance"
+   ]
+  }
+ ],
+ "system intents without a translator": [
+  {
+   "sentence": "nouvelle conversation",
+   "result": {
+    "kind": "action",
+    "id": "cmd.newChat",
+    "spoken": "Nouvelle conversation"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "organise en grille",
+   "result": {
+    "kind": "action",
+    "id": "cmd.grid",
+    "spoken": "Organisation en grille"
+   },
+   "keys": []
+  }
+ ],
+ "opening windows": [
+  {
+   "sentence": "ouvre l'agenda",
+   "result": {
+    "kind": "action",
+    "id": "agenda",
+    "spoken": "Agenda"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ouvre atlas",
+   "result": {
+    "kind": "action",
+    "id": "atlas-widget",
+    "spoken": "Atlas",
+    "appId": "@mnemosyne-plugins/atlas"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "montre-moi le corps",
+   "result": {
+    "kind": "action",
+    "id": "atlas-widget",
+    "spoken": "Atlas",
+    "appId": "@mnemosyne-plugins/atlas"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "open my notes",
+   "result": {
+    "kind": "action",
+    "id": "notes",
+    "spoken": "Notes"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "abre la agenda",
+   "result": {
+    "kind": "action",
+    "id": "agenda",
+    "spoken": "Agenda"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "agenda",
+   "result": {
+    "kind": "ask",
+    "text": "agenda"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ouvre le calendrier",
+   "result": {
+    "kind": "action",
+    "id": "agenda",
+    "spoken": "Agenda"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "quelle heure est-il",
+   "result": {
+    "kind": "ask",
+    "text": "quelle heure est-il"
+   },
+   "keys": []
+  }
+ ],
+ "opening windows without a catalogue": [
+  {
+   "sentence": "ouvre l'agenda",
+   "result": {
+    "kind": "action",
+    "id": "agenda",
+    "spoken": "Agenda"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "open notes",
+   "result": {
+    "kind": "action",
+    "id": "notes",
+    "spoken": "Notes"
+   },
+   "keys": []
+  },
+  {
+   "sentence": "ouvre atlas",
+   "result": {
+    "kind": "ask",
+    "text": "ouvre atlas"
+   },
+   "keys": []
+  }
+ ]
+}

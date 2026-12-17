@@ -1,0 +1,949 @@
+{
+ "waking stt (its own warm-up pending) · alone · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.starting(Whisper) · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.starting",
+    {
+     "name": "Whisper"
+    }
+   ]
+  ]
+ },
+ "waking stt (its own warm-up pending) · pending and failed starts · mic open": {
+  "line": {
+   "text": "voiceAgent.island.loading(Whisper) · 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "waking stt (its own warm-up pending) · a failed start only · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.starting(Whisper) · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.starting",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "waking tts (no warm-up of its own) · alone · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.starting(Piper) · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.starting",
+    {
+     "name": "Piper"
+    }
+   ]
+  ]
+ },
+ "waking tts (no warm-up of its own) · pending and failed starts · mic open": {
+  "line": {
+   "text": "voiceAgent.island.starting(Piper) · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.starting",
+    {
+     "name": "Piper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "waking tts (no warm-up of its own) · a failed start only · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.starting(Piper) · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.starting",
+    {
+     "name": "Piper"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "listening · alone · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.listening",
+   "tone": "listening",
+   "recording": false,
+   "ticking": false
+  },
+  "calls": [
+   [
+    "voiceAgent.island.listening"
+   ]
+  ]
+ },
+ "listening · pending and failed starts · mic open": {
+  "line": {
+   "text": "voiceAgent.island.listening · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "listening",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.listening"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "listening · a failed start only · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.listening · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "listening",
+   "recording": false,
+   "ticking": false
+  },
+  "calls": [
+   [
+    "voiceAgent.island.listening"
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "transcribing · alone · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.transcribing · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.transcribing"
+   ]
+  ]
+ },
+ "transcribing · pending and failed starts · mic open": {
+  "line": {
+   "text": "voiceAgent.island.transcribing · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.transcribing"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "transcribing · a failed start only · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.transcribing · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.transcribing"
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "thinking, no stage · alone · mic closed": {
+  "line": {
+   "text": "VoiceAgent.island.thinking · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.thinking"
+   ]
+  ]
+ },
+ "thinking, no stage · pending and failed starts · mic open": {
+  "line": {
+   "text": "VoiceAgent.island.thinking · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.thinking"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "thinking, no stage · a failed start only · mic closed": {
+  "line": {
+   "text": "VoiceAgent.island.thinking · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.thinking"
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "thinking, a known stage · alone · mic closed": {
+  "line": {
+   "text": "VoiceAgent.stage.memory_search · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.memory_search"
+   ]
+  ]
+ },
+ "thinking, a known stage · pending and failed starts · mic open": {
+  "line": {
+   "text": "VoiceAgent.stage.memory_search · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.memory_search"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "thinking, a known stage · a failed start only · mic closed": {
+  "line": {
+   "text": "VoiceAgent.stage.memory_search · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.memory_search"
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "thinking, a stage the translator has no words for · alone · mic closed": {
+  "line": {
+   "text": "Focus · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.focus"
+   ]
+  ]
+ },
+ "thinking, a stage the translator has no words for · pending and failed starts · mic open": {
+  "line": {
+   "text": "Focus · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.focus"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "thinking, a stage the translator has no words for · a failed start only · mic closed": {
+  "line": {
+   "text": "Focus · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.focus"
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "thinking, an unknown stage · alone · mic closed": {
+  "line": {
+   "text": "Mystery_step · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": []
+ },
+ "thinking, an unknown stage · pending and failed starts · mic open": {
+  "line": {
+   "text": "Mystery_step · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "thinking, an unknown stage · a failed start only · mic closed": {
+  "line": {
+   "text": "Mystery_step · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "thinking, model_load with a detail · alone · mic closed": {
+  "line": {
+   "text": "VoiceAgent.stage.model_load · Qwen 7B · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.model_load"
+   ]
+  ]
+ },
+ "thinking, model_load with a detail · pending and failed starts · mic open": {
+  "line": {
+   "text": "VoiceAgent.stage.model_load · Qwen 7B · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.model_load"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "thinking, model_load with a detail · a failed start only · mic closed": {
+  "line": {
+   "text": "VoiceAgent.stage.model_load · Qwen 7B · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.model_load"
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "thinking, another stage with a detail · alone · mic closed": {
+  "line": {
+   "text": "VoiceAgent.stage.embedding · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.embedding"
+   ]
+  ]
+ },
+ "thinking, another stage with a detail · pending and failed starts · mic open": {
+  "line": {
+   "text": "VoiceAgent.stage.embedding · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.embedding"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "thinking, another stage with a detail · a failed start only · mic closed": {
+  "line": {
+   "text": "VoiceAgent.stage.embedding · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.stage.embedding"
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "voicing, its own warm-up pending · alone · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.voicing(XTTS-v2) · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.voicing",
+    {
+     "name": "XTTS-v2"
+    }
+   ]
+  ]
+ },
+ "voicing, its own warm-up pending · pending and failed starts · mic open": {
+  "line": {
+   "text": "voiceAgent.island.loading(XTTS-v2) · 00:12 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "voicing, its own warm-up pending · a failed start only · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.voicing(XTTS-v2) · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.voicing",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "voicing, no warm-up · alone · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.voicing(Piper) · 00:07",
+   "tone": "busy",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.voicing",
+    {
+     "name": "Piper"
+    }
+   ]
+  ]
+ },
+ "voicing, no warm-up · pending and failed starts · mic open": {
+  "line": {
+   "text": "voiceAgent.island.voicing(Piper) · 00:07 · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12 · voiceAgent.island.failed(Kokoro) · voiceAgent.island.failed(Parakeet)",
+   "title": "Kokoro: ENOENT model.onnx",
+   "tone": "error",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.voicing",
+    {
+     "name": "Piper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Parakeet"
+    }
+   ]
+  ]
+ },
+ "voicing, no warm-up · a failed start only · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.voicing(Piper) · 00:07 · voiceAgent.island.failed(Kokoro)",
+   "title": "Kokoro: OOM",
+   "tone": "error",
+   "recording": false,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.voicing",
+    {
+     "name": "Piper"
+    }
+   ],
+   [
+    "voiceAgent.island.failed",
+    {
+     "name": "Kokoro"
+    }
+   ]
+  ]
+ },
+ "speaking · alone · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.speaking",
+   "tone": "busy",
+   "recording": false,
+   "ticking": false
+  },
+  "calls": [
+   [
+    "voiceAgent.island.speaking"
+   ]
+  ]
+ },
+ "speaking · pending and failed starts · mic open": {
+  "line": {
+   "text": "voiceAgent.island.speakingMic · voiceAgent.island.loading(Whisper) 00:45 · voiceAgent.island.loading(XTTS-v2) 00:12",
+   "tone": "busy",
+   "recording": true,
+   "ticking": true
+  },
+  "calls": [
+   [
+    "voiceAgent.island.speakingMic"
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "Whisper"
+    }
+   ],
+   [
+    "voiceAgent.island.loading",
+    {
+     "name": "XTTS-v2"
+    }
+   ]
+  ]
+ },
+ "speaking · a failed start only · mic closed": {
+  "line": {
+   "text": "voiceAgent.island.speaking",
+   "tone": "busy",
+   "recording": false,
+   "ticking": false
+  },
+  "calls": [
+   [
+    "voiceAgent.island.speaking"
+   ]
+  ]
+ },
+ "error · alone · mic closed": {
+  "line": {
+   "text": "⚠ Micro introuvable",
+   "title": "Micro introuvable",
+   "tone": "error",
+   "recording": false,
+   "ticking": false
+  },
+  "calls": []
+ },
+ "error · pending and failed starts · mic open": {
+  "line": {
+   "text": "⚠ Micro introuvable",
+   "title": "Micro introuvable",
+   "tone": "error",
+   "recording": true,
+   "ticking": false
+  },
+  "calls": []
+ },
+ "error · a failed start only · mic closed": {
+  "line": {
+   "text": "⚠ Micro introuvable",
+   "title": "Micro introuvable",
+   "tone": "error",
+   "recording": false,
+   "ticking": false
+  },
+  "calls": []
+ }
+}

@@ -1,0 +1,10377 @@
+{
+ "mount with no plugins bridge": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ]
+   ]
+  }
+ ],
+ "mount with a plugins bridge and no getter": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ]
+   ]
+  }
+ ],
+ "mount with a getter that returns nothing": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ]
+   ]
+  }
+ ],
+ "pin: appended, at a slot, at the end slot, below zero, past the end, moved out of a folder": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "pin new",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]",
+      "n"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "pin a at 2",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "a",
+      "e",
+      "[media]",
+      "n"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "pin e at the end slot",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "a",
+      "[media]",
+      "n",
+      "e"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "pin a below zero",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]",
+      "n",
+      "e",
+      "a"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "pin g past the end",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]",
+      "n",
+      "e",
+      "a",
+      "g"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "pin c (was in a folder) at 0",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "c",
+      "plugin-mol",
+      "[tools]",
+      "[media]",
+      "n",
+      "e",
+      "a",
+      "g"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "pin at slot 0 of an item at 0",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "c",
+      "plugin-mol",
+      "[tools]",
+      "[media]",
+      "n",
+      "e",
+      "a",
+      "g"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "unpin: top level, nested, unknown": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "unpin a",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "unpin d",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "unpin unknown",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "folders: created from scattered items, a name of symbols, a long name, deleted, deleting an unknown one": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "create Dev from a and c",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "dev-tools-",
+       "name": "Dev Tools!",
+       "icon": "gear",
+       "items": [
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]",
+      "[dev-tools-]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "create from symbols",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "dev-tools-",
+       "name": "Dev Tools!",
+       "icon": "gear",
+       "items": [
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "-",
+       "name": "***",
+       "items": []
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]",
+      "[dev-tools-]",
+      "[-]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "create long",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "dev-tools-",
+       "name": "Dev Tools!",
+       "icon": "gear",
+       "items": [
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "-",
+       "name": "***",
+       "items": []
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "a-very-long-folder-name-that-g",
+       "name": "A Very Long Folder Name That Goes On And On",
+       "items": [
+        {
+         "id": "n",
+         "icon": "n",
+         "label": "L-n",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]",
+      "[dev-tools-]",
+      "[-]",
+      "[a-very-long-folder-name-that-g]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "delete tools",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "dev-tools-",
+       "name": "Dev Tools!",
+       "icon": "gear",
+       "items": [
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "-",
+       "name": "***",
+       "items": []
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "a-very-long-folder-name-that-g",
+       "name": "A Very Long Folder Name That Goes On And On",
+       "items": [
+        {
+         "id": "n",
+         "icon": "n",
+         "label": "L-n",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "d",
+      "e",
+      "[media]",
+      "[dev-tools-]",
+      "[-]",
+      "[a-very-long-folder-name-that-g]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "delete unknown",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "dev-tools-",
+       "name": "Dev Tools!",
+       "icon": "gear",
+       "items": [
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "-",
+       "name": "***",
+       "items": []
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "a-very-long-folder-name-that-g",
+       "name": "A Very Long Folder Name That Goes On And On",
+       "items": [
+        {
+         "id": "n",
+         "icon": "n",
+         "label": "L-n",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "d",
+      "e",
+      "[media]",
+      "[dev-tools-]",
+      "[-]",
+      "[a-very-long-folder-name-that-g]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "delete folder",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "dev-tools-",
+       "name": "Dev Tools!",
+       "icon": "gear",
+       "items": [
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "-",
+       "name": "***",
+       "items": []
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "a-very-long-folder-name-that-g",
+       "name": "A Very Long Folder Name That Goes On And On",
+       "items": [
+        {
+         "id": "n",
+         "icon": "n",
+         "label": "L-n",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "d",
+      "e",
+      "[media]",
+      "[dev-tools-]",
+      "[-]",
+      "[a-very-long-folder-name-that-g]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "move to folder: unknown item, appended, at a slot, same folder above and below the slot, slot out of range, unknown folder": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "unknown item",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "a appended to media",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        },
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "e at 1 in tools",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "e",
+         "icon": "e",
+         "label": "L-e",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        },
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "c (at 0) to slot 2 of tools",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "e",
+         "icon": "e",
+         "label": "L-e",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        },
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "d (at 1) to slot 0 of tools",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        },
+        {
+         "id": "e",
+         "icon": "e",
+         "label": "L-e",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        },
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "c to slot 9 of tools",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        },
+        {
+         "id": "e",
+         "icon": "e",
+         "label": "L-e",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        },
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "c to slot -1 of tools",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        },
+        {
+         "id": "e",
+         "icon": "e",
+         "label": "L-e",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        },
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "g to an unknown folder at 0",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        },
+        {
+         "id": "e",
+         "icon": "e",
+         "label": "L-e",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "plugin-mol to media at 0",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        },
+        {
+         "id": "e",
+         "icon": "e",
+         "label": "L-e",
+         "type": "builtin"
+        },
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "plugin-mol",
+         "icon": "p",
+         "label": "L-plugin-mol",
+         "type": "plugin"
+        },
+        {
+         "id": "a",
+         "icon": "a",
+         "label": "L-a",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "[tools]",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "move entry to index: forward, backward, in place, far out, a folder, a nested item, unknown ids": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "a forward to 3",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "a",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "a back to 0",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "a in place (0)",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "a in place (1)",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "folder tools to 0",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "[tools]",
+      "a",
+      "plugin-mol",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "folder media far out",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "folder media negative",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "[media]",
+      "[tools]",
+      "a",
+      "plugin-mol",
+      "e"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "unknown folder",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "nested c to 1",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "[media]",
+      "c",
+      "[tools]",
+      "a",
+      "plugin-mol",
+      "e"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "nested d far out",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "[media]",
+      "c",
+      "[tools]",
+      "a",
+      "plugin-mol",
+      "e",
+      "d"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "nested g negative",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "g",
+      "[media]",
+      "c",
+      "[tools]",
+      "a",
+      "plugin-mol",
+      "e",
+      "d"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "unknown item",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "a folder id asked as an item",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "move to root: unknown, top level with no slot, top level at a slot, nested appended, nested at a slot, out of range": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "unknown",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "a, no slot",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "a at 3",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "a",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "c appended",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "a",
+      "[media]",
+      "c"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "d at 0",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "d",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "a",
+      "[media]",
+      "c"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "g at 99",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "d",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "a",
+      "[media]",
+      "c",
+      "g"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "e at -1",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "d",
+      "plugin-mol",
+      "[tools]",
+      "a",
+      "[media]",
+      "c",
+      "g",
+      "e"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "e at the end slot",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "d",
+       "icon": "d",
+       "label": "L-d",
+       "type": "plugin",
+       "pluginId": "atlas",
+       "iconUrl": "data:image/png;old"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": []
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "c",
+       "icon": "c",
+       "label": "L-c",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "g",
+       "icon": "g",
+       "label": "L-g",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "d",
+      "plugin-mol",
+      "[tools]",
+      "a",
+      "[media]",
+      "e",
+      "c",
+      "g"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "looks: folder icon, colour and name, item icon, colour and launch mode, top level and nested, unknown ids": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "folder icon",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "folder icon unknown",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "folder colour",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ],
+       "iconColor": "#123456"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "folder colour cleared",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "rename",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "rename unknown",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "item icon top",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin",
+       "iconKey": "star"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "item icon nested",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin",
+       "iconKey": "star"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "item icon cleared",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "item colour top",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin",
+       "iconColor": "#ff0000"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "item colour nested",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin",
+       "iconColor": "#ff0000"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin",
+         "iconColor": "#00ff00"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "item colour cleared",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin",
+       "iconColor": "#ff0000"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "launch mode top",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin",
+       "launchMode": "standalone"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin",
+       "iconColor": "#ff0000"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "launch mode nested",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin",
+       "launchMode": "standalone"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom",
+         "launchMode": "widget"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin",
+       "iconColor": "#ff0000"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "launch mode unknown",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin",
+       "launchMode": "standalone"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Outils",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old",
+         "iconKey": "atom",
+         "launchMode": "widget"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin",
+       "iconColor": "#ff0000"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ],
+       "icon": "film"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "reset to the first-install dock, then a pin does not touch the default": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "reset",
+   "state": {
+    "version": 3,
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "chat",
+       "icon": "c",
+       "label": "Chat",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.removeItem",
+     "mnemo:dock-config"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "chat"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "pin",
+   "state": {
+    "version": 3,
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "chat",
+       "icon": "c",
+       "label": "Chat",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "chat",
+      "n"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "reset again",
+   "state": {
+    "version": 3,
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "chat",
+       "icon": "c",
+       "label": "Chat",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.removeItem",
+     "mnemo:dock-config"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "chat"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "external changes: adopted, a malformed one, an empty one, after unmount": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "push a dock",
+   "state": {
+    "version": 9,
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "n"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "push no entries",
+   "state": {
+    "version": 9,
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "push entries not an array",
+   "state": {
+    "version": 9,
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "push nothing",
+   "state": {
+    "version": 9,
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "n",
+       "icon": "n",
+       "label": "L-n",
+       "type": "builtin"
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "push after unmount",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "icons: installed cartridges answered, only drawable ones taken": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin",
+       "iconUrl": "data:image/svg+xml;mol"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;new"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [
+      [
+       "mol",
+       "data:image/svg+xml;mol"
+      ],
+      [
+       "atlas",
+       "data:image/png;new"
+      ]
+     ],
+     "changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin",
+       "iconUrl": "data:image/svg+xml;mol"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;new"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: answered with nothing new": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [
+      [
+       "atlas",
+       "data:image/png;old"
+      ]
+     ],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: answered with no plugin list": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "withInstalledCartridgeIcons",
+     [],
+     "null"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: refused with a reason": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "console.warn",
+     "[useDockConfig] installed cartridges unreadable, dock icons left as pinned:",
+     "HUB_DOWN"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: refused with no reason": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "console.warn",
+     "[useDockConfig] installed cartridges unreadable, dock icons left as pinned:",
+     "no reason given"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: answered with nothing at all": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "console.warn",
+     "[useDockConfig] installed cartridges unreadable, dock icons left as pinned:",
+     "no reason given"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: the read throws an error": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "console.warn",
+     "[useDockConfig] cartridge icon refresh failed, dock icons left as pinned:",
+     "bridge gone"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: the read throws a string": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "console.warn",
+     "[useDockConfig] cartridge icon refresh failed, dock icons left as pinned:",
+     "raw"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: no answer before the deadline, then a late one": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "tick 14999",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 1",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[useDockConfig] cartridge icon refresh failed, dock icons left as pinned:",
+     "timed out after 15000 ms"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "late answer",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": true,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ],
+ "icons: answered after unmount": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "late answer",
+   "journal": [
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "icons: refused after unmount": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "late refusal",
+   "journal": [
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "icons: thrown after unmount": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "late throw",
+   "journal": [
+    [
+     "console.warn",
+     "[useDockConfig] cartridge icon refresh failed, dock icons left as pinned:",
+     "late"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "icons: answered while the dock is being edited": [
+  {
+   "step": "mount",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "loadDockConfig"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]"
+     ]
+    ],
+    [
+     "addEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "setTimeout",
+     15000
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "pin new",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol2",
+       "icon": "p",
+       "label": "L-plugin-mol2",
+       "type": "plugin",
+       "pluginId": "mol"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]",
+      "plugin-mol2"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "answer",
+   "state": {
+    "version": 3,
+    "seededIds": [
+     "a"
+    ],
+    "entries": [
+     {
+      "kind": "item",
+      "item": {
+       "id": "a",
+       "icon": "a",
+       "label": "L-a",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol",
+       "icon": "p",
+       "label": "L-plugin-mol",
+       "type": "plugin",
+       "iconUrl": "data:image/png;m"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "tools",
+       "name": "Tools",
+       "icon": "wrench",
+       "items": [
+        {
+         "id": "c",
+         "icon": "c",
+         "label": "L-c",
+         "type": "builtin"
+        },
+        {
+         "id": "d",
+         "icon": "d",
+         "label": "L-d",
+         "type": "plugin",
+         "pluginId": "atlas",
+         "iconUrl": "data:image/png;old"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "e",
+       "icon": "e",
+       "label": "L-e",
+       "type": "builtin"
+      }
+     },
+     {
+      "kind": "folder",
+      "folder": {
+       "id": "media",
+       "name": "Media",
+       "items": [
+        {
+         "id": "g",
+         "icon": "g",
+         "label": "L-g",
+         "type": "builtin"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "item",
+      "item": {
+       "id": "plugin-mol2",
+       "icon": "p",
+       "label": "L-plugin-mol2",
+       "type": "plugin",
+       "pluginId": "mol",
+       "iconUrl": "data:image/png;m"
+      }
+     }
+    ]
+   },
+   "same": false,
+   "changed": [],
+   "journal": [
+    [
+     "withInstalledCartridgeIcons",
+     [
+      [
+       "mol",
+       "data:image/png;m"
+      ]
+     ],
+     "changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ],
+    [
+     "saveDockConfig",
+     [
+      "a",
+      "plugin-mol",
+      "[tools]",
+      "e",
+      "[media]",
+      "plugin-mol2"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "removeEventListener",
+     "mnemo:dock-changed"
+    ],
+    [
+     "clearTimeout(deadline)"
+    ]
+   ]
+  }
+ ]
+}

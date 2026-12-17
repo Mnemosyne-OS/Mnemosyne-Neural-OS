@@ -1,0 +1,2939 @@
+{
+ "a saved layout restored, names unchanged": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a saved layout restored, a cartridge renamed meanwhile": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "renamed while the board already changed: the current board is renamed": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release plugins.getInstalled",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "refreshCartridgeNames",
+     [
+      "cart-1",
+      "other"
+     ],
+     [
+      "p1"
+     ]
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "cart-1",
+       "New name"
+      ],
+      [
+       "other",
+       null
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "cart-1",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1,
+        "isPlugin": true,
+        "pluginId": "p1"
+       },
+       {
+        "id": "other",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "renamed against an empty current board: the saved list is renamed": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "release plugins.getInstalled",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "refreshCartridgeNames",
+     [
+      "notes",
+      "cart-1"
+     ],
+     [
+      "p1"
+     ]
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "New name"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "cartridges refused, or with no list": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "cartridges answered with no list": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "cartridges thrown": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Cartridge names not refreshed:",
+     "Error: bridge"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "cartridges never answer: the names wait runs out": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "tick 15000",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 1",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted before the cartridges answered": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release plugins.getInstalled",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "no saved layout": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onLoaded",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a saved layout with no windows": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "onLoaded",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a saved layout whose widgets is not a list": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets"
+     ]
+    ],
+    [
+     "onLoaded",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a saved layout that is a string": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onLoaded",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "no onLoaded, no onExtras": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "no onLoaded with a saved layout": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the read throws: nothing is ever saved": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "console.error",
+     "[LAYOUT] Failed to load saved layout — nothing will be saved this session, the file on disk is kept as it is:",
+     "Error: disk"
+    ],
+    [
+     "onLoaded",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "mark dirty",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "beforeunload",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[LAYOUT] Save skipped: the saved layout has not been read yet"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "not read yet: dirty waits, then the next tick saves": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "mark dirty",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "beforeunload",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[LAYOUT] Save skipped: the saved layout has not been read yet"
+    ]
+   ]
+  },
+  {
+   "step": "release layout.get",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:02:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "deskPrefsChanged"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted before the read answered": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release layout.get",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "dirty board saved on the tick, with extras and desk prefs": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "board a,b",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "mark dirty",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "a",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       },
+       {
+        "id": "b",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "deskPrefs": {
+       "origin": {
+        "theme": "dark"
+       }
+      },
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "deskPrefsChanged"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "only the desk prefs changed": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "deskPrefsChanged"
+    ],
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "beforeunload",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "deskPrefsChanged"
+    ],
+    [
+     "layout.saveSync",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a save refused, with desk prefs: the copy is unknown again": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "deskPrefs": {
+       "origin": {
+        "theme": "light"
+       }
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ],
+    [
+     "deskPrefsWriteFailed"
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to save:",
+     "EPERM"
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "deskPrefs": {
+       "origin": {
+        "theme": "light"
+       }
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ],
+    [
+     "deskPrefsWriteFailed"
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to save:",
+     "Error: gone"
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "deskPrefs": {
+       "origin": {
+        "theme": "light"
+       }
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "deskPrefs": {
+       "origin": {
+        "theme": "light"
+       }
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a save refused, no desk prefs": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to save:",
+     "EPERM"
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to save:",
+     "raw"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a fresher board handed to save": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "save board",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "fresh",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the window closes dirty, then clean, then the sync save throws": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "mark dirty",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "beforeunload",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.saveSync",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "beforeunload",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.saveSync",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] beforeunload save failed:",
+     "Error: torn down"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "mark dirty",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "beforeunload",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.saveSync",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] beforeunload save failed:",
+     "Error: torn down"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "presets: saved, loaded, listed, deleted": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "save preset",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "layout.savePreset",
+     "Matin",
+     [
+      {
+       "id": "notes",
+       "x": 10,
+       "y": 20,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "save preset fails",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "layout.savePreset",
+     "Soir",
+     [
+      {
+       "id": "notes",
+       "x": 10,
+       "y": 20,
+       "w": 300,
+       "h": 200,
+       "visible": true,
+       "zIndex": 1
+      }
+     ]
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to save preset:",
+     "Error: full"
+    ]
+   ]
+  },
+  {
+   "step": "load preset",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "layout.loadPreset",
+     "p1"
+    ],
+    [
+     "saveWidgetGeometry",
+     "p-a",
+     {
+      "w": 111,
+      "h": 222
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "p-a",
+        "w": 111,
+        "h": 222
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "p-a",
+       null
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "load bad preset",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "layout.loadPreset",
+     "p2"
+    ]
+   ]
+  },
+  {
+   "step": "load no preset",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "layout.loadPreset",
+     "p3"
+    ]
+   ]
+  },
+  {
+   "step": "load throws",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "layout.loadPreset",
+     "p4"
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to load preset:",
+     "Error: missing"
+    ]
+   ]
+  },
+  {
+   "step": "tick 60000",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:01:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "list",
+   "value": [
+    {
+     "id": "p1",
+     "name": "One"
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "layout.listPresets"
+    ]
+   ]
+  },
+  {
+   "step": "list null",
+   "value": [],
+   "changed": [],
+   "journal": [
+    [
+     "layout.listPresets"
+    ]
+   ]
+  },
+  {
+   "step": "list throws",
+   "value": [],
+   "changed": [],
+   "journal": [
+    [
+     "layout.listPresets"
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to list presets:",
+     "Error: ls"
+    ]
+   ]
+  },
+  {
+   "step": "delete",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "layout.deletePreset",
+     "p1"
+    ]
+   ]
+  },
+  {
+   "step": "delete throws",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "layout.deletePreset",
+     "p2"
+    ],
+    [
+     "console.warn",
+     "[LAYOUT] Failed to delete preset:",
+     "Error: rm"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a display other than the first": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     2
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     2,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a display that is not a number": [
+  {
+   "step": "mount",
+   "journal": [
+    [
+     "layout.get",
+     0
+    ],
+    [
+     "onExtras",
+     [
+      "widgets",
+      "pan"
+     ]
+    ],
+    [
+     "saveWidgetGeometry",
+     "notes",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "saveWidgetGeometry",
+     "cart-1",
+     {
+      "w": 300,
+      "h": 200
+     }
+    ],
+    [
+     "event",
+     "mnemo:layout-applied",
+     {
+      "sizes": [
+       {
+        "id": "notes",
+        "w": 300,
+        "h": 200
+       },
+       {
+        "id": "cart-1",
+        "w": 300,
+        "h": 200
+       }
+      ]
+     }
+    ],
+    [
+     "setWidgets",
+     [
+      [
+       "notes",
+       null
+      ],
+      [
+       "cart-1",
+       "Old name"
+      ]
+     ]
+    ],
+    [
+     "onLoaded",
+     true
+    ],
+    [
+     "plugins.getInstalled"
+    ],
+    [
+     "refreshCartridgeNames",
+     [
+      "notes"
+     ],
+     [
+      "p1"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "save",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "layout.save",
+     0,
+     {
+      "widgets": [
+       {
+        "id": "notes",
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200,
+        "visible": true,
+        "zIndex": 1
+       }
+      ],
+      "pan": {
+       "x": 1,
+       "y": 2
+      },
+      "savedAt": "2026-12-11T09:00:00.000Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

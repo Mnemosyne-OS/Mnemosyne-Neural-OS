@@ -1,0 +1,70 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * The live network map (EgressLiveMap, doc 284 §12.4): this machine in the
+ * middle, one point per host, a line to each in the colour of what last went
+ * there. The app's theme and nothing else: every colour is a variable of
+ * globals.css, without a fallback (style-cartouche §0). No scroll of its own.
+ *
+ * The only motion is a light that runs once along the line of a host that just
+ * got a request, and a ring around its point. At rest nothing moves, and
+ * without motion the light is not drawn.
+ */
+.em-view {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.em-status { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0; color: var(--text-secondary); }
+.em-status[data-tone='blocked'] { color: var(--accent-danger-text); }
+.em-state { font-weight: 600; color: var(--text-primary); }
+.em-status[data-state='cut'] .em-state { color: var(--accent-danger-text); }
+.em-count { font-variant-numeric: tabular-nums; }
+.em-count[data-zero] { color: var(--accent-success-text); font-weight: 600; }
+.em-count[data-tone='blocked'] { color: var(--accent-danger-text); }
+.em-map { display: block; width: 100%; height: auto; max-height: 340px; }
+.em-empty, .em-legend { margin: 0; font-size: 12px; color: var(--text-muted); }
+.em-legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.em-key { display: inline-flex; align-items: center; gap: 5px; }
+.em-key::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--em-tone); }
+.em-more { margin-left: auto; }
+
+/* What last went to a host: declared (the default), the local network, an
+   address the person chose, no declared reason, refused by the cut. */
+.em-host, .em-key { --em-tone: var(--accent-info-text); }
+.em-host[data-tone='local'], .em-key[data-tone='local'] { --em-tone: var(--accent-success-text); }
+.em-host[data-tone='chosen'], .em-key[data-tone='chosen'] { --em-tone: var(--text-secondary); }
+.em-host[data-tone='unexpected'], .em-key[data-tone='unexpected'] { --em-tone: var(--accent-warning-text); }
+.em-host[data-tone='blocked'], .em-key[data-tone='blocked'] { --em-tone: var(--accent-danger-text); }
+
+.em-edge { stroke: var(--em-tone); stroke-width: 1; opacity: 0.35; }
+.em-host[data-fresh] .em-edge { opacity: 0.7; }
+.em-dot { fill: var(--em-tone); }
+.em-label { font-size: 11px; fill: var(--text-secondary); }
+.em-machine { fill: var(--bg-surface); stroke: var(--accent); stroke-width: 2; }
+.em-machine-label { font-size: 12px; font-weight: 600; fill: var(--text-primary); }
+.em-shot, .em-ping { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The line is one unit long (pathLength): a dash of 0.2 runs from the
+     machine to the host, once. The ring grows and fades around the point, once. */
+  .em-shot {
+    display: inline; stroke: var(--em-tone); stroke-width: 3; stroke-linecap: round;
+    stroke-dasharray: 0.2 1; stroke-dashoffset: 0.2; opacity: 0;
+    animation: em-shot 0.9s ease-out;
+  }
+  .em-ping {
+    display: inline; fill: none; stroke: var(--em-tone); stroke-width: 2; opacity: 0;
+    transform-box: fill-box; transform-origin: center;
+    animation: em-ping 1.2s ease-out 0.6s;
+  }
+}
+@keyframes em-shot { from { stroke-dashoffset: 0.2; opacity: 1; } to { stroke-dashoffset: -1; opacity: 1; } }
+@keyframes em-ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(3); } }

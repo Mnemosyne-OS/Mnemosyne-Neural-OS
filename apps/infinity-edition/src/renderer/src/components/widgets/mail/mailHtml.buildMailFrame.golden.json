@@ -1,0 +1,129 @@
+{
+ "an empty body": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body></body></html>",
+  "links": [],
+  "remote": [],
+  "cids": [],
+  "blocked": 0
+ },
+ "plain text": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body>Hello <b>world</b></body></html>",
+  "links": [],
+  "remote": [],
+  "cids": [],
+  "blocked": 0
+ },
+ "styles: an import, remote and data urls, inline and in a block": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body><style> .a{background:none} .b{background:url(data:image/png;base64,iVBORw0KGgo=)}</style><div style=\"background-image:none; color: red\">styled</div><p style=\"background:url( 'data:image/gif;base64,R0lGODlh' )\">data kept</p><span style=\"\">empty style</span></body></html>",
+  "links": [],
+  "remote": [],
+  "cids": [],
+  "blocked": 0
+ },
+ "images of every kind, some asked for": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body><img src=\"data:image/png;base64,iVBORw0KGgo=\"><img><img src=\"data:image/png;base64,iVBORw0KGgo=\"><img><img alt=\"a\" src=\"data:image/gif;base64,R0lGODlh\"><img><img src=\"data:image/gif;base64,R0lGODlh\"><img src=\"data:image/png;base64,iVBORw0KGgo=\"><img><img><img><img width=\"10\"></body></html>",
+  "links": [],
+  "remote": [
+   "https://x.io/a.png",
+   "http://x.io/b.png",
+   "https://x.io/c.png"
+  ],
+  "cids": [
+   "logo@x",
+   "banner"
+  ],
+  "blocked": 7
+ },
+ "more remote images than the cap": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img><img src=\"data:image/png;base64,iVBORw0KGgo=\"></body></html>",
+  "links": [],
+  "remote": [
+   "https://x.io/0.png",
+   "https://x.io/1.png",
+   "https://x.io/2.png",
+   "https://x.io/3.png",
+   "https://x.io/4.png",
+   "https://x.io/5.png",
+   "https://x.io/6.png",
+   "https://x.io/7.png",
+   "https://x.io/8.png",
+   "https://x.io/9.png",
+   "https://x.io/10.png",
+   "https://x.io/11.png",
+   "https://x.io/12.png",
+   "https://x.io/13.png",
+   "https://x.io/14.png",
+   "https://x.io/15.png",
+   "https://x.io/16.png",
+   "https://x.io/17.png",
+   "https://x.io/18.png",
+   "https://x.io/19.png",
+   "https://x.io/20.png",
+   "https://x.io/21.png",
+   "https://x.io/22.png",
+   "https://x.io/23.png",
+   "https://x.io/24.png",
+   "https://x.io/25.png",
+   "https://x.io/26.png",
+   "https://x.io/27.png",
+   "https://x.io/28.png",
+   "https://x.io/29.png",
+   "https://x.io/30.png",
+   "https://x.io/31.png",
+   "https://x.io/32.png",
+   "https://x.io/33.png",
+   "https://x.io/34.png",
+   "https://x.io/35.png",
+   "https://x.io/36.png",
+   "https://x.io/37.png",
+   "https://x.io/38.png",
+   "https://x.io/39.png"
+  ],
+  "cids": [],
+  "blocked": 44
+ },
+ "links: http, https, repeated, mailto, javascript, empty, long label": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body><a title=\"https://x.io/one\">First   link\n here<sup class=\"mnemo-n\">[1]</sup></a> <a title=\"http://x.io/two\">Two<sup class=\"mnemo-n\">[2]</sup></a><a title=\"https://x.io/one\">again<sup class=\"mnemo-n\">[1]</sup></a><a>mail</a><a>js</a><a>no href</a><a title=\"https://x.io/long\">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word <sup class=\"mnemo-n\">[3]</sup></a><a title=\"HTTPS://X.IO/UPPER\"><img><sup class=\"mnemo-n\">[4]</sup></a></body></html>",
+  "links": [
+   {
+    "n": 1,
+    "href": "https://x.io/one",
+    "label": "First link here"
+   },
+   {
+    "n": 2,
+    "href": "http://x.io/two",
+    "label": "Two"
+   },
+   {
+    "n": 3,
+    "href": "https://x.io/long",
+    "label": "word word word word word word word word word word word word word word word word "
+   },
+   {
+    "n": 4,
+    "href": "HTTPS://X.IO/UPPER",
+    "label": ""
+   }
+  ],
+  "remote": [
+   "https://x.io/in-link.png"
+  ],
+  "cids": [],
+  "blocked": 1
+ },
+ "other elements that name an address": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body><table><tbody><tr><td>cell</td></tr></tbody></table><blockquote>quoted</blockquote><div>d</div></body></html>",
+  "links": [],
+  "remote": [],
+  "cids": [],
+  "blocked": 0
+ },
+ "forbidden tags and scripts": {
+  "srcDoc": "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"referrer\" content=\"no-referrer\"><style>html{color-scheme:light}body{margin:12px;font:13px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#202124;background:#fff;overflow-wrap:anywhere}img{max-width:100%;height:auto}img:not([src]){outline:1px dashed #b0b0b0;min-width:14px;min-height:14px}a{color:#1a5fb4;text-decoration:underline;cursor:help}sup.mnemo-n{font-size:9px;color:#5f6368;margin-left:1px}</style></head><body><p>kept text</p></body></html>",
+  "links": [],
+  "remote": [],
+  "cids": [],
+  "blocked": 0
+ }
+}

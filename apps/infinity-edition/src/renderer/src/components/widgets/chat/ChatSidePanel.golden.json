@@ -1,0 +1,129 @@
+{
+ "empty, writing, nothing read": [
+  {
+   "label": "no answer",
+   "styles": [
+    "width: 360px; flex-shrink: 0; min-height: 0px; display: flex; flex-direction: column; border-left: 1px solid var(--border-subtle); background: var(--bg-panel);",
+    "padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;",
+    "flex: 1 1 0%; min-height: 0px; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 14px;",
+    "font-size: 12px; line-height: 1.5; color: var(--text-muted);"
+   ],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div style=\"#4\">chat.side.empty</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5",
+   "journal": []
+  },
+  {
+   "label": "streaming",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div style=\"#4\">chat.side.writing</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5",
+   "journal": []
+  },
+  {
+   "label": "alt being written",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5",
+   "journal": []
+  },
+  {
+   "label": "nothing read",
+   "styles": [
+    "font-size: 12px; line-height: 1.45; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;"
+   ],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div style=\"#5\" title=\"second question\">chat.side.answerTo{\"question\":\"second question\"}</div><div style=\"#4\">chat.side.none</div><div style=\"#4\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7",
+   "journal": []
+  },
+  {
+   "label": "index past the end",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div style=\"#4\">chat.side.empty</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5",
+   "journal": []
+  },
+  {
+   "label": "first answer, empty web",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div style=\"#5\" title=\"first question\">chat.side.answerTo{\"question\":\"first question\"}</div><div style=\"#4\">chat.side.none</div><div style=\"#4\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,8-9",
+   "journal": []
+  }
+ ],
+ "everything it can lay out": [
+  {
+   "label": "all sections",
+   "styles": [
+    "width: 360px; flex-shrink: 0; min-height: 0px; display: flex; flex-direction: column; border-left: 1px solid var(--border-subtle); background: var(--bg-panel);",
+    "padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;",
+    "flex: 1 1 0%; min-height: 0px; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 14px;",
+    "font-size: 12px; line-height: 1.45; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;",
+    "font-size: 10.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 2px;",
+    "margin-top: 6px; font-size: 10.5px; color: var(--text-muted);",
+    "font-size: 12px; line-height: 1.5; color: var(--text-muted);"
+   ],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div title=\"second question\" style=\"#4\">chat.side.answerTo{\"question\":\"second question\"}</div><section><div style=\"#5\">chat.side.verification</div><div data-stub=\"verify\" data-props=\"{&quot;verification&quot;:{&quot;status&quot;:&quot;done&quot;,&quot;ms&quot;:1,&quot;result&quot;:{&quot;status&quot;:&quot;unverified&quot;,&quot;reason&quot;:&quot;cut-off&quot;}},&quot;answer&quot;:&quot;The answer&quot;,&quot;question&quot;:&quot;second question&quot;,&quot;defaultOpen&quot;:true}\"></div></section><section><div style=\"#5\">chat.side.memory</div><div data-stub=\"rag\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;DEV-s&quot;,&quot;vault&quot;:&quot;Dev&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9,&quot;spineType&quot;:&quot;LAW_ARTICLE&quot;},{&quot;id&quot;:&quot;other-s&quot;,&quot;vault&quot;:&quot;other&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}],&quot;defaultOpen&quot;:true}\"></div><div style=\"#6\">⚖️ chat.lawNotice</div><div data-stub=\"clio\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;DEV-s&quot;,&quot;vault&quot;:&quot;DEV&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9,&quot;spineType&quot;:&quot;LAW_ARTICLE&quot;},{&quot;id&quot;:&quot;other-s&quot;,&quot;vault&quot;:&quot;other&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}]}\"></div><div data-stub=\"splat\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;DEV-s&quot;,&quot;vault&quot;:&quot;DEV&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9,&quot;spineType&quot;:&quot;LAW_ARTICLE&quot;},{&quot;id&quot;:&quot;other-s&quot;,&quot;vault&quot;:&quot;other&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}],&quot;images&quot;:[{&quot;path&quot;:&quot;a.png&quot;,&quot;score&quot;:1}]}\"></div></section><section><div style=\"#5\">chat.side.images</div><div data-stub=\"images\" data-props=\"{&quot;images&quot;:[{&quot;path&quot;:&quot;a.png&quot;,&quot;score&quot;:1}],&quot;allPaths&quot;:[&quot;a.png&quot;,&quot;b.png&quot;]}\"></div></section><section><div style=\"#5\">chat.side.web</div><div data-stub=\"web\" data-props=\"{&quot;query&quot;:&quot;q&quot;,&quot;originalQuery&quot;:&quot;oq&quot;,&quot;results&quot;:[{&quot;url&quot;:&quot;u&quot;,&quot;title&quot;:&quot;t&quot;}],&quot;error&quot;:null,&quot;decision&quot;:&quot;auto&quot;,&quot;defaultOpen&quot;:true}\"></div></section><div style=\"#7\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21",
+   "journal": []
+  },
+  {
+   "label": "alt tab: no verdict, notes sources",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div title=\"second question\" style=\"#4\">chat.side.answerTo{\"question\":\"second question\"}</div><section><div style=\"#5\">chat.side.memory</div><div data-stub=\"rag\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;Notes-s&quot;,&quot;vault&quot;:&quot;Notes&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}],&quot;defaultOpen&quot;:true}\"></div><div data-stub=\"clio\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;Notes-s&quot;,&quot;vault&quot;:&quot;Notes&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}]}\"></div><div data-stub=\"splat\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;Notes-s&quot;,&quot;vault&quot;:&quot;Notes&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}],&quot;images&quot;:[{&quot;path&quot;:&quot;a.png&quot;,&quot;score&quot;:1}]}\"></div></section><section><div style=\"#5\">chat.side.images</div><div data-stub=\"images\" data-props=\"{&quot;images&quot;:[{&quot;path&quot;:&quot;a.png&quot;,&quot;score&quot;:1}],&quot;allPaths&quot;:[&quot;a.png&quot;,&quot;b.png&quot;]}\"></div></section><section><div style=\"#5\">chat.side.web</div><div data-stub=\"web\" data-props=\"{&quot;query&quot;:&quot;q&quot;,&quot;originalQuery&quot;:&quot;oq&quot;,&quot;results&quot;:[{&quot;url&quot;:&quot;u&quot;,&quot;title&quot;:&quot;t&quot;}],&quot;error&quot;:null,&quot;decision&quot;:&quot;auto&quot;,&quot;defaultOpen&quot;:true}\"></div></section><div style=\"#7\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,9-11,13-21",
+   "journal": []
+  },
+  {
+   "label": "no law, no images, web error",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div title=\"second question\" style=\"#4\">chat.side.answerTo{\"question\":\"second question\"}</div><section><div style=\"#5\">chat.side.verification</div><div data-stub=\"verify\" data-props=\"{&quot;verification&quot;:{&quot;status&quot;:&quot;done&quot;,&quot;ms&quot;:1,&quot;result&quot;:{&quot;status&quot;:&quot;unverified&quot;,&quot;reason&quot;:&quot;cut-off&quot;}},&quot;answer&quot;:&quot;The answer&quot;,&quot;question&quot;:&quot;second question&quot;,&quot;defaultOpen&quot;:true}\"></div></section><section><div style=\"#5\">chat.side.memory</div><div data-stub=\"rag\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;DEV-s&quot;,&quot;vault&quot;:&quot;Dev&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}],&quot;defaultOpen&quot;:true}\"></div><div data-stub=\"clio\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;DEV-s&quot;,&quot;vault&quot;:&quot;DEV&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}]}\"></div><div data-stub=\"splat\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;DEV-s&quot;,&quot;vault&quot;:&quot;DEV&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}],&quot;images&quot;:[]}\"></div></section><section><div style=\"#5\">chat.side.web</div><div data-stub=\"web\" data-props=\"{&quot;query&quot;:&quot;q&quot;,&quot;results&quot;:[],&quot;error&quot;:&quot;down&quot;,&quot;decision&quot;:null,&quot;defaultOpen&quot;:true}\"></div></section><div style=\"#7\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,22-24,9-11,13-14,18-21",
+   "journal": []
+  },
+  {
+   "label": "web decision only",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div title=\"second question\" style=\"#4\">chat.side.answerTo{\"question\":\"second question\"}</div><section><div style=\"#5\">chat.side.web</div><div data-stub=\"web\" data-props=\"{&quot;query&quot;:&quot;q&quot;,&quot;results&quot;:[],&quot;error&quot;:null,&quot;decision&quot;:&quot;skip&quot;,&quot;defaultOpen&quot;:true}\"></div></section><div style=\"#7\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,18-21",
+   "journal": []
+  },
+  {
+   "label": "verdict only, no vaults",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div title=\"second question\" style=\"#4\">chat.side.answerTo{\"question\":\"second question\"}</div><section><div style=\"#5\">chat.side.verification</div><div data-stub=\"verify\" data-props=\"{&quot;verification&quot;:{&quot;status&quot;:&quot;done&quot;,&quot;ms&quot;:1,&quot;result&quot;:{&quot;status&quot;:&quot;unverified&quot;,&quot;reason&quot;:&quot;cut-off&quot;}},&quot;answer&quot;:&quot;The answer&quot;,&quot;question&quot;:&quot;second question&quot;,&quot;defaultOpen&quot;:true}\"></div></section><div style=\"#7\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,25-27,21",
+   "journal": []
+  },
+  {
+   "label": "notes in scope",
+   "styles": [],
+   "dom": "<div><aside data-testid=\"chat-side-panel\" style=\"#1\"><div style=\"#2\">chat.side.title</div><div style=\"#3\"><div title=\"second question\" style=\"#4\">chat.side.answerTo{\"question\":\"second question\"}</div><section><div style=\"#5\">chat.side.memory</div><div data-stub=\"rag\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;Notes-s&quot;,&quot;vault&quot;:&quot;Notes&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}],&quot;defaultOpen&quot;:true}\"></div><div data-stub=\"clio\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;Notes-s&quot;,&quot;vault&quot;:&quot;Notes&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}]}\"></div><div data-stub=\"splat\" data-props=\"{&quot;sources&quot;:[{&quot;id&quot;:&quot;Notes-s&quot;,&quot;vault&quot;:&quot;Notes&quot;,&quot;content&quot;:&quot;c&quot;,&quot;score&quot;:0.9}]}\"></div></section><div style=\"#7\">chat.side.pickHint</div></div></aside></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,28-32,21",
+   "journal": []
+  }
+ ]
+}

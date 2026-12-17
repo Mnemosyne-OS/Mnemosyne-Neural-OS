@@ -1,0 +1,252 @@
+{
+ "every section full": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"jeudi 15 octobre\"}",
+  "sections": [
+   {
+    "key": "agenda",
+    "source": "briefing.src.agenda",
+    "items": [
+     "briefing.item.meeting {\"time\":\"briefing.allDay\",\"title\":\"RDV all-day\"}",
+     "briefing.item.meeting {\"time\":\"09:00\",\"title\":\"RDV no-end-running\"}",
+     "briefing.item.meetingWith {\"time\":\"10:00\",\"title\":\"RDV soon\",\"names\":\"Ana, Bo, Cy, +1, briefing.guests {\\\"count\\\":1}\"}",
+     "briefing.item.meeting {\"time\":\"14:00\",\"title\":\"RDV later\"}",
+     "briefing.item.meetingWith {\"time\":\"18:00\",\"title\":\"RDV daily\",\"names\":\"briefing.guests {\\\"count\\\":1}\"}"
+    ],
+    "more": 0,
+    "summary": "briefing.item.meeting {\"time\":\"briefing.allDay\",\"title\":\"RDV all-day\"} · briefing.item.meeting {\"time\":\"09:00\",\"title\":\"RDV no-end-running\"} · briefing.item.meetingWith {\"time\":\"10:00\",\"title\":\"RDV soon\",\"names\":\"Ana, Bo, Cy, +1, briefing.guests {\\\"count\\\":1}\"} · briefing.item.meeting {\"time\":\"14:00\",\"title\":\"RDV later\"} · briefing.item.meetingWith {\"time\":\"18:00\",\"title\":\"RDV daily\",\"names\":\"briefing.guests {\\\"count\\\":1}\"}"
+   },
+   {
+    "key": "todo",
+    "source": "briefing.src.todo",
+    "items": [
+     "briefing.item.late {\"text\":\"task first\"}",
+     "briefing.item.late {\"text\":\"task late\"}",
+     "task due-today"
+    ],
+    "more": 0,
+    "summary": "briefing.item.late {\"text\":\"task first\"} · briefing.item.late {\"text\":\"task late\"} · task due-today"
+   },
+   {
+    "key": "promises",
+    "source": "briefing.src.promises",
+    "items": [
+     "briefing.item.late {\"text\":\"task promise-late\"}",
+     "task promise-today"
+    ],
+    "more": 0,
+    "summary": "briefing.item.late {\"text\":\"task promise-late\"} · task promise-today"
+   },
+   {
+    "key": "agents",
+    "source": "briefing.src.agents",
+    "items": [
+     "briefing.item.agentWaiting {\"title\":\"Agent A\"}",
+     "briefing.item.agentBlocked {\"title\":\"Agent B\"}"
+    ],
+    "more": 0,
+    "summary": "briefing.item.agentWaiting {\"title\":\"Agent A\"} · briefing.item.agentBlocked {\"title\":\"Agent B\"}"
+   },
+   {
+    "key": "mail",
+    "source": "briefing.src.mailAt {\"time\":\"09:12\"}",
+    "items": [
+     "briefing.item.mail {\"from\":\"Eve\",\"subject\":\"Hello\"}",
+     "briefing.item.mail {\"from\":\"briefing.item.mailNoName\",\"subject\":\"briefing.item.mailNoSubject\"}",
+     "briefing.item.mail {\"from\":\"briefing.item.mailNoName\",\"subject\":\"Re: x\"}"
+    ],
+    "more": 0,
+    "summary": "briefing.item.mail {\"from\":\"Eve\",\"subject\":\"Hello\"} · briefing.item.mail {\"from\":\"briefing.item.mailNoName\",\"subject\":\"briefing.item.mailNoSubject\"} · briefing.item.mail {\"from\":\"briefing.item.mailNoName\",\"subject\":\"Re: x\"}"
+   },
+   {
+    "key": "clima",
+    "source": "briefing.src.climaOn {\"date\":\"14 oct.\"}",
+    "items": [
+     "Sunny, 18°"
+    ],
+    "summary": "Sunny, 18°",
+    "more": 0
+   }
+  ],
+  "empty": false
+ },
+ "every source unread": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"jeudi 15 octobre\"}",
+  "sections": [
+   {
+    "key": "agenda",
+    "source": "briefing.src.agenda",
+    "items": [
+     "briefing.unread"
+    ],
+    "summary": "briefing.unread",
+    "more": 0
+   },
+   {
+    "key": "todo",
+    "source": "briefing.src.todo",
+    "items": [
+     "briefing.unread"
+    ],
+    "summary": "briefing.unread",
+    "more": 0
+   },
+   {
+    "key": "mail",
+    "source": "briefing.src.mail",
+    "items": [
+     "briefing.unread"
+    ],
+    "summary": "briefing.unread",
+    "more": 0
+   }
+  ],
+  "empty": false
+ },
+ "everything absent: empty": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"jeudi 15 octobre\"}",
+  "sections": [],
+  "empty": true
+ },
+ "read but empty": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"jeudi 15 octobre\"}",
+  "sections": [],
+  "empty": true
+ },
+ "mail without its read hour, clima undated": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"jeudi 15 octobre\"}",
+  "sections": [
+   {
+    "key": "mail",
+    "source": "briefing.src.mail",
+    "items": [
+     "briefing.item.mail {\"from\":\"Eve\",\"subject\":\"Hi\"}"
+    ],
+    "more": 0,
+    "summary": "briefing.item.mail {\"from\":\"Eve\",\"subject\":\"Hi\"}"
+   },
+   {
+    "key": "clima",
+    "source": "briefing.src.clima",
+    "items": [
+     "Rain"
+    ],
+    "summary": "Rain",
+    "more": 0
+   }
+  ],
+  "empty": false
+ },
+ "mail absent, null, clima with a bad date": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"jeudi 15 octobre\"}",
+  "sections": [
+   {
+    "key": "clima",
+    "source": "briefing.src.clima",
+    "items": [
+     "Fog"
+    ],
+    "summary": "Fog",
+    "more": 0
+   }
+  ],
+  "empty": false
+ },
+ "capped lists": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"jeudi 15 octobre\"}",
+  "sections": [
+   {
+    "key": "agenda",
+    "source": "briefing.src.agenda",
+    "items": [
+     "briefing.item.meeting {\"time\":\"10:00\",\"title\":\"RDV c0\"}",
+     "briefing.item.meeting {\"time\":\"11:00\",\"title\":\"RDV c1\"}",
+     "briefing.item.meeting {\"time\":\"12:00\",\"title\":\"RDV c2\"}",
+     "briefing.item.meeting {\"time\":\"13:00\",\"title\":\"RDV c3\"}",
+     "briefing.item.meeting {\"time\":\"14:00\",\"title\":\"RDV c4\"}",
+     "briefing.item.meeting {\"time\":\"15:00\",\"title\":\"RDV c5\"}",
+     "briefing.item.meeting {\"time\":\"16:00\",\"title\":\"RDV c6\"}",
+     "briefing.item.meeting {\"time\":\"17:00\",\"title\":\"RDV c7\"}"
+    ],
+    "more": 2,
+    "summary": "briefing.item.meeting {\"time\":\"10:00\",\"title\":\"RDV c0\"} · briefing.item.meeting {\"time\":\"11:00\",\"title\":\"RDV c1\"} · briefing.item.meeting {\"time\":\"12:00\",\"title\":\"RDV c2\"} · briefing.item.meeting {\"time\":\"13:00\",\"title\":\"RDV c3\"} · briefing.item.meeting {\"time\":\"14:00\",\"title\":\"RDV c4\"} · briefing.item.meeting {\"time\":\"15:00\",\"title\":\"RDV c5\"} · briefing.item.meeting {\"time\":\"16:00\",\"title\":\"RDV c6\"} · briefing.item.meeting {\"time\":\"17:00\",\"title\":\"RDV c7\"} · briefing.item.meeting {\"time\":\"18:00\",\"title\":\"RDV c8\"} · briefing.item.meeting {\"time\":\"19:00\",\"title\":\"RDV c9\"}"
+   },
+   {
+    "key": "todo",
+    "source": "briefing.src.todo",
+    "items": [
+     "task m0",
+     "task m1",
+     "task m2",
+     "task m3",
+     "task m4",
+     "task m5",
+     "task m6",
+     "task m7"
+    ],
+    "more": 3,
+    "summary": "task m0 · task m1 · task m2 · task m3 · task m4 · task m5 · task m6 · task m7 · task m8 · task m9 · task m10"
+   },
+   {
+    "key": "agents",
+    "source": "briefing.src.agents",
+    "items": [
+     "briefing.item.agentWaiting {\"title\":\"A0\"}",
+     "briefing.item.agentWaiting {\"title\":\"A1\"}",
+     "briefing.item.agentWaiting {\"title\":\"A2\"}",
+     "briefing.item.agentWaiting {\"title\":\"A3\"}",
+     "briefing.item.agentWaiting {\"title\":\"A4\"}",
+     "briefing.item.agentWaiting {\"title\":\"A5\"}",
+     "briefing.item.agentWaiting {\"title\":\"A6\"}",
+     "briefing.item.agentWaiting {\"title\":\"A7\"}"
+    ],
+    "more": 1,
+    "summary": "briefing.item.agentWaiting {\"title\":\"A0\"} · briefing.item.agentWaiting {\"title\":\"A1\"} · briefing.item.agentWaiting {\"title\":\"A2\"} · briefing.item.agentWaiting {\"title\":\"A3\"} · briefing.item.agentWaiting {\"title\":\"A4\"} · briefing.item.agentWaiting {\"title\":\"A5\"} · briefing.item.agentWaiting {\"title\":\"A6\"} · briefing.item.agentWaiting {\"title\":\"A7\"} · briefing.item.agentWaiting {\"title\":\"A8\"}"
+   }
+  ],
+  "empty": false
+ },
+ "english, late evening": {
+  "day": "2026-10-15",
+  "title": "briefing.title {\"date\":\"Thursday, October 15\"}",
+  "sections": [
+   {
+    "key": "agenda",
+    "source": "briefing.src.agenda",
+    "items": [
+     "briefing.item.meeting {\"time\":\"briefing.allDay\",\"title\":\"RDV all-day\"}"
+    ],
+    "more": 0,
+    "summary": "briefing.item.meeting {\"time\":\"briefing.allDay\",\"title\":\"RDV all-day\"}"
+   },
+   {
+    "key": "todo",
+    "source": "briefing.src.todo",
+    "items": [
+     "briefing.item.late {\"text\":\"task first\"}",
+     "briefing.item.late {\"text\":\"task late\"}",
+     "task due-today"
+    ],
+    "more": 0,
+    "summary": "briefing.item.late {\"text\":\"task first\"} · briefing.item.late {\"text\":\"task late\"} · task due-today"
+   },
+   {
+    "key": "promises",
+    "source": "briefing.src.promises",
+    "items": [
+     "briefing.item.late {\"text\":\"task promise-late\"}",
+     "task promise-today"
+    ],
+    "more": 0,
+    "summary": "briefing.item.late {\"text\":\"task promise-late\"} · task promise-today"
+   }
+  ],
+  "empty": false
+ }
+}

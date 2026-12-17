@@ -1,0 +1,2954 @@
+{
+ "an unknown task": {
+  "journal": [
+   [
+    "readTodos"
+   ]
+  ]
+ },
+ "a note is not ticked": {
+  "journal": [
+   [
+    "readTodos"
+   ]
+  ]
+ },
+ "asked, and refused": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readConfirmDone"
+   ],
+   [
+    "askDone",
+    "plain",
+    "task plain"
+   ]
+  ]
+ },
+ "asked, and accepted": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readConfirmDone"
+   ],
+   [
+    "askDone",
+    "plain",
+    "task plain"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "plain"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "plain",
+       "tab": "wip",
+       "index": 0,
+       "prev": {
+        "id": "plain",
+        "text": "task plain",
+        "completed": false,
+        "createdAt": 1799640000000
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task plain",
+    {
+     "x": 5,
+     "y": 6
+    },
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task plain"
+    }
+   ]
+  ]
+ },
+ "not asked: the caller named it": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "plain"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "plain",
+       "tab": "wip",
+       "index": 0,
+       "prev": {
+        "id": "plain",
+        "text": "task plain",
+        "completed": false,
+        "createdAt": 1799640000000
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task plain",
+    null,
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task plain"
+    }
+   ]
+  ]
+ },
+ "not asked: the person said never": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readConfirmDone"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "plain"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "plain",
+       "tab": "wip",
+       "index": 0,
+       "prev": {
+        "id": "plain",
+        "text": "task plain",
+        "completed": false,
+        "createdAt": 1799640000000
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task plain",
+    null,
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task plain"
+    }
+   ]
+  ]
+ },
+ "removed while the question was open": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readConfirmDone"
+   ],
+   [
+    "askDone",
+    "plain",
+    "task plain"
+   ],
+   [
+    "readTodos"
+   ]
+  ]
+ },
+ "became a note while the question was open": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readConfirmDone"
+   ],
+   [
+    "askDone",
+    "plain",
+    "task plain"
+   ],
+   [
+    "readTodos"
+   ]
+  ]
+ },
+ "checked elsewhere while the question was open: reopened": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readConfirmDone"
+   ],
+   [
+    "askDone",
+    "plain",
+    "task plain"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "dropPinOffersFor",
+    "plain"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 40,
+      "streak": 3,
+      "best": 9,
+      "lastDoneDay": "2027-01-14",
+      "cleared": 2
+     }
+    }
+   ]
+  ]
+ },
+ "a finished one reopened, alarm re-armed, pin kept": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "dropPinOffersFor",
+    "done"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1800000000000,
+        "lastFiredAt": null,
+        "snoozedUntil": null,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       },
+       "updatedAt": 1800000000000
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 40,
+      "streak": 3,
+      "best": 9,
+      "lastDoneDay": "2027-01-14",
+      "cleared": 2
+     }
+    }
+   ]
+  ]
+ },
+ "an alarm disarmed, its triage mark seen": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "alarmed"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1800000000000,
+        "snoozedUntil": null,
+        "enabled": true
+       },
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "alarmed",
+       "tab": "wip",
+       "index": 3,
+       "prev": {
+        "id": "alarmed",
+        "text": "task alarmed",
+        "completed": false,
+        "createdAt": 1799640000000,
+        "alarm": {
+         "every": 1,
+         "unit": "h",
+         "anchor": 1799964000000,
+         "lastFiredAt": 1799996400000,
+         "snoozedUntil": 1800003600000,
+         "enabled": true
+        },
+        "triage": {
+         "seenAt": 1799996400000
+        }
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task alarmed",
+    null,
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task alarmed"
+    }
+   ]
+  ]
+ },
+ "pinned, the card goes": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readPinOnDone"
+   ],
+   [
+    "acknowledgeRing",
+    "pinned"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "pinned",
+       "tab": "wip",
+       "index": 4,
+       "prev": {
+        "id": "pinned",
+        "text": "task pinned",
+        "completed": false,
+        "createdAt": 1799640000000,
+        "pin": {
+         "x": 10,
+         "y": 20
+        }
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task pinned",
+    null,
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task pinned"
+    }
+   ]
+  ]
+ },
+ "pinned, the card stays": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readPinOnDone"
+   ],
+   [
+    "acknowledgeRing",
+    "pinned"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       },
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "pinned",
+       "tab": "wip",
+       "index": 4,
+       "prev": {
+        "id": "pinned",
+        "text": "task pinned",
+        "completed": false,
+        "createdAt": 1799640000000,
+        "pin": {
+         "x": 10,
+         "y": 20
+        }
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task pinned",
+    null,
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task pinned"
+    }
+   ]
+  ]
+ },
+ "pinned, the person is asked after the write": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readPinOnDone"
+   ],
+   [
+    "acknowledgeRing",
+    "pinned"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       },
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "pinned",
+       "tab": "wip",
+       "index": 4,
+       "prev": {
+        "id": "pinned",
+        "text": "task pinned",
+        "completed": false,
+        "createdAt": 1799640000000,
+        "pin": {
+         "x": 10,
+         "y": 20
+        }
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task pinned",
+    null,
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task pinned"
+    }
+   ],
+   [
+    "enqueuePinOffer",
+    "pinned",
+    "task pinned"
+   ]
+  ]
+ },
+ "pinned, asked, the write failed": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readPinOnDone"
+   ],
+   [
+    "acknowledgeRing",
+    "pinned"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       },
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15"
+     }
+    }
+   ],
+   [
+    "makeCheer",
+    "task pinned",
+    null,
+    null,
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task pinned"
+    }
+   ],
+   [
+    "enqueuePinOffer",
+    "pinned",
+    "task pinned"
+   ]
+  ]
+ },
+ "the last open task of a coloured list": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "last-open"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15",
+      "cleared": 1
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "last-open",
+       "tab": "perso",
+       "index": 0,
+       "prev": {
+        "id": "last-open",
+        "text": "task last-open",
+        "completed": false,
+        "createdAt": 1799640000000
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task last-open",
+    null,
+    {
+     "listKey": "perso",
+     "color": "#222222",
+     "count": 2
+    },
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task last-open"
+    }
+   ]
+  ]
+ },
+ "the last open task of a custom list": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "g-last"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": true,
+        "createdAt": 1799640000000,
+        "updatedAt": 1800000000000,
+        "completedAt": 1800000000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15",
+      "cleared": 1
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "g-last",
+       "tab": "garden",
+       "index": 0,
+       "prev": {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task g-last",
+    null,
+    {
+     "listKey": "garden",
+     "color": "#00aa00",
+     "count": 2
+    },
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task g-last"
+    }
+   ]
+  ]
+ },
+ "the last open task of a list with no colour": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "b-last"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": true,
+        "createdAt": 1799640000000,
+        "updatedAt": 1800000000000,
+        "completedAt": 1800000000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15",
+      "cleared": 1
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "b-last",
+       "tab": "bare",
+       "index": 0,
+       "prev": {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ],
+   [
+    "makeCheer",
+    "task b-last",
+    null,
+    {
+     "listKey": "bare",
+     "color": "var(--accent)",
+     "count": 2
+    },
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task b-last"
+    }
+   ]
+  ]
+ },
+ "the last open task, no cheer": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "last-open"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15",
+      "cleared": 1
+     }
+    }
+   ],
+   [
+    "pushUndo",
+    [
+     "complete",
+     [
+      {
+       "taskId": "last-open",
+       "tab": "perso",
+       "index": 0,
+       "prev": {
+        "id": "last-open",
+        "text": "task last-open",
+        "completed": false,
+        "createdAt": 1799640000000
+       }
+      }
+     ],
+     1800000000000
+    ]
+   ]
+  ]
+ },
+ "the write failed: no undo": {
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "acknowledgeRing",
+    "last-open"
+   ],
+   [
+    "mutateTodos",
+    {
+     "wip": [
+      {
+       "id": "plain",
+       "text": "task plain",
+       "completed": false,
+       "createdAt": 1799640000000
+      },
+      {
+       "id": "note",
+       "text": "task note",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "kind": "note"
+      },
+      {
+       "id": "done",
+       "text": "task done",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "completedAt": 1799982000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      },
+      {
+       "id": "alarmed",
+       "text": "task alarmed",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "alarm": {
+        "every": 1,
+        "unit": "h",
+        "anchor": 1799964000000,
+        "lastFiredAt": 1799996400000,
+        "snoozedUntil": 1800003600000,
+        "enabled": true
+       },
+       "triage": {
+        "seenAt": 1799996400000
+       }
+      },
+      {
+       "id": "pinned",
+       "text": "task pinned",
+       "completed": false,
+       "createdAt": 1799640000000,
+       "pin": {
+        "x": 10,
+        "y": 20
+       }
+      }
+     ],
+     "perso": [
+      {
+       "id": "last-open",
+       "text": "task last-open",
+       "completed": true,
+       "createdAt": 1799640000000,
+       "updatedAt": 1800000000000,
+       "completedAt": 1800000000000
+      },
+      {
+       "id": "p-done",
+       "text": "task p-done",
+       "completed": true,
+       "createdAt": 1799640000000
+      }
+     ],
+     "other": [],
+     "lists": {
+      "garden": [
+       {
+        "id": "g-last",
+        "text": "task g-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "g-done",
+        "text": "task g-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ],
+      "bare": [
+       {
+        "id": "b-last",
+        "text": "task b-last",
+        "completed": false,
+        "createdAt": 1799640000000
+       },
+       {
+        "id": "b-done",
+        "text": "task b-done",
+        "completed": true,
+        "createdAt": 1799640000000
+       }
+      ]
+     },
+     "cats": [
+      {
+       "key": "wip",
+       "color": "#111111"
+      },
+      {
+       "key": "perso",
+       "color": "#222222"
+      },
+      {
+       "key": "other"
+      },
+      {
+       "key": "garden",
+       "label": "Garden",
+       "color": "#00aa00"
+      },
+      {
+       "key": "bare",
+       "label": "Bare"
+      }
+     ],
+     "stats": {
+      "completed": 41,
+      "streak": 4,
+      "best": 9,
+      "lastDoneDay": "2027-01-15",
+      "cleared": 1
+     }
+    }
+   ],
+   [
+    "makeCheer",
+    "task last-open",
+    null,
+    {
+     "listKey": "perso",
+     "color": "#222222",
+     "count": 2
+    },
+    0.541599
+   ],
+   [
+    "emitCheer",
+    {
+     "id": "cheer",
+     "text": "task last-open"
+    }
+   ]
+  ]
+ }
+}

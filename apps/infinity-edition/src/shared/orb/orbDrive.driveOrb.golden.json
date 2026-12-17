@@ -1,0 +1,1745 @@
+{
+ "the list fails": {
+  "answer": {
+   "apps": [],
+   "steps": [],
+   "planMs": 0,
+   "runMs": 0,
+   "ok": false,
+   "error": "NOT_DRIVABLE",
+   "detail": "host down"
+  },
+  "journal": [
+   [
+    "list"
+   ]
+  ]
+ },
+ "no app, no wider search": {
+  "answer": {
+   "apps": [],
+   "steps": [],
+   "planMs": 0,
+   "runMs": 0,
+   "ok": false,
+   "error": "NOT_DRIVABLE",
+   "detail": "the sentence names no app that declares actions, none is open, it is not about the board, and no app declares what it asks"
+  },
+  "journal": [
+   [
+    "list"
+   ]
+  ]
+ },
+ "no app, the wider search answers": {
+  "answer": {
+   "apps": [],
+   "steps": [],
+   "planMs": 0,
+   "runMs": 0,
+   "ok": false,
+   "error": "NOT_DRIVABLE",
+   "detail": "the sentence names no app that declares actions, none is open, it is not about the board, and no app declares what it asks",
+   "searched": {
+    "apps": 2,
+    "programs": 2,
+    "hub": null,
+    "music": 0,
+    "tracks": []
+   }
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "elsewhere",
+    "ouvre mes notes et range-les",
+    2
+   ]
+  ]
+ },
+ "no app, the wider search throws": {
+  "answer": {
+   "apps": [],
+   "steps": [],
+   "planMs": 0,
+   "runMs": 0,
+   "ok": false,
+   "error": "NOT_DRIVABLE",
+   "detail": "the sentence names no app that declares actions, none is open, it is not about the board, and no app declares what it asks"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "elsewhere",
+    "ouvre mes notes et range-les",
+    2
+   ],
+   [
+    "console.warn",
+    "[ORB-DRIVE] the wider search failed:",
+    "sources unread"
+   ]
+  ]
+ },
+ "plans once, runs in order, remembers": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "structure": "heart"
+     }
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 49,
+   "ok": true,
+   "say": "Le cœur tourne."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "warm",
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   [
+    "recall",
+    "ouvre atlas et fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (fr), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (fr), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: ouvre Atlas et fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "heart"
+     }
+    },
+    39972
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39951
+   ],
+   [
+    "remember",
+    "ouvre atlas et fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8",
+    [
+     {
+      "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+      "action": "focus",
+      "args": {
+       "structure": "heart"
+      }
+     },
+     {
+      "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+      "action": "rotate",
+      "args": {
+       "speed": "fast"
+      }
+     }
+    ],
+    "Le cœur tourne."
+   ]
+  ]
+ },
+ "warm rejects": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "say": "Fait."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "warm",
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "console.warn",
+    "[ORB-DRIVE] could not start opening @mnemosyne-plugins/mnemo-atlas:",
+    "no window"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "a recipe replays": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "slow"
+     }
+    }
+   ],
+   "planMs": 0,
+   "runMs": 28,
+   "ok": true,
+   "say": "Encore.",
+   "replayed": true
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "recall",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "slow"
+     }
+    },
+    39986
+   ],
+   [
+    "remember",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8",
+    [
+     {
+      "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+      "action": "rotate",
+      "args": {
+       "speed": "slow"
+      }
+     }
+    ],
+    "Encore."
+   ]
+  ]
+ },
+ "a stale recipe is forgotten, then planned": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "say": "Fait."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "recall",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "forget",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ],
+   [
+    "remember",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8",
+    [
+     {
+      "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+      "action": "rotate",
+      "args": {
+       "speed": "fast"
+      }
+     }
+    ],
+    "Fait."
+   ]
+  ]
+ },
+ "the planner throws": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "error": "PLAN_FAILED",
+   "detail": "model offline"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ]
+  ]
+ },
+ "a bad plan": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "error": "BAD_PLAN",
+   "detail": "no JSON in the answer: I would rotate it."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ]
+  ]
+ },
+ "a spend step": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "error": "SPEND_REFUSED",
+   "detail": "step 1: Atlas › render spends credits"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, dessine le cœur"
+   ]
+  ]
+ },
+ "a detail is asked": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "say": "",
+   "error": "NEEDS_DETAIL",
+   "ask": "Lequel ?",
+   "detail": "asked «Lequel ?»"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, montre un organe"
+   ]
+  ]
+ },
+ "no round left to ask": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "say": "",
+   "error": "NO_STEPS",
+   "detail": "the apps cannot do this request"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- After the request come the questions you asked and the person's answers: plan the request with those answers. When the last answer is not about your question (another request, a question, a conversation), reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, montre un organe\nYou asked: a\nThe person answered: 1\nYou asked: b\nThe person answered: 2\nYou asked: c\nThe person answered: 3"
+   ]
+  ]
+ },
+ "an answered detail runs and keeps no recipe": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "structure": "heart"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "say": "Fait."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- After the request come the questions you asked and the person's answers: plan the request with those answers. When the last answer is not about your question (another request, a question, a conversation), reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, montre un organe\nYou asked: Lequel ?\nThe person answered: le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "heart"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "no steps, nothing found": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "say": "Fait.",
+   "error": "NO_STEPS",
+   "detail": "the apps cannot do this request"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais un café"
+   ]
+  ]
+ },
+ "no steps from a found app, the wider search goes with it": {
+  "answer": {
+   "apps": [
+    "@x/player",
+    "@mnemosyne/board"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "found": [
+    "@x/player"
+   ],
+   "say": "Fait.",
+   "error": "NO_STEPS",
+   "detail": "the apps cannot do this request",
+   "searched": {
+    "apps": 1,
+    "programs": 2,
+    "hub": null,
+    "music": 0,
+    "tracks": []
+   }
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- The person named no app: the apps below are the ones open on screen, the board, and the apps marked \"found by the words of the request\". Use a found app only if its actions really do the request, and name it in \"say\".\n\nApp \"Player\" — id @x/player — found by the words of the request\n- playMusic: Play the person's folder.\nApp \"Mnemosyne board\" — id @mnemosyne/board\n- windows: The windows.",
+    "Request: joue ma musique"
+   ],
+   [
+    "elsewhere",
+    "joue ma musique",
+    1
+   ]
+  ]
+ },
+ "a found app is never warmed": {
+  "answer": {
+   "apps": [
+    "@x/player",
+    "@mnemosyne/board"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@x/player",
+     "action": "playMusic",
+     "ok": true,
+     "ms": 7,
+     "args": {}
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "found": [
+    "@x/player"
+   ],
+   "say": "Fait."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- The person named no app: the apps below are the ones open on screen, the board, and the apps marked \"found by the words of the request\". Use a found app only if its actions really do the request, and name it in \"say\".\n\nApp \"Player\" — id @x/player — found by the words of the request\n- playMusic: Play the person's folder.\nApp \"Mnemosyne board\" — id @mnemosyne/board\n- windows: The windows.",
+    "Request: joue ma musique"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@x/player",
+     "action": "playMusic",
+     "args": {}
+    },
+    39972
+   ]
+  ]
+ },
+ "a correction runs its allowed action only": {
+  "answer": {
+   "apps": [
+    "@mnemosyne/agenda"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "event": "dentiste",
+      "day": "vendredi"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "say": "Fait."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- The request CORRECTS the gesture done just before, given after it: the action, its arguments and what the app wrote. Plan the one step that makes what was written match what the person says now, with \"move\" only, naming what was written by its title. Keep what the person does not correct (a new day keeps the time, a new time keeps the day). Never \"add\" again, never delete. When the request is not a correction of that gesture, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Agenda\" — id @mnemosyne/agenda\n- add: Put an appointment. Args: title (text, required): What.; day (text): When.\n- move: Move one. Args: event (text, required): Which.; day (text): When.",
+    "Request: non, vendredi\nThe gesture done just before: app @mnemosyne/agenda, action add {\"title\":\"dentiste\"} → the app wrote {\"title\":\"dentiste\",\"start\":\"2026-10-29T09:00:00.000Z\"}"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "args": {
+      "event": "dentiste",
+      "day": "vendredi"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "a correction that adds is refused": {
+  "answer": {
+   "apps": [
+    "@mnemosyne/agenda"
+   ],
+   "steps": [],
+   "planMs": 7,
+   "runMs": 0,
+   "ok": false,
+   "say": "Fait.",
+   "error": "BAD_PLAN",
+   "detail": "step 1: a correction of add may only move, not add"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- The request CORRECTS the gesture done just before, given after it: the action, its arguments and what the app wrote. Plan the one step that makes what was written match what the person says now, with \"move\" only, naming what was written by its title. Keep what the person does not correct (a new day keeps the time, a new time keeps the day). Never \"add\" again, never delete. When the request is not a correction of that gesture, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Agenda\" — id @mnemosyne/agenda\n- add: Put an appointment. Args: title (text, required): What.; day (text): When.\n- move: Move one. Args: event (text, required): Which.; day (text): When.",
+    "Request: non, vendredi\nThe gesture done just before: app @mnemosyne/agenda, action add {\"title\":\"dentiste\"} → the app wrote {\"title\":\"dentiste\",\"start\":\"2026-10-29T09:00:00.000Z\"}"
+   ]
+  ]
+ },
+ "defaults fill a step and keep no recipe": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "slow"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "say": "Fait.",
+   "detail": "defaults applied: rotate.speed=slow"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "recall",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "slow"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "a refusal is repaired": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "structure": "lung"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "left lung, right lung"
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "structure": "left lung"
+     }
+    }
+   ],
+   "planMs": 14,
+   "runMs": 70,
+   "ok": true,
+   "say": "Le poumon gauche.",
+   "repaired": true
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "recall",
+    "atlas affiche les poumons|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, affiche les poumons"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "lung"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, affiche les poumons\nNothing has run yet.\nThe app refused focus {\"structure\":\"lung\"}: focus: AMBIGUOUS (left lung, right lung)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "left lung"
+     }
+    },
+    39930
+   ],
+   [
+    "remember",
+    "atlas affiche les poumons|@mnemosyne-plugins/mnemo-atlas|6f65a6c8",
+    [
+     {
+      "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+      "action": "focus",
+      "args": {
+       "structure": "left lung"
+      }
+     }
+    ],
+    "Le poumon gauche."
+   ]
+  ]
+ },
+ "a repair with no new say keeps the first": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "structure": "heart"
+     }
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     },
+     "error": "AMBIGUOUS"
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 14,
+   "runMs": 91,
+   "ok": true,
+   "say": "Premier.",
+   "repaired": true
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, affiche les poumons"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "heart"
+     }
+    },
+    39972
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39951
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, affiche les poumons\nAlready done, do not repeat: focus {\"structure\":\"heart\"}\nThe app refused rotate {\"speed\":\"fast\"}: rotate: AMBIGUOUS\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39909
+   ]
+  ]
+ },
+ "a refused recipe is forgotten, then repaired": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "speed": "slow"
+     },
+     "error": "AMBIGUOUS"
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 70,
+   "ok": true,
+   "say": "Fait.",
+   "replayed": true,
+   "repaired": true
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "recall",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "slow"
+     }
+    },
+    39986
+   ],
+   [
+    "forget",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur\nNothing has run yet.\nThe app refused rotate {\"speed\":\"slow\"}: rotate: AMBIGUOUS\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39944
+   ],
+   [
+    "remember",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8",
+    [
+     {
+      "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+      "action": "rotate",
+      "args": {
+       "speed": "fast"
+      }
+     }
+    ],
+    "Fait."
+   ]
+  ]
+ },
+ "a refusal told to the person is not repaired": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "TO_PERSON: Ouvre d'abord un modèle."
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": false,
+   "say": "Fait.",
+   "spoken": "Ouvre d'abord un modèle.",
+   "error": "STEP_REFUSED",
+   "detail": "rotate: AMBIGUOUS (TO_PERSON: Ouvre d'abord un modèle.)"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "the repair planner throws": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "no"
+    }
+   ],
+   "planMs": 14,
+   "runMs": 49,
+   "ok": false,
+   "say": "Fait.",
+   "error": "STEP_REFUSED",
+   "detail": "rotate: AMBIGUOUS (no)"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur\nNothing has run yet.\nThe app refused rotate {\"speed\":\"fast\"}: rotate: AMBIGUOUS (no)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "console.warn",
+    "[ORB-DRIVE] the repair plan failed:",
+    "busy"
+   ]
+  ]
+ },
+ "the repair plan is bad": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "no"
+    }
+   ],
+   "planMs": 14,
+   "runMs": 49,
+   "ok": false,
+   "say": "Fait.",
+   "error": "STEP_REFUSED",
+   "detail": "rotate: AMBIGUOUS (no)"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur\nNothing has run yet.\nThe app refused rotate {\"speed\":\"fast\"}: rotate: AMBIGUOUS (no)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ]
+  ]
+ },
+ "the repair plan is empty": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "no"
+    }
+   ],
+   "planMs": 14,
+   "runMs": 49,
+   "ok": false,
+   "say": "Fait.",
+   "error": "STEP_REFUSED",
+   "detail": "rotate: AMBIGUOUS (no)"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur\nNothing has run yet.\nThe app refused rotate {\"speed\":\"fast\"}: rotate: AMBIGUOUS (no)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ]
+  ]
+ },
+ "the repair fails again": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "no"
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "structure": "heart"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "still no"
+    }
+   ],
+   "planMs": 14,
+   "runMs": 70,
+   "ok": false,
+   "say": "Fait.",
+   "repaired": true,
+   "error": "STEP_REFUSED",
+   "detail": "focus: AMBIGUOUS (still no)"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur\nNothing has run yet.\nThe app refused rotate {\"speed\":\"fast\"}: rotate: AMBIGUOUS (no)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "heart"
+     }
+    },
+    39930
+   ]
+  ]
+ },
+ "no time left to repair": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": false,
+     "ms": 35007,
+     "args": {
+      "speed": "fast"
+     },
+     "error": "AMBIGUOUS"
+    }
+   ],
+   "planMs": 7,
+   "runMs": 35035,
+   "ok": false,
+   "say": "Fait.",
+   "error": "STEP_REFUSED",
+   "detail": "rotate: AMBIGUOUS"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "a repaired correction held to its actions": {
+  "answer": {
+   "apps": [
+    "@mnemosyne/agenda"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "event": "dentiste"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "which day"
+    }
+   ],
+   "planMs": 14,
+   "runMs": 49,
+   "ok": false,
+   "say": "Fait.",
+   "error": "STEP_REFUSED",
+   "detail": "move: AMBIGUOUS (which day)"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- The request CORRECTS the gesture done just before, given after it: the action, its arguments and what the app wrote. Plan the one step that makes what was written match what the person says now, with \"move\" only, naming what was written by its title. Keep what the person does not correct (a new day keeps the time, a new time keeps the day). Never \"add\" again, never delete. When the request is not a correction of that gesture, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Agenda\" — id @mnemosyne/agenda\n- add: Put an appointment. Args: title (text, required): What.; day (text): When.\n- move: Move one. Args: event (text, required): Which.; day (text): When.",
+    "Request: non, vendredi\nThe gesture done just before: app @mnemosyne/agenda, action add {\"title\":\"dentiste\"} → the app wrote {\"title\":\"dentiste\",\"start\":\"2026-10-29T09:00:00.000Z\"}"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "args": {
+      "event": "dentiste"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- The request CORRECTS the gesture done just before, given after it: the action, its arguments and what the app wrote. Plan the one step that makes what was written match what the person says now, with \"move\" only, naming what was written by its title. Keep what the person does not correct (a new day keeps the time, a new time keeps the day). Never \"add\" again, never delete. When the request is not a correction of that gesture, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Agenda\" — id @mnemosyne/agenda\n- add: Put an appointment. Args: title (text, required): What.; day (text): When.\n- move: Move one. Args: event (text, required): Which.; day (text): When.",
+    "Request: non, vendredi\nThe gesture done just before: app @mnemosyne/agenda, action add {\"title\":\"dentiste\"} → the app wrote {\"title\":\"dentiste\",\"start\":\"2026-10-29T09:00:00.000Z\"}\nNothing has run yet.\nThe app refused move {\"event\":\"dentiste\"}: move: AMBIGUOUS (which day)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "console.warn",
+    "[ORB-DRIVE] the repair plan was refused: step 1: a correction of add may only move, not add"
+   ]
+  ]
+ },
+ "a repaired correction allowed": {
+  "answer": {
+   "apps": [
+    "@mnemosyne/agenda"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "event": "dentiste"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "which day"
+    },
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "event": "dentiste",
+      "day": "vendredi"
+     }
+    }
+   ],
+   "planMs": 14,
+   "runMs": 70,
+   "ok": true,
+   "say": "Fait.",
+   "repaired": true
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- The request CORRECTS the gesture done just before, given after it: the action, its arguments and what the app wrote. Plan the one step that makes what was written match what the person says now, with \"move\" only, naming what was written by its title. Keep what the person does not correct (a new day keeps the time, a new time keeps the day). Never \"add\" again, never delete. When the request is not a correction of that gesture, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Agenda\" — id @mnemosyne/agenda\n- add: Put an appointment. Args: title (text, required): What.; day (text): When.\n- move: Move one. Args: event (text, required): Which.; day (text): When.",
+    "Request: non, vendredi\nThe gesture done just before: app @mnemosyne/agenda, action add {\"title\":\"dentiste\"} → the app wrote {\"title\":\"dentiste\",\"start\":\"2026-10-29T09:00:00.000Z\"}"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "args": {
+      "event": "dentiste"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- The request CORRECTS the gesture done just before, given after it: the action, its arguments and what the app wrote. Plan the one step that makes what was written match what the person says now, with \"move\" only, naming what was written by its title. Keep what the person does not correct (a new day keeps the time, a new time keeps the day). Never \"add\" again, never delete. When the request is not a correction of that gesture, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Agenda\" — id @mnemosyne/agenda\n- add: Put an appointment. Args: title (text, required): What.; day (text): When.\n- move: Move one. Args: event (text, required): Which.; day (text): When.",
+    "Request: non, vendredi\nThe gesture done just before: app @mnemosyne/agenda, action add {\"title\":\"dentiste\"} → the app wrote {\"title\":\"dentiste\",\"start\":\"2026-10-29T09:00:00.000Z\"}\nNothing has run yet.\nThe app refused move {\"event\":\"dentiste\"}: move: AMBIGUOUS (which day)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne/agenda",
+     "action": "move",
+     "args": {
+      "event": "dentiste",
+      "day": "vendredi"
+     }
+    },
+    39930
+   ]
+  ]
+ },
+ "a repair that takes a default keeps no recipe": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": false,
+     "ms": 7,
+     "args": {
+      "structure": "heart"
+     },
+     "error": "AMBIGUOUS",
+     "detail": "no"
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "slow"
+     }
+    }
+   ],
+   "planMs": 14,
+   "runMs": 70,
+   "ok": true,
+   "say": "Fait.",
+   "repaired": true
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "recall",
+    "atlas fais tourner le coeur|@mnemosyne-plugins/mnemo-atlas|6f65a6c8"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "heart"
+     }
+    },
+    39972
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur\nNothing has run yet.\nThe app refused focus {\"structure\":\"heart\"}: focus: AMBIGUOUS (no)\nPlan what is left. Use what the refusal offers: one of the names it lists that fits the request, or another action that shows the same thing. Empty steps if nothing can."
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "slow"
+     }
+    },
+    39930
+   ]
+  ]
+ },
+ "time runs out between steps": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": true,
+     "ms": 40007,
+     "args": {
+      "structure": "heart"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 40035,
+   "ok": false,
+   "say": "Fait.",
+   "error": "TIMEOUT",
+   "detail": "the drive's 40 s were spent before rotate"
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "heart"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "what a step says, holds and writes travels back": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "structure": "heart"
+     },
+     "out": {
+      "id": "h1",
+      "n": 3
+     }
+    },
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 49,
+   "ok": true,
+   "say": "Fait.",
+   "spoken": "Le cœur.",
+   "voice": {
+    "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+    "hold": false
+   }
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "focus",
+     "args": {
+      "structure": "heart"
+     }
+    },
+    39972
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39951
+   ]
+  ]
+ },
+ "a result that is not an object": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "say": "Fait."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.",
+    "Request: Atlas, fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ]
+  ]
+ },
+ "open apps when none is named": {
+  "answer": {
+   "apps": [
+    "@mnemosyne-plugins/mnemo-atlas",
+    "@mnemosyne-plugins/artisan-studio",
+    "@mnemosyne/board"
+   ],
+   "steps": [
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "ok": true,
+     "ms": 7,
+     "args": {
+      "speed": "fast"
+     }
+    }
+   ],
+   "planMs": 7,
+   "runMs": 28,
+   "ok": true,
+   "say": "Fait."
+  },
+  "journal": [
+   [
+    "list"
+   ],
+   [
+    "plan",
+    "You turn one spoken request into steps for the apps of Mnemosyne OS. Reply with JSON only, no prose, no code fence:\n{\"steps\":[{\"app\":\"<app id>\",\"action\":\"<action id>\",\"args\":{}}],\"say\":\"<what was done, said back to the person>\"}\nRules:\n- Use only the apps and actions below, with their exact ids and argument names. At most 8 steps, in the order they must run.\n- A closed app opens by itself on its first step: never add a step only to open it.\n- Follow each app's \"How to drive it\".\n- \"say\" is in the person's language (en), at most 10 words, and tells what will be on screen.\n- When these actions cannot do the request, or it is a question or a conversation rather than a gesture on these apps, reply {\"steps\":[],\"say\":\"<why, in a few words>\"}.\n- When the request IS a gesture on these apps but an argument marked required is not in it, never guess its value. If another action does the request without it, use that one. Otherwise reply {\"steps\":[],\"ask\":\"<one short question for what is missing>\"}, in the person's language (en), at most 12 words, asking for everything missing at once. Never ask about a question or a conversation.\n- The person named no app: the apps below are the ones open on screen, and the board.\n\nApp \"Atlas\" — id @mnemosyne-plugins/mnemo-atlas\nHow to drive it: focus first, rotate LAST.\n- focus: Show one structure. Args: structure (text, required): A name (heart).\n- rotate: Turn the camera. Args: speed (one of slow|normal|fast): How fast.\nApp \"Vitrine Studio\" — id @mnemosyne-plugins/artisan-studio\n- scenes: The scenes.\nApp \"Mnemosyne board\" — id @mnemosyne/board\n- windows: The windows.",
+    "Request: fais tourner le cœur"
+   ],
+   [
+    "run",
+    {
+     "cartridgeId": "@mnemosyne-plugins/mnemo-atlas",
+     "action": "rotate",
+     "args": {
+      "speed": "fast"
+     }
+    },
+    39972
+   ]
+  ]
+ }
+}

@@ -1,0 +1,656 @@
+{
+ "the form: reading, refusals, every reason start is shut, a start": [
+  {
+   "label": "reading",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"—\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button><span class=\"lab\">dub.loading</span></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.loading</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-25",
+   "journal": [
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "window.add focus",
+    "call mnemo.dub.onJob(\"ƒ\")"
+   ]
+  },
+  {
+   "label": "status refused, list thrown",
+   "styles": [],
+   "dom": "<div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"—\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button><span class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"list down\"}</span></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"list down\"}</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,26-50",
+   "journal": [
+    "window.remove focus",
+    "unsub mnemo.dub.onJob",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "window.add focus",
+    "call mnemo.dub.onJob(\"ƒ\")",
+    "resolve mnemo.dub.status",
+    "reject mnemo.dub.list list down",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "not on this system",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button><span class=\"dub-warn\">dub.windowsOnly</span></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-78",
+   "journal": [
+    "window.remove focus",
+    "unsub mnemo.dub.onJob",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "window.add focus",
+    "call mnemo.dub.onJob(\"ƒ\")",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "engines missing (focus read again)",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"—\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button><span class=\"dub-warn\">dub.needFfmpeg</span><span class=\"dub-warn\">dub.needQwen3</span><span class=\"dub-warn\">dub.needWhisper</span><span class=\"dub-warn\">dub.needOwnVoice</span><span class=\"dub-warn\">dub.needLocalModel</span></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-72,79-83,74-78",
+   "journal": [
+    "window.dispatch focus",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "pick 0",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"DIALOG\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-72,84,74-78",
+   "journal": [
+    "window.dispatch focus",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.pickVideo()",
+    "resolve mnemo.dub.pickVideo"
+   ]
+  },
+  {
+   "label": "pick 1",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"picker down\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-72,85,74-78",
+   "journal": [
+    "call mnemo.dub.pickVideo()",
+    "reject mnemo.dub.pickVideo picker down"
+   ]
+  },
+  {
+   "label": "pick 2",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-72,74-78",
+   "journal": [
+    "call mnemo.dub.pickVideo()",
+    "resolve mnemo.dub.pickVideo"
+   ]
+  },
+  {
+   "label": "pick 3",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">talk.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-72,74-78",
+   "journal": [
+    "call mnemo.dub.pickVideo()",
+    "resolve mnemo.dub.pickVideo"
+   ]
+  },
+  {
+   "label": "library, no clone",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">talk.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"\" aria-pressed=\"false\">dub.voiceKind.own</button><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><select aria-label=\"dub.voiceKind.library\"><option value=\"\">dub.pickClone</option><option value=\"Tony\">Tony</option><option value=\"Irina\">Irina</option></select><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "select[dub.voiceKind.library] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-67,86-89,68-72,74-78",
+   "journal": []
+  },
+  {
+   "label": "speaker, no consent",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">talk.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"\" aria-pressed=\"false\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><label class=\"dub-consent\"><input type=\"checkbox\">dub.consent</label><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1,26,51-70,90-91,71-72,74-78",
+   "journal": []
+  },
+  {
+   "label": "another video asks again",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">other.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"\" aria-pressed=\"false\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><label class=\"dub-consent\"><input type=\"checkbox\">dub.consent</label><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "input[checkbox] checked=false"
+   ],
+   "focus": "body",
+   "identity": "1,26,51-70,90-91,71-72,74-78",
+   "journal": [
+    "call mnemo.dub.pickVideo()",
+    "resolve mnemo.dub.pickVideo"
+   ]
+  },
+  {
+   "label": "speaker with consent, cloud",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">other.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"\" aria-pressed=\"false\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"\" aria-pressed=\"false\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"chosen\" aria-pressed=\"true\">dub.modelCloud</button></div><label class=\"dub-consent\"><input type=\"checkbox\">dub.consent</label><div class=\"dub-row\"><button class=\"primary\">dub.start</button><span class=\"dub-warn\">dub.cloudCost</span></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1,26,51-70,90-91,71-72,92,74-78",
+   "journal": []
+  },
+  {
+   "label": "start 0",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">other.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"\" aria-pressed=\"false\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"\" aria-pressed=\"false\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"chosen\" aria-pressed=\"true\">dub.modelCloud</button></div><label class=\"dub-consent\"><input type=\"checkbox\">dub.consent</label><div class=\"dub-row\"><button class=\"primary\">dub.start</button><span class=\"dub-warn\">dub.cloudCost</span></div><p class=\"dub-error\" role=\"alert\">dub.err.BUSY{\"detail\":\"\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1,26,51-70,90-91,71-72,92-93,74-78",
+   "journal": [
+    "call mnemo.dub.start({\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"speaker\",\"consent\":true},\"model\":{\"route\":\"cloud\"}}})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.start",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "start 1",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">other.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"\" aria-pressed=\"false\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"\" aria-pressed=\"false\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"chosen\" aria-pressed=\"true\">dub.modelCloud</button></div><label class=\"dub-consent\"><input type=\"checkbox\">dub.consent</label><div class=\"dub-row\"><button class=\"primary\">dub.start</button><span class=\"dub-warn\">dub.cloudCost</span></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"start down\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1,26,51-70,90-91,71-72,92,94,74-78",
+   "journal": [
+    "call mnemo.dub.start({\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"speaker\",\"consent\":true},\"model\":{\"route\":\"cloud\"}}})",
+    "setTimeout 15000",
+    "reject mnemo.dub.start start down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "start 2",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.changeVideo</button><span class=\"dub-file mono\">other.mp4</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"\" aria-pressed=\"false\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"\" aria-pressed=\"false\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"chosen\" aria-pressed=\"true\">dub.modelCloud</button></div><label class=\"dub-consent\"><input type=\"checkbox\">dub.consent</label><div class=\"dub-row\"><button class=\"primary\">dub.start</button><span class=\"dub-warn\">dub.cloudCost</span></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "input[checkbox] checked=true"
+   ],
+   "focus": "body",
+   "identity": "1,26,51-70,90-91,71-72,92,74-78",
+   "journal": [
+    "call mnemo.dub.start({\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"speaker\",\"consent\":true},\"model\":{\"route\":\"cloud\"}}})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.start",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "started",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.shorten</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step current\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-hud dub-review\"><p>dub.tooLongCount{\"n\":\"1\"}</p><label class=\"dub-consent\"><input type=\"checkbox\">dub.exportAnyway{\"n\":\"1\"}</label><button class=\"primary\" disabled=\"\">dub.export</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">línea 0</textarea></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"fr\"",
+    "input[checkbox] checked=false",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"línea 0\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,26,51-72,74-77,95-162",
+   "journal": [
+    "call mnemo.dub.start({\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"own\"},\"model\":{\"route\":\"local\"}}})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.start",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.get({\"id\":\"j1\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.get",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "start [[{\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"speaker\",\"consent\":true},\"model\":{\"route\":\"cloud\"}}}],[{\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"speaker\",\"consent\":true},\"model\":{\"route\":\"cloud\"}}}],[{\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"speaker\",\"consent\":true},\"model\":{\"route\":\"cloud\"}}}],[{\"request\":{\"video\":\"/home/v/other.mp4\",\"target\":\"fr\",\"voice\":{\"kind\":\"own\"},\"model\":{\"route\":\"local\"}}}]]",
+    "window.remove focus",
+    "unsub mnemo.dub.onJob"
+   ]
+  }
+ ],
+ "the list and the job: pushes, review, export, lines": [
+  {
+   "label": "first dub opened in review",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.shorten</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step current\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-hud dub-review\"><p>dub.tooLongCount{\"n\":\"1\"}</p><label class=\"dub-consent\"><input type=\"checkbox\">dub.exportAnyway{\"n\":\"1\"}</label><button class=\"primary\" disabled=\"\">dub.export</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">línea 0</textarea></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "input[checkbox] checked=false",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"línea 0\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-99",
+   "journal": [
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "window.add focus",
+    "call mnemo.dub.onJob(\"ƒ\")",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.get({\"id\":\"j1\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.get",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "overflow ticked",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.shorten</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step current\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-hud dub-review\"><p>dub.tooLongCount{\"n\":\"1\"}</p><label class=\"dub-consent\"><input type=\"checkbox\">dub.exportAnyway{\"n\":\"1\"}</label><button class=\"primary\">dub.export</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">línea 0</textarea></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "input[checkbox] checked=true",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"línea 0\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-99",
+   "journal": []
+  },
+  {
+   "label": "a line changed",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.shorten</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step current\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-hud dub-review\"><p>dub.tooLongCount{\"n\":\"1\"}</p><label class=\"dub-consent\"><input type=\"checkbox\">dub.exportAnyway{\"n\":\"1\"}</label><button class=\"primary\">dub.export</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "input[checkbox] checked=true",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-69,100,70-99",
+   "journal": [
+    "call mnemo.dub.render({\"id\":\"j1\",\"allowOverflow\":true})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.render",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "lines edited, respoken, revealed",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"UNKNOWN_DUB\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.shorten</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step current\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-hud dub-review\"><p>dub.tooLongCount{\"n\":\"1\"}</p><label class=\"dub-consent\"><input type=\"checkbox\">dub.exportAnyway{\"n\":\"1\"}</label><button class=\"primary\">dub.export</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">nueva</textarea><button class=\"primary\">dub.saveLine</button><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "input[checkbox] checked=true",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"nueva\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-22,101,23-69,100,70-82,102,83-99",
+   "journal": [
+    "call mnemo.dub.editLine({\"id\":\"j1\",\"index\":0,\"text\":\"otra línea\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.editLine",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.editLine({\"id\":\"j1\",\"index\":0,\"text\":\"otra línea\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.editLine",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.editLine({\"id\":\"j1\",\"index\":1,\"text\":\"nueva\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.editLine",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.respeak({\"id\":\"j1\",\"index\":0})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.respeak",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.reveal({\"id\":\"j1\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.reveal",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "pushed: a line unmeasured, the box asks again",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"UNKNOWN_DUB\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step current\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-hud dub-review\"><p>dub.missingCount{\"n\":\"1\"}</p><label class=\"dub-consent\"><input type=\"checkbox\">dub.exportWithout{\"n\":\"1\"}</label><button class=\"primary\" disabled=\"\">dub.export</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "input[checkbox] checked=false",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\""
+   ],
+   "focus": "body",
+   "identity": "1-22,101,23-39,41-47,103,49-69,100,70-73",
+   "journal": [
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "ready to voice",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"UNKNOWN_DUB\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step current\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-hud dub-review\"><p>dub.readyToVoice</p><button class=\"primary\">dub.export</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea></td><td><span class=\"dub-badge fits\">dub.line.unspoken{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\""
+   ],
+   "focus": "body",
+   "identity": "1-22,101,23-39,41-47,104,51-69,100,70-73,105-115",
+   "journal": [
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "done with an output",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"UNKNOWN_DUB\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.voice</li><li class=\"dub-step done\">dub.phase.review</li><li class=\"dub-step done\">dub.phase.mix</li><li class=\"dub-step done\">dub.phase.done</li></ol><div class=\"dub-row\"><button>dub.reveal</button></div><div class=\"dub-out\"><video controls=\"\" preload=\"metadata\" src=\"mnemo-media://f/QzpcZFxqMVxvdXQubXA0?k=k1\"></video><span class=\"mono lab\">C:\\d\\j1\\out.mp4</span></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\""
+   ],
+   "focus": "body",
+   "identity": "1-22,101,23-39,41-46,116-118,52-69,100,70-73",
+   "journal": [
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "another dub pushed: a new row",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\""
+   ],
+   "focus": "body",
+   "identity": "1-22,101,23-39,41-46,116-118,52-69,100,70-73",
+   "journal": [
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "running dub",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"UNKNOWN_DUB\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item \"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish</span></h3><ol class=\"dub-steps\"><li class=\"dub-step done\">dub.phase.audio</li><li class=\"dub-step done\">dub.phase.transcribe</li><li class=\"dub-step done\">dub.phase.translate</li><li class=\"dub-step done\">dub.phase.shorten</li><li class=\"dub-step current\">dub.phase.voice</li><li class=\"dub-step todo\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><span class=\"mono\">dub.progress.lines{\"done\":\"2\",\"total\":\"5\"}</span><span class=\"dub-warn\">dub.waitingVoice</span><button>dub.cancel</button><button>dub.reveal</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\" disabled=\"\">otra línea</textarea></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea disabled=\"\" rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea disabled=\"\" rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\" disabled",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\" disabled",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\" disabled"
+   ],
+   "focus": "body",
+   "identity": "1-22,101,23-39,119,41-45,120-122,46,52-72,123-147",
+   "journal": [
+    "call mnemo.dub.get({\"id\":\"j2\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.get",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "failed",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item \"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step todo\">dub.phase.audio</li><li class=\"dub-step todo\">dub.phase.transcribe</li><li class=\"dub-step todo\">dub.phase.translate</li><li class=\"dub-step todo\">dub.phase.shorten</li><li class=\"dub-step todo\">dub.phase.voice</li><li class=\"dub-step todo\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><span class=\"dub-error\" role=\"alert\">dub.err.FFMPEG_FAILED{\"detail\":\"code 1\"}</span><button>dub.resume</button><button>dub.reveal</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-39,119,41-45,148-149,46,52-69,150,70-72,151,123-135,152,136-147",
+   "journal": [
+    "call mnemo.dub.cancel({\"id\":\"j2\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.cancel",
+    "clearTimeout (setTimeout 15000)",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "cancelled",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item \"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step todo\">dub.phase.audio</li><li class=\"dub-step todo\">dub.phase.transcribe</li><li class=\"dub-step todo\">dub.phase.translate</li><li class=\"dub-step todo\">dub.phase.shorten</li><li class=\"dub-step todo\">dub.phase.voice</li><li class=\"dub-step todo\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><span class=\"lab\">dub.cancelled</span><button>dub.resume</button><button>dub.reveal</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-39,119,41-45,153,149,46,52-69,150,70-72,151,123-135,152,136-147",
+   "journal": [
+    "call mnemo.dub.render({\"id\":\"j2\"})",
+    "setTimeout 15000",
+    "resolve mnemo.dub.render",
+    "clearTimeout (setTimeout 15000)",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s DubWidget \n    at DubWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\DubWidget.tsx:14:65)",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "open thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div><p class=\"dub-error\" role=\"alert\">dub.err.other{\"detail\":\"get down\"}</p></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><button class=\"dub-item chosen\"><span class=\"dub-item-title\">dub j1</span><span class=\"mono lab\">French · dub.phase.review</span></button><button class=\"dub-item \"><span class=\"dub-item-title\">dub j2</span><span class=\"mono lab\">French · dub.phase.voice ●</span></button></aside><main class=\"dub-main\"><div class=\"dub-job\"><header class=\"dub-job-head\"><h3>talk <span class=\"mono lab\">→ Spanish · dub.detected{\"lang\":\"English\"}</span></h3><ol class=\"dub-steps\"><li class=\"dub-step todo\">dub.phase.audio</li><li class=\"dub-step todo\">dub.phase.transcribe</li><li class=\"dub-step todo\">dub.phase.translate</li><li class=\"dub-step todo\">dub.phase.shorten</li><li class=\"dub-step todo\">dub.phase.voice</li><li class=\"dub-step todo\">dub.phase.review</li><li class=\"dub-step todo\">dub.phase.mix</li><li class=\"dub-step todo\">dub.phase.done</li></ol><div class=\"dub-row\"><span class=\"lab\">dub.cancelled</span><button>dub.resume</button><button>dub.reveal</button></div></header><table class=\"dub-lines\"><thead><tr><th>#</th><th>dub.col.time</th><th>dub.col.original</th><th>dub.col.translation</th><th>dub.col.clip</th></tr></thead><tbody><tr class=\"dub-line\"><td class=\"mono\">1</td><td class=\"mono\">0:00.0<br>0:03.5</td><td><p>line 0</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=0.00,3.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;1&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;1&quot;}\">otra línea</textarea><button class=\"primary\">dub.saveLine</button></td><td><span class=\"dub-badge fits\">dub.line.fits{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTAud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;1&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line too-long\"><td class=\"mono\">2</td><td class=\"mono\">0:04.0<br>0:07.5</td><td><p>line 1</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=4.00,7.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;2&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;2&quot;}\">línea 1</textarea><span class=\"lab\">dub.edited</span></td><td><span class=\"dub-badge too-long\">dub.line.tooLong{}</span><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxjbGlwLTEud2F2?k=k1\" aria-label=\"dub.playClip{&quot;n&quot;:&quot;2&quot;}\"></audio><button>dub.respeak</button></td></tr><tr class=\"dub-line\"><td class=\"mono\">3</td><td class=\"mono\">0:08.0<br>0:11.5</td><td><p>line 2</p><audio controls=\"\" preload=\"none\" src=\"mnemo-media://f/QzpcZFxqMVxzb3VyY2UtMTZrLndhdg?k=k1#t=8.00,11.50\" aria-label=\"dub.playOriginal{&quot;n&quot;:&quot;3&quot;}\"></audio></td><td><textarea rows=\"2\" aria-label=\"dub.editLine{&quot;n&quot;:&quot;3&quot;}\"></textarea><span class=\"lab\">dub.shortened</span></td><td><span class=\"dub-badge none\">dub.line.untranslated{}</span></td></tr></tbody></table></div></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\"",
+    "textarea[dub.editLine{\"n\":\"1\"}] value=\"otra línea\"",
+    "textarea[dub.editLine{\"n\":\"2\"}] value=\"línea 1\"",
+    "textarea[dub.editLine{\"n\":\"3\"}] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-22,154,23-39,119,41-45,153,149,46,52-69,150,70-72,151,123-135,152,136-147",
+   "journal": [
+    "call mnemo.dub.get({\"id\":\"j1\"})",
+    "setTimeout 15000",
+    "reject mnemo.dub.get get down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "render [[{\"id\":\"j1\",\"allowOverflow\":true}],[{\"id\":\"j2\"}]]",
+    "editLine [[{\"id\":\"j1\",\"index\":0,\"text\":\"otra línea\"}],[{\"id\":\"j1\",\"index\":0,\"text\":\"otra línea\"}],[{\"id\":\"j1\",\"index\":1,\"text\":\"nueva\"}]]",
+    "respeak [[{\"id\":\"j1\",\"index\":0}]]",
+    "reveal [[{\"id\":\"j1\"}]]",
+    "cancel [[{\"id\":\"j2\"}]]",
+    "get [[{\"id\":\"j1\"}],[{\"id\":\"j2\"}],[{\"id\":\"j1\"}]]",
+    "window.remove focus",
+    "unsub mnemo.dub.onJob"
+   ]
+  }
+ ],
+ "no media key, a list not read yet when a job is pushed": [
+  {
+   "label": "pushed while the list is read",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"DUB.TITLE\"><div class=\"dub-root\"><section class=\"dub-hud dub-form\" aria-label=\"dub.new\"><div class=\"dub-row\"><button>dub.pickVideo</button><span class=\"dub-file mono\">dub.noVideo</span></div><div class=\"dub-row\"><label class=\"lab\" for=\"dub-target\">dub.target</label><select id=\"dub-target\"><option value=\"es\">Spanish</option><option value=\"fr\">French</option><option value=\"de\">German</option></select><span class=\"lab\">dub.voice</span><button class=\"chosen\" aria-pressed=\"true\">dub.voiceKind.own</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.library</button><button class=\"\" aria-pressed=\"false\">dub.voiceKind.speaker</button><span class=\"lab\">dub.model</span><button class=\"chosen\" aria-pressed=\"true\">dub.modelLocal{\"model\":\"lfm-8b\"}</button><button class=\"\" aria-pressed=\"false\">dub.modelCloud</button></div><div class=\"dub-row\"><button class=\"primary\" disabled=\"\">dub.start</button></div></section><div class=\"dub-body\"><aside class=\"dub-list\" aria-label=\"dub.list\"><p class=\"lab\">dub.empty</p></aside><main class=\"dub-main\"><p class=\"lab dub-pad\">dub.pickOne</p></main></div></div></div></div>",
+   "controls": [
+    "select[dub-target] value=\"es\""
+   ],
+   "focus": "body",
+   "identity": "1-27",
+   "journal": [
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "window.add focus",
+    "call mnemo.dub.onJob(\"ƒ\")",
+    "resolve mnemo.dub.status",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dub.status()",
+    "setTimeout 15000",
+    "call mnemo.dub.list()",
+    "setTimeout 15000",
+    "resolve mnemo.dub.status",
+    "resolve mnemo.dub.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove focus",
+    "unsub mnemo.dub.onJob"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,527 @@
+{
+ "standalone, then a window: roll up, fullscreen, back, by the bar and by the keys": [
+  {
+   "label": "standalone, opaque",
+   "styles": [
+    "width: 100%; height: 100%; display: flex; flex-direction: column; background: var(--widget-panel-solid);"
+   ],
+   "dom": "<div></div><div><div style=\"#1\"><div data-testid=\"body\">body</div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-4",
+   "journal": []
+  },
+  {
+   "label": "a window, active, working",
+   "styles": [
+    "position: absolute; top: -10px; left: -10px; right: -10px; height: 56px; background: transparent; cursor: grab;",
+    "flex: 1 1 0%; overflow: hidden; position: relative; display: flex; flex-direction: column; user-select: text; -webkit-user-select: text;",
+    "box-shadow: inset 0 0 0 2.5px var(--accent-info-text);"
+   ],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#2\"></div><div class=\"mnemo-widget-panel\" data-widget-active=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--widget-active-border)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--widget-active-shadow)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;headerActions&quot;:{&quot;type&quot;:&quot;span&quot;,&quot;key&quot;:null,&quot;ref&quot;:null,&quot;props&quot;:{&quot;children&quot;:&quot;actions&quot;},&quot;_owner&quot;:null,&quot;_store&quot;:{}},&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button><button>header.onReportBug</button></div></div><div data-widget-body=\"\" style=\"#3\"><div data-testid=\"body\">body</div></div><div class=\"mnemo-widget-activity is-working\" data-activity=\"working\" aria-hidden=\"true\" style=\"#4\"></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,5-21",
+   "journal": [
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "rolled up to its bar",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"mini\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#2\"></div><div class=\"mnemo-widget-panel\" data-widget-active=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:36,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--widget-active-border)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--widget-active-shadow)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;headerActions&quot;:{&quot;type&quot;:&quot;span&quot;,&quot;key&quot;:null,&quot;ref&quot;:null,&quot;props&quot;:{&quot;children&quot;:&quot;actions&quot;},&quot;_owner&quot;:null,&quot;_store&quot;:{}},&quot;isMini&quot;:true,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.restore&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button><button>header.onReportBug</button></div></div><div class=\"mnemo-widget-activity is-working\" data-activity=\"working\" aria-hidden=\"true\" style=\"#4\"></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,5-16,19",
+   "journal": [
+    "prop bug.open({\"surface\":\"notes\",\"title\":\"Notes\"})",
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":340,\"h\":440,\"mini\":true}}",
+    "prop onModeChange(\"mini\")",
+    "prop host.onModeChange(\"notes\", \"mini\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "unrolled by a double-click on the reach",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#2\"></div><div class=\"mnemo-widget-panel\" data-widget-active=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--widget-active-border)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--widget-active-shadow)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;headerActions&quot;:{&quot;type&quot;:&quot;span&quot;,&quot;key&quot;:null,&quot;ref&quot;:null,&quot;props&quot;:{&quot;children&quot;:&quot;actions&quot;},&quot;_owner&quot;:null,&quot;_store&quot;:{}},&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button><button>header.onReportBug</button></div></div><div data-widget-body=\"\" style=\"#3\"><div data-testid=\"body\">body</div></div><div class=\"mnemo-widget-activity is-working\" data-activity=\"working\" aria-hidden=\"true\" style=\"#4\"></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,5-16,22-23,19,24-25",
+   "journal": [
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":340,\"h\":440,\"mini\":false}}",
+    "prop onModeChange(\"normal\")",
+    "prop host.onModeChange(\"notes\", \"normal\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "fullscreen",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"max\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:0,&quot;y&quot;:0,&quot;position&quot;:&quot;absolute&quot;,&quot;inset&quot;:0,&quot;zIndex&quot;:3,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div class=\"mnemo-widget-panel\" data-widget-active=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;none&quot;,&quot;borderRadius&quot;:0,&quot;boxShadow&quot;:&quot;none&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;headerActions&quot;:{&quot;type&quot;:&quot;span&quot;,&quot;key&quot;:null,&quot;ref&quot;:null,&quot;props&quot;:{&quot;children&quot;:&quot;actions&quot;},&quot;_owner&quot;:null,&quot;_store&quot;:{}},&quot;isMini&quot;:false,&quot;isMax&quot;:true,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.exitFullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button><button>header.onReportBug</button></div></div><div data-widget-body=\"\" style=\"#3\"><div data-testid=\"body\">body</div></div><div class=\"mnemo-widget-activity is-working\" data-activity=\"working\" aria-hidden=\"true\" style=\"#4\"></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,5-7,9-11,13-16,22-23,19",
+   "journal": [
+    "prop onModeChange(\"max\")",
+    "prop host.onModeChange(\"notes\", \"max\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "fullscreen by the keys",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,5-7,9-11,13-16,22-23,19",
+   "journal": [
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":340,\"h\":440,\"mini\":false}}",
+    "prop onModeChange(\"normal\")",
+    "prop host.onModeChange(\"notes\", \"normal\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move",
+    "window.dispatch mnemo:widget-mode {\"id\":\"notes\",\"mode\":\"max\"}",
+    "prop onModeChange(\"max\")",
+    "prop host.onModeChange(\"notes\", \"max\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move",
+    "window.dispatch mnemo:widget-mode {\"id\":\"other\",\"mode\":\"normal\"}"
+   ]
+  },
+  {
+   "label": "back by the keys",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#2\"></div><div class=\"mnemo-widget-panel\" data-widget-active=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--widget-active-border)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--widget-active-shadow)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;headerActions&quot;:{&quot;type&quot;:&quot;span&quot;,&quot;key&quot;:null,&quot;ref&quot;:null,&quot;props&quot;:{&quot;children&quot;:&quot;actions&quot;},&quot;_owner&quot;:null,&quot;_store&quot;:{}},&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button><button>header.onReportBug</button></div></div><div data-widget-body=\"\" style=\"#3\"><div data-testid=\"body\">body</div></div><div class=\"mnemo-widget-activity is-working\" data-activity=\"working\" aria-hidden=\"true\" style=\"#4\"></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,5-7,26,9-11,27,13-16,22-23,19,28-29",
+   "journal": [
+    "window.dispatch mnemo:widget-mode {\"id\":\"notes\",\"mode\":\"normal\"}",
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":340,\"h\":440,\"mini\":false}}",
+    "prop onModeChange(\"normal\")",
+    "prop host.onModeChange(\"notes\", \"normal\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "<div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,5",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "unmounted"
+   ]
+  }
+ ],
+ "a rolled-up view of its own, far away, bare, a glyph": [
+  {
+   "label": "far, glyph shown",
+   "styles": [
+    "position: absolute; top: -25px; left: -25px; right: -25px; height: 86px; background: transparent; cursor: grab;",
+    "flex: 1 1 0%; overflow: hidden; position: relative; display: flex; flex-direction: column; user-select: text; -webkit-user-select: text;"
+   ],
+   "dom": "<div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:0.4}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"farGlyph\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;}\"></div><div class=\"mnemo-widget-activity\" data-activity=\"attention\" aria-hidden=\"true\"></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-17",
+   "journal": [
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "far, own far view, bare",
+   "styles": [
+    "position: absolute; top: -25px; left: -25px; right: -25px; bottom: -25px; background: transparent; cursor: grab;",
+    "position: absolute; top: 0px; left: 0px; right: 0px; z-index: 2; opacity: 0; pointer-events: none; transition: opacity 140ms ease;"
+   ],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#3\"></div><div class=\"mnemo-widget-panel\" data-widget-bare=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;transparent&quot;,&quot;backdropFilter&quot;:&quot;none&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;none&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;none&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div style=\"#4\"><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:0.4}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div class=\"mnemo-widget-activity\" data-activity=\"done\" aria-hidden=\"true\"></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,18-33",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "bare, hovered: chrome shown",
+   "styles": [
+    "position: absolute; top: 0px; left: 0px; right: 0px; z-index: 2; opacity: 1; pointer-events: auto; transition: opacity 140ms ease;"
+   ],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#3\"></div><div class=\"mnemo-widget-panel\" data-widget-bare=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;transparent&quot;,&quot;backdropFilter&quot;:&quot;none&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;none&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div style=\"#5\"><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:0.4}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div class=\"mnemo-widget-activity\" data-activity=\"done\" aria-hidden=\"true\"></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,18-33",
+   "journal": []
+  },
+  {
+   "label": "rolled up into its own view",
+   "styles": [
+    "position: absolute; top: -10px; left: -10px; right: -10px; background: transparent; cursor: grab; bottom: -10px;",
+    "position: absolute; inset: 0px; display: flex; align-items: center; justify-content: center; cursor: grab; overflow: hidden;",
+    "position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); height: 14px; min-width: 14px; padding: 0px 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 8px; line-height: 1; color: var(--text-muted); background: var(--bg-panel); border: 1px solid var(--border-subtle); z-index: 1;"
+   ],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"mini\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#6\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:132,&quot;height&quot;:132,&quot;background&quot;:&quot;transparent&quot;,&quot;backdropFilter&quot;:&quot;none&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;none&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;none&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\" data-widget-bare=\"\"><div data-widget-mini-view=\"\" style=\"#7\"><div>orb</div><span data-widget-fold-mark=\"\" role=\"img\" aria-label=\"widget.rolledUp\" title=\"widget.rolledUp\" style=\"#8\">▲</span></div><div style=\"#4\"><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;&quot;,&quot;isMini&quot;:true,&quot;isMax&quot;:false,&quot;canMaximize&quot;:false,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.restore&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,18-19,34-49",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode",
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":340,\"h\":440,\"mini\":true}}",
+    "prop onModeChange(\"mini\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "resize pressed on the orb",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"mini\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#6\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:132,&quot;height&quot;:132,&quot;background&quot;:&quot;transparent&quot;,&quot;backdropFilter&quot;:&quot;none&quot;,&quot;willChange&quot;:&quot;width, height, transform&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;none&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;none&quot;}\" data-widget-bare=\"\"><div data-widget-mini-view=\"\" style=\"#7\"><div>orb</div><span data-widget-fold-mark=\"\" role=\"img\" aria-label=\"widget.rolledUp\" title=\"widget.rolledUp\" style=\"#8\">▲</span></div><div style=\"#5\"><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;&quot;,&quot;isMini&quot;:true,&quot;isMax&quot;:false,&quot;canMaximize&quot;:false,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.restore&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,18-19,34-49",
+   "journal": [
+    "window.add pointermove",
+    "window.add pointerup",
+    "window.add pointercancel"
+   ]
+  },
+  {
+   "label": "unrolled by a double-click on the orb",
+   "styles": [
+    "position: absolute; top: -10px; left: -10px; right: -10px; background: transparent; cursor: grab; height: 56px;",
+    "",
+    "position: absolute; inset: 0px; z-index: 9999; background: transparent; cursor: nwse-resize;"
+   ],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#9\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;width, height, transform&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;none&quot;}\"><div style=\"#10\"><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:false,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div><div style=\"#11\"></div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,18-19,34-38,42-47,50-52,48-49",
+   "journal": [
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":340,\"h\":440,\"mini\":false}}",
+    "prop onModeChange(\"normal\")",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "reopened as its orb (if remembered)",
+   "styles": [
+    "position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px; background: transparent; cursor: grab;",
+    "position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); height: 16px; min-width: 16px; padding: 0px 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 9px; line-height: 1; color: var(--text-muted); background: var(--bg-panel); border: 1px solid var(--border-subtle); z-index: 1;"
+   ],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"mini\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#12\"></div><div class=\"mnemo-widget-panel\" data-widget-bare=\"\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:180,&quot;height&quot;:180,&quot;background&quot;:&quot;transparent&quot;,&quot;backdropFilter&quot;:&quot;none&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;none&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;none&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div data-widget-mini-view=\"\" style=\"#7\"><div>orb</div><span data-widget-fold-mark=\"\" role=\"img\" aria-label=\"widget.rolledUp\" title=\"widget.rolledUp\" style=\"#13\">▲</span></div><div style=\"#4\"><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;&quot;,&quot;isMini&quot;:true,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.restore&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,18-19,34-35,53-68",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove pointermove",
+    "window.remove pointerup",
+    "window.remove pointercancel",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":500,\"h\":400,\"mini\":true,\"miniSize\":180}}",
+    "prop onResizeEnd(500, 400)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "no resize",
+   "styles": [
+    "position: absolute; top: -10px; left: -10px; right: -10px; height: 56px; background: transparent; cursor: grab;"
+   ],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"mini\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#14\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:500,&quot;height&quot;:36,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:true,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.restore&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,18-19,34-35,53-54,69-79",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "prop onResizeEnd(500, 400)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,18,34,53,69",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode"
+   ]
+  }
+ ],
+ "fit on open, the cap, the unlocked plane, growing, presets and gestures": [
+  {
+   "label": "fitted on open",
+   "styles": [
+    "position: absolute; top: -10px; left: -10px; right: -10px; height: 56px; background: transparent; cursor: grab;",
+    "flex: 1 1 0%; overflow: hidden; position: relative; display: flex; flex-direction: column; user-select: text; -webkit-user-select: text;"
+   ],
+   "dom": "<div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:660,&quot;y&quot;:20,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:600,&quot;height&quot;:760,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15",
+   "journal": [
+    "prop onResizeEnd(600, 760)",
+    "prop onDragEnd(660, 20)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "canvas not laid out: no fit",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,16-30",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "capped on the unlocked plane",
+   "styles": [
+    "position: absolute; top: -20px; left: -20px; right: -20px; height: 76px; background: transparent; cursor: grab;"
+   ],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#3\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:900,&quot;height&quot;:700,&quot;maxWidth&quot;:2560,&quot;maxHeight&quot;:1600,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:0.5}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,16-17,31-45",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "prop onResizeEnd(900, 700)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode"
+   ]
+  },
+  {
+   "label": "grown to its ensured width",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#3\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:900,&quot;height&quot;:700,&quot;maxWidth&quot;:2560,&quot;maxHeight&quot;:1600,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:0.5}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,16-17,31-46",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:layout-applied",
+    "localStorage.set mnemo:widget-geometry {\"notes\":{\"w\":1280,\"h\":700,\"mini\":false}}",
+    "prop onResizeEnd(1280, 700)",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "a preset applied",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,16-17,31-46",
+   "journal": [
+    "window.dispatch mnemo:layout-applied {\"sizes\":[{\"id\":\"notes\",\"w\":100,\"h\":900},{\"id\":\"x\",\"w\":1,\"h\":1}]}",
+    "prop onResizeEnd(240, 900)"
+   ]
+  },
+  {
+   "label": "moved by a gesture on the unlocked plane",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,16-17,31-46",
+   "journal": [
+    "window.dispatch mnemo:layout-applied {\"sizes\":[{\"id\":\"notes\",\"w\":null,\"h\":1}]}",
+    "window.dispatch mnemo:gesture-window-move {\"id\":\"notes\",\"phase\":\"start\",\"dx\":0,\"dy\":0}",
+    "prop onFocus()",
+    "window.dispatch mnemo:gesture-window-move {\"id\":\"notes\",\"phase\":\"move\",\"dx\":-500,\"dy\":30}",
+    "window.dispatch mnemo:gesture-window-move {\"id\":\"notes\",\"phase\":\"end\",\"dx\":0,\"dy\":0}",
+    "prop onDragEnd(-960, 120)"
+   ]
+  },
+  {
+   "label": "locked plane: clamped to the origin",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:-960,&quot;y&quot;:120,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:240,&quot;height&quot;:900,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--widget-active-border)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--widget-active-shadow)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\" data-widget-active=\"\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div><div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,16-17,31-47",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.dispatch mnemo:gesture-window-move {\"id\":\"notes\",\"phase\":\"move\",\"dx\":-5000,\"dy\":-5000}"
+   ]
+  },
+  {
+   "label": "behind a fullscreen window",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:0,&quot;y&quot;:0,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;opacity&quot;:0,&quot;width&quot;:320,&quot;height&quot;:300,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\" data-widget-behind-fullscreen=\"\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div><div></div><div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,16-17,31-48",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,16,31,46-48",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode"
+   ]
+  }
+ ],
+ "closing: the power-down, the gate, reduced motion": [
+  {
+   "label": "powering down",
+   "styles": [
+    "position: absolute; top: -10px; left: -10px; right: -10px; height: 56px; background: transparent; cursor: grab;",
+    "flex: 1 1 0%; overflow: hidden; position: relative; display: flex; flex-direction: column; user-select: text; -webkit-user-select: text;"
+   ],
+   "dom": "<div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div><div class=\"widget-powerdown\" aria-hidden=\"true\"><div class=\"pd-brain\"><div data-probe=\"loader\" data-props=\"{&quot;size&quot;:96}\"></div></div></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-18",
+   "journal": [
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode",
+    "setTimeout 520"
+   ]
+  },
+  {
+   "label": "closed after the power-down",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-18",
+   "journal": [
+    "prop onClose()"
+   ]
+  },
+  {
+   "label": "held by the gate",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,19-33",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "clearTimeout (setTimeout 520)",
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode",
+    "prop beforeClose(\"ƒ\")"
+   ]
+  },
+  {
+   "label": "the gate let it go",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div><div class=\"widget-powerdown\" aria-hidden=\"true\"><div class=\"pd-brain\"><div data-probe=\"loader\" data-props=\"{&quot;size&quot;:96}\"></div></div></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,19-36",
+   "journal": [
+    "setTimeout 520"
+   ]
+  },
+  {
+   "label": "reduced motion: closed at once",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div data-widget-id=\"notes\" data-widget-mode=\"normal\" data-motion=\"{&quot;initial&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.95},&quot;animate&quot;:{&quot;opacity&quot;:1,&quot;scale&quot;:1},&quot;exit&quot;:{&quot;opacity&quot;:0,&quot;scale&quot;:0.94},&quot;transition&quot;:{&quot;duration&quot;:0.22,&quot;ease&quot;:[0.16,1,0.3,1]}}\" data-style=\"{&quot;x&quot;:40,&quot;y&quot;:60,&quot;position&quot;:&quot;absolute&quot;,&quot;zIndex&quot;:3,&quot;top&quot;:0,&quot;left&quot;:0,&quot;touchAction&quot;:&quot;none&quot;,&quot;pointerEvents&quot;:&quot;auto&quot;}\"><div data-widget-header-hit=\"\" aria-hidden=\"true\" style=\"#1\"></div><div class=\"mnemo-widget-panel\" data-motion=\"{}\" data-style=\"{&quot;width&quot;:340,&quot;height&quot;:440,&quot;background&quot;:&quot;var(--widget-panel-bg)&quot;,&quot;backdropFilter&quot;:&quot;var(--widget-backdrop)&quot;,&quot;willChange&quot;:&quot;auto&quot;,&quot;border&quot;:&quot;1px solid var(--border-subtle)&quot;,&quot;borderRadius&quot;:&quot;var(--widget-shell-radius)&quot;,&quot;boxShadow&quot;:&quot;var(--shadow-widget)&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flexDirection&quot;:&quot;column&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;position&quot;:&quot;relative&quot;,&quot;userSelect&quot;:&quot;none&quot;,&quot;transition&quot;:&quot;height 180ms cubic-bezier(0.16,1,0.3,1), border-radius 180ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease&quot;}\"><div><div data-probe=\"header\" data-props=\"{&quot;icon&quot;:&quot;✎&quot;,&quot;title&quot;:&quot;Notes&quot;,&quot;isMini&quot;:false,&quot;isMax&quot;:false,&quot;canMaximize&quot;:true,&quot;reportBugLabel&quot;:&quot;feedback.bug.reportAction&quot;,&quot;toggleMiniLabel&quot;:&quot;widget.minimize&quot;,&quot;toggleMaxLabel&quot;:&quot;widget.fullscreen&quot;,&quot;closeLabel&quot;:&quot;widget.close&quot;,&quot;zoom&quot;:1}\"><button>header.onHeaderDown</button><button>header.onToggleMini</button><button>header.onToggleMax</button><button>header.onClose</button></div></div><div data-widget-body=\"\" style=\"#2\"><div data-testid=\"body\">body</div></div><div data-probe=\"handles\" data-props=\"{}\"><button>handles.onResizeDown</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2,19-20,37-51",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode",
+    "clearTimeout (setTimeout 520)",
+    "unmounted during the power-down",
+    "prop onResizeEnd(340, 440)",
+    "window.add mnemo:layout-applied",
+    "window.add mnemo:gesture-window-move",
+    "window.add mnemo:widget-mode",
+    "prop onClose()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,19,37",
+   "journal": [
+    "window.remove mnemo:layout-applied",
+    "window.remove mnemo:gesture-window-move",
+    "window.remove mnemo:widget-mode"
+   ]
+  }
+ ]
+}

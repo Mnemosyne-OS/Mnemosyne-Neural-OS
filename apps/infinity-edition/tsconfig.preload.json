@@ -1,0 +1,41 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": [
+      "ESNext",
+      "dom"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "noEmit": true,
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@mnemosyne_os/avatar": [
+        "../../packages/avatar/src/index.ts"
+      ],
+      "@mnemosyne_os/avatar/*": [
+        "../../packages/avatar/src/*"
+      ],
+      "@mnemosyne-workspace/widget-docs": [
+        "../../packages/widget-docs/src/index.ts"
+      ],
+      "@mnemosyne-workspace/widget-docs/node": [
+        "../../packages/widget-docs/src/node.ts"
+      ],
+      "@mnemosyne-workspace/widget-docs/*": [
+        "../../packages/widget-docs/src/*"
+      ]
+    }
+  },
+  "include": [
+    "src/preload/**/*.ts",
+    "src/shared/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

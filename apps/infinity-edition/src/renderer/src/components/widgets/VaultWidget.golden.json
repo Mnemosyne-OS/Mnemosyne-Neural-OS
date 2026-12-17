@@ -1,0 +1,620 @@
+{
+ "loading and the states before the tiles": [
+  {
+   "label": "loading",
+   "styles": [
+    "display: flex; align-items: center; gap: 4px;",
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: transparent; box-shadow: none; color: var(--text-secondary); transition: background 140ms, box-shadow 140ms, color 140ms;",
+    "font-size: 9.5px; color: var(--text-secondary); padding: 2px 6px; border-radius: 8px; border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "font-size: 13px; line-height: 1;",
+    "font-size: 14px; line-height: 1;",
+    "flex: 1 1 0%; position: relative; overflow: hidden; display: flex; flex-direction: column;",
+    "flex: 1 1 0%; overflow: auto; padding: 10px;",
+    "display: flex; align-items: center; justify-content: center; height: 80px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#8\"><div data-probe=\"loader\" data-props=\"{&quot;size&quot;:68}\"></div></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000"
+   ]
+  },
+  {
+   "label": "workspace unreadable",
+   "styles": [
+    "padding: 18px 14px; display: flex; flex-direction: column; gap: 10px;",
+    "font-size: 12px; font-weight: 600; color: var(--accent-danger-text);",
+    "font-size: 11px; line-height: 1.55; color: var(--text-secondary);",
+    "font-size: 10.5px; line-height: 1.5; color: var(--text-muted); font-family: var(--font-mono, monospace); word-break: break-word;",
+    "align-self: flex-start; padding: 5px 12px; border-radius: 7px; font-size: 11px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);"
+   ],
+   "dom": "<div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#9\"><div style=\"#10\">vaultWidget.scanFailedTitle</div><div style=\"#11\">vaultWidget.scanFailedBody</div><div style=\"#12\">ipc dead</div><button style=\"#13\">vaultWidget.scanRetry</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27-55",
+   "journal": [
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000",
+    "reject mnemo.vault.hasWorkspace ipc dead",
+    "console.error [VaultPad] could not ask for the workspace: ipc dead"
+   ]
+  },
+  {
+   "label": "scan threw, no root path",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#9\"><div style=\"#10\">vaultWidget.scanFailedTitle</div><div style=\"#11\">vaultWidget.scanFailedBody</div><div style=\"#12\">scan threw</div><button style=\"#13\">vaultWidget.scanRetry</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27,56-84",
+   "journal": [
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "reject mnemo.vault.getConfig cfg",
+    "console.warn [VaultPad] vault config unreadable: {}",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "reject mnemo.vault.scanTree scan threw",
+    "console.error [VaultPad] scanTree threw: scan threw"
+   ]
+  },
+  {
+   "label": "scan refused with a code",
+   "styles": [
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 45%, transparent); color: var(--accent-violet, #7c4dff); transition: background 140ms, box-shadow 140ms, color 140ms;"
+   ],
+   "dom": "<div></div><div></div><div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#14\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#9\"><div style=\"#10\">vaultWidget.scanFailedTitle</div><div style=\"#11\">vaultWidget.scanFailedBody</div><div style=\"#12\">VAULT_ROOT_MISSING</div><button style=\"#13\">vaultWidget.scanRetry</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27,56,85-116",
+   "journal": [
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "console.error [VaultPad] scanTree refused: VAULT_ROOT_MISSING"
+   ]
+  },
+  {
+   "label": "scan refused without a reason",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#14\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#9\"><div style=\"#10\">vaultWidget.scanFailedTitle</div><div style=\"#11\">vaultWidget.scanFailedBody</div><div style=\"#12\">scanTree failed</div><button style=\"#13\">vaultWidget.scanRetry</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27,56,85-110,117-121,116",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "console.error [VaultPad] scanTree refused: \"∅\""
+   ]
+  },
+  {
+   "label": "first run",
+   "styles": [
+    "font-size: 12px; font-weight: 600; color: var(--text-primary);",
+    "font-size: 10.5px; line-height: 1.5; color: var(--text-muted);",
+    "align-self: flex-start; margin-top: 2px; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 11.5px; font-weight: 600; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); border: medium; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 45%, transparent); color: var(--accent-violet, #7c4dff);"
+   ],
+   "dom": "<div></div><div></div><div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#14\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#9\"><div style=\"#15\">vaultWidget.emptyTitle</div><div style=\"#11\">vaultWidget.emptyWhat</div><div style=\"#16\">vaultWidget.emptyHow</div><button style=\"#17\">vaultWidget.createFirst</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27,56,85-110,122-126,116",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "window.add mnemo:open-vault",
+    "setInterval 8000"
+   ]
+  },
+  {
+   "label": "create dialog",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#14\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#9\"><div style=\"#15\">vaultWidget.emptyTitle</div><div style=\"#11\">vaultWidget.emptyWhat</div><div style=\"#16\">vaultWidget.emptyHow</div><button style=\"#17\">vaultWidget.createFirst</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div><div data-probe=\"create\" data-props=\"{&quot;parentDir&quot;:&quot;C:/vaults&quot;,&quot;parentId&quot;:null}\"><button>create.onCreated</button><button>create.onClose</button></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27,56,85-110,122-126,116,127-129",
+   "journal": []
+  },
+  {
+   "label": "created twice, closed once",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#14\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div style=\"#9\"><div style=\"#15\">vaultWidget.emptyTitle</div><div style=\"#11\">vaultWidget.emptyWhat</div><div style=\"#16\">vaultWidget.emptyHow</div><button style=\"#17\">vaultWidget.createFirst</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27,56,85-110,130-134,116",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "prop reveal(\"v9\")",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree"
+   ]
+  },
+  {
+   "label": "no workspace",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#5\">↻</span></button></div></header><div style=\"#6\"><div style=\"#7\"><div data-probe=\"noWorkspace\" data-props=\"{}\"><button>noWorkspace.onReady</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,27,56,85,135-160",
+   "journal": [
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000",
+    "resolve mnemo.vault.hasWorkspace"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)"
+   ]
+  }
+ ],
+ "the pad: header, search, tiles, the panel, launches": [
+  {
+   "label": "the pad",
+   "styles": [
+    "display: flex; align-items: center; gap: 4px;",
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: transparent; box-shadow: none; color: var(--text-secondary); transition: background 140ms, box-shadow 140ms, color 140ms;",
+    "font-size: 9.5px; color: var(--text-secondary); padding: 2px 6px; border-radius: 8px; border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "font-size: 13px; line-height: 1;",
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 45%, transparent); color: var(--accent-violet, #7c4dff); transition: background 140ms, box-shadow 140ms, color 140ms;",
+    "font-size: 14px; line-height: 1;",
+    "flex: 1 1 0%; position: relative; overflow: hidden; display: flex; flex-direction: column;",
+    "flex: 1 1 0%; overflow: auto; padding: 10px;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;apps&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-37",
+   "journal": [
+    "localStorage.set mnemo:vaultpad_folded [\"apps\"]",
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "window.add mnemo:open-vault",
+    "setInterval 8000"
+   ]
+  },
+  {
+   "label": "mini",
+   "styles": [
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: transparent; box-shadow: none; color: var(--accent-violet, #7c4dff); transition: background 140ms, box-shadow 140ms, color 140ms;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityNormal\" aria-label=\"vaultWidget.densityNormal\" style=\"#9\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g stroke=\"currentColor\" stroke-width=\"1.2\"><rect x=\"1.2\" y=\"1.2\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"6.8\" y=\"1.2\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"1.2\" y=\"6.8\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"6.8\" y=\"6.8\" width=\"4\" height=\"4\" rx=\"1\"></rect></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;apps&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:true,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,38-41,17-37",
+   "journal": [
+    "localStorage.set mnemo:vaultpad_mini 1"
+   ]
+  },
+  {
+   "label": "header used",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;apps&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,51-60,37",
+   "journal": [
+    "localStorage.set mnemo:vaultpad_mini 0",
+    "prop weights.muteAll({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":0,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled"
+   ]
+  },
+  {
+   "label": "search: nothing",
+   "styles": [
+    "padding: 10px 4px; font-size: 11px; color: var(--text-muted);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;zzz&quot;}\"><button>search.onChange</button></div><div style=\"#10\">vaultWidget.searchNoMatch{\"query\":\"zzz\"}</div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,51-52,61,37",
+   "journal": []
+  },
+  {
+   "label": "search: a nested match",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;thè&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[&quot;v2&quot;],&quot;foldedGroups&quot;:[],&quot;hideEmptyGroups&quot;:true,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,51-52,62-69,37",
+   "journal": []
+  },
+  {
+   "label": "groups toggled",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;CUSTOM&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,51-52,62-69,37",
+   "journal": [
+    "localStorage.set mnemo:vaultpad_folded []",
+    "localStorage.set mnemo:vaultpad_folded [\"CUSTOM\"]",
+    "prop weights.change(\"v1\", 0)"
+   ]
+  },
+  {
+   "label": "panel open",
+   "styles": [
+    "position: absolute; inset: 0px; z-index: 2;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;CUSTOM&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div><div data-motion=\"{&quot;initial&quot;:{&quot;x&quot;:&quot;104%&quot;},&quot;animate&quot;:{&quot;x&quot;:0},&quot;exit&quot;:{&quot;x&quot;:&quot;104%&quot;},&quot;transition&quot;:{&quot;type&quot;:&quot;tween&quot;,&quot;duration&quot;:0.22,&quot;ease&quot;:&quot;easeOut&quot;}}\" style=\"#11\"><div data-probe=\"panel\" data-props=\"{&quot;vault&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;weight&quot;:100,&quot;tileMetrics&quot;:[{&quot;label&quot;:&quot;vaultWidget.chronicles&quot;,&quot;value&quot;:null}],&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;dense&quot;:true,&quot;descendants&quot;:[{&quot;id&quot;:&quot;v21&quot;,&quot;name&quot;:&quot;Thèse&quot;}]}\"><button>panel.onWeightChange</button><button>panel.onBack</button><button>panel.onRefresh</button><button>panel.onDeleted</button><button>panel.onCreateSub</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,51-52,62-76,37",
+   "journal": []
+  },
+  {
+   "label": "panel back",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;CUSTOM&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,77-86,37",
+   "journal": [
+    "prop weights.change(\"v2\", 40)",
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled"
+   ]
+  },
+  {
+   "label": "deleted",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,87-96,37",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled"
+   ]
+  },
+  {
+   "label": "launch refused",
+   "styles": [
+    "margin-bottom: 8px; padding: 6px 8px; border-radius: 8px; font-size: 10px; line-height: 1.4; color: var(--text-primary); background: rgba(255, 69, 58, 0.12); border: 1px solid rgba(255, 69, 58, 0.35);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div style=\"#12\">vaultWidget.launchNotInstalled</div><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;CUSTOM&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,97,87-96,37",
+   "journal": [
+    "console.error [VaultPad] launch failed: notes gone",
+    "setTimeout 6000"
+   ]
+  },
+  {
+   "label": "banner gone after 6 s",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;CUSTOM&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,87-96,37",
+   "journal": [
+    "clearTimeout (setTimeout 6000)"
+   ]
+  },
+  {
+   "label": "launch refused, unknown code",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div style=\"#12\">hub.err.launchFailed</div><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;CUSTOM&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,98,87-96,37",
+   "journal": [
+    "setTimeout 6000"
+   ]
+  },
+  {
+   "label": "launched; a human vault has no app",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[&quot;CUSTOM&quot;],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:null,&quot;miniPad&quot;:false,&quot;flashId&quot;:&quot;v1&quot;,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7,42-50,17-26,87-96,37",
+   "journal": [
+    "clearTimeout (setTimeout 6000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "launches [[\"notes\"],[\"notes\"],[\"notes\"]]",
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)"
+   ]
+  }
+ ],
+ "outside news: weights, deep links, tree changes, the poll": [
+  {
+   "label": "opened on a deep link, all muted",
+   "styles": [
+    "display: flex; align-items: center; gap: 4px;",
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: transparent; box-shadow: none; color: var(--text-secondary); transition: background 140ms, box-shadow 140ms, color 140ms;",
+    "font-size: 9.5px; color: var(--text-secondary); padding: 2px 6px; border-radius: 8px; border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "font-size: 13px; line-height: 1;",
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 45%, transparent); color: var(--accent-violet, #7c4dff); transition: background 140ms, box-shadow 140ms, color 140ms;",
+    "font-size: 14px; line-height: 1;",
+    "flex: 1 1 0%; position: relative; overflow: hidden; display: flex; flex-direction: column;",
+    "flex: 1 1 0%; overflow: auto; padding: 10px;",
+    "position: absolute; inset: 0px; z-index: 2;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">0/3</span><button title=\"vaultWidget.enableAll\" aria-label=\"vaultWidget.enableAll\" style=\"#2\"><span style=\"#4\">◉</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;miniPad&quot;:false,&quot;flashId&quot;:null,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div><div data-motion=\"{&quot;initial&quot;:{&quot;x&quot;:&quot;104%&quot;},&quot;animate&quot;:{&quot;x&quot;:0},&quot;exit&quot;:{&quot;x&quot;:&quot;104%&quot;},&quot;transition&quot;:{&quot;type&quot;:&quot;tween&quot;,&quot;duration&quot;:0.22,&quot;ease&quot;:&quot;easeOut&quot;}}\" style=\"#9\"><div data-probe=\"panel\" data-props=\"{&quot;vault&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;weight&quot;:100,&quot;tileMetrics&quot;:[{&quot;label&quot;:&quot;vaultWidget.chronicles&quot;,&quot;value&quot;:null}],&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;dense&quot;:true,&quot;descendants&quot;:[]}\"><button>panel.onWeightChange</button><button>panel.onBack</button><button>panel.onRefresh</button><button>panel.onDeleted</button><button>panel.onCreateSub</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-44",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "window.add mnemo:open-vault",
+    "setInterval 8000"
+   ]
+  },
+  {
+   "label": "weights from elsewhere",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">0/3</span><button title=\"vaultWidget.enableAll\" aria-label=\"vaultWidget.enableAll\" style=\"#2\"><span style=\"#4\">◉</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div style=\"#7\"><div style=\"#8\"><div data-probe=\"search\" data-props=\"{&quot;value&quot;:&quot;&quot;}\"><button>search.onChange</button></div><div data-probe=\"groups\" data-props=\"{&quot;knowledgeState&quot;:{&quot;state&quot;:&quot;ready&quot;},&quot;nodes&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v1&quot;,&quot;displayName&quot;:&quot;Cours&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;v2&quot;,&quot;displayName&quot;:&quot;Recherche&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v2&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;depth&quot;:0,&quot;children&quot;:[{&quot;manifest&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;children&quot;:[],&quot;depth&quot;:1}]},{&quot;manifest&quot;:{&quot;id&quot;:&quot;app1&quot;,&quot;displayName&quot;:&quot;APP-notes&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/app1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;appSandbox&quot;:{&quot;appId&quot;:&quot;notes&quot;,&quot;tile&quot;:{&quot;metrics&quot;:[{&quot;label&quot;:&quot;Events&quot;,&quot;spine&quot;:&quot;event&quot;}]}}},&quot;children&quot;:[],&quot;depth&quot;:0},{&quot;manifest&quot;:{&quot;id&quot;:&quot;k1&quot;,&quot;displayName&quot;:&quot;Pack&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/k1&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:null,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[],&quot;knowledgePack&quot;:{&quot;appId&quot;:&quot;law&quot;,&quot;pack&quot;:&quot;co&quot;}},&quot;children&quot;:[],&quot;depth&quot;:0}],&quot;weights&quot;:{&quot;v1&quot;:0},&quot;expandedIds&quot;:[],&quot;foldedGroups&quot;:[],&quot;hideEmptyGroups&quot;:false,&quot;spineStatsByVault&quot;:{&quot;v1&quot;:[{&quot;spine_type&quot;:&quot;note&quot;,&quot;total&quot;:4}],&quot;app1&quot;:[{&quot;spine_type&quot;:&quot;event&quot;,&quot;total&quot;:7}]},&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;selected&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;miniPad&quot;:false,&quot;flashId&quot;:null,&quot;appSandboxTint&quot;:&quot;rgba(139, 92, 246, 1)&quot;}\"><button>groups.onToggleGroup</button><button>groups.onToggleExpand</button><button>groups.onToggleMute</button><button>groups.onSelect</button><button>groups.onLaunchApp</button><button>groups.metricsFor</button><button>groups.memBytesFor</button></div></div><div data-motion=\"{&quot;initial&quot;:{&quot;x&quot;:&quot;104%&quot;},&quot;animate&quot;:{&quot;x&quot;:0},&quot;exit&quot;:{&quot;x&quot;:&quot;104%&quot;},&quot;transition&quot;:{&quot;type&quot;:&quot;tween&quot;,&quot;duration&quot;:0.22,&quot;ease&quot;:&quot;easeOut&quot;}}\" style=\"#9\"><div data-probe=\"panel\" data-props=\"{&quot;vault&quot;:{&quot;id&quot;:&quot;v21&quot;,&quot;displayName&quot;:&quot;Thèse&quot;,&quot;absolutePath&quot;:&quot;C:/vaults/v21&quot;,&quot;type&quot;:&quot;CUSTOM&quot;,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;icon&quot;:&quot;🧪&quot;,&quot;parentId&quot;:&quot;v2&quot;,&quot;protection&quot;:&quot;NORMAL&quot;,&quot;permissions&quot;:{},&quot;docWatchTargets&quot;:[]},&quot;weight&quot;:100,&quot;tileMetrics&quot;:[{&quot;label&quot;:&quot;vaultWidget.chronicles&quot;,&quot;value&quot;:null}],&quot;appNames&quot;:{&quot;notes&quot;:&quot;Notes Pro&quot;},&quot;dense&quot;:true,&quot;descendants&quot;:[]}\"><button>panel.onWeightChange</button><button>panel.onBack</button><button>panel.onRefresh</button><button>panel.onDeleted</button><button>panel.onCreateSub</button></div></div></div><div data-probe=\"footer\" data-props=\"{&quot;dwActive&quot;:true,&quot;dwLast&quot;:{&quot;path&quot;:&quot;x.md&quot;},&quot;ram&quot;:{&quot;used&quot;:1}}\"></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-44",
+   "journal": [
+    "prop weights.resetAll({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":0,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "window.dispatch mnemo:vaultWeightsChanged {\"byId\":{\"v1\":0}}",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s VaultWidget \n    at VaultWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\VaultWidget.tsx:83:63)",
+    "window.dispatch mnemo:vaultWeightsChanged {\"byId\":{\"v1\":0}}",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s VaultWidget \n    at VaultWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\VaultWidget.tsx:83:63)",
+    "window.dispatch mnemo:vaultWeightsChanged {}"
+   ]
+  },
+  {
+   "label": "a deep link to nothing",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-44",
+   "journal": [
+    "window.dispatch mnemo:open-vault"
+   ]
+  },
+  {
+   "label": "tree changed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26,45-54,37-44",
+   "journal": [
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s VaultWidget \n    at VaultWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\VaultWidget.tsx:83:63)",
+    "console.error Warning: An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act%s VaultWidget \n    at VaultWidget (C:\\Users\\crypt\\Documents\\TRAVAIL\\_MNEMOSYNE OS\\.claude\\worktrees\\complexity-comp-widgets-9ec536\\apps\\infinity-edition\\src\\renderer\\src\\components\\widgets\\VaultWidget.tsx:83:63)",
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled"
+   ]
+  },
+  {
+   "label": "poll: same vaults",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26,45-54,37-44",
+   "journal": [
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree"
+   ]
+  },
+  {
+   "label": "poll: a vault went away",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26,45-54,37-44",
+   "journal": [
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.vault.hasWorkspace()",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled"
+   ]
+  },
+  {
+   "label": "poll failed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-26,45-54,37-44",
+   "journal": [
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "reject mnemo.vault.scanTree poll down",
+    "console.warn [VaultPad] vault-set poll failed: {}"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)"
+   ]
+  }
+ ],
+ "far away": [
+  {
+   "label": "far",
+   "styles": [
+    "display: flex; align-items: center; gap: 4px;",
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: transparent; box-shadow: none; color: var(--text-secondary); transition: background 140ms, box-shadow 140ms, color 140ms;",
+    "font-size: 9.5px; color: var(--text-secondary); padding: 2px 6px; border-radius: 8px; border: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums;",
+    "font-size: 13px; line-height: 1;",
+    "width: 24px; height: 24px; padding: 0px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: medium; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 45%, transparent); color: var(--accent-violet, #7c4dff); transition: background 140ms, box-shadow 140ms, color 140ms;",
+    "font-size: 14px; line-height: 1;"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"vaultWidget.title\"><header><div style=\"#1\"><button title=\"vaultWidget.densityMini\" aria-label=\"vaultWidget.densityMini\" style=\"#2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"1.7\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"1.7\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"6\" cy=\"10.3\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"1.7\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"6\" r=\"1.05\"></circle><circle cx=\"10.3\" cy=\"10.3\" r=\"1.05\"></circle></g></svg></button><span style=\"#3\">2/3</span><button title=\"vaultWidget.muteAll\" aria-label=\"vaultWidget.muteAll\" style=\"#2\"><span style=\"#4\">◎</span></button><button title=\"vaultWidget.addVault\" aria-label=\"vaultWidget.addVault\" style=\"#5\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.6v8.8M1.6 6h8.8\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></button><button title=\"vaultWidget.refresh\" aria-label=\"vaultWidget.refresh\" style=\"#2\"><span style=\"#6\">↻</span></button></div></header><div data-probe=\"far\" data-props=\"{&quot;items&quot;:[{&quot;id&quot;:&quot;v1&quot;,&quot;name&quot;:&quot;Cours&quot;,&quot;count&quot;:4,&quot;isApp&quot;:false,&quot;accent&quot;:&quot;rgba(139, 92, 246, 1)&quot;},{&quot;id&quot;:&quot;v2&quot;,&quot;name&quot;:&quot;Recherche&quot;,&quot;count&quot;:null,&quot;isApp&quot;:false,&quot;accent&quot;:&quot;rgba(139, 92, 246, 1)&quot;},{&quot;id&quot;:&quot;v21&quot;,&quot;name&quot;:&quot;Thèse&quot;,&quot;count&quot;:null,&quot;isApp&quot;:false,&quot;accent&quot;:&quot;rgba(139, 92, 246, 1)&quot;},{&quot;id&quot;:&quot;app1&quot;,&quot;name&quot;:&quot;Notes Pro&quot;,&quot;count&quot;:7,&quot;isApp&quot;:true,&quot;accent&quot;:&quot;rgba(139, 92, 246, 1)&quot;},{&quot;id&quot;:&quot;k1&quot;,&quot;name&quot;:&quot;Law · CO&quot;,&quot;count&quot;:null,&quot;isApp&quot;:false,&quot;accent&quot;:&quot;rgba(139, 92, 246, 1)&quot;}],&quot;loading&quot;:false,&quot;canCreate&quot;:true,&quot;weights&quot;:{}}\"><button>far.onCreate</button><button>far.onSolo</button><button>far.onAll</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-28",
+   "journal": [
+    "call mnemo.vault.hasWorkspace()",
+    "window.add mnemo:vaultWeightsChanged",
+    "window.add mnemo:open-vault",
+    "setInterval 8000",
+    "resolve mnemo.vault.hasWorkspace",
+    "call mnemo.vault.getConfig()",
+    "resolve mnemo.vault.getConfig",
+    "call mnemo.vault.scanTree({\"withKnowledge\":true})",
+    "resolve mnemo.vault.scanTree",
+    "call mnemo.plugins.getInstalled()",
+    "resolve mnemo.plugins.getInstalled",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)",
+    "window.add mnemo:open-vault",
+    "setInterval 8000"
+   ]
+  },
+  {
+   "label": "far used",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-28",
+   "journal": [
+    "prop weights.solo(\"v1\")",
+    "prop weights.resetAll()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove mnemo:vaultWeightsChanged",
+    "window.remove mnemo:open-vault",
+    "clearInterval (setInterval 8000)"
+   ]
+  }
+ ]
+}

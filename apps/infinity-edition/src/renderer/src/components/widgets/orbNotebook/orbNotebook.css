@@ -1,0 +1,118 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* The voice-command review window (doc 207 §6, §11.7): the app's own theme, the
+   same surfaces, borders, text colours and violet accent as Settings
+   (settings/panelStyles.ts), scoped under .on-root so nothing leaks into the
+   board. The layout follows the WINDOW's width (container queries), never the
+   screen's, like the review window (doc 196 §18). */
+.on-root {
+  container: on-root / inline-size;
+  color: var(--text-primary);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+}
+.on-root .card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+/* 34 px buttons and 13 px text: readable without leaning in (doc 196 §18). */
+.on-root button {
+  min-height: 34px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.on-root button:disabled { opacity: 0.45; cursor: default; }
+.on-root button:hover:not(:disabled) { border-color: var(--border-active); color: var(--text-primary); }
+.on-root button.primary,
+.on-root .chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-violet) 55%, transparent);
+}
+.on-root .lab {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+.on-root .count {
+  margin-left: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.on-root input, .on-root select, .on-root textarea {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.on-muted { color: var(--text-muted); margin: 0; line-height: 1.5; }
+/* On, but the model to read with is not installed (doc 207 §13.5): said, not hidden behind « Download ». */
+.on-warn { color: var(--accent-warning-text); margin: 0; line-height: 1.5; }
+.on-error { color: var(--accent-danger-text); margin: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.on-ok { color: var(--accent-success-text); margin: 0; }
+.on-pad { padding: 12px; }
+.on-link { min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: var(--accent-info-text) !important; text-decoration: underline; word-break: break-all; text-align: left; }
+
+.on-top { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--border-subtle); }
+.on-engine { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.on-engine p { margin: 0; line-height: 1.5; }
+.on-engine-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.on-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+.on-queue { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; }
+.on-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.on-entry { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.on-entry.labelled { opacity: 0.85; }
+.on-text { margin: 0; font-size: 15px; line-height: 1.4; }
+.on-heard { font-style: italic; }
+.on-shared { color: var(--accent-success-text); }
+.on-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.on-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--text-secondary); }
+.on-rewrite { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
+.on-rewrite textarea { flex: 1 1 260px; min-width: 0; }
+
+.on-side { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 72px; }
+.on-stats, .on-share { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.on-stats h3, .on-share h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.on-stats dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
+.on-stats dt { color: var(--text-secondary); font-size: 13px; }
+.on-stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.on-field { display: flex; flex-direction: column; gap: 4px; }
+.on-preview { display: flex; flex-direction: column; gap: 8px; }
+.on-preview pre {
+  margin: 0; max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 12px; padding: 8px;
+  background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 6px;
+}
+
+/* Wide window: the queue scrolls on the left, the statistics and the contribution stay on the right. */
+@container on-root (min-width: 900px) {
+  .on-body { flex-direction: row; overflow: hidden; }
+  .on-queue { flex: 1; min-width: 0; overflow: auto; }
+  .on-side { width: 360px; flex: 0 0 360px; overflow: auto; border-left: 1px solid var(--border-subtle); }
+}
+
+/* Teaching the orb a word, and the learned words (doc 207 §14). */
+.on-teach { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+.on-teach select { min-height: 34px; max-width: 320px; }
+.on-learned ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.on-learned li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.on-learned li button { margin-left: auto; }

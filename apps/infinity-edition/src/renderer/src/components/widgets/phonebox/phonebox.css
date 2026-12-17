@@ -1,0 +1,58 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* PhoneBox window (doc 263 lot 1). An INTERNAL window: the app's theme
+   variables only, no colour of its own (skill style-cartouche §0). */
+.pbx-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+  overflow: auto;
+}
+.pbx-root *, .pbx-root *::before, .pbx-root *::after { box-sizing: border-box; }
+.pbx-root p { margin: 0; }
+.pbx-root h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+.pbx-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+.pbx-muted { color: var(--text-secondary); font-size: 12px; }
+.pbx-code { font-family: var(--font-mono, monospace); word-break: break-word; }
+.pbx-warn { color: var(--warning, var(--accent)); font-size: 12px; }
+
+.pbx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pbx-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--text-on-accent, var(--text-primary));
+  font: inherit;
+  cursor: pointer;
+}
+.pbx-btn.pbx-quiet { background: transparent; color: var(--text-primary); }
+.pbx-btn:hover { border-color: var(--border-focus); }
+
+.pbx-state { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.pbx-state li { display: flex; align-items: center; gap: 8px; }
+.pbx-state li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); flex: none; }
+.pbx-state li.is-on::before { background: var(--accent); }
+
+.pbx-remotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pbx-remote { padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
+.pbx-remote.has-broken { border-color: var(--warning, var(--accent)); }
+.pbx-remote-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.pbx-remote-head .pbx-muted { margin-left: auto; }
+.pbx-tag { padding: 1px 6px; border: 1px solid var(--border-subtle); border-radius: 999px; font-size: 11px; color: var(--text-secondary); }
+.pbx-broken { margin: 2px 0 0 16px; padding: 0; color: var(--warning, var(--accent)); font-size: 12px; }

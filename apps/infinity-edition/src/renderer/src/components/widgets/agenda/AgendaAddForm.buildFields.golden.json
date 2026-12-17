@@ -1,0 +1,282 @@
+{
+ "no title: nothing is written": [],
+ "a blank title: nothing is written": [],
+ "an unreadable start: nothing is written": [],
+ "a title on the default start": [
+  [
+   "onAdd",
+   {
+    "title": "Call the bank",
+    "startAt": "2026-12-11T10:40",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "every plain field, a reminder": [
+  [
+   "onAdd",
+   {
+    "title": "Review",
+    "startAt": "2026-12-15T14:00",
+    "endAt": "2026-12-15T15:30",
+    "location": "Room 4",
+    "description": "bring the deck",
+    "alarmMinutesBefore": 15
+   }
+  ]
+ ],
+ "blank place and note are left out, reminder at the time": [
+  [
+   "onAdd",
+   {
+    "title": "Standup",
+    "startAt": "2026-12-16T09:00",
+    "alarmMinutesBefore": 0
+   }
+  ]
+ ],
+ "all day, ticked by hand": [
+  [
+   "onAdd",
+   {
+    "title": "Holiday",
+    "startAt": "2026-12-24T00:00",
+    "allDay": true,
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "a dragged range": [
+  [
+   "onAdd",
+   {
+    "title": "Trip",
+    "startAt": "2026-12-20T00:00",
+    "endAt": "2026-12-22T23:59",
+    "allDay": true,
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "a time-grid slot": [
+  [
+   "onAdd",
+   {
+    "title": "Lunch talk",
+    "startAt": "2026-12-17T13:00",
+    "endAt": "2026-12-17T14:30",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "repeats daily": [
+  [
+   "onAdd",
+   {
+    "title": "Pills",
+    "startAt": "2026-12-12T08:00",
+    "recurrence": {
+     "kind": "daily"
+    },
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "repeats weekly": [
+  [
+   "onAdd",
+   {
+    "title": "Gym",
+    "startAt": "2026-12-12T18:00",
+    "recurrence": {
+     "kind": "weekly",
+     "weekdays": []
+    },
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "repeats monthly": [
+  [
+   "onAdd",
+   {
+    "title": "Rent",
+    "startAt": "2026-12-01T09:00",
+    "recurrence": {
+     "kind": "monthly"
+    },
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "repeats yearly": [
+  [
+   "onAdd",
+   {
+    "title": "Birthday",
+    "startAt": "2026-12-30T09:00",
+    "recurrence": {
+     "kind": "yearly"
+    },
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "the custom editor, freshly opened": [
+  [
+   "onAdd",
+   {
+    "title": "Course",
+    "startAt": "2026-12-14T19:00",
+    "recurrence": {
+     "kind": "weekly",
+     "weekdays": [
+      1
+     ]
+    },
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "editing a stored rule the editor cannot show": [
+  [
+   "onSave",
+   "ev1",
+   {
+    "title": "Board",
+    "startAt": "2026-12-14T09:00",
+    "endAt": "2026-12-14T10:00",
+    "rrule": "FREQ=MONTHLY;BYDAY=MO;BYSETPOS=-1",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "editing a weekly series with weekdays and an end": [
+  [
+   "onSave",
+   "ev1",
+   {
+    "title": "Class",
+    "startAt": "2026-12-14T09:00",
+    "endAt": "2026-12-14T10:00",
+    "recurrence": {
+     "kind": "weekly",
+     "weekdays": [
+      1,
+      3
+     ]
+    },
+    "recurrenceUntil": "2026-12-31T23:59",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "editing a series switched to none": [
+  [
+   "onSave",
+   "ev1",
+   {
+    "title": "Class",
+    "startAt": "2026-12-14T09:00",
+    "endAt": "2026-12-14T10:00",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "editing a plain event with a reminder and a note": [
+  [
+   "onSave",
+   "ev1",
+   {
+    "title": "Doctor (moved)",
+    "startAt": "2026-12-14T09:00",
+    "endAt": "2026-12-14T10:00",
+    "location": "Clinic",
+    "description": "fasting",
+    "alarmMinutesBefore": 60
+   }
+  ]
+ ],
+ "quick entry: a day and an hour": [
+  [
+   "onAdd",
+   {
+    "title": "Dentist",
+    "startAt": "2026-12-12T14:00",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "quick entry: a duration alone": [
+  [
+   "onAdd",
+   {
+    "title": "Workshop",
+    "startAt": "2026-12-18T10:00",
+    "endAt": "2026-12-18T12:00",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "quick entry: a repeat": [
+  [
+   "onAdd",
+   {
+    "title": "Yoga",
+    "startAt": "2026-12-14T19:00",
+    "recurrence": {
+     "kind": "weekly",
+     "weekdays": [
+      1
+     ]
+    },
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "quick entry: a repeat only a rule can say": [
+  [
+   "onAdd",
+   {
+    "title": "Team sync",
+    "startAt": "2026-12-15T15:00",
+    "rrule": "FREQ=WEEKLY;INTERVAL=2",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "quick entry: the repeat select wins": [
+  [
+   "onAdd",
+   {
+    "title": "Yoga",
+    "startAt": "2026-12-14T19:00",
+    "recurrence": {
+     "kind": "daily"
+    },
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "quick entry kept as typed": [
+  [
+   "onAdd",
+   {
+    "title": "Dentist tomorrow 2pm",
+    "startAt": "2026-12-11T10:40",
+    "alarmMinutesBefore": null
+   }
+  ]
+ ],
+ "quick entry with an all-day day": [
+  [
+   "onAdd",
+   {
+    "title": "Conference",
+    "startAt": "2026-12-18T00:00",
+    "allDay": true,
+    "alarmMinutesBefore": null
+   }
+  ]
+ ]
+}

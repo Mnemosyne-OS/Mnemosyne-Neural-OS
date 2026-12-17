@@ -1,0 +1,49 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": [
+      "ESNext",
+      "dom",
+      "dom.iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "outDir": "dist-electron/renderer",
+    "rootDir": "../..",
+    "paths": {
+      "@/*": [
+        "./src/renderer/src/*"
+      ],
+      "@mnemosyne_os/avatar": [
+        "../../packages/avatar/src/index.ts"
+      ],
+      "@mnemosyne_os/avatar/*": [
+        "../../packages/avatar/src/*"
+      ],
+      "@mnemosyne-workspace/widget-docs": [
+        "../../packages/widget-docs/src/index.ts"
+      ],
+      "@mnemosyne-workspace/widget-docs/node": [
+        "../../packages/widget-docs/src/node.ts"
+      ],
+      "@mnemosyne-workspace/widget-docs/*": [
+        "../../packages/widget-docs/src/*"
+      ]
+    },
+    "types": [
+      "vite/client"
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "src/renderer/**/*.ts",
+    "src/renderer/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-electron"
+  ]
+}

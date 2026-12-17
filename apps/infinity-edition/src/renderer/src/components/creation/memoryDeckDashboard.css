@@ -1,0 +1,32 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* The memory deck's dashboard (doc 270 §13.9): one row per setting, label then choices. */
+.mdd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0 4px;
+}
+.mdd-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+}
+.mdd-label {
+  flex: 0 0 120px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.mdd-seg { margin-left: 0; flex-wrap: wrap; }
+.mdd-seg .cs-seg-btn { height: 28px; padding: 0 10px; font-size: 12px; }
+.mdd-seg .cs-seg-btn:disabled { opacity: 0.38; cursor: default; }
+.mdd-hint { margin: 0 0 0 128px; font-size: 12px; }
+@media (max-width: 560px) {
+  .mdd-label { flex-basis: 100%; }
+  .mdd-hint { margin-left: 0; }
+}

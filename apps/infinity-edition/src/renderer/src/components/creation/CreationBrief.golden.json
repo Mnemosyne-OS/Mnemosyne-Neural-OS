@@ -1,0 +1,436 @@
+{
+ "a new creation asked by the cloud": [
+  {
+   "label": "asking",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.002\"}</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">What is it for?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Work</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">Home</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"reply\":{\"type\":\"question\",\"question\":\"What is it for?\",\"choices\":[\"Work\",\"Home\"]},\"costUsd\":0.002}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#13"
+  },
+  {
+   "label": "the first question, its cost",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.002\"}</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">What is it for?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Work</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">Home</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#13"
+  },
+  {
+   "label": "the second, a cost unknown",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li></ol><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">Which style?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Plain</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">Bright</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[{\"role\":\"assistant\",\"text\":\"What is it for?\"},{\"role\":\"person\",\"text\":\"Work\"}],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"reply\":{\"type\":\"question\",\"question\":\"Which style?\",\"choices\":[\"Plain\",\"Bright\"]},\"costUsd\":null}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#16"
+  },
+  {
+   "label": "Enter on an empty field: nothing",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li></ol><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">Which style?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Plain</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">Bright</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#16"
+  },
+  {
+   "label": "typed",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li></ol><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">Which style?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Plain</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">Bright</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"  plain and calm \"><button type=\"button\" class=\"cs-btn\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"  plain and calm \""
+   ],
+   "focus": "input#16"
+  },
+  {
+   "label": "the final text",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li><li class=\"is-q\">Which style?</li><li class=\"is-a\">plain and calm</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalNew</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalNew\">A todo app for work, plain.</textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\">creation.brief.validateNew</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[{\"role\":\"assistant\",\"text\":\"What is it for?\"},{\"role\":\"person\",\"text\":\"Work\"},{\"role\":\"assistant\",\"text\":\"Which style?\"},{\"role\":\"person\",\"text\":\"plain and calm\"}],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"reply\":{\"type\":\"final\",\"text\":\"A todo app for work, plain.\"},\"costUsd\":0.001}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 textarea value=\"A todo app for work, plain.\""
+   ],
+   "focus": "textarea#14"
+  },
+  {
+   "label": "too long: validate disabled",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li><li class=\"is-q\">Which style?</li><li class=\"is-a\">plain and calm</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalNew</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalNew\">yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy</textarea><p class=\"cs-error\" role=\"alert\">creation.brief.tooLong {\"n\":2001,\"max\":2000}</p></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\" disabled=\"\">creation.brief.validateNew</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 textarea value=\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\""
+   ],
+   "focus": "textarea#14"
+  },
+  {
+   "label": "blank: validate disabled",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li><li class=\"is-q\">Which style?</li><li class=\"is-a\">plain and calm</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalNew</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalNew\">   </textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\" disabled=\"\">creation.brief.validateNew</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 textarea value=\"   \""
+   ],
+   "focus": "textarea#14"
+  },
+  {
+   "label": "validated, trimmed",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li><li class=\"is-q\">Which style?</li><li class=\"is-a\">plain and calm</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalNew</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalNew\"> A todo app. </textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\">creation.brief.validateNew</button></div></section></div>",
+   "journal": [
+    "call onValidate(\"A todo app.\")"
+   ],
+   "form": [
+    "0 textarea value=\" A todo app. \""
+   ],
+   "focus": "textarea#14"
+  },
+  {
+   "label": "busy",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li><li class=\"is-q\">Which style?</li><li class=\"is-a\">plain and calm</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalNew</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalNew\"> A todo app. </textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\" disabled=\"\">creation.brief.validateNew</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 textarea value=\" A todo app. \""
+   ],
+   "focus": "textarea#14"
+  },
+  {
+   "label": "cancelled",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.costUnknown</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">What is it for?</li><li class=\"is-a\">Work</li><li class=\"is-q\">Which style?</li><li class=\"is-a\">plain and calm</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalNew</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalNew\"> A todo app. </textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\" disabled=\"\">creation.brief.validateNew</button></div></section></div>",
+   "journal": [
+    "call onCancel({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"[BUTTON]\",\"currentTarget\":\"[BUTTON]\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1780308000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":0,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"meta…)"
+   ],
+   "form": [
+    "0 textarea value=\" A todo app. \""
+   ],
+   "focus": "textarea#14"
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the code questions when the cloud cannot answer": [
+  {
+   "label": "the first code question, the cloud said failed",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><p class=\"cs-small cs-muted\" role=\"status\">creation.brief.cloudFailed {\"error\":\"NO_KEY\"}</p><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.units.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "reject mnemo.creation.brief -> \"NO_KEY\"",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat falls back to the code questions: NO_KEY"
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#16"
+  },
+  {
+   "label": "a choice: the second question",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.format.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.format.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.format.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.format.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.format.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#15"
+  },
+  {
+   "label": "skipped: the third",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.edit.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.edit.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.edit.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.edit.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.edit.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#15"
+  },
+  {
+   "label": "« none »: the fourth",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.item.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.item.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.item.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.item.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.item.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#15"
+  },
+  {
+   "label": "typed: the fifth",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.keys.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.keys.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.keys.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.keys.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.keys.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#15"
+  },
+  {
+   "label": "the assembled text",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalNew</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalNew\">a todo app\ncreation.brief.fb.line {\"label\":\"creation.brief.fb.units.label\",\"answer\":\"creation.brief.fb.units.c2\"}\ncreation.brief.fb.line {\"label\":\"creation.brief.fb.item.label\",\"answer\":\"a task\"}\ncreation.brief.fb.line {\"label\":\"creation.brief.fb.keys.label\",\"answer\":\"creation.brief.fb.keys.c1\"}</textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\">creation.brief.validateNew</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 textarea value=\"a todo app\\ncreation.brief.fb.line {\\\"label\\\":\\\"creation.brief.fb.units.label\\\",\\\"answer\\\":\\\"creation.brief.fb.units.c2\\\"}\\ncreation.brief.fb.line {\\\"label\\\":\\\"creation.brief.fb.item.label\\\",\\\"answer\\\":\\\"a task\\\"}\\ncreation.brief.fb.line {\\\"label\\\":\\\"creation.brief.fb.keys.label\\\",\\\"answer\\\":\\\"creation.brief.fb.keys.c1\\\"}\""
+   ],
+   "focus": "textarea#8"
+  },
+  {
+   "label": "refused, no code",
+   "html": "<div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><p class=\"cs-small cs-muted\" role=\"status\">creation.brief.cloudFailed {\"error\":\"unknown\"}</p><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.units.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":false}",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat falls back to the code questions: unknown"
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#17"
+  },
+  {
+   "label": "answered without a reply",
+   "html": "<div></div><div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.004\"}</span></header><p class=\"cs-small cs-muted\" role=\"status\">creation.brief.cloudFailed {\"error\":\"unknown\"}</p><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.units.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"costUsd\":0.004}}",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat falls back to the code questions: unknown"
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#19"
+  },
+  {
+   "label": "thrown, not an Error",
+   "html": "<div></div><div></div><div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><p class=\"cs-small cs-muted\" role=\"status\">creation.brief.cloudFailed {\"error\":\"plain\"}</p><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.units.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "reject mnemo.creation.brief -> \"plain\"",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat falls back to the code questions: plain"
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#19"
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "a change: the offer, the local route": [
+  {
+   "label": "the offer, the cloud turn counted",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.003\"}</span></header><div class=\"cs-brief-q\"><p class=\"cs-small cs-muted\" role=\"status\">creation.brief.localOffer {\"error\":\"NO_KEY\"}</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn is-primary\">creation.brief.localUse</button><button type=\"button\" class=\"cs-btn\">creation.brief.codeQuestions</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"change\",\"id\":\"c1\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":false,\"error\":\"NO_KEY\",\"data\":{\"costUsd\":0.003}}",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat offers the local adviser: NO_KEY"
+   ]
+  },
+  {
+   "label": "the local route: thinking",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.localNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.003\"}</span><span class=\"cs-chip\" data-testid=\"creation-brief-local\">creation.brief.local</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">Which part?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Header</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"change\",\"id\":\"c1\",\"route\":\"local\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"reply\":{\"type\":\"question\",\"question\":\"Which part?\",\"choices\":[\"Header\"]},\"costUsd\":0,\"route\":\"local\"}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#13"
+  },
+  {
+   "label": "the local question: free",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.localNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.003\"}</span><span class=\"cs-chip\" data-testid=\"creation-brief-local\">creation.brief.local</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">Which part?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Header</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#13"
+  },
+  {
+   "label": "the local final",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.localNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.003\"}</span><span class=\"cs-chip\" data-testid=\"creation-brief-local\">creation.brief.local</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">Which part?</li><li class=\"is-a\">Header</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalChange</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalChange\">Change the header.</textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\">creation.brief.validateChange</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"change\",\"id\":\"c1\",\"route\":\"local\",\"wish\":\"a todo app\",\"turns\":[{\"role\":\"assistant\",\"text\":\"Which part?\"},{\"role\":\"person\",\"text\":\"Header\"}],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"reply\":{\"type\":\"final\",\"text\":\"Change the header.\"},\"costUsd\":0,\"route\":\"local\"}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 textarea value=\"Change the header.\""
+   ],
+   "focus": "textarea#13"
+  },
+  {
+   "label": "validated",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.localNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.003\"}</span><span class=\"cs-chip\" data-testid=\"creation-brief-local\">creation.brief.local</span></header><ol class=\"cs-brief-log\"><li class=\"is-q\">Which part?</li><li class=\"is-a\">Header</li></ol><div class=\"cs-brief-final\"><h3 class=\"cs-block-head\">creation.brief.finalChange</h3><textarea class=\"cs-prompt\" rows=\"6\" maxlength=\"2000\" aria-label=\"creation.brief.finalChange\">Change the header.</textarea></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn is-primary\">creation.brief.validateChange</button></div></section></div>",
+   "journal": [
+    "call onValidate(\"Change the header.\")"
+   ],
+   "form": [
+    "0 textarea value=\"Change the header.\""
+   ],
+   "focus": "textarea#13"
+  },
+  {
+   "label": "the code questions chosen",
+   "html": "<div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.codeNote</span></header><p class=\"cs-small cs-muted\" role=\"status\">creation.brief.cloudFailed {\"error\":\"TIMEOUT\"}</p><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.units.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"change\",\"id\":\"c1\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "reject mnemo.creation.brief -> \"TIMEOUT\"",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat offers the local adviser: TIMEOUT"
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#17"
+  },
+  {
+   "label": "the local route failed: the code questions",
+   "html": "<div></div><div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.localNote</span><span class=\"cs-chip\" data-testid=\"creation-brief-local\">creation.brief.local</span></header><p class=\"cs-small cs-muted\" role=\"status\">creation.brief.cloudFailed {\"error\":\"local gone\"}</p><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">creation.brief.fb.units.q</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c1</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c2</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c3</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.fb.units.c4</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">creation.brief.skip</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"change\",\"id\":\"c1\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "reject mnemo.creation.brief -> \"TIMEOUT\"",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat offers the local adviser: TIMEOUT",
+    "call mnemo.creation.brief({\"kind\":\"change\",\"id\":\"c1\",\"route\":\"local\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "reject mnemo.creation.brief -> \"local gone\"",
+    "clearTimeout ",
+    "console.warn [CREATION] the brief chat falls back to the code questions: local gone"
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#19"
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "refusals, as is, closed early": [
+  {
+   "label": "written by code",
+   "html": "<div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span></header><p class=\"cs-error\" role=\"alert\">creation.brief.writtenByCode</p><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"change\",\"id\":\"deck\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":false,\"error\":\"CREATION_WRITTEN_BY_CODE: a memory deck\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unknown creation",
+   "html": "<div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span></header><p class=\"cs-error\" role=\"alert\">creation.error.other {\"error\":\"CREATION_UNKNOWN: gone\"}</p><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"change\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "reject mnemo.creation.brief -> \"CREATION_UNKNOWN: gone\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "as is, while asking",
+   "html": "<div></div><div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.002\"}</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">What is it for?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\">Work</button><button type=\"button\" class=\"cs-btn cs-brief-choice\">Home</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\">creation.brief.asIs</button></div></section></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "call onValidate(\"a todo app\")",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"reply\":{\"type\":\"question\",\"question\":\"What is it for?\",\"choices\":[\"Work\",\"Home\"]},\"costUsd\":0.002}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#15"
+  },
+  {
+   "label": "as is: busy",
+   "html": "<div></div><div></div><div><section class=\"cs-brief\" aria-label=\"creation.brief.title\" data-testid=\"creation-brief\"><header class=\"cs-brief-head\"><span class=\"cs-brief-wish\">creation.quoted {\"text\":\"a todo app\"}</span><span class=\"cs-top-gap\"></span><span class=\"cs-muted cs-small\">creation.brief.cloudNote</span><span class=\"cs-chip cs-mono\" data-testid=\"creation-brief-cost\">creation.brief.cost {\"usd\":\"$0.002\"}</span></header><div class=\"cs-brief-q\"><p class=\"cs-brief-question\">What is it for?</p><div class=\"cs-brief-choices\"><button type=\"button\" class=\"cs-btn cs-brief-choice\" disabled=\"\">Work</button><button type=\"button\" class=\"cs-btn cs-brief-choice\" disabled=\"\">Home</button></div><div class=\"cs-brief-own\"><input class=\"cs-brief-input\" placeholder=\"creation.brief.ownAnswer\" aria-label=\"creation.brief.ownAnswer\" maxlength=\"2000\" value=\"\"><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.send</button></div></div><div class=\"cs-composer-row\"><button type=\"button\" class=\"cs-btn\">creation.brief.cancel</button><span class=\"cs-top-gap\"></span><button type=\"button\" class=\"cs-btn\" disabled=\"\">creation.brief.asIs</button></div></section></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\""
+   ],
+   "focus": "input#15"
+  },
+  {
+   "label": "closed before the answer: nothing",
+   "html": "<div></div><div></div><div></div><div></div>",
+   "journal": [
+    "call mnemo.creation.brief({\"kind\":\"new\",\"wish\":\"a todo app\",\"turns\":[],\"lang\":\"en\"})",
+    "setTimeout 130000",
+    "settle mnemo.creation.brief -> {\"success\":true,\"data\":{\"reply\":{\"type\":\"question\",\"question\":\"Late?\",\"choices\":[\"Yes\"]},\"costUsd\":0.002}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

@@ -1,0 +1,5231 @@
+{
+ "nothing at all": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [],
+  "hiddenLanes": 0,
+  "hiddenByView": 0,
+  "commitCount": 0,
+  "linked": 0,
+  "ambiguous": 0
+ },
+ "the day, default window and cap": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-g",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-k",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-g",
+      "sess-k"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:77",
+     "kind": "doc",
+     "doc": 77,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "3333333cccc",
+      "at": 1796990430000,
+      "type": "docs",
+      "scope": "77",
+      "subject": "docs(77): a doc with no title",
+      "files": [
+       "docs/architecture/77_x.md"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796990430000,
+    "crowd": null,
+    "keys": [
+     "doc:77"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "scope:build",
+     "kind": "scope",
+     "doc": null,
+     "name": "build"
+    },
+    "commits": [
+     {
+      "sha": "eeeeeee5555",
+      "at": 1796989200000,
+      "type": "chore",
+      "scope": "build",
+      "subject": "chore(build): bump",
+      "files": [
+       "README.md"
+      ],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989200000,
+    "crowd": null,
+    "keys": [
+     "scope:build"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:156",
+     "kind": "doc",
+     "doc": 156,
+     "name": "Pinned orb"
+    },
+    "commits": [
+     {
+      "sha": "aaaaaaa1111",
+      "at": 1796986800000,
+      "type": "feat",
+      "scope": "orb",
+      "subject": "feat(orb): pinned orb (doc 156 §6)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "bbbbbbb2222",
+      "at": 1796987400000,
+      "type": "fix",
+      "scope": "orb",
+      "subject": "fix(orb): orb drag (doc 156)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/drag.ts"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-c"
+      ]
+     },
+     {
+      "sha": "ccccccc3333",
+      "at": 1796988000000,
+      "type": "refactor",
+      "scope": null,
+      "subject": "refactor: tidy the orb",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/tidy.ts"
+      ],
+      "onHead": true,
+      "from": "learned",
+      "recordedBy": [
+       "sess-a",
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-c",
+       "sourceId": "agent:sess-c",
+       "title": "Session sess-c",
+       "state": null,
+       "seenAt": 1796979600000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": [
+         "bbbbbbb"
+        ]
+       }
+      },
+      "from": "commits",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-c",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-e",
+       "sourceId": "agent:sess-e",
+       "title": "Session sess-e",
+       "state": "closed",
+       "seenAt": 1796986800000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null
+       }
+      },
+      "from": "learned",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-e",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796988000000,
+    "crowd": null,
+    "keys": [
+     "doc:156"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:core-engine",
+     "kind": "area",
+     "doc": null,
+     "name": "core-engine"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-j",
+       "sourceId": "agent:sess-j",
+       "title": "Session sess-j",
+       "state": null,
+       "seenAt": 1796958000000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "packages/core-engine/src/a.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-j",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796958000000,
+    "crowd": null,
+    "keys": [
+     "area:core-engine"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 0,
+  "hiddenByView": 0,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "a week: the old commit comes back": {
+  "from": 1796385600000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-g",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-k",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-g",
+      "sess-k"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-d",
+       "sourceId": "agent:sess-d",
+       "title": "Session sess-d",
+       "state": "done",
+       "seenAt": 1796731200000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "none",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-d",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:77",
+     "kind": "doc",
+     "doc": 77,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "3333333cccc",
+      "at": 1796990430000,
+      "type": "docs",
+      "scope": "77",
+      "subject": "docs(77): a doc with no title",
+      "files": [
+       "docs/architecture/77_x.md"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796990430000,
+    "crowd": null,
+    "keys": [
+     "doc:77"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "scope:build",
+     "kind": "scope",
+     "doc": null,
+     "name": "build"
+    },
+    "commits": [
+     {
+      "sha": "eeeeeee5555",
+      "at": 1796989200000,
+      "type": "chore",
+      "scope": "build",
+      "subject": "chore(build): bump",
+      "files": [
+       "README.md"
+      ],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989200000,
+    "crowd": null,
+    "keys": [
+     "scope:build"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:156",
+     "kind": "doc",
+     "doc": 156,
+     "name": "Pinned orb"
+    },
+    "commits": [
+     {
+      "sha": "aaaaaaa1111",
+      "at": 1796986800000,
+      "type": "feat",
+      "scope": "orb",
+      "subject": "feat(orb): pinned orb (doc 156 §6)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "bbbbbbb2222",
+      "at": 1796987400000,
+      "type": "fix",
+      "scope": "orb",
+      "subject": "fix(orb): orb drag (doc 156)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/drag.ts"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-c"
+      ]
+     },
+     {
+      "sha": "ccccccc3333",
+      "at": 1796988000000,
+      "type": "refactor",
+      "scope": null,
+      "subject": "refactor: tidy the orb",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/tidy.ts"
+      ],
+      "onHead": true,
+      "from": "learned",
+      "recordedBy": [
+       "sess-a",
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-c",
+       "sourceId": "agent:sess-c",
+       "title": "Session sess-c",
+       "state": null,
+       "seenAt": 1796979600000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": [
+         "bbbbbbb"
+        ]
+       }
+      },
+      "from": "commits",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-c",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-e",
+       "sourceId": "agent:sess-e",
+       "title": "Session sess-e",
+       "state": "closed",
+       "seenAt": 1796986800000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null
+       }
+      },
+      "from": "learned",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-e",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796988000000,
+    "crowd": null,
+    "keys": [
+     "doc:156"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:core-engine",
+     "kind": "area",
+     "doc": null,
+     "name": "core-engine"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-j",
+       "sourceId": "agent:sess-j",
+       "title": "Session sess-j",
+       "state": null,
+       "seenAt": 1796958000000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "packages/core-engine/src/a.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-j",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796958000000,
+    "crowd": null,
+    "keys": [
+     "area:core-engine"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:12",
+     "kind": "doc",
+     "doc": 12,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "1111111aaaa",
+      "at": 1796817600000,
+      "type": "feat",
+      "scope": "old",
+      "subject": "feat(old): two days ago (doc 12)",
+      "files": [],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796817600000,
+    "crowd": null,
+    "keys": [
+     "doc:12"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 0,
+  "hiddenByView": 0,
+  "commitCount": 9,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "cap of two lanes: open work stays, quiet lanes fold": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-g",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-k",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-g",
+      "sess-k"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 4,
+  "hiddenByView": 0,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "cap of zero": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-g",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-k",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-g",
+      "sess-k"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 4,
+  "hiddenByView": 0,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "a lineage": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-a",
+      "parent": "sess-a"
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-unknown",
+      "parent": "sess-unknown"
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-k",
+      "sess-g"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:77",
+     "kind": "doc",
+     "doc": 77,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "3333333cccc",
+      "at": 1796990430000,
+      "type": "docs",
+      "scope": "77",
+      "subject": "docs(77): a doc with no title",
+      "files": [
+       "docs/architecture/77_x.md"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796990430000,
+    "crowd": null,
+    "keys": [
+     "doc:77"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "scope:build",
+     "kind": "scope",
+     "doc": null,
+     "name": "build"
+    },
+    "commits": [
+     {
+      "sha": "eeeeeee5555",
+      "at": 1796989200000,
+      "type": "chore",
+      "scope": "build",
+      "subject": "chore(build): bump",
+      "files": [
+       "README.md"
+      ],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989200000,
+    "crowd": null,
+    "keys": [
+     "scope:build"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:156",
+     "kind": "doc",
+     "doc": 156,
+     "name": "Pinned orb"
+    },
+    "commits": [
+     {
+      "sha": "aaaaaaa1111",
+      "at": 1796986800000,
+      "type": "feat",
+      "scope": "orb",
+      "subject": "feat(orb): pinned orb (doc 156 §6)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "bbbbbbb2222",
+      "at": 1796987400000,
+      "type": "fix",
+      "scope": "orb",
+      "subject": "fix(orb): orb drag (doc 156)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/drag.ts"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-c"
+      ]
+     },
+     {
+      "sha": "ccccccc3333",
+      "at": 1796988000000,
+      "type": "refactor",
+      "scope": null,
+      "subject": "refactor: tidy the orb",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/tidy.ts"
+      ],
+      "onHead": true,
+      "from": "learned",
+      "recordedBy": [
+       "sess-a",
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-c",
+       "sourceId": "agent:sess-c",
+       "title": "Session sess-c",
+       "state": null,
+       "seenAt": 1796979600000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": [
+         "bbbbbbb"
+        ]
+       }
+      },
+      "from": "commits",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-c",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-e",
+       "sourceId": "agent:sess-e",
+       "title": "Session sess-e",
+       "state": "closed",
+       "seenAt": 1796986800000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null
+       }
+      },
+      "from": "learned",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-e",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796988000000,
+    "crowd": null,
+    "keys": [
+     "doc:156"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:core-engine",
+     "kind": "area",
+     "doc": null,
+     "name": "core-engine"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-j",
+       "sourceId": "agent:sess-j",
+       "title": "Session sess-j",
+       "state": null,
+       "seenAt": 1796958000000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "packages/core-engine/src/a.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-j",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796958000000,
+    "crowd": null,
+    "keys": [
+     "area:core-engine"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 0,
+  "hiddenByView": 0,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "a lineage of null": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-g",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-k",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-g",
+      "sess-k"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:77",
+     "kind": "doc",
+     "doc": 77,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "3333333cccc",
+      "at": 1796990430000,
+      "type": "docs",
+      "scope": "77",
+      "subject": "docs(77): a doc with no title",
+      "files": [
+       "docs/architecture/77_x.md"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796990430000,
+    "crowd": null,
+    "keys": [
+     "doc:77"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "scope:build",
+     "kind": "scope",
+     "doc": null,
+     "name": "build"
+    },
+    "commits": [
+     {
+      "sha": "eeeeeee5555",
+      "at": 1796989200000,
+      "type": "chore",
+      "scope": "build",
+      "subject": "chore(build): bump",
+      "files": [
+       "README.md"
+      ],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989200000,
+    "crowd": null,
+    "keys": [
+     "scope:build"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:156",
+     "kind": "doc",
+     "doc": 156,
+     "name": "Pinned orb"
+    },
+    "commits": [
+     {
+      "sha": "aaaaaaa1111",
+      "at": 1796986800000,
+      "type": "feat",
+      "scope": "orb",
+      "subject": "feat(orb): pinned orb (doc 156 §6)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "bbbbbbb2222",
+      "at": 1796987400000,
+      "type": "fix",
+      "scope": "orb",
+      "subject": "fix(orb): orb drag (doc 156)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/drag.ts"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-c"
+      ]
+     },
+     {
+      "sha": "ccccccc3333",
+      "at": 1796988000000,
+      "type": "refactor",
+      "scope": null,
+      "subject": "refactor: tidy the orb",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/tidy.ts"
+      ],
+      "onHead": true,
+      "from": "learned",
+      "recordedBy": [
+       "sess-a",
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-c",
+       "sourceId": "agent:sess-c",
+       "title": "Session sess-c",
+       "state": null,
+       "seenAt": 1796979600000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": [
+         "bbbbbbb"
+        ]
+       }
+      },
+      "from": "commits",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-c",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-e",
+       "sourceId": "agent:sess-e",
+       "title": "Session sess-e",
+       "state": "closed",
+       "seenAt": 1796986800000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null
+       }
+      },
+      "from": "learned",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-e",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796988000000,
+    "crowd": null,
+    "keys": [
+     "doc:156"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:core-engine",
+     "kind": "area",
+     "doc": null,
+     "name": "core-engine"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-j",
+       "sourceId": "agent:sess-j",
+       "title": "Session sess-j",
+       "state": null,
+       "seenAt": 1796958000000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "packages/core-engine/src/a.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-j",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796958000000,
+    "crowd": null,
+    "keys": [
+     "area:core-engine"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 0,
+  "hiddenByView": 0,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "a custom view: named, pinned, planned and hidden zones": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "custom:orb",
+     "kind": "custom",
+     "doc": null,
+     "name": "Orb and chat"
+    },
+    "commits": [
+     {
+      "sha": "aaaaaaa1111",
+      "at": 1796986800000,
+      "type": "feat",
+      "scope": "orb",
+      "subject": "feat(orb): pinned orb (doc 156 §6)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "bbbbbbb2222",
+      "at": 1796987400000,
+      "type": "fix",
+      "scope": "orb",
+      "subject": "fix(orb): orb drag (doc 156)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/drag.ts"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-c"
+      ]
+     },
+     {
+      "sha": "ccccccc3333",
+      "at": 1796988000000,
+      "type": "refactor",
+      "scope": null,
+      "subject": "refactor: tidy the orb",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/tidy.ts"
+      ],
+      "onHead": true,
+      "from": "learned",
+      "recordedBy": [
+       "sess-a",
+       "sess-g"
+      ]
+     },
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-a",
+      "parent": "sess-a"
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-unknown",
+      "parent": "sess-unknown"
+     },
+     {
+      "input": {
+       "session": "sess-c",
+       "sourceId": "agent:sess-c",
+       "title": "Session sess-c",
+       "state": null,
+       "seenAt": 1796979600000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": [
+         "bbbbbbb"
+        ]
+       }
+      },
+      "from": "commits",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-c",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-e",
+       "sourceId": "agent:sess-e",
+       "title": "Session sess-e",
+       "state": "closed",
+       "seenAt": 1796986800000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null
+       }
+      },
+      "from": "learned",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-e",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-k",
+      "sess-g"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "doc:156",
+     "area:chat"
+    ],
+    "custom": {
+     "id": "orb",
+     "label": "Orb and chat",
+     "match": [
+      "doc:156",
+      "area:chat"
+     ],
+     "color": null,
+     "pin": true,
+     "hide": false,
+     "note": null,
+     "plan": []
+    },
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "custom:hidden-open",
+     "kind": "custom",
+     "doc": null,
+     "name": "Zone hidden-open"
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": {
+     "id": "hidden-open",
+     "label": "Zone hidden-open",
+     "match": [
+      "none"
+     ],
+     "color": null,
+     "pin": false,
+     "hide": true,
+     "note": null,
+     "plan": []
+    },
+    "hiddenButOpen": true
+   },
+   {
+    "zone": {
+     "key": "custom:pinned-empty",
+     "kind": "custom",
+     "doc": null,
+     "name": "Zone pinned-empty"
+    },
+    "commits": [],
+    "sessions": [],
+    "lastAt": 0,
+    "crowd": null,
+    "keys": [
+     "doc:998"
+    ],
+    "custom": {
+     "id": "pinned-empty",
+     "label": "Zone pinned-empty",
+     "match": [
+      "doc:998"
+     ],
+     "color": null,
+     "pin": true,
+     "hide": false,
+     "note": null,
+     "plan": []
+    },
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:core-engine",
+     "kind": "area",
+     "doc": null,
+     "name": "core-engine"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-j",
+       "sourceId": "agent:sess-j",
+       "title": "Session sess-j",
+       "state": null,
+       "seenAt": 1796958000000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "packages/core-engine/src/a.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-j",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796958000000,
+    "crowd": null,
+    "keys": [
+     "area:core-engine"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "custom:planned",
+     "kind": "custom",
+     "doc": null,
+     "name": "Zone planned"
+    },
+    "commits": [],
+    "sessions": [],
+    "lastAt": 0,
+    "crowd": null,
+    "keys": [
+     "doc:999"
+    ],
+    "custom": {
+     "id": "planned",
+     "label": "Zone planned",
+     "match": [
+      "doc:999"
+     ],
+     "color": null,
+     "pin": false,
+     "hide": false,
+     "note": null,
+     "plan": [
+      {
+       "label": "later",
+       "state": "todo"
+      }
+     ]
+    },
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 0,
+  "hiddenByView": 1,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "a custom view under a cap of one": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "custom:orb",
+     "kind": "custom",
+     "doc": null,
+     "name": "Orb and chat"
+    },
+    "commits": [
+     {
+      "sha": "aaaaaaa1111",
+      "at": 1796986800000,
+      "type": "feat",
+      "scope": "orb",
+      "subject": "feat(orb): pinned orb (doc 156 §6)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "bbbbbbb2222",
+      "at": 1796987400000,
+      "type": "fix",
+      "scope": "orb",
+      "subject": "fix(orb): orb drag (doc 156)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/drag.ts"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": [
+       "sess-c"
+      ]
+     },
+     {
+      "sha": "ccccccc3333",
+      "at": 1796988000000,
+      "type": "refactor",
+      "scope": null,
+      "subject": "refactor: tidy the orb",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/tidy.ts"
+      ],
+      "onHead": true,
+      "from": "learned",
+      "recordedBy": [
+       "sess-a",
+       "sess-g"
+      ]
+     },
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-g",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-k",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-c",
+       "sourceId": "agent:sess-c",
+       "title": "Session sess-c",
+       "state": null,
+       "seenAt": 1796979600000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": [
+         "bbbbbbb"
+        ]
+       }
+      },
+      "from": "commits",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-c",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-e",
+       "sourceId": "agent:sess-e",
+       "title": "Session sess-e",
+       "state": "closed",
+       "seenAt": 1796986800000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null
+       }
+      },
+      "from": "learned",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-e",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-g",
+      "sess-k"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "doc:156",
+     "area:chat"
+    ],
+    "custom": {
+     "id": "orb",
+     "label": "Orb and chat",
+     "match": [
+      "doc:156",
+      "area:chat"
+     ],
+     "color": null,
+     "pin": true,
+     "hide": false,
+     "note": null,
+     "plan": []
+    },
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "custom:hidden-open",
+     "kind": "custom",
+     "doc": null,
+     "name": "Zone hidden-open"
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": {
+     "id": "hidden-open",
+     "label": "Zone hidden-open",
+     "match": [
+      "none"
+     ],
+     "color": null,
+     "pin": false,
+     "hide": true,
+     "note": null,
+     "plan": []
+    },
+    "hiddenButOpen": true
+   },
+   {
+    "zone": {
+     "key": "custom:pinned-empty",
+     "kind": "custom",
+     "doc": null,
+     "name": "Zone pinned-empty"
+    },
+    "commits": [],
+    "sessions": [],
+    "lastAt": 0,
+    "crowd": null,
+    "keys": [
+     "doc:998"
+    ],
+    "custom": {
+     "id": "pinned-empty",
+     "label": "Zone pinned-empty",
+     "match": [
+      "doc:998"
+     ],
+     "color": null,
+     "pin": true,
+     "hide": false,
+     "note": null,
+     "plan": []
+    },
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 2,
+  "hiddenByView": 1,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "a custom view of null": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": [
+       "sess-a"
+      ]
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": [
+       "sess-g"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-a",
+       "sourceId": "agent:sess-a",
+       "title": "Session sess-a",
+       "state": "waiting",
+       "seenAt": 1796990340000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "verificateur-logique",
+         "Explore",
+         ""
+        ],
+        "receipt": true,
+        "shas": [
+         "DDDDDDD",
+         "ccccccc",
+         "zz-not-a-sha",
+         "aaaaaaa1"
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "verificateur-logique",
+        "ok": true
+       }
+      ],
+      "helpers": 2,
+      "laid": 2,
+      "family": "sess-a",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-g",
+       "sourceId": "agent:sess-g",
+       "title": "Session sess-g",
+       "state": "blocked",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [
+         "code-review"
+        ],
+        "receipt": false,
+        "shas": [
+         "ccccccc"
+        ],
+        "commands": [
+         {
+          "subject": "fix(chat): rebased later",
+          "at": 1796986140000
+         }
+        ]
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [
+       {
+        "kind": "code-review",
+        "ok": false
+       }
+      ],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-g",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-k",
+       "sourceId": "agent:sess-k",
+       "title": "Session sess-k",
+       "state": null,
+       "seenAt": 1796990220000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-k",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990340000,
+    "crowd": {
+     "sessions": [
+      "sess-a",
+      "sess-g",
+      "sess-k"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/c.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:200",
+     "kind": "doc",
+     "doc": 200,
+     "name": "A new thing"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-h",
+       "sourceId": "agent:sess-h",
+       "title": "Session sess-h",
+       "state": null,
+       "seenAt": 1796990040000,
+       "attention": true,
+       "pendingMail": null,
+       "tree": "C:\\repo",
+       "files": null,
+       "documents": [
+        "C:/repo/docs/architecture/200_new-thing.md",
+        "D:/elsewhere/x.md"
+       ],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "waiting",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-h",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990040000,
+    "crowd": null,
+    "keys": [
+     "doc:200"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": [
+       "sess-b"
+      ]
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-b",
+       "sourceId": "agent:sess-b",
+       "title": "Session sess-b",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": null,
+        "commands": [
+         {
+          "subject": "wip",
+          "at": 1796989740000
+         },
+         {
+          "subject": "nope",
+          "at": 1796990400000
+         }
+        ]
+       }
+      },
+      "from": "none",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 1,
+      "family": "sess-b",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "sess-f",
+       "sourceId": "agent:sess-f",
+       "title": "Session sess-f",
+       "state": "working",
+       "seenAt": null,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": null
+      },
+      "from": "none",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": null,
+      "family": "sess-f",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "area:land",
+     "kind": "area",
+     "doc": null,
+     "name": "land"
+    },
+    "commits": [],
+    "sessions": [
+     {
+      "input": {
+       "session": "sess-i",
+       "sourceId": "agent:sess-i",
+       "title": "Session sess-i",
+       "state": "testing",
+       "seenAt": 1796954400000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "tools/land/land.mjs"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "quiet",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "sess-i",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796954400000,
+    "crowd": null,
+    "keys": [
+     "area:land"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 4,
+  "hiddenByView": 0,
+  "commitCount": 8,
+  "linked": 5,
+  "ambiguous": 1
+ },
+ "two families on one zone: a crowd": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "area:chat",
+     "kind": "area",
+     "doc": null,
+     "name": "chat"
+    },
+    "commits": [
+     {
+      "sha": "ddddddd4444",
+      "at": 1796988600000,
+      "type": "feat",
+      "scope": "chat",
+      "subject": "feat(chat): a chat thing",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+      ],
+      "onHead": true,
+      "from": "files",
+      "recordedBy": []
+     },
+     {
+      "sha": "4444444dddd",
+      "at": 1796990100000,
+      "type": "fix",
+      "scope": "chat",
+      "subject": "fix(chat): rebased later",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/widgets/chat/b.ts"
+      ],
+      "onHead": true,
+      "authoredAt": 1796986200000,
+      "from": "files",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [
+     {
+      "input": {
+       "session": "x1",
+       "sourceId": "agent:x1",
+       "title": "Session x1",
+       "state": null,
+       "seenAt": 1796990280000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts",
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/shared.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "x1",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "x2",
+       "sourceId": "agent:x2",
+       "title": "Session x2",
+       "state": null,
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/shared.ts",
+         "apps/infinity-edition/src/preload/index.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "live",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "x2",
+      "parent": null
+     },
+     {
+      "input": {
+       "session": "x3",
+       "sourceId": "agent:x3",
+       "title": "Session x3",
+       "state": "done",
+       "seenAt": 1796990160000,
+       "attention": false,
+       "pendingMail": null,
+       "tree": null,
+       "files": null,
+       "documents": [],
+       "read": {
+        "paths": [
+         "apps/infinity-edition/src/renderer/src/components/widgets/chat/a.ts"
+        ],
+        "capped": false,
+        "subagents": [],
+        "receipt": false,
+        "shas": []
+       }
+      },
+      "from": "files",
+      "status": "done",
+      "validators": [],
+      "helpers": 0,
+      "laid": 0,
+      "family": "x3",
+      "parent": null
+     }
+    ],
+    "lastAt": 1796990280000,
+    "crowd": {
+     "sessions": [
+      "x1",
+      "x2"
+     ],
+     "sharedFiles": [
+      "apps/infinity-edition/src/renderer/src/components/widgets/chat/shared.ts"
+     ]
+    },
+    "keys": [
+     "area:chat"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:77",
+     "kind": "doc",
+     "doc": 77,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "3333333cccc",
+      "at": 1796990430000,
+      "type": "docs",
+      "scope": "77",
+      "subject": "docs(77): a doc with no title",
+      "files": [
+       "docs/architecture/77_x.md"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796990430000,
+    "crowd": null,
+    "keys": [
+     "doc:77"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "none",
+     "kind": "none",
+     "doc": null,
+     "name": ""
+    },
+    "commits": [
+     {
+      "sha": "fffffff6666",
+      "at": 1796989800000,
+      "type": null,
+      "scope": null,
+      "subject": "wip",
+      "files": [],
+      "onHead": true,
+      "from": "none",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989800000,
+    "crowd": null,
+    "keys": [
+     "none"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "scope:build",
+     "kind": "scope",
+     "doc": null,
+     "name": "build"
+    },
+    "commits": [
+     {
+      "sha": "eeeeeee5555",
+      "at": 1796989200000,
+      "type": "chore",
+      "scope": "build",
+      "subject": "chore(build): bump",
+      "files": [
+       "README.md"
+      ],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989200000,
+    "crowd": null,
+    "keys": [
+     "scope:build"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "doc:156",
+     "kind": "doc",
+     "doc": 156,
+     "name": "Pinned orb"
+    },
+    "commits": [
+     {
+      "sha": "aaaaaaa1111",
+      "at": 1796986800000,
+      "type": "feat",
+      "scope": "orb",
+      "subject": "feat(orb): pinned orb (doc 156 §6)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/Orb.tsx"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     },
+     {
+      "sha": "bbbbbbb2222",
+      "at": 1796987400000,
+      "type": "fix",
+      "scope": "orb",
+      "subject": "fix(orb): orb drag (doc 156)",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/drag.ts"
+      ],
+      "onHead": true,
+      "from": "subject",
+      "recordedBy": []
+     },
+     {
+      "sha": "ccccccc3333",
+      "at": 1796988000000,
+      "type": "refactor",
+      "scope": null,
+      "subject": "refactor: tidy the orb",
+      "files": [
+       "apps/infinity-edition/src/renderer/src/components/shell/floatingOrb/tidy.ts"
+      ],
+      "onHead": true,
+      "from": "learned",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796988000000,
+    "crowd": null,
+    "keys": [
+     "doc:156"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 0,
+  "hiddenByView": 0,
+  "commitCount": 8,
+  "linked": 0,
+  "ambiguous": 0
+ },
+ "ties in the lane order": {
+  "from": 1796904000000,
+  "to": 1796990400000,
+  "lanes": [
+   {
+    "zone": {
+     "key": "custom:g",
+     "kind": "custom",
+     "doc": null,
+     "name": "Zone g"
+    },
+    "commits": [
+     {
+      "sha": "9999999cccc",
+      "at": 1796989200000,
+      "type": "feat",
+      "scope": "gamma",
+      "subject": "feat: three",
+      "files": [],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989200000,
+    "crowd": null,
+    "keys": [
+     "scope:gamma"
+    ],
+    "custom": {
+     "id": "g",
+     "label": "Zone g",
+     "match": [
+      "scope:gamma"
+     ],
+     "color": null,
+     "pin": true,
+     "hide": false,
+     "note": null,
+     "plan": []
+    },
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "scope:alpha",
+     "kind": "scope",
+     "doc": null,
+     "name": "alpha"
+    },
+    "commits": [
+     {
+      "sha": "9999999aaaa",
+      "at": 1796989800000,
+      "type": "feat",
+      "scope": "alpha",
+      "subject": "feat: one",
+      "files": [],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989800000,
+    "crowd": null,
+    "keys": [
+     "scope:alpha"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   },
+   {
+    "zone": {
+     "key": "scope:beta",
+     "kind": "scope",
+     "doc": null,
+     "name": "beta"
+    },
+    "commits": [
+     {
+      "sha": "9999999bbbb",
+      "at": 1796989800000,
+      "type": "feat",
+      "scope": "beta",
+      "subject": "feat: two",
+      "files": [],
+      "onHead": true,
+      "from": "scope",
+      "recordedBy": []
+     }
+    ],
+    "sessions": [],
+    "lastAt": 1796989800000,
+    "crowd": null,
+    "keys": [
+     "scope:beta"
+    ],
+    "custom": null,
+    "hiddenButOpen": false
+   }
+  ],
+  "hiddenLanes": 0,
+  "hiddenByView": 0,
+  "commitCount": 3,
+  "linked": 0,
+  "ambiguous": 0
+ }
+}

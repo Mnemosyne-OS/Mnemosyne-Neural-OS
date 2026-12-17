@@ -1,0 +1,2069 @@
+{
+ "empty": [],
+ "a component": [
+  [
+   "kw",
+   "import"
+  ],
+  [
+   null,
+   " { useState } "
+  ],
+  [
+   "kw",
+   "from"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "str",
+   "'react'"
+  ],
+  [
+   null,
+   ";\n\n"
+  ],
+  [
+   "com",
+   "// The list of books, filtered by author."
+  ],
+  [
+   null,
+   "\n"
+  ],
+  [
+   "kw",
+   "export"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "kw",
+   "default"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "kw",
+   "function"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "fn",
+   "Books"
+  ],
+  [
+   null,
+   "({ items, onPick }) {\n  "
+  ],
+  [
+   "kw",
+   "const"
+  ],
+  [
+   null,
+   " [author, setAuthor] = "
+  ],
+  [
+   "fn",
+   "useState"
+  ],
+  [
+   null,
+   "("
+  ],
+  [
+   "str",
+   "\"\""
+  ],
+  [
+   null,
+   ");\n  "
+  ],
+  [
+   "com",
+   "/* a block\n     comment */"
+  ],
+  [
+   null,
+   "\n  "
+  ],
+  [
+   "kw",
+   "const"
+  ],
+  [
+   null,
+   " shown = items."
+  ],
+  [
+   "fn",
+   "filter"
+  ],
+  [
+   null,
+   "((b) => b.author."
+  ],
+  [
+   "fn",
+   "includes"
+  ],
+  [
+   null,
+   "(author) && b.year < "
+  ],
+  [
+   "num",
+   "2000"
+  ],
+  [
+   null,
+   " || b.rating > "
+  ],
+  [
+   "num",
+   "4"
+  ],
+  [
+   null,
+   ");\n  "
+  ],
+  [
+   "kw",
+   "if"
+  ],
+  [
+   null,
+   " (shown.length === "
+  ],
+  [
+   "num",
+   "0"
+  ],
+  [
+   null,
+   ") "
+  ],
+  [
+   "kw",
+   "return"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "tag",
+   "<p"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "className"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "\"empty\""
+  ],
+  [
+   "tag",
+   ">"
+  ],
+  [
+   null,
+   "Rien à montrer"
+  ],
+  [
+   "tag",
+   "</p>"
+  ],
+  [
+   null,
+   ";\n  "
+  ],
+  [
+   "kw",
+   "return"
+  ],
+  [
+   null,
+   " (\n    "
+  ],
+  [
+   "tag",
+   "<div"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "className"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "\"books\""
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "data-count"
+  ],
+  [
+   null,
+   "={shown.length}"
+  ],
+  [
+   "tag",
+   ">"
+  ],
+  [
+   null,
+   "\n      "
+  ],
+  [
+   "tag",
+   "<input"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "value"
+  ],
+  [
+   null,
+   "={author} "
+  ],
+  [
+   "attr",
+   "onChange"
+  ],
+  [
+   null,
+   "={(e) => "
+  ],
+  [
+   "fn",
+   "setAuthor"
+  ],
+  [
+   null,
+   "(e.target.value)} "
+  ],
+  [
+   "attr",
+   "disabled"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "tag",
+   "/>"
+  ],
+  [
+   null,
+   "\n      {shown."
+  ],
+  [
+   "fn",
+   "map"
+  ],
+  [
+   null,
+   "((b) => (\n        "
+  ],
+  [
+   "tag",
+   "<Book"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "key"
+  ],
+  [
+   null,
+   "={b.id} {...b} "
+  ],
+  [
+   "attr",
+   "onClick"
+  ],
+  [
+   null,
+   "={() => "
+  ],
+  [
+   "fn",
+   "onPick"
+  ],
+  [
+   null,
+   "(b)}"
+  ],
+  [
+   "tag",
+   ">"
+  ],
+  [
+   null,
+   "\n          {b.title} — {b.author} ({b.year ?? "
+  ],
+  [
+   "str",
+   "'n/a'"
+  ],
+  [
+   null,
+   "})\n        "
+  ],
+  [
+   "tag",
+   "</Book>"
+  ],
+  [
+   null,
+   "\n      ))}\n      "
+  ],
+  [
+   "tag",
+   "<>"
+  ],
+  [
+   null,
+   "fragment {"
+  ],
+  [
+   "num",
+   "true"
+  ],
+  [
+   null,
+   " ? "
+  ],
+  [
+   "tag",
+   "<em>"
+  ],
+  [
+   null,
+   "oui"
+  ],
+  [
+   "tag",
+   "</em>"
+  ],
+  [
+   null,
+   " : "
+  ],
+  [
+   "num",
+   "null"
+  ],
+  [
+   null,
+   "}"
+  ],
+  [
+   "tag",
+   "</>"
+  ],
+  [
+   null,
+   "\n    "
+  ],
+  [
+   "tag",
+   "</div>"
+  ],
+  [
+   null,
+   "\n  );\n}\n"
+  ]
+ ],
+ "a component, streamed": [
+  {
+   "k": 37,
+   "n": 7,
+   "tail": [
+    [
+     null,
+     " "
+    ],
+    [
+     "str",
+     "'react'"
+    ],
+    [
+     null,
+     ";\n\n"
+    ],
+    [
+     "com",
+     "//"
+    ]
+   ]
+  },
+  {
+   "k": 74,
+   "n": 7,
+   "tail": [
+    [
+     null,
+     " "
+    ],
+    [
+     "str",
+     "'react'"
+    ],
+    [
+     null,
+     ";\n\n"
+    ],
+    [
+     "com",
+     "// The list of books, filtered by autho"
+    ]
+   ]
+  },
+  {
+   "k": 111,
+   "n": 16,
+   "tail": [
+    [
+     "kw",
+     "function"
+    ],
+    [
+     null,
+     " "
+    ],
+    [
+     "fn",
+     "Books"
+    ],
+    [
+     null,
+     "({ it"
+    ]
+   ]
+  },
+  {
+   "k": 148,
+   "n": 18,
+   "tail": [
+    [
+     "fn",
+     "Books"
+    ],
+    [
+     null,
+     "({ items, onPick }) {\n  "
+    ],
+    [
+     "kw",
+     "const"
+    ],
+    [
+     null,
+     " [author, set"
+    ]
+   ]
+  },
+  {
+   "k": 185,
+   "n": 23,
+   "tail": [
+    [
+     null,
+     "("
+    ],
+    [
+     "str",
+     "\"\""
+    ],
+    [
+     null,
+     ");\n  "
+    ],
+    [
+     "com",
+     "/* a block\n"
+    ]
+   ]
+  },
+  {
+   "k": 222,
+   "n": 26,
+   "tail": [
+    [
+     "com",
+     "/* a block\n     comment */"
+    ],
+    [
+     null,
+     "\n  "
+    ],
+    [
+     "kw",
+     "const"
+    ],
+    [
+     null,
+     " shown = items"
+    ]
+   ]
+  },
+  {
+   "k": 259,
+   "n": 30,
+   "tail": [
+    [
+     "fn",
+     "filter"
+    ],
+    [
+     null,
+     "((b) => b.author."
+    ],
+    [
+     "fn",
+     "includes"
+    ],
+    [
+     null,
+     "(auth"
+    ]
+   ]
+  },
+  {
+   "k": 296,
+   "n": 34,
+   "tail": [
+    [
+     "num",
+     "2000"
+    ],
+    [
+     null,
+     " || b.rating > "
+    ],
+    [
+     "num",
+     "4"
+    ],
+    [
+     null,
+     ")"
+    ]
+   ]
+  },
+  {
+   "k": 333,
+   "n": 41,
+   "tail": [
+    [
+     null,
+     ") "
+    ],
+    [
+     "kw",
+     "return"
+    ],
+    [
+     null,
+     " "
+    ],
+    [
+     "tag",
+     "<p"
+    ]
+   ]
+  },
+  {
+   "k": 370,
+   "n": 48,
+   "tail": [
+    [
+     "str",
+     "\"empty\""
+    ],
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "Rien à montrer"
+    ],
+    [
+     "tag",
+     "</p>"
+    ]
+   ]
+  },
+  {
+   "k": 407,
+   "n": 56,
+   "tail": [
+    [
+     null,
+     " "
+    ],
+    [
+     "attr",
+     "className"
+    ],
+    [
+     null,
+     "="
+    ],
+    [
+     "str",
+     "\"book"
+    ]
+   ]
+  },
+  {
+   "k": 444,
+   "n": 62,
+   "tail": [
+    [
+     null,
+     "={shown.length}"
+    ],
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n      "
+    ],
+    [
+     "tag",
+     "<"
+    ]
+   ]
+  },
+  {
+   "k": 481,
+   "n": 67,
+   "tail": [
+    [
+     "attr",
+     "value"
+    ],
+    [
+     null,
+     "={author} "
+    ],
+    [
+     "attr",
+     "onChange"
+    ],
+    [
+     null,
+     "={(e) =>"
+    ]
+   ]
+  },
+  {
+   "k": 518,
+   "n": 71,
+   "tail": [
+    [
+     "fn",
+     "setAuthor"
+    ],
+    [
+     null,
+     "(e.target.value)} "
+    ],
+    [
+     "attr",
+     "disabled"
+    ],
+    [
+     null,
+     " "
+    ]
+   ]
+  },
+  {
+   "k": 555,
+   "n": 75,
+   "tail": [
+    [
+     "tag",
+     "/>"
+    ],
+    [
+     null,
+     "\n      {shown."
+    ],
+    [
+     "fn",
+     "map"
+    ],
+    [
+     null,
+     "((b) => (\n        "
+    ]
+   ]
+  },
+  {
+   "k": 592,
+   "n": 81,
+   "tail": [
+    [
+     "attr",
+     "key"
+    ],
+    [
+     null,
+     "={b.id} {...b} "
+    ],
+    [
+     "attr",
+     "onClick"
+    ],
+    [
+     null,
+     "={() ="
+    ]
+   ]
+  },
+  {
+   "k": 629,
+   "n": 85,
+   "tail": [
+    [
+     "fn",
+     "onPick"
+    ],
+    [
+     null,
+     "(b)}"
+    ],
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n          {b.title} — {"
+    ]
+   ]
+  },
+  {
+   "k": 666,
+   "n": 87,
+   "tail": [
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n          {b.title} — {b.author} ({b.year ?? "
+    ],
+    [
+     "str",
+     "'n/a'"
+    ],
+    [
+     null,
+     "})\n       "
+    ]
+   ]
+  },
+  {
+   "k": 703,
+   "n": 91,
+   "tail": [
+    [
+     "tag",
+     "</Book>"
+    ],
+    [
+     null,
+     "\n      ))}\n      "
+    ],
+    [
+     "tag",
+     "<>"
+    ],
+    [
+     null,
+     "fragment {"
+    ]
+   ]
+  },
+  {
+   "k": 740,
+   "n": 102,
+   "tail": [
+    [
+     null,
+     "}"
+    ],
+    [
+     "tag",
+     "</>"
+    ],
+    [
+     null,
+     "\n    "
+    ],
+    [
+     "tag",
+     "</"
+    ]
+   ]
+  }
+ ],
+ "an html document": [
+  [
+   "tag",
+   "<!DOCTYPE"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "html"
+  ],
+  [
+   "tag",
+   ">"
+  ],
+  [
+   null,
+   "\n"
+  ],
+  [
+   "tag",
+   "<html"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "lang"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "\"fr\""
+  ],
+  [
+   "tag",
+   ">"
+  ],
+  [
+   null,
+   "\n"
+  ],
+  [
+   "tag",
+   "<head><meta"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "charset"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "\"utf-8\""
+  ],
+  [
+   "tag",
+   "><title>"
+  ],
+  [
+   null,
+   "Carnet"
+  ],
+  [
+   "tag",
+   "</title></head>"
+  ],
+  [
+   null,
+   "\n"
+  ],
+  [
+   "tag",
+   "<body"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "class"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "'main'"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "hidden"
+  ],
+  [
+   "tag",
+   ">"
+  ],
+  [
+   null,
+   "\n  "
+  ],
+  [
+   "tag",
+   "<p>"
+  ],
+  [
+   null,
+   "Texte {expr + "
+  ],
+  [
+   "num",
+   "1"
+  ],
+  [
+   null,
+   "} et "
+  ],
+  [
+   "tag",
+   "<b>"
+  ],
+  [
+   null,
+   "gras"
+  ],
+  [
+   "tag",
+   "</b></p>"
+  ],
+  [
+   null,
+   "\n  "
+  ],
+  [
+   "tag",
+   "<br/>"
+  ],
+  [
+   null,
+   "\n  "
+  ],
+  [
+   "tag",
+   "<img"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "src"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "\"a.png\""
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "alt"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "'it\\'s'"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "tag",
+   "/>"
+  ],
+  [
+   null,
+   "\n"
+  ],
+  [
+   "tag",
+   "</body>"
+  ],
+  [
+   null,
+   "\n"
+  ],
+  [
+   "tag",
+   "</html>"
+  ]
+ ],
+ "an html document, streamed": [
+  {
+   "k": 11,
+   "n": 3,
+   "tail": [
+    [
+     "tag",
+     "<!DOCTYPE"
+    ],
+    [
+     null,
+     " "
+    ],
+    [
+     "attr",
+     "h"
+    ]
+   ]
+  },
+  {
+   "k": 22,
+   "n": 7,
+   "tail": [
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n"
+    ],
+    [
+     "tag",
+     "<html"
+    ],
+    [
+     null,
+     " "
+    ]
+   ]
+  },
+  {
+   "k": 33,
+   "n": 12,
+   "tail": [
+    [
+     null,
+     "="
+    ],
+    [
+     "str",
+     "\"fr\""
+    ],
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n"
+    ]
+   ]
+  },
+  {
+   "k": 44,
+   "n": 13,
+   "tail": [
+    [
+     "str",
+     "\"fr\""
+    ],
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n"
+    ],
+    [
+     "tag",
+     "<head><meta"
+    ]
+   ]
+  },
+  {
+   "k": 55,
+   "n": 17,
+   "tail": [
+    [
+     null,
+     " "
+    ],
+    [
+     "attr",
+     "charset"
+    ],
+    [
+     null,
+     "="
+    ],
+    [
+     "str",
+     "\"u"
+    ]
+   ]
+  },
+  {
+   "k": 66,
+   "n": 18,
+   "tail": [
+    [
+     "attr",
+     "charset"
+    ],
+    [
+     null,
+     "="
+    ],
+    [
+     "str",
+     "\"utf-8\""
+    ],
+    [
+     "tag",
+     "><titl"
+    ]
+   ]
+  },
+  {
+   "k": 77,
+   "n": 20,
+   "tail": [
+    [
+     "str",
+     "\"utf-8\""
+    ],
+    [
+     "tag",
+     "><title>"
+    ],
+    [
+     null,
+     "Carnet"
+    ],
+    [
+     "tag",
+     "</t"
+    ]
+   ]
+  },
+  {
+   "k": 88,
+   "n": 20,
+   "tail": [
+    [
+     "str",
+     "\"utf-8\""
+    ],
+    [
+     "tag",
+     "><title>"
+    ],
+    [
+     null,
+     "Carnet"
+    ],
+    [
+     "tag",
+     "</title></head"
+    ]
+   ]
+  },
+  {
+   "k": 99,
+   "n": 24,
+   "tail": [
+    [
+     null,
+     "\n"
+    ],
+    [
+     "tag",
+     "<body"
+    ],
+    [
+     null,
+     " "
+    ],
+    [
+     "attr",
+     "cla"
+    ]
+   ]
+  },
+  {
+   "k": 110,
+   "n": 28,
+   "tail": [
+    [
+     null,
+     "="
+    ],
+    [
+     "str",
+     "'main'"
+    ],
+    [
+     null,
+     " "
+    ],
+    [
+     "attr",
+     "h"
+    ]
+   ]
+  },
+  {
+   "k": 121,
+   "n": 31,
+   "tail": [
+    [
+     "attr",
+     "hidden"
+    ],
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n  "
+    ],
+    [
+     "tag",
+     "<p"
+    ]
+   ]
+  },
+  {
+   "k": 132,
+   "n": 32,
+   "tail": [
+    [
+     "tag",
+     ">"
+    ],
+    [
+     null,
+     "\n  "
+    ],
+    [
+     "tag",
+     "<p>"
+    ],
+    [
+     null,
+     "Texte {exp"
+    ]
+   ]
+  },
+  {
+   "k": 143,
+   "n": 35,
+   "tail": [
+    [
+     null,
+     "Texte {expr + "
+    ],
+    [
+     "num",
+     "1"
+    ],
+    [
+     null,
+     "} et "
+    ],
+    [
+     "tag",
+     "<"
+    ]
+   ]
+  },
+  {
+   "k": 154,
+   "n": 37,
+   "tail": [
+    [
+     null,
+     "} et "
+    ],
+    [
+     "tag",
+     "<b>"
+    ],
+    [
+     null,
+     "gras"
+    ],
+    [
+     "tag",
+     "</b><"
+    ]
+   ]
+  },
+  {
+   "k": 165,
+   "n": 39,
+   "tail": [
+    [
+     null,
+     "gras"
+    ],
+    [
+     "tag",
+     "</b></p>"
+    ],
+    [
+     null,
+     "\n  "
+    ],
+    [
+     "tag",
+     "<br/>"
+    ]
+   ]
+  },
+  {
+   "k": 176,
+   "n": 43,
+   "tail": [
+    [
+     null,
+     "\n  "
+    ],
+    [
+     "tag",
+     "<img"
+    ],
+    [
+     null,
+     " "
+    ],
+    [
+     "attr",
+     "src"
+    ]
+   ]
+  },
+  {
+   "k": 187,
+   "n": 47,
+   "tail": [
+    [
+     null,
+     "="
+    ],
+    [
+     "str",
+     "\"a.png\""
+    ],
+    [
+     null,
+     " "
+    ],
+    [
+     "attr",
+     "al"
+    ]
+   ]
+  },
+  {
+   "k": 198,
+   "n": 50,
+   "tail": [
+    [
+     "attr",
+     "alt"
+    ],
+    [
+     null,
+     "="
+    ],
+    [
+     "str",
+     "'it\\'s'"
+    ],
+    [
+     null,
+     " /"
+    ]
+   ]
+  },
+  {
+   "k": 209,
+   "n": 55,
+   "tail": [
+    [
+     null,
+     "\n"
+    ],
+    [
+     "tag",
+     "</body>"
+    ],
+    [
+     null,
+     "\n"
+    ],
+    [
+     "tag",
+     "<"
+    ]
+   ]
+  }
+ ],
+ "comparisons never open a tag": [
+  [
+   null,
+   "a < b; x<y; "
+  ],
+  [
+   "fn",
+   "f"
+  ],
+  [
+   null,
+   "() < "
+  ],
+  [
+   "num",
+   "3"
+  ],
+  [
+   null,
+   "; arr["
+  ],
+  [
+   "num",
+   "0"
+  ],
+  [
+   null,
+   "] < n; (a) <b; "
+  ],
+  [
+   "num",
+   "this"
+  ],
+  [
+   null,
+   " < that; "
+  ],
+  [
+   "num",
+   "null"
+  ],
+  [
+   null,
+   "<a; "
+  ],
+  [
+   "num",
+   "1"
+  ],
+  [
+   null,
+   "<"
+  ],
+  [
+   "num",
+   "2"
+  ],
+  [
+   null,
+   "; "
+  ],
+  [
+   "str",
+   "\"s\""
+  ],
+  [
+   null,
+   " < t; "
+  ],
+  [
+   "str",
+   "`t`"
+  ],
+  [
+   null,
+   " <u"
+  ]
+ ],
+ "a tag after an operator or a keyword": [
+  [
+   null,
+   "x = "
+  ],
+  [
+   "tag",
+   "<A/>"
+  ],
+  [
+   null,
+   "; y = c ? "
+  ],
+  [
+   "tag",
+   "<B/>"
+  ],
+  [
+   null,
+   " : "
+  ],
+  [
+   "tag",
+   "<C/>"
+  ],
+  [
+   null,
+   "; z = d && "
+  ],
+  [
+   "tag",
+   "<D/>"
+  ],
+  [
+   null,
+   "; "
+  ],
+  [
+   "kw",
+   "return"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "tag",
+   "<E/>"
+  ],
+  [
+   null,
+   "; "
+  ],
+  [
+   "kw",
+   "yield"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "tag",
+   "<F/>"
+  ],
+  [
+   null,
+   "; ["
+  ],
+  [
+   "tag",
+   "<G/>"
+  ],
+  [
+   null,
+   "]; "
+  ],
+  [
+   "fn",
+   "f"
+  ],
+  [
+   null,
+   "("
+  ],
+  [
+   "tag",
+   "<H/>"
+  ],
+  [
+   null,
+   "); {"
+  ],
+  [
+   "tag",
+   "<I/>"
+  ],
+  [
+   null,
+   "}; < J"
+  ]
+ ],
+ "braces: blocks, objects, expressions in kids": [
+  [
+   "kw",
+   "if"
+  ],
+  [
+   null,
+   " (a) { b = { c: "
+  ],
+  [
+   "num",
+   "1"
+  ],
+  [
+   null,
+   " }; } <p>{ { d: "
+  ],
+  [
+   "num",
+   "2"
+  ],
+  [
+   null,
+   " }.d }{ () => { "
+  ],
+  [
+   "kw",
+   "return"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "1"
+  ],
+  [
+   null,
+   "; } }</p> }"
+  ]
+ ],
+ "a stray closing brace and a closing tag at the root": [
+  [
+   null,
+   "} </div> x"
+  ]
+ ],
+ "html: a closing tag at the root": [
+  [
+   "tag",
+   "</div>"
+  ],
+  [
+   null,
+   "text"
+  ],
+  [
+   "tag",
+   "<p>"
+  ],
+  [
+   null,
+   "in"
+  ],
+  [
+   "tag",
+   "</p>"
+  ]
+ ],
+ "strings: open at the end, escapes, template over lines": [
+  [
+   null,
+   "a = "
+  ],
+  [
+   "str",
+   "\"x\\\"y\""
+  ],
+  [
+   null,
+   "; b = "
+  ],
+  [
+   "str",
+   "'open"
+  ],
+  [
+   null,
+   "\nc = "
+  ],
+  [
+   "str",
+   "`multi\nline ${v}`"
+  ],
+  [
+   null,
+   "; d = "
+  ],
+  [
+   "str",
+   "\"never closed"
+  ]
+ ],
+ "numbers and value words": [
+  [
+   "num",
+   "0x1F"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "1.5e3"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "42n"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "NaN"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "Infinity"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "undefined"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "true"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "false"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "num",
+   "this"
+  ]
+ ],
+ "keywords and functions": [
+  [
+   "kw",
+   "async"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "kw",
+   "function"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "fn",
+   "go"
+  ],
+  [
+   null,
+   "() { "
+  ],
+  [
+   "kw",
+   "await"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "fn",
+   "fetch"
+  ],
+  [
+   null,
+   " (url); "
+  ],
+  [
+   "kw",
+   "new"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "fn",
+   "Map"
+  ],
+  [
+   null,
+   "(); "
+  ],
+  [
+   "kw",
+   "typeof"
+  ],
+  [
+   null,
+   " x; "
+  ],
+  [
+   "kw",
+   "class"
+  ],
+  [
+   null,
+   " K "
+  ],
+  [
+   "kw",
+   "extends"
+  ],
+  [
+   null,
+   " J {} }"
+  ]
+ ],
+ "a tag left open at the end": [
+  [
+   "kw",
+   "return"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "tag",
+   "<div"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "className"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "\"a\""
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "data-x"
+  ],
+  [
+   null,
+   "={"
+  ],
+  [
+   "num",
+   "1"
+  ]
+ ],
+ "a tag with odd characters": [
+  [
+   "tag",
+   "<x:y"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "a-b.c"
+  ],
+  [
+   null,
+   "="
+  ],
+  [
+   "str",
+   "\"1\""
+  ],
+  [
+   null,
+   " @"
+  ],
+  [
+   "attr",
+   "at"
+  ],
+  [
+   null,
+   " #"
+  ],
+  [
+   "attr",
+   "h"
+  ],
+  [
+   null,
+   " "
+  ],
+  [
+   "attr",
+   "$d"
+  ],
+  [
+   null,
+   "=2 "
+  ],
+  [
+   "attr",
+   "!e"
+  ],
+  [
+   "tag",
+   ">"
+  ]
+ ],
+ "comments: line at the end, block unclosed, a slash alone": [
+  [
+   null,
+   "a / b "
+  ],
+  [
+   "com",
+   "// tail"
+  ],
+  [
+   null,
+   "\nc "
+  ],
+  [
+   "com",
+   "/* open"
+  ]
+ ],
+ "html with a comment-like run among children": [
+  [
+   "tag",
+   "<p>"
+  ],
+  [
+   null,
+   "// not a comment /* nor this */"
+  ],
+  [
+   "tag",
+   "</p>"
+  ]
+ ]
+}

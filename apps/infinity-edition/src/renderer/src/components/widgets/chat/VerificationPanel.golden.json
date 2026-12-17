@@ -1,0 +1,288 @@
+{
+ "the one-line states": [
+  {
+   "label": "pending",
+   "styles": [
+    "margin-top: 8px; font-size: 11px; line-height: 1.4; color: var(--text-muted);"
+   ],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyPending{\"seconds\":2}</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": [
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "pending ticks",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyPending{\"seconds\":5}</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": []
+  },
+  {
+   "label": "interrupted",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyInterrupted</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": []
+  },
+  {
+   "label": "failed known",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyNotVerified{\"why\":\"chat.verifyWhy.VERIFY_TIMEOUT\"}</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": [
+    "clearInterval (setInterval 1000)"
+   ]
+  },
+  {
+   "label": "failed unknown with detail",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyNotVerified{\"why\":\"chat.verifyWhy.other{\\\"code\\\":\\\"NEW_CODE\\\"}\"} (429)</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": []
+  },
+  {
+   "label": "unverified",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyNotVerified{\"why\":\"chat.verifyWhy.cut-off\"}</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": []
+  },
+  {
+   "label": "nothing to check",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyNothingToCheck</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": []
+  },
+  {
+   "label": "only unchecked",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\">chat.verifyNotVerified{\"why\":\"chat.verifyWhy.claims-not-in-answer\"}</div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": []
+  }
+ ],
+ "mixed verdicts, proofs, export written": [
+  {
+   "label": "mixed, folded",
+   "styles": [
+    "margin-top: 8px; font-size: 11px; line-height: 1.45;",
+    "color: var(--accent-warning-text); font-weight: 600;",
+    "color: var(--text-muted);",
+    "list-style: none; margin: 0px; padding: 0px;",
+    "display: flex; gap: 6px; align-items: baseline; margin-top: 4px;",
+    "color: var(--accent-warning-text); font-weight: 700; flex-shrink: 0;",
+    "color: var(--text-secondary);",
+    "display: block; color: var(--accent-warning-text);",
+    "color: var(--accent-danger-text); font-weight: 700; flex-shrink: 0;",
+    "display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;",
+    "display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); font-size: 11px; line-height: 1.4; cursor: pointer; text-align: left;",
+    "display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); font-size: 11px; line-height: 1.4; cursor: pointer; text-align: left; opacity: 1;"
+   ],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifySomeFlagged{\"supported\":3,\"total\":7,\"flagged\":4}</div><div style=\"#3\">chat.verifyUnchecked{\"n\":1}</div><ul style=\"#4\"><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran in May 2023.</span><span style=\"#8\">chat.verifyMissing{\"missing\":\"the year\"}</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran far.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She won a medal.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#9\">✕</span><span><span style=\"#7\">She flew.</span></span></li></ul><div style=\"#10\"><button type=\"button\" aria-expanded=\"false\" style=\"#11\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>chat.verifyShowProofs{\"n\":3}</button><button type=\"button\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-31",
+   "journal": []
+  },
+  {
+   "label": "proofs open",
+   "styles": [
+    "color: var(--accent-success-text); font-weight: 700; flex-shrink: 0;",
+    "display: block; color: var(--text-muted); font-style: italic;"
+   ],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifySomeFlagged{\"supported\":3,\"total\":7,\"flagged\":4}</div><div style=\"#3\">chat.verifyUnchecked{\"n\":1}</div><ul style=\"#4\"><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran in May 2023.</span><span style=\"#8\">chat.verifyMissing{\"missing\":\"the year\"}</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran far.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She won a medal.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#9\">✕</span><span><span style=\"#7\">She flew.</span></span></li></ul><div style=\"#10\"><button type=\"button\" aria-expanded=\"true\" style=\"#11\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-up\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg>chat.verifyHideProofs</button><button type=\"button\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><ul style=\"#4\"><li style=\"#5\"><span aria-hidden=\"true\" style=\"#13\">✓</span><span><span style=\"#7\">Grandma is from Sweden.</span><span style=\"#14\">chat.verifyQuote{\"source\":\"Agent Memory · 5w ago\",\"quote\":\"grandma is from Sweden\"}</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#13\">✓</span><span><span style=\"#7\">The manual says so.</span><span style=\"#14\">chat.verifyQuote{\"source\":\"chat.verifyManualSource\",\"quote\":\"a manual line\"}</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#13\">✓</span><span><span style=\"#7\">Unknown source.</span><span style=\"#14\">chat.verifyQuote{\"source\":\"S9\",\"quote\":\"raw\"}</span></span></li></ul></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyHideProofs\"",
+   "identity": "1-24,32-33,27-31,34-49",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "proofs shut",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifySomeFlagged{\"supported\":3,\"total\":7,\"flagged\":4}</div><div style=\"#3\">chat.verifyUnchecked{\"n\":1}</div><ul style=\"#4\"><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran in May 2023.</span><span style=\"#8\">chat.verifyMissing{\"missing\":\"the year\"}</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran far.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She won a medal.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#9\">✕</span><span><span style=\"#7\">She flew.</span></span></li></ul><div style=\"#10\"><button type=\"button\" aria-expanded=\"false\" style=\"#11\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>chat.verifyShowProofs{\"n\":3}</button><button type=\"button\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyShowProofs{\"n\":3}\"",
+   "identity": "1-24,50-51,27-31",
+   "journal": [
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "written",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifySomeFlagged{\"supported\":3,\"total\":7,\"flagged\":4}</div><div style=\"#3\">chat.verifyUnchecked{\"n\":1}</div><ul style=\"#4\"><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran in May 2023.</span><span style=\"#8\">chat.verifyMissing{\"missing\":\"the year\"}</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She ran far.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#6\">⚠</span><span><span style=\"#7\">She won a medal.</span></span></li><li style=\"#5\"><span aria-hidden=\"true\" style=\"#9\">✕</span><span><span style=\"#7\">She flew.</span></span></li></ul><div style=\"#10\"><button type=\"button\" aria-expanded=\"false\" style=\"#11\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>chat.verifyShowProofs{\"n\":3}</button><button type=\"button\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><div style=\"#3\">chat.verifyExportDone{\"path\":\"C:/tmp/proof.md\"}</div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-24,50-51,27-31,52",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.dialog.showSaveDialog({\"defaultPath\":\"verified-answer-2026-12-10_09h30.md\",\"filters\":[{\"name\":\"Markdown\",\"extensions\":[\"md\"]}]})",
+    "resolve mnemo.dialog.showSaveDialog",
+    "setTimeout 15000",
+    "call mnemo.dialog.writeFile(\"C:/tmp/proof.md\", \"# chat.verifyExportTitle\\n\\n_chat.verifyExportDisclaimer_\\n\\n- chat.verifyExportCheckedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n- chat.verifyExportExportedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n\\n## chat.verifyExportQuestion\\n\\n> Where?\\n\\n## chat.verifyExportAnswer\\n\\nGrandma is from Sweden.\\n\\n## chat.verifyExportCheck\\n\\n**chat.verifySomeFlagged{\\\"supported\\\":3,\\\"total\\\":7,\\\"flagged\\\":4}**\\n\\nchat.verifyUnchecked{\\\"n\\\":1}\\n\\n1. Grandma is from Sweden.\\n   - ✓ chat.verifyExportSupported\\n   - chat.verifyExportSource{\\\"source\\\":\\\"Agent Memory · 5w ago\\\",\\\"quote\\\":\\\"grandma is from Sweden\\\"}\\n2. The manual says so.\\n   - ✓ chat.verifyExportSupported\\n   - chat.verifyExportSource{\\\"source\\\":\\\"chat.verifyManualSource\\\",\\\"quote\\\":\\\"a manual line\\\"}\\n3. Unknown source.\\n   - ✓ chat.verifyExportSupported\\n   - chat.verifyExportSource{\\\"source\\\":\\\"S9\\\",\\\"quote\\\":\\\"raw\\\"}\\n4. She ran in May 2023.\\n   - ⚠ chat.verifyMissing{\\\"missing\\\":\\\"the year\\\"}\\n5. She ran far.\\n   - ⚠ chat.verifyExportPartial\\n6. She won a medal.\\n   - ⚠ chat.verifyExportUnproven\\n7. She flew.\\n   - ✕ chat.verifyExportToCheck\\n\")",
+    "resolve mnemo.dialog.writeFile",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "export: cancelled, refused, thrown, timed out, nothing to export": [
+  {
+   "label": "all supported, open",
+   "styles": [
+    "margin-top: 8px; font-size: 11px; line-height: 1.45;",
+    "color: var(--accent-success-text); font-weight: 600;",
+    "display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;",
+    "display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); font-size: 11px; line-height: 1.4; cursor: pointer; text-align: left;",
+    "display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); font-size: 11px; line-height: 1.4; cursor: pointer; text-align: left; opacity: 1;",
+    "list-style: none; margin: 0px; padding: 0px;",
+    "display: flex; gap: 6px; align-items: baseline; margin-top: 4px;",
+    "color: var(--accent-success-text); font-weight: 700; flex-shrink: 0;",
+    "color: var(--text-secondary);",
+    "display: block; color: var(--text-muted); font-style: italic;"
+   ],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifyAllSupported{\"n\":1}</div><div style=\"#3\"><button type=\"button\" aria-expanded=\"true\" style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-up\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg>chat.verifyHideProofs</button><button type=\"button\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#8\">✓</span><span><span style=\"#9\">A.</span><span style=\"#10\">chat.verifyQuote{\"source\":\"S1\",\"quote\":\"a\"}</span></span></li></ul></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-18",
+   "journal": []
+  },
+  {
+   "label": "cancelled",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-18",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.dialog.showSaveDialog({\"defaultPath\":\"verified-answer-2026-12-10_09h30.md\",\"filters\":[{\"name\":\"Markdown\",\"extensions\":[\"md\"]}]})",
+    "resolve mnemo.dialog.showSaveDialog",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "refused",
+   "styles": [
+    "color: var(--accent-danger-text);"
+   ],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifyAllSupported{\"n\":1}</div><div style=\"#3\"><button type=\"button\" aria-expanded=\"true\" style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-up\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg>chat.verifyHideProofs</button><button type=\"button\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#8\">✓</span><span><span style=\"#9\">A.</span><span style=\"#10\">chat.verifyQuote{\"source\":\"S1\",\"quote\":\"a\"}</span></span></li></ul><div style=\"#11\">chat.verifyExportFailed{\"error\":\"EACCES\"}</div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-19",
+   "journal": [
+    "call mnemo.dialog.showSaveDialog({\"defaultPath\":\"verified-answer-2026-12-10_09h30.md\",\"filters\":[{\"name\":\"Markdown\",\"extensions\":[\"md\"]}]})",
+    "resolve mnemo.dialog.showSaveDialog",
+    "setTimeout 15000",
+    "call mnemo.dialog.writeFile(\"C:/a.md\", \"# chat.verifyExportTitle\\n\\n_chat.verifyExportDisclaimer_\\n\\n- chat.verifyExportCheckedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n- chat.verifyExportExportedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n\\n## chat.verifyExportQuestion\\n\\n> ?\\n\\n## chat.verifyExportAnswer\\n\\nA.\\n\\n## chat.verifyExportCheck\\n\\n**chat.verifyAllSupported{\\\"n\\\":1}**\\n\\n1. A.\\n   - ✓ chat.verifyExportSupported\\n   - chat.verifyExportSource{\\\"source\\\":\\\"S1\\\",\\\"quote\\\":\\\"a\\\"}\\n\")",
+    "resolve mnemo.dialog.writeFile",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "refused without a code",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifyAllSupported{\"n\":1}</div><div style=\"#3\"><button type=\"button\" aria-expanded=\"true\" style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-up\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg>chat.verifyHideProofs</button><button type=\"button\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#8\">✓</span><span><span style=\"#9\">A.</span><span style=\"#10\">chat.verifyQuote{\"source\":\"S1\",\"quote\":\"a\"}</span></span></li></ul><div style=\"#11\">chat.verifyExportFailed{\"error\":\"UNKNOWN\"}</div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-18,20",
+   "journal": [
+    "call mnemo.dialog.showSaveDialog({\"defaultPath\":\"verified-answer-2026-12-10_09h30.md\",\"filters\":[{\"name\":\"Markdown\",\"extensions\":[\"md\"]}]})",
+    "resolve mnemo.dialog.showSaveDialog",
+    "setTimeout 15000",
+    "call mnemo.dialog.writeFile(\"C:/b.md\", \"# chat.verifyExportTitle\\n\\n_chat.verifyExportDisclaimer_\\n\\n- chat.verifyExportCheckedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n- chat.verifyExportExportedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n\\n## chat.verifyExportQuestion\\n\\n> ?\\n\\n## chat.verifyExportAnswer\\n\\nA.\\n\\n## chat.verifyExportCheck\\n\\n**chat.verifyAllSupported{\\\"n\\\":1}**\\n\\n1. A.\\n   - ✓ chat.verifyExportSupported\\n   - chat.verifyExportSource{\\\"source\\\":\\\"S1\\\",\\\"quote\\\":\\\"a\\\"}\\n\")",
+    "resolve mnemo.dialog.writeFile",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "busy",
+   "styles": [
+    "display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); font-size: 11px; line-height: 1.4; cursor: default; text-align: left; opacity: 0.5;"
+   ],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifyAllSupported{\"n\":1}</div><div style=\"#3\"><button type=\"button\" aria-expanded=\"true\" style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-up\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg>chat.verifyHideProofs</button><button type=\"button\" style=\"#12\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#8\">✓</span><span><span style=\"#9\">A.</span><span style=\"#10\">chat.verifyQuote{\"source\":\"S1\",\"quote\":\"a\"}</span></span></li></ul></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-18",
+   "journal": [
+    "call mnemo.dialog.showSaveDialog({\"defaultPath\":\"verified-answer-2026-12-10_09h30.md\",\"filters\":[{\"name\":\"Markdown\",\"extensions\":[\"md\"]}]})",
+    "resolve mnemo.dialog.showSaveDialog",
+    "setTimeout 15000",
+    "call mnemo.dialog.writeFile(\"C:/c.md\", \"# chat.verifyExportTitle\\n\\n_chat.verifyExportDisclaimer_\\n\\n- chat.verifyExportCheckedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n- chat.verifyExportExportedAt{\\\"date\\\":\\\"2026-12-10 09:30\\\"}\\n\\n## chat.verifyExportQuestion\\n\\n> ?\\n\\n## chat.verifyExportAnswer\\n\\nA.\\n\\n## chat.verifyExportCheck\\n\\n**chat.verifyAllSupported{\\\"n\\\":1}**\\n\\n1. A.\\n   - ✓ chat.verifyExportSupported\\n   - chat.verifyExportSource{\\\"source\\\":\\\"S1\\\",\\\"quote\\\":\\\"a\\\"}\\n\")"
+   ]
+  },
+  {
+   "label": "timed out",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifyAllSupported{\"n\":1}</div><div style=\"#3\"><button type=\"button\" aria-expanded=\"true\" style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-up\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg>chat.verifyHideProofs</button><button type=\"button\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#8\">✓</span><span><span style=\"#9\">A.</span><span style=\"#10\">chat.verifyQuote{\"source\":\"S1\",\"quote\":\"a\"}</span></span></li></ul><div style=\"#11\">chat.verifyExportFailed{\"error\":\"TIMEOUT\"}</div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-18,21",
+   "journal": [
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#2\">chat.verifyAllSupported{\"n\":1}</div><div style=\"#3\"><button type=\"button\" aria-expanded=\"true\" style=\"#4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-up\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg>chat.verifyHideProofs</button><button type=\"button\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#8\">✓</span><span><span style=\"#9\">A.</span><span style=\"#10\">chat.verifyQuote{\"source\":\"S1\",\"quote\":\"a\"}</span></span></li></ul><div style=\"#11\">chat.verifyExportFailed{\"error\":\"dialog gone\"}</div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-18,22",
+   "journal": [
+    "call mnemo.dialog.showSaveDialog({\"defaultPath\":\"verified-answer-2026-12-10_09h30.md\",\"filters\":[{\"name\":\"Markdown\",\"extensions\":[\"md\"]}]})",
+    "reject mnemo.dialog.showSaveDialog dialog gone",
+    "console.error [VERIFY] export failed: dialog gone",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "nothing supported",
+   "styles": [
+    "color: var(--accent-danger-text); font-weight: 600;",
+    "color: var(--accent-danger-text); font-weight: 700; flex-shrink: 0;"
+   ],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#13\">chat.verifyNothingSupported{\"n\":1}</div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#14\">✕</span><span><span style=\"#9\">No.</span></span></li></ul><div style=\"#3\"><button type=\"button\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div><div style=\"#11\">chat.verifyExportFailed{\"error\":\"dialog gone\"}</div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-3,23-27,4,8-12,22",
+   "journal": []
+  },
+  {
+   "label": "export of nothing",
+   "styles": [],
+   "dom": "<div><div data-testid=\"chat-verification\" style=\"#1\"><div style=\"#13\">chat.verifyNothingSupported{\"n\":1}</div><ul style=\"#6\"><li style=\"#7\"><span aria-hidden=\"true\" style=\"#14\">✕</span><span><span style=\"#9\">No.</span></span></li></ul><div style=\"#3\"><button type=\"button\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>chat.verifyExport</button></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.verifyExport\"",
+   "identity": "1-3,23-27,4,8-12",
+   "journal": [
+    "call mnemo.dialog.showSaveDialog({\"defaultPath\":\"verified-answer-2026-12-10_09h30.md\",\"filters\":[{\"name\":\"Markdown\",\"extensions\":[\"md\"]}]})",
+    "resolve mnemo.dialog.showSaveDialog",
+    "setTimeout 0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,623 @@
+{
+ "no ffmpeg, unsupported, unreadable queue": [
+  {
+   "label": "ffmpeg missing",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><div class=\"rv-col\"><p>review.encode.noFfmpeg</p><div class=\"rv-row\"><button class=\"primary\">review.encode.openSettings</button></div></div><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11",
+   "journal": [
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "settings opened",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11",
+   "journal": [
+    "window.dispatch mnemo:open-settings null",
+    "prop onClose()"
+   ]
+  },
+  {
+   "label": "unsupported",
+   "styles": [],
+   "dom": "<div></div><div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><p>review.encode.unsupported</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,12-19",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "queue refused",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><p class=\"rv-error\" role=\"alert\">review.queue.error{\"error\":\"NO_QUEUE\"}</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,12,20-27",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "queue thrown",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><p class=\"rv-error\" role=\"alert\">review.queue.error{\"error\":\"queue down\"}</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,12,20,28-35",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "reject mnemo.encodeQueue.list queue down",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [encode] queue not read: {}"
+   ]
+  },
+  {
+   "label": "escape closes",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,12,20,28-35",
+   "journal": [
+    "window.dispatch keydown",
+    "window.dispatch keydown",
+    "prop onClose()"
+   ]
+  },
+  {
+   "label": "inside, then outside",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,12,20,28-35",
+   "journal": [
+    "prop onClose()"
+   ]
+  },
+  {
+   "label": "queue refused without a word",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><p class=\"rv-error\" role=\"alert\">review.queue.error{\"error\":\"FAILED\"}</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,12,20,28,36-43",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "queue being read",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,12,20,28,36,44-50",
+   "journal": [
+    "window.remove keydown",
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "the plan: asked, too small, refused, thrown, ok, already under; heights; add": [
+  {
+   "label": "asking",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"16\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"2160\">2160p</option><option value=\"1440\">1440p</option><option value=\"1080\">1080p</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planning</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-30",
+   "journal": [
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.list",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "the plan",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"16\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,31,26-30",
+   "journal": [
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "8 MB: too small",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"8\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planning</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"8\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "10 MB: too small without a minimum",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"10\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planning</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"10\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"12\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.tooSmall{\"min\":12}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\" disabled=\"\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"12\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":12,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "refused without a word",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"13\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planFailed{\"error\":\"TOO_SMALL\"}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\" disabled=\"\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"13\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":13,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "a bad size",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"true\" value=\"abc\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.badSize</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\" disabled=\"\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"abc\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)"
+   ]
+  },
+  {
+   "label": "silent, size unknown",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"14\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planFailed{\"error\":\"plan down\"}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\" disabled=\"\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"14\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": [
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":14,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "reject mnemo.encodeQueue.plan plan down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "already under",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"15\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planFailed{\"error\":\"FAILED\"}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\" disabled=\"\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"15\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":15,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "enter under: nothing",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input value=\"15\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-30",
+   "journal": []
+  },
+  {
+   "label": "720p ceiling",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"16\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"5 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}<br>review.encode.alreadyUnder</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\" disabled=\"\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"720\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,32-33,26-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":720})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "automatic",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"16\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,34,26-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "a plan overtaken",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"18\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "add 0",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"18\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><p class=\"rv-error\" role=\"alert\">review.encode.addFailed{\"error\":\"review.encode.err.ALREADY_UNDER\"}</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26,36,27-30",
+   "journal": [
+    "call mnemo.encodeQueue.add({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "window.remove keydown",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.add",
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "add 1",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"18\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><p class=\"rv-error\" role=\"alert\">review.encode.addFailed{\"error\":\"DISK_FULL\"}</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26,37,27-30",
+   "journal": [
+    "call mnemo.encodeQueue.add({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "window.remove keydown",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.add",
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "add 2",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"18\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><p class=\"rv-error\" role=\"alert\">review.encode.addFailed{\"error\":\"add down\"}</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26,38,27-30",
+   "journal": [
+    "call mnemo.encodeQueue.add({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "window.remove keydown",
+    "window.add keydown",
+    "reject mnemo.encodeQueue.add add down",
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "add 3",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"18\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><p class=\"rv-error\" role=\"alert\">review.encode.addFailed{\"error\":\"FAILED\"}</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26,39,27-30",
+   "journal": [
+    "call mnemo.encodeQueue.add({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "window.remove keydown",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.add",
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "added with enter",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"18\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":1080,\"size\":\"40 Mo\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26-30",
+   "journal": [
+    "call mnemo.encodeQueue.add({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "window.remove keydown",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.add",
+    "clearTimeout (setTimeout 15000)",
+    "prop onQueued(false)",
+    "window.remove keydown",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "added again: reused",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26-30",
+   "journal": [
+    "call mnemo.encodeQueue.add({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "window.remove keydown",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.add",
+    "clearTimeout (setTimeout 15000)",
+    "prop onQueued(true)",
+    "window.remove keydown",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "cancelled",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input value=\"18\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,22-25,35,26-30",
+   "journal": [
+    "prop onClose({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895004700,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":0,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "plans [{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":12,\"maxHeight\":null},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":13,\"maxHeight\":null},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":14,\"maxHeight\":null},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":15,\"maxHeight\":null},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":720},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null},{\"reviewId\":\"rv_000000000000000a\",\"targetMB\":18,\"maxHeight\":null}]",
+    "window.remove keydown",
+    "clearTimeout (setTimeout 400)"
+   ]
+  }
+ ],
+ "a busy add holds the dialog open": [
+  {
+   "label": "4K: every height offered",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"16\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"1440\">1440p</option><option value=\"1080\">1080p</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.source{\"duration\":\"2:05\",\"height\":2160,\"size\":\"40 MB\"}<br>review.encode.plan{\"height\":\"720p\",\"video\":900,\"audio\":64}</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-30",
+   "journal": [
+    "call mnemo.encodeQueue.list()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.encodeQueue.list",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "1080p, then a plan under it: back to automatic",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"16\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planning</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button>review.encode.cancel</button><button class=\"primary\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,21-24,26-30",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "call mnemo.encodeQueue.plan({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":1080})",
+    "setTimeout 15000",
+    "resolve mnemo.encodeQueue.plan",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "adding",
+   "styles": [],
+   "dom": "<div><div class=\"rv-modal-back\"><div class=\"rv-modal hud\" role=\"dialog\" aria-modal=\"true\" aria-label=\"review.encode.title{&quot;title&quot;:&quot;Masterclass FR&quot;}\"><h3 class=\"rv-title\">review.encode.title{\"title\":\"Masterclass FR\"}</h3><label class=\"rv-col\"><span class=\"lab\">review.encode.size</span><input inputmode=\"decimal\" aria-invalid=\"false\" value=\"16\"></label><div role=\"group\" aria-label=\"review.encode.presets\" class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":8}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":10}</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">review.encode.mb{\"n\":16}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":25}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":50}</button><button class=\"chip-tile\" aria-pressed=\"false\">review.encode.mb{\"n\":100}</button></div><label class=\"rv-row\"><span class=\"lab\">review.encode.height</span><select><option value=\"\">review.encode.auto</option><option value=\"720\">720p</option><option value=\"540\">540p</option><option value=\"360\">360p</option></select></label><p class=\"lab rv-plan\" role=\"status\">review.encode.planning</p><p class=\"lab\">review.encode.hint</p><div class=\"rv-row\"><span class=\"rv-grow\"></span><button disabled=\"\">review.encode.cancel</button><button class=\"primary\" disabled=\"\">review.encode.add</button></div></div></div></div>",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,21-24,26-30",
+   "journal": [
+    "call mnemo.encodeQueue.add({\"reviewId\":\"rv_000000000000000a\",\"targetMB\":16,\"maxHeight\":null})",
+    "setTimeout 15000",
+    "window.remove keydown",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "escape and outside do nothing while busy",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input value=\"16\"",
+    "select value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-18,21-24,26-30",
+   "journal": [
+    "window.dispatch keydown"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "window.remove keydown",
+    "clearTimeout (setTimeout 400)"
+   ]
+  }
+ ]
+}

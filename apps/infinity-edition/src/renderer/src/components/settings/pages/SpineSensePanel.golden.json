@@ -1,0 +1,562 @@
+{
+ "the list refused, retried; the default vault chosen": [
+  {
+   "label": "loading",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px; display: flex; align-items: center; gap: 10px;\"><span style=\"color: var(--text-muted); font-size: 13px;\">Could not load the vault list.</span><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Retry</button></div></div>",
+   "journal": [
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":false}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px; display: flex; align-items: center; gap: 10px;\"><span style=\"color: var(--text-muted); font-size: 13px;\">Could not load the vault list.</span><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Retry</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "retrying",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 3 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">3 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":40},{\"id\":\"journal\",\"name\":\"JOURNAL\",\"state\":\"ACTIVE\",\"chronicleCount\":90},{\"id\":\"work\",\"name\":\"WORK\",\"state\":\"ACTIVE\",\"chronicleCount\":10},{\"id\":\"app-clio\",\"name\":\"APP-CLIO\",\"state\":\"ACTIVE\",\"chronicleCount\":500,\"appSandbox\":{\"appId\":\"clio\"}},{\"id\":\"pack\",\"name\":\"PACK\",\"state\":\"ACTIVE\",\"chronicleCount\":900,\"k…",
+    "clearTimeout ",
+    "call module(\"readAppNames\", [\"SpineSense\"])",
+    "call mnemo.vault.spineStats(\"journal\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "setTimeout 15000",
+    "reject mnemo.vault.spineStats -> \"count gone\"",
+    "clearTimeout ",
+    "console.warn [SpineSense] could not count a vault while choosing the default: \"[Error count gone]\"",
+    "call mnemo.vault.spineStats(\"work\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":3}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"work\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":3}]}"
+   ],
+   "form": [
+    "0 select value=\"work\""
+   ]
+  },
+  {
+   "label": "the first mine vault with something to sort",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 3 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">3 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [],
+   "form": [
+    "0 select value=\"work\""
+   ]
+  },
+  {
+   "label": "another vault: nothing unsorted",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">0 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "call mnemo.vault.spineStats(\"journal\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3}]}"
+   ],
+   "form": [
+    "0 select value=\"journal\""
+   ]
+  },
+  {
+   "label": "the idle poll",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">0 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStatus()",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}"
+   ],
+   "form": [
+    "0 select value=\"journal\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">0 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [],
+   "form": [
+    "0 select value=\"journal\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "clearInterval "
+   ]
+  }
+ ],
+ "the list thrown, empty, only packs, nothing to sort, closed while counting": [
+  {
+   "label": "thrown",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px; display: flex; align-items: center; gap: 10px;\"><span style=\"color: var(--text-muted); font-size: 13px;\">Could not load the vault list.</span><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Retry</button></div></div>",
+   "journal": [
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "reject mnemo.conversation.listVaults -> \"ipc gone\"",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout ",
+    "console.warn [SpineSense] vault list failed: \"[Error ipc gone]\""
+   ]
+  },
+  {
+   "label": "no answer",
+   "html": "<div></div><div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px; display: flex; align-items: center; gap: 10px;\"><span style=\"color: var(--text-muted); font-size: 13px;\">Could not load the vault list.</span><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Retry</button></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> undefined",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "empty",
+   "html": "<div></div><div></div><div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"color: var(--text-muted); font-size: 13px;\">No active vault to sort.</div></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"old\",\"name\":\"OLD\",\"state\":\"LOCKED\",\"chronicleCount\":3}]}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "no vaults field",
+   "html": "<div></div><div></div><div></div><div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 0px;\"><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"color: var(--text-muted); font-size: 13px;\">No active vault to sort.</div></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "only packs",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><option value=\"\">Choose a vault</option><optgroup label=\"Memory Packs\"><option value=\"pack\">A · P</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">— unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"pack\",\"name\":\"PACK\",\"state\":\"ACTIVE\",\"chronicleCount\":9,\"knowledgePack\":{\"appId\":\"a\",\"pack\":\"P\"}}]}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout ",
+    "call module(\"readAppNames\", [\"SpineSense\"])"
+   ],
+   "form": [
+    "0 select value=\"\""
+   ]
+  },
+  {
+   "label": "nothing to sort anywhere",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-x\">X</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">0 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"work\",\"name\":\"WORK\",\"state\":\"ACTIVE\",\"chronicleCount\":0},{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":0},{\"id\":\"app-x\",\"name\":\"APP-X\",\"state\":\"ACTIVE\",\"chronicleCount\":3,\"appSandbox\":{\"appId\":\"x\"}}]}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout ",
+    "call module(\"readAppNames\", [\"SpineSense\"])",
+    "call mnemo.vault.spineStats(\"app-x\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":false}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"work\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}"
+   ],
+   "form": [
+    "0 select value=\"work\""
+   ]
+  },
+  {
+   "label": "a count refused",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 0px;\"><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"notes\">NOTES</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">0 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":5}]}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":false}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "closed while counting: nothing chosen",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":5}]}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "setTimeout 15000",
+    "clearInterval ",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":4}]}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "closed while listing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "clearInterval ",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":40},{\"id\":\"journal\",\"name\":\"JOURNAL\",\"state\":\"ACTIVE\",\"chronicleCount\":90},{\"id\":\"work\",\"name\":\"WORK\",\"state\":\"ACTIVE\",\"chronicleCount\":10},{\"id\":\"app-clio\",\"name\":\"APP-CLIO\",\"state\":\"ACTIVE\",\"chronicleCount\":500,\"appSandbox\":{\"appId\":\"clio\"}},{\"id\":\"pack\",\"name\":\"PACK\",\"state\":\"ACTIVE\",\"chronicleCount\":900,\"k…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "start and stop, their refusals": [
+  {
+   "label": "ready to sort 7",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 7 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":40},{\"id\":\"journal\",\"name\":\"JOURNAL\",\"state\":\"ACTIVE\",\"chronicleCount\":90},{\"id\":\"work\",\"name\":\"WORK\",\"state\":\"ACTIVE\",\"chronicleCount\":10},{\"id\":\"app-clio\",\"name\":\"APP-CLIO\",\"state\":\"ACTIVE\",\"chronicleCount\":500,\"appSandbox\":{\"appId\":\"clio\"}},{\"id\":\"pack\",\"name\":\"PACK\",\"state\":\"ACTIVE\",\"chronicleCount\":900,\"k…",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":null}",
+    "clearTimeout ",
+    "call module(\"readAppNames\", [\"SpineSense\"])",
+    "call mnemo.vault.spineStats(\"journal\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":7}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":7}]}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "busy",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 7 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 8px; font-size: 12px; color: var(--accent-danger);\">NO_MODEL</div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStart({\"vault\":\"NOTES\"})",
+    "settle mnemo.spineStudio.llmScanStart -> {\"success\":false,\"error\":\"NO_MODEL\"}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "refused with a reason",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 7 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 8px; font-size: 12px; color: var(--accent-danger);\">NO_MODEL</div></div></div>",
+   "journal": [],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "refused, no reason",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 7 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 8px; font-size: 12px; color: var(--accent-danger);\">The sort could not be started.</div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStart({\"vault\":\"NOTES\"})",
+    "settle mnemo.spineStudio.llmScanStart -> {\"success\":false}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "started: running",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStart({\"vault\":\"NOTES\"})",
+    "settle mnemo.spineStudio.llmScanStart -> {\"success\":true}",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":true,\"vault\":\"NOTES\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":null,\"stats\":{\"scanned\":16,\"total\":40,\"updated\":12,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":4,\"refusedExamples\":[],\"declared\":0}}}",
+    "clearInterval ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 1200",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":7}]}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":true,\"vault\":\"NOTES\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":null,\"stats\":{\"scanned\":16,\"total\":40,\"updated\":12,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":4,\"refusedExamples\":[],\"declared\":0}}}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "stop refused with a reason",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 8px; font-size: 12px; color: var(--accent-danger);\">NOT_RUNNING</div><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStatus()",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":true,\"vault\":\"NOTES\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":null,\"stats\":{\"scanned\":16,\"total\":40,\"updated\":12,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":4,\"refusedExamples\":[],\"declared\":0}}}",
+    "call mnemo.spineStudio.llmScanStop()",
+    "settle mnemo.spineStudio.llmScanStop -> {\"success\":false,\"error\":\"NOT_RUNNING\"}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "stop refused, no reason",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 8px; font-size: 12px; color: var(--accent-danger);\">The sort could not be stopped.</div><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStop()",
+    "settle mnemo.spineStudio.llmScanStop -> {\"success\":false}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "stopped",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStop()",
+    "settle mnemo.spineStudio.llmScanStop -> {\"success\":true}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">7 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "clearInterval "
+   ]
+  }
+ ],
+ "the job: every line, elsewhere, finished once, a poll that fails": [
+  {
+   "label": "running, nothing read yet",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div><div style=\"display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px;\"><span style=\"font-size: 12px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--border-subtle); color: var(--text-secondary);\" title=\"TOPIC:pottery\">TOPIC:pottery</span><span style=\"font-size: 12px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--border-subtle); color: var(--text-secondary);\" title=\"TOPIC:travel\">TOPIC:travel</span></div><div>2 keep the topic declared in their file.</div><div>1 batches got no usable answer.</div><ul style=\"margin: 4px 0px 0px; padding-left: 16px; color: var(--text-muted);\"><li>no topic fits</li><li>empty text</li></ul></div></div></div>",
+   "journal": [
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":40},{\"id\":\"journal\",\"name\":\"JOURNAL\",\"state\":\"ACTIVE\",\"chronicleCount\":90},{\"id\":\"work\",\"name\":\"WORK\",\"state\":\"ACTIVE\",\"chronicleCount\":10},{\"id\":\"app-clio\",\"name\":\"APP-CLIO\",\"state\":\"ACTIVE\",\"chronicleCount\":500,\"appSandbox\":{\"appId\":\"clio\"}},{\"id\":\"pack\",\"name\":\"PACK\",\"state\":\"ACTIVE\",\"chronicleCount\":900,\"k…",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":true,\"vault\":\"NOTES\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":null,\"stats\":{\"scanned\":0,\"total\":0,\"updated\":0,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":0,\"refusedExamples\":[],\"declared\":0}}}",
+    "clearTimeout ",
+    "clearInterval ",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 1200",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":true,\"vault\":\"NOTES\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":null,\"stats\":{\"scanned\":16,\"total\":40,\"updated\":12,\"createdSubspines\":[\"TOPIC:pottery\",\"TOPIC:travel\"],\"failedBatches\":1,\"refused\":4,\"refusedExamples\":[\"no topic fits\",\"empty text\"],\"declared\":2}}}",
+    "call module(\"readAppNames\", [\"SpineSense\"])",
+    "call mnemo.vault.spineStats(\"journal\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":7}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":2}]}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "every line",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div><div style=\"display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px;\"><span style=\"font-size: 12px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--border-subtle); color: var(--text-secondary);\" title=\"TOPIC:pottery\">TOPIC:pottery</span><span style=\"font-size: 12px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--border-subtle); color: var(--text-secondary);\" title=\"TOPIC:travel\">TOPIC:travel</span></div><div>2 keep the topic declared in their file.</div><div>1 batches got no usable answer.</div><ul style=\"margin: 4px 0px 0px; padding-left: 16px; color: var(--text-muted);\"><li>no topic fits</li><li>empty text</li></ul></div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStatus()",
+    "reject mnemo.spineStudio.llmScanStatus -> \"status gone\""
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "a poll that fails: the last snapshot kept",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\" disabled=\"\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer;\">Stop</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">A sort is already running on JOURNAL.</div><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>JOURNAL: 16 of 40 read (40%), 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStatus()",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":true,\"vault\":\"JOURNAL\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":null,\"stats\":{\"scanned\":16,\"total\":40,\"updated\":12,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":4,\"refusedExamples\":[],\"declared\":0}}}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "running elsewhere",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 2 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 40 read, 30 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStatus()",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":false,\"vault\":\"NOTES\",\"error\":\"model went away\",\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":\"2026-06-01T10:00:05Z\",\"stats\":{\"scanned\":40,\"total\":40,\"updated\":30,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":4,\"refusedExamples\":[],\"declared\":0}}}",
+    "clearInterval ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "call onDone()",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":2}]}",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":false,\"vault\":\"NOTES\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":\"2026-06-01T10:00:05Z\",\"stats\":{\"scanned\":40,\"total\":40,\"updated\":30,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":4,\"refusedExamples\":[],\"declared\":0}}}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "finished with an error: told once",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 2 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 40 read, 30 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "still finished: not told again",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 2 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStatus()",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":false}",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":2}]}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "the status refused: no job",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 2 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [
+    "call mnemo.spineStudio.llmScanStatus()",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":false}"
+   ],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; opacity: 1;\">Sort 2 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">2 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span></div></div>",
+   "journal": [],
+   "form": [
+    "0 select value=\"notes\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "clearInterval "
+   ]
+  }
+ ],
+ "finished without anyone to tell": [
+  {
+   "label": "a finished run, no onDone",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">0 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 read, 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [
+    "call mnemo.conversation.listVaults()",
+    "setTimeout 15000",
+    "call mnemo.spineStudio.llmScanStatus()",
+    "setInterval 10000",
+    "settle mnemo.conversation.listVaults -> {\"success\":true,\"vaults\":[{\"id\":\"notes\",\"name\":\"NOTES\",\"state\":\"ACTIVE\",\"chronicleCount\":40},{\"id\":\"journal\",\"name\":\"JOURNAL\",\"state\":\"ACTIVE\",\"chronicleCount\":90},{\"id\":\"work\",\"name\":\"WORK\",\"state\":\"ACTIVE\",\"chronicleCount\":10},{\"id\":\"app-clio\",\"name\":\"APP-CLIO\",\"state\":\"ACTIVE\",\"chronicleCount\":500,\"appSandbox\":{\"appId\":\"clio\"}},{\"id\":\"pack\",\"name\":\"PACK\",\"state\":\"ACTIVE\",\"chronicleCount\":900,\"k…",
+    "settle mnemo.spineStudio.llmScanStatus -> {\"success\":true,\"data\":{\"running\":false,\"vault\":\"NOTES\",\"error\":null,\"startedAt\":\"2026-06-01T09:59:00Z\",\"finishedAt\":null,\"stats\":{\"scanned\":16,\"total\":40,\"updated\":12,\"createdSubspines\":[],\"failedBatches\":0,\"refused\":4,\"refusedExamples\":[],\"declared\":0}}}",
+    "clearTimeout ",
+    "call module(\"readAppNames\", [\"SpineSense\"])",
+    "call mnemo.vault.spineStats(\"journal\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"notes\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"work\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"app-clio\")",
+    "setTimeout 15000",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}",
+    "clearTimeout ",
+    "call mnemo.vault.spineStats(\"journal\")",
+    "settle mnemo.vault.spineStats -> {\"success\":true,\"stats\":[{\"spine_type\":\"TOPIC\",\"total\":3},{\"spine_type\":\"SESSION\",\"total\":0}]}"
+   ],
+   "form": [
+    "0 select value=\"journal\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; margin-top: 16px;\"><h2 style=\"font-size: 16px; font-weight: 500; margin: 0px 0px 4px;\">Sort conversational memory</h2><p style=\"color: var(--text-muted); margin: 0px 0px 14px; font-size: 13px;\">A model reads the unsorted memories and files them under a spine. It creates a spine when none fits. Memories it cannot place stay where they are.</p><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 8px;\"><label for=\"spine-sense-vault\" style=\"font-size: 12px; color: var(--text-secondary);\">Vault</label><select id=\"spine-sense-vault\" style=\"background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 160px;\"><optgroup label=\"My vaults\"><option value=\"journal\">JOURNAL</option><option value=\"notes\">NOTES</option><option value=\"work\">WORK</option></optgroup><optgroup label=\"Apps\"><option value=\"app-clio\">Clio</option></optgroup><optgroup label=\"Memory Packs\"><option value=\"pack\">Clio · Atlas</option></optgroup></select><button style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: default; opacity: 0.5;\" disabled=\"\">Sort 0 memories</button></div><div style=\"margin-top: 8px; font-size: 12px; color: var(--text-secondary);\">0 unsorted memories in Session.</div><div style=\"margin-top: 4px; font-size: 12px; color: var(--text-secondary);\">One call to the chosen model per 8 memories. After a stop, sorting resumes where it left off.</div><span data-stub=\"SpineSortModelLine\"></span><div style=\"margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--bg-void); font-size: 12px; line-height: 1.7; color: var(--text-secondary);\"><div>NOTES: 16 read, 12 filed.</div><div>4 left where they were.</div></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 select value=\"journal\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "clearInterval "
+   ]
+  }
+ ]
+}

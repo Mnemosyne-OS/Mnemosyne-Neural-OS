@@ -1,0 +1,293 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * The list of conversations beside the one being read (doc 118 §18).
+ * Theme variables only (style-cartouche §0). Two columns as soon as the
+ * window is wide enough for both, one below the other otherwise: the window
+ * is resized by hand, so this follows its own width (container query), not
+ * the screen's.
+ */
+
+/*
+ * The window never scrolls as a whole (doc 118 §20): three bands in a column
+ * that fills it. The top takes what it needs (and scrolls on its own past
+ * 45 % on a short window), the middle takes every pixel left, the bottom bar
+ * with Import is always in sight.
+ */
+.cif {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.cif-top {
+  flex: none;
+  max-height: 45%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cif-bottom {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  max-height: 40%;
+  overflow-y: auto;
+}
+
+.cif-fold {
+  all: unset;
+  cursor: pointer;
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.cif-fold:hover { color: var(--text-primary); border-color: var(--border-focus); }
+.cif-fold:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+.cib-scope {
+  container-type: size;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* One column: the list on top (a third of the height), the conversation below. */
+.cib {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 34%) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.cib-list,
+.cib-reader {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Two columns as soon as both fit: each fills the height and scrolls on its own. */
+@container (min-width: 720px) {
+  .cib {
+    grid-template-columns: minmax(240px, 2fr) 3fr;
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+/* Read in large: the list steps aside and the conversation takes the room. */
+.cib.wide {
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr);
+}
+.cib.wide .cib-list { display: none; }
+
+@container (min-width: 720px) {
+  .cib.wide { grid-template-columns: 1fr; }
+}
+
+.cib-full { align-self: flex-start; margin-top: 6px; font-size: 11px; }
+
+.cib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cib-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--bg-surface);
+}
+
+.cib-row.open {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cib-row-main {
+  all: unset;
+  cursor: pointer;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cib-row-main:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.cib-row-title {
+  font-size: 12px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cib-row-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cib-reader {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cib-reader-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cib-reader-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cib-keep {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex: none;
+}
+
+.cib-day {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.cib-turn {
+  display: flex;
+}
+
+.cib-turn.self {
+  justify-content: flex-end;
+}
+
+.cib-bubble {
+  max-width: 82%;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  /* A markdown table wider than the bubble scrolls inside it, never the window. */
+  overflow-x: auto;
+  word-break: break-word;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+/* A bubble holding a table takes the whole width, and the table keeps its
+   words whole: wider than the bubble, it scrolls sideways inside it. */
+.cib-bubble:has(table) {
+  max-width: 100%;
+}
+
+.cib-bubble table {
+  min-width: max-content;
+}
+
+.cib-bubble th,
+.cib-bubble td {
+  white-space: nowrap;
+}
+
+.cib-turn.self .cib-bubble {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.cib-who {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.cib-turn.self .cib-who {
+  color: var(--accent);
+  text-align: right;
+}
+
+/* Step 3 of doc 118 §19: keep or drop the provisional vault an import created. */
+.cib-provisional {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-focus);
+  background: var(--bg-surface);
+}
+
+.cib-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.cib-btn:disabled { cursor: default; opacity: 0.45; }
+.cib-btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.cib-btn.primary { background: var(--accent-soft); border-color: var(--accent); }
+.cib-btn.danger { color: var(--accent-danger-text); border-color: color-mix(in srgb, var(--accent-danger-text) 45%, transparent); }
+
+.cib-link {
+  font-size: 11px;
+  word-break: break-all;
+  color: var(--accent-info-text);
+}

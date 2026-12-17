@@ -1,0 +1,1834 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* ── Mnemosyne Infinity Edition — Global CSS ─────────────────────────────────
+   All values are defined here as CSS custom properties.
+   Theme skins only override these variables.
+   Never hardcode colors in components — always use var(--xxx).
+────────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: DARK VOID (default)
+   Deep black spatial OS. High contrast, void-like.
+══════════════════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ── Backgrounds ───────────────────────────────────────────────────── */
+  --bg-void:          #141416;
+  --bg-surface:       rgba(255, 255, 255, 0.04);
+  --bg-surface-hover: rgba(255, 255, 255, 0.07);
+  /* Opaque on purpose: a window must not show the board through its own
+     text. The 0.96 wash used to let large type from the widget underneath
+     ghost across a conversation (field 2026-09-16, "ca fait trop bizarre"). */
+  --bg-panel:         #161619;
+  --bg-input:         rgba(255, 255, 255, 0.05);
+  --bg-menu:          #1b1b1e;
+  --bg-void-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 80%),
+                   url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+  /* What the board shell paints under the windows (SpatialCanvas). Named in
+     every theme block, so a theme previewed in Settings never borrows the
+     wallpaper of the theme on screen. */
+  --board-wallpaper:  none;
+
+  /* Nav / sidebar */
+  --nav-bg:           rgba(255, 255, 255, 0.015);
+  --nav-btn-active:   rgba(255, 255, 255, 0.07);
+  --nav-btn-hover:    rgba(255, 255, 255, 0.05);
+  --nav-logo-border:  rgba(255, 255, 255, 0.08);
+  --nav-dot-active:   rgba(245, 240, 232, 0.5);
+
+  /* Canvas */
+  --canvas-dot:       rgba(255, 255, 255, 0.035);
+  --canvas-guide:     rgba(120, 180, 255, 0.35);
+  --canvas-guide-glow:rgba(120, 180, 255, 0.2);
+  /* Boot-splash-matched grid: faint ruled lines + a soft violet glow */
+  --canvas-grid-line: rgba(130, 150, 255, 0.05);
+  --canvas-glow:      rgba(167, 139, 250, 0.10);
+
+  /* ── Borders ────────────────────────────────────────────────────────── */
+  --border-subtle:    rgba(255, 255, 255, 0.06);
+  --border-focus:     rgba(255, 255, 255, 0.12);
+  --border-active:    rgba(255, 255, 255, 0.18);
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  /*
+   * Ratios measured against --bg-surface composited over --bg-panel (they vary
+   * by ~0.1 across the dark surfaces, so one figure is representative).
+   *
+   * The alphas used to be 0.45 and 0.25 — 4.01:1 and 2.16:1. The second is below
+   * EVERY WCAG threshold, including the 3:1 granted to large text, and it was
+   * carrying real information all over the app: file sizes, hints under buttons,
+   * secondary labels. The light theme below never had the problem: it is written
+   * in solid hex and its ratios were measured (see its comments). This one was
+   * written in alpha and never was — the alpha hides the number at the call site,
+   * and it multiplies with any `opacity` layered on top.
+   *
+   * Raised to mirror the light theme's own ladder (17.0 / 11.4 / 6.0). Same
+   * intent, both themes.
+   */
+  --text-primary:     #F5F0E8;                    /* 14.44:1 */
+  --text-secondary:   rgba(245, 240, 232, 0.85);  /* 10.74:1 — supporting detail */
+  --text-muted:       rgba(245, 240, 232, 0.60);  /*  6.03:1 — clears the 4.5:1 body threshold */
+
+  /* ── Accents (iOS-neutral palette adapted for dark) ─────────────────── */
+  /* Warning / amber */
+  --accent-warning-bg:     rgba(255, 160, 40, 0.08);
+  --accent-warning-border: rgba(255, 160, 40, 0.18);
+  --accent-warning-text:   rgba(255, 180, 80, 0.85);
+
+  /* Info / blue */
+  --accent-info-bg:        rgba(100, 160, 255, 0.08);
+  --accent-info-border:    rgba(100, 160, 255, 0.18);
+  --accent-info-text:      rgba(140, 190, 255, 0.85);
+  --accent-info-bg-hover:     rgba(100, 160, 255, 0.15);
+  --accent-info-border-hover: rgba(100, 160, 255, 0.30);
+
+  /* Success / green */
+  --accent-success-bg:     rgba(80, 200, 120, 0.06);
+  --accent-success-border: rgba(80, 200, 120, 0.15);
+  --accent-success-text:   rgba(120, 210, 150, 0.85);
+
+  /* Danger / red */
+  --accent-danger:         #FF5050;
+  --accent-danger-bg:      rgba(255, 80, 80, 0.08);
+  --accent-danger-border:  rgba(255, 80, 80, 0.25);
+  /* 0.85, like every other *-text token. It sat at 0.3 — a TEXT colour at 30%
+     alpha on a near-black panel, which made every error message in the app
+     almost invisible (spotted in the runtime-logs widget, but it affected all
+     62 call sites). The giveaway that 0.3 was a slip: every call site writes
+     `#ff5555` as its inline fallback, i.e. they all expected a solid colour,
+     and the ones using this token as a BACKGROUND (armed destructive buttons,
+     the >90% credit bar) were being washed out too. Red is the least legible
+     hue at equal luminance, hence 120 rather than 80 on the channels. */
+  --accent-danger-text:    rgba(255, 120, 120, 0.85);
+  --accent-danger-hover:   rgba(255, 80, 80, 0.6);
+
+  /* Violet — active-selection dot + install progress (OCR/STT engine pickers) */
+  --accent-violet:         #7c4dff;
+
+  /* App-wide accent aliases. A second family of call sites grew around
+     `--accent`/`--accent-soft` while neither variable existed — every fallback
+     shipped its own hardcoded lilac, and fallback-less uses were plain invalid.
+     They resolve here to the ONE accent: the theme's violet, or the user's
+     custom pick (Settings → Appearance overrides --accent-violet inline on
+     <html>). Defined once — var() resolves at computed-value time, so the
+     light theme's --accent-violet flows through without a second definition. */
+  --accent:      var(--accent-violet);
+  --accent-soft: color-mix(in srgb, var(--accent-violet) 16%, transparent);
+
+  /* Obsidian / purple — Obsidian-user callout (onboarding) */
+  --accent-obsidian-bg:     rgba(139, 92, 246, 0.08);
+  --accent-obsidian-border: rgba(139, 92, 246, 0.25);
+  --accent-obsidian-text:   rgba(196, 167, 255, 0.95);
+  --accent-obsidian-glow:   rgba(139, 92, 246, 0.35);
+
+  /* Teal — the Cosmos tile in MnemoHub (offCatalog.ts) */
+  --accent-teal-bg:     rgba(45, 212, 191, 0.07);
+  --accent-teal-border: rgba(45, 212, 191, 0.22);
+  --accent-teal-text:   rgba(110, 220, 200, 0.85);
+
+  /* Fuchsia — the Loom tile in MnemoHub (offCatalog.ts) */
+  --accent-fuchsia-bg:     rgba(217, 70, 239, 0.07);
+  --accent-fuchsia-border: rgba(217, 70, 239, 0.24);
+  --accent-fuchsia-text:   rgba(240, 150, 250, 0.9);
+
+  /* Infinity logo — breathing gradient (hue-rotated over time) */
+  --infinity-flow-a:        #8B5CF6;
+  --infinity-flow-b:        #38BDF8;
+  --infinity-glow:          rgba(139, 92, 246, 0.45);
+
+  /* Neutral chip/badge */
+  --chip-bg:               rgba(255, 255, 255, 0.06);
+  --chip-border:           rgba(255, 255, 255, 0.10);
+  --chip-text:             rgba(245, 240, 232, 0.7);
+
+  /* Active selection highlight */
+  --active-bg:             rgba(255, 255, 255, 0.08);
+  --active-border:         rgba(255, 255, 255, 0.14);
+
+  /* Hint / hint text box */
+  --hint-bg:               rgba(255, 255, 255, 0.02);
+  --hint-border:           rgba(255, 255, 255, 0.05);
+
+  /* ── Scrollbar ──────────────────────────────────────────────────────── */
+  --scrollbar-thumb:  rgba(255, 255, 255, 0.08);
+  --scrollbar-hover:  rgba(255, 255, 255, 0.14);
+
+  /* Selection */
+  --selection-bg:     rgba(245, 240, 232, 0.15);
+
+  /* ── Shadows ────────────────────────────────────────────────────────── */
+  --shadow-widget: 0 0 0 1px rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.6);
+  /* Focused/selected widget — factory default is a light grey outline at 6%
+     (barely-there). Tunable in Settings → Appearance, which overrides these
+     vars inline on <html>. */
+  --widget-active-border: rgba(200, 204, 212, 0.06);
+  --widget-active-shadow: var(--shadow-widget);
+  --shadow-orb:    0 0 40px rgba(245, 240, 232, 0.08);
+  --shadow-panel:  0 24px 80px rgba(0,0,0,0.8);
+  /* ── Window control buttons (dark) — subtle semi-transparent — macOS style */
+  --winbtn-minimize:       rgba(255, 200, 80,  0.35);
+  --winbtn-minimize-hover: rgba(255, 189, 68,  0.80);
+  --winbtn-maximize:       rgba(80,  200, 100, 0.30);
+  --winbtn-maximize-hover: rgba(52,  199, 89,  0.75);
+  --winbtn-close:          rgba(255, 90,  90,  0.40);
+  --winbtn-close-hover:    rgba(255, 59,  48,  0.85);
+
+  /* ── Synapse / Cognitive connections (Dark Void) ─────────────────── */
+  --synapse-pink:          #ff007f;
+  --synapse-cyan:          #00ffff;
+  --synapse-card-bg:       rgba(0, 0, 0, 0.25);
+  --synapse-card-text:     #e2e8f0;
+  --synapse-pink-bg:       rgba(255, 0, 127, 0.05);
+  --synapse-pink-border:   rgba(255, 0, 127, 0.22);
+  --synapse-cyan-border:   rgba(0, 255, 255, 0.20);
+  --synapse-btn-shadow:       none;
+  --synapse-btn-shadow-hover: 0 0 8px rgba(255, 0, 127, 0.25);
+  --synapse-btn-bg:           transparent;
+  --synapse-btn-border:       var(--synapse-pink);
+  --synapse-btn-text:         var(--synapse-pink);
+  --synapse-btn-bg-hover:     rgba(255, 0, 127, 0.12);
+  --toast-bg:                 rgba(10, 15, 28, 0.72);
+  --toast-border:             var(--synapse-pink-border);
+  --toast-shadow:             0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08), 0 0 15px rgba(255, 0, 127, 0.15);
+  --toast-glow-bg:            radial-gradient(circle, rgba(255, 0, 127, 0.3) 0%, transparent 70%);
+  --toast-inner-bg:           rgba(0, 0, 0, 0.25);
+  --toast-inner-border:       rgba(255, 255, 255, 0.03);
+  --toast-text-primary:       #e2e8f0;
+  --toast-text-muted:         #94a3b8;
+  --toast-dismiss-bg:         rgba(255, 255, 255, 0.05);
+  --toast-dismiss-hover:      rgba(255, 255, 255, 0.1);
+  --toast-dismiss-text:       #94a3b8;
+
+  /* ── Particle brain backdrop (canvas/brain, the site's brain) ─────────
+     By night: additive light on a dark ground, with the bloom. One engine
+     colour per region, as on the site. The light theme redefines all eight
+     (see its block): the ground's luminance switches the brain to ink. */
+  --brain-ground:          #0e0f13;
+  --brain-base:            #8592b0;
+  --brain-glow:            #cfe8ea;
+  --brain-engine-memory:   #56b6a9;
+  --brain-engine-vision:   #e5b567;
+  --brain-engine-voice:    #e88a95;
+  --brain-engine-hands:    #7bc96f;
+  --brain-engine-agents:   #b58ff7;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: IOS LIGHT
+   Warm gray — SF-inspired, easy on the eyes.
+   Apple Human Interface Guidelines color palette.
+══════════════════════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ── Backgrounds ───────────────────────────────────────────────────── */
+  --bg-void:          #EBEBF0;
+  --bg-surface:       rgba(255, 255, 255, 0.98);
+  --bg-surface-hover: #FFFFFF;
+  --bg-panel:         #FFFFFF;
+  --bg-input:         rgba(255, 255, 255, 0.98);
+  --bg-menu:          #FFFFFF;
+  --bg-void-image:    none;
+  --board-wallpaper:  none;
+
+  /* Nav / sidebar — frosted iOS sidebar */
+  --nav-bg:           rgba(225, 225, 232, 0.94);
+  --nav-btn-active:   rgba(60, 60, 67, 0.14);
+  --nav-btn-hover:    rgba(60, 60, 67, 0.09);
+  --nav-logo-border:  rgba(60, 60, 67, 0.28);
+  --nav-dot-active:   rgba(60, 60, 67, 0.65);
+
+  /* Canvas — subtle dot grid */
+  --canvas-dot:       rgba(60, 60, 67, 0.12);
+  --canvas-guide:     rgba(0, 100, 220, 0.32);
+  --canvas-guide-glow:rgba(0, 100, 220, 0.14);
+  /* Boot-splash-matched grid: faint ruled lines + a soft violet glow */
+  --canvas-grid-line: rgba(80, 90, 160, 0.07);
+  --canvas-glow:      rgba(120, 90, 220, 0.06);
+
+  /* ── Borders ────────────────────────────────────────────────────────── */
+  --border-subtle:    rgba(60, 60, 67, 0.20);
+  --border-focus:     rgba(60, 60, 67, 0.38);
+  --border-active:    rgba(60, 60, 67, 0.58);
+
+  /* ── Typography — contrast ratio ≥ 4.5:1 on white (WCAG AA) ─────────── */
+  --text-primary:     #1C1C1E;           /* primary label  — ratio ~18:1 */
+  --text-secondary:   #3A3A3C;           /* secondary label — ratio ~10:1 */
+  --text-muted:       #636366;           /* tertiary label  — ratio ~5.9:1 */
+
+  /* ── Accents — opaque hex values, WCAG AA on white background ───────── */
+  /* Warning — iOS systemOrange → dark amber for text */
+  --accent-warning-bg:     rgba(255, 149, 0, 0.10);
+  --accent-warning-border: rgba(255, 149, 0, 0.30);
+  --accent-warning-text:   #7D3A00;
+
+  /* Info — iOS systemBlue → dark navy for text */
+  --accent-info-bg:        rgba(0, 122, 255, 0.09);
+  --accent-info-border:    rgba(0, 122, 255, 0.28);
+  --accent-info-text:      #003D99;
+  --accent-info-bg-hover:     rgba(0, 122, 255, 0.14);
+  --accent-info-border-hover: rgba(0, 122, 255, 0.40);
+
+  /* Success — iOS systemGreen → dark forest for text */
+  --accent-success-bg:     rgba(52, 199, 89, 0.09);
+  --accent-success-border: rgba(52, 199, 89, 0.28);
+  --accent-success-text:   #145A24;
+
+  /* Danger */
+  --accent-danger:         #B41414;
+  --accent-danger-bg:      rgba(255, 59, 48, 0.09);
+  --accent-danger-border:  rgba(255, 59, 48, 0.28);
+  /* Solid, like its siblings (#145A24 / #7D3A00 / #003D99). The 0.65 alpha was
+     the same slip as in the dark theme — see the note there. */
+  --accent-danger-text:    #8B1212;
+  --accent-danger-hover:   #8B0000;
+
+  /* Violet — active-selection dot + install progress (OCR/STT engine pickers).
+     No --accent-soft here: the :root color-mix alias re-resolves against this
+     --accent-violet (or the user's custom pick) at computed-value time. */
+  --accent-violet:         #5B34C9;
+
+  /* Obsidian / purple — Obsidian-user callout (onboarding) */
+  --accent-obsidian-bg:     rgba(124, 58, 237, 0.07);
+  --accent-obsidian-border: rgba(124, 58, 237, 0.30);
+  --accent-obsidian-text:   #5B21B6;
+  --accent-obsidian-glow:   rgba(124, 58, 237, 0.25);
+
+  /* Teal — the Cosmos tile in MnemoHub (offCatalog.ts) */
+  --accent-teal-bg:     rgba(13, 148, 136, 0.08);
+  --accent-teal-border: rgba(13, 148, 136, 0.30);
+  --accent-teal-text:   #0B5A54;
+
+  /* Fuchsia — the Loom tile in MnemoHub (offCatalog.ts) */
+  --accent-fuchsia-bg:     rgba(162, 28, 175, 0.07);
+  --accent-fuchsia-border: rgba(162, 28, 175, 0.28);
+  --accent-fuchsia-text:   #86198F;
+
+  /* Infinity logo — breathing gradient (hue-rotated over time) */
+  --infinity-flow-a:        #7C3AED;
+  --infinity-flow-b:        #0284C7;
+  --infinity-glow:          rgba(124, 58, 237, 0.30);
+
+  /* Neutral chip/badge — readable on white */
+  --chip-bg:               rgba(60, 60, 67, 0.10);
+  --chip-border:           rgba(60, 60, 67, 0.20);
+  --chip-text:             #3A3A3C;
+
+  /* Active selection — richer blue */
+  --active-bg:             rgba(0, 100, 210, 0.11);
+  --active-border:         rgba(0, 100, 210, 0.30);
+
+  /* Hint boxes */
+  --hint-bg:               rgba(60, 60, 67, 0.06);
+  --hint-border:           rgba(60, 60, 67, 0.18);
+
+  /* ── Scrollbar ──────────────────────────────────────────────────────── */
+  --scrollbar-thumb:  rgba(60, 60, 67, 0.24);
+  --scrollbar-hover:  rgba(60, 60, 67, 0.40);
+
+  /* Selection */
+  --selection-bg:     rgba(0, 122, 255, 0.18);
+
+  /* ── Shadows — softer in light mode ────────────────────────────────── */
+  --shadow-widget: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.10), 0 0 0 0.5px rgba(0,0,0,0.06);
+  /* Focused/selected widget — factory default is a subtle grey outline.
+     A 6% grey is invisible on white, so light mode uses a slightly stronger
+     grey. Tunable in Settings → Appearance. */
+  --widget-active-border: rgba(60, 60, 67, 0.16);
+  --widget-active-shadow: var(--shadow-widget);
+  --shadow-orb:    0 0 32px rgba(60, 60, 67, 0.10);
+  --shadow-panel:  0 8px 40px rgba(0,0,0,0.12);
+
+  /* ── Window control buttons (light) — real macOS traffic light colors ─ */
+  --winbtn-minimize:       #FEBC2E;  /* macOS yellow  */
+  --winbtn-minimize-hover: #D99A0A;  /* darker hover  */
+  --winbtn-maximize:       #28C840;  /* macOS green   */
+  --winbtn-maximize-hover: #1EA830;  /* darker hover  */
+  --winbtn-close:          #FF5F57;  /* macOS red     */
+  --winbtn-close-hover:    #D93025;  /* darker hover  */
+
+  /* ── Synapse / Cognitive connections (iOS Light) ─────────────────── */
+  --synapse-pink:          #d0006f;           /* readable deep pink — ratio ~5.5:1 */
+  --synapse-cyan:          #007a8c;           /* readable dark teal/cyan — ratio ~5.1:1 */
+  --synapse-card-bg:       rgba(60, 60, 67, 0.04);
+  --synapse-card-text:     var(--text-primary);
+  --synapse-pink-bg:       rgba(208, 0, 111, 0.04);
+  --synapse-pink-border:   rgba(208, 0, 111, 0.16);
+  --synapse-cyan-border:   rgba(0, 122, 140, 0.16);
+  --synapse-btn-shadow:       none;
+  --synapse-btn-shadow-hover: none;
+  --synapse-btn-bg:           transparent;
+  --synapse-btn-border:       var(--synapse-pink);
+  --synapse-btn-text:         var(--synapse-pink);
+  --synapse-btn-bg-hover:     rgba(208, 0, 111, 0.08);
+  --toast-bg:                 rgba(255, 255, 255, 0.92);
+  --toast-border:             rgba(208, 0, 111, 0.25);
+  --toast-shadow:             0 8px 32px 0 rgba(0, 0, 0, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6), 0 0 10px rgba(208, 0, 111, 0.08);
+  --toast-glow-bg:            radial-gradient(circle, rgba(208, 0, 111, 0.12) 0%, transparent 70%);
+  --toast-inner-bg:           rgba(60, 60, 67, 0.03);
+  --toast-inner-border:       rgba(60, 60, 67, 0.08);
+  --toast-text-primary:       var(--text-primary);
+  --toast-text-muted:         var(--text-muted);
+  --toast-dismiss-bg:         rgba(0, 0, 0, 0.05);
+  --toast-dismiss-hover:      rgba(0, 0, 0, 0.08);
+  --toast-dismiss-text:       var(--text-secondary);
+
+  /* ── Particle brain backdrop, by day ──────────────────────────────────
+     A light ground switches the brain to ink (brainBackdropModel.groundMode):
+     normal blending, no bloom, so the colours are the site's engine colours
+     darkened until they hold on paper. */
+  --brain-ground:          #e9ebf1;
+  --brain-base:            #475373;
+  --brain-glow:            #3b465e;
+  --brain-engine-memory:   #1d8578;
+  --brain-engine-vision:   #b0731a;
+  --brain-engine-voice:    #bf4b62;
+  --brain-engine-hands:    #3d8a37;
+  --brain-engine-agents:   #7550c8;
+}
+
+/* ── Semantic aliases ─────────────────────────────────────────────────────────
+   Alternate token names already referenced across the renderer, redirected to
+   the canonical themed tokens above. Pure var() redirects resolve against the
+   active theme (and the Appearance inline overrides on <html>), so a single
+   shared block is enough — no per-theme copies. New components should use the
+   canonical names; these exist so the theme reaches every legacy call site. */
+:root {
+  /* NVIDIA's brand green, the same in both themes (it is their mark, not ours). */
+  --brand-nvidia:        #76B900;
+  /* Text drawn on an --accent fill: the accent is violet in both themes. */
+  --text-on-accent:      #fff;
+  --accent:              var(--accent-violet);
+  --accent-strong:       var(--accent-violet);
+  --success:             var(--accent-success-text);
+  --accent-green:        var(--accent-success-text);
+  --accent-positive:     var(--accent-success-text);
+  --warning:             var(--accent-warning-text);
+  --accent-orange:       var(--accent-warning-text);
+  --accent-warning:      var(--accent-warning-text);
+  --accent-link:         var(--accent-info-text);
+  --accent-info:         var(--accent-info-text);
+  --danger:              var(--accent-danger);
+  --accent-red:          var(--accent-danger);
+  --accent-error:        var(--accent-danger);
+  --accent-error-text:   var(--accent-danger);
+  --accent-error-bg:     var(--accent-danger-bg);
+  --accent-error-border: var(--accent-danger-border);
+  /* Three call sites (the bug-report modal's two failure lines, the feedback
+     nudge's) wrote `var(--text-danger, #ff6b6b)` against a token nothing
+     defined, so every reader saw the fallback — a dark-theme red, at 2.6:1 on
+     the light theme's white panels. Redirected here rather than edited at each
+     site, which is what this block is for. */
+  --text-danger:         var(--accent-danger-text);
+  /* A window's own surface (WidgetShell). Resolved HERE, on <html>, so they
+     carry the theme's panel (and the Appearance override) even inside a
+     window where a theme rescopes --bg-panel. Opaque and unblurred in every
+     theme but Glass, which makes the first one translucent and blurs. */
+  --widget-panel-bg:     var(--bg-panel);
+  --widget-panel-solid:  var(--bg-panel);
+  --widget-backdrop:     none;
+  /* A surface raised INSIDE a window (an overlay page, a detail pane, a
+     dialog). Resolved on <html> like the two above, so a theme that rescopes
+     --bg-panel inside windows cannot turn it into a wash. Opaque everywhere;
+     Glass lets a hair of the window through. */
+  --widget-raised-bg:    var(--widget-panel-solid);
+  /* How the board's particle scene meets what the theme paints under it.
+     `normal`: the scene covers the board with its own ground, right for a
+     theme whose board is a flat colour. A theme with a wallpaper sets
+     `screen`, and the wallpaper shows through (see .mnemo-bg-layer). */
+  --board-particles-blend: normal;
+}
+
+/* ── A full view (the explorer's lightbox, doc 174) ─────────────────────────
+   Dark in BOTH themes, like the orb's stage: a photo or a film is looked at
+   on black, and the controls over it are glass made of light (skill
+   style-cartouche §1), whatever the host theme. */
+:root {
+  --lightbox-veil: rgba(6, 7, 10, 0.94);
+  --lightbox-glass: color-mix(in srgb, #fff 10%, transparent);
+  --lightbox-edge: color-mix(in srgb, #fff 24%, transparent);
+  --lightbox-text: #f4f4f6;
+}
+
+/* ── The voice orb's stage ──────────────────────────────────────────────────
+   Drawn from the painted theme (2026-11-13): the theme's ground, nearly opaque, so the words of a
+   conversation still read over any app behind the floating orb, in the
+   theme's own text colours. Before, a fixed near-black stage held text in
+   the theme's colours, unreadable under the light theme. One token for the
+   VoiceAssistant overlay, the orb studio's preview and the pinned orb. */
+:root {
+  --voice-stage: color-mix(in srgb, var(--bg-void) 92%, transparent);
+  /* Under a menu raised over a running conversation. */
+  --voice-scrim: color-mix(in srgb, var(--bg-void) 35%, transparent);
+  /* The ring a pinned orb is moved by: it must be SEEN, a transparent band
+     around the orb is a handle nobody finds (and on a native drag region the
+     cursor never changes to say so). */
+  --voice-orb-ring: color-mix(in srgb, var(--bg-panel) 55%, transparent);
+  --voice-orb-ring-edge: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* The pinned orb without words (doc 156 §6): nothing is painted around her
+   until the pointer comes onto the ring, then the same ring shows, so the
+   handle is still found where it always was. Not when the pointer is on the
+   orb herself: reaching to tap her must not bring a dark disc back. */
+.pinned-orb-ring-bare {
+  background: transparent;
+  border: 2px solid transparent;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.pinned-orb-ring-bare:hover:not(:has([data-orb-anchor]:hover)) {
+  background: var(--voice-orb-ring);
+  border-color: var(--voice-orb-ring-edge);
+}
+
+/* ── Widget morphology ──────────────────────────────────────────────────────── */
+:root {
+  --widget-radius:   12px;
+  /* The corner of a window shell on the board (WidgetShell). */
+  --widget-shell-radius: 14px;
+  --widget-blur:     12px;
+  --widget-padding:  16px;
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:   200ms;
+  --duration-normal: 350ms;
+  --duration-slow:   500ms;
+  --font-family:     'Inter', -apple-system, system-ui, sans-serif;
+  --font-mono:       ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Roboto Mono', monospace;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%; height: 100%; overflow: hidden;
+  background-color: var(--bg-void);
+  background-image: var(--bg-void-image);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 14px; font-weight: 400;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-app-region: no-drag;
+  user-select: none;
+  transition: background 250ms ease, color 200ms ease;
+}
+
+.titlebar-drag-region { -webkit-app-region: drag; }
+
+button, input, textarea, select, a, [role="button"] {
+  user-select: text;
+}
+
+/* 🚨 `no-drag` is SCOPED to the one drag region the app has, and must stay that
+   way. Chromium collects draggable regions from layout boxes WITHOUT
+   intersecting them with the overflow clip of their ancestors: a control
+   scrolled out of sight inside a widget still subtracts its whole border box.
+   Unscoped, a single <select> scrolled 86px above the Settings widget's
+   viewport punched a 583px hole across the CENTRE of the title bar — invisible
+   on screen, and the window simply stopped dragging there. Nothing outside
+   .titlebar-drag-region declares `drag`, so nothing outside it needs to declare
+   `no-drag`: html/body/#root already do, above. */
+.titlebar-drag-region button,
+.titlebar-drag-region input,
+.titlebar-drag-region textarea,
+.titlebar-drag-region select,
+.titlebar-drag-region a,
+.titlebar-drag-region [role="button"] {
+  -webkit-app-region: no-drag;
+}
+
+/* ── Form Controls dropdown styling ─────────────────────────────────────────── */
+select option {
+  background-color: var(--bg-menu) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Context menus (ContextMenuShell) ───────────────────────────────────────── */
+/* The shell caps its height to the viewport and scrolls past it. In a flex
+   column that scrolls, children shrink by default: rows would squash and the
+   1px separators would collapse to nothing rather than the list scrolling.
+   The shell cannot reach its caller's children with an inline style, so the
+   rule lives here. */
+[data-context-menu] > * { flex-shrink: 0; }
+
+/* The base a row would otherwise declare inline -- see the note next to
+   menuItemStyle. A caller that sets its own background inline still wins. */
+[data-context-menu] button { background: transparent; }
+
+/* Hover feedback for every row of every menu built on the shell. It lives here
+   rather than in the row style because :hover has no inline form, and the
+   alternative -- onMouseEnter/onMouseLeave writing element.style -- is what the
+   neural menu carried alone before it joined the shell. A disabled row is
+   excluded: highlighting a control that will not respond is a small lie. */
+[data-context-menu] button:not(:disabled):hover { background: var(--bg-surface); }
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ── Selection ──────────────────────────────────────────────────────────────── */
+::selection { background: var(--selection-bg); }
+
+/* ── orb-pulse (loading state) ─────────────────────────────────────────────── */
+@keyframes orbPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1);    }
+  50%       { opacity: 1;   transform: scale(1.15); }
+}
+.orb-pulse {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167,139,250,0.6), rgba(167,139,250,0.1));
+  animation: orbPulse 1.4s ease-in-out infinite;
+}
+
+/* ── BootSplash (animated boot screen) ─────────────────────────────────────── */
+@keyframes bootBarSlide {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(330%);  }
+}
+.boot-bar {
+  height: 100%; width: 40%; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(167,139,250,0.9), transparent);
+  animation: bootBarSlide 1.6s ease-in-out infinite;
+}
+@keyframes bootStatusCycle {
+  0%, 28%   { opacity: 1; }
+  33%, 100% { opacity: 0; }
+}
+.boot-status {
+  position: absolute; left: 0; right: 0;
+  opacity: 0;
+  animation: bootStatusCycle 6s linear infinite;
+}
+
+/* The release art drawn around the boot sign (bootSplashArt.ts): a hand
+   skeleton as the gesture tracker sees it. Tokens, not the native splash's
+   literals: this screen follows the theme, the native one is always dark. */
+.boot-hand .bones path { stroke: var(--accent-violet); stroke-opacity: 0.5; stroke-width: 1.3; }
+.boot-hand .joint { fill: var(--accent-violet); fill-opacity: 0.75; }
+.boot-hand .tip { fill: var(--accent-info-text); }
+
+/* ── Boot → content crossfade ──────────────────────────────────────────────── */
+.boot-splash-overlay {
+  position: absolute;
+  inset: 0;
+  /* Must sit above the persistent UI layers (NavBar, chat quick-rail, sidebar,
+     voice — z 11000–13000), which mount UNDER the splash during the boot
+     crossfade and portal to <body>, escaping this overlay's stacking context.
+     Without this the detached ChatQuickRail (z 11000) pokes through the splash.
+     Kept below the emergency layers (toasts/menus, z 99999+) which never fire
+     during boot. */
+  z-index: 14000;
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center;
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Exit emphasis: the splash dissolves forward (gentle zoom) as content fades in. */
+.boot-splash-overlay.fade-out {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+/* Content fades in under the splash (opacity only — no transform, so the
+   SpatialCanvas's absolutely-positioned children keep their containing block). */
+.app-content-enter {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.app-content-enter.is-ready {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-splash-overlay,
+  .app-content-enter { transition: none; }
+}
+
+/* ── Widget power-down (reverse boot on close) ─────────────────────────────── */
+@keyframes widgetPowerOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes widgetPowerDown {
+  0%   { transform: scale(1);    opacity: 1; }
+  28%  { transform: scale(1.14); opacity: 1; }   /* brief surge */
+  100% { transform: scale(0.1);  opacity: 0; }   /* collapse to a point */
+}
+.widget-powerdown {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-panel);
+  animation: widgetPowerOverlayIn 0.14s ease both;
+}
+.widget-powerdown .pd-brain {
+  transform-origin: center;
+  animation: widgetPowerDown 0.5s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+/* Intelligence > Model, list view: Cloud | or | Local side by side, one column when narrow. */
+.settings-llm-split-wrap { container-type: inline-size; }
+.settings-llm-split {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px; align-items: start;
+}
+.settings-llm-split-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.settings-llm-split-or {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  align-self: stretch;
+}
+.settings-llm-split-or-line { flex: 1; width: 1px; background: var(--border-subtle); }
+@container (max-width: 760px) {
+  .settings-llm-split { grid-template-columns: minmax(0, 1fr); }
+  .settings-llm-split-or { flex-direction: row; }
+  .settings-llm-split-or-line { width: auto; height: 1px; }
+}
+
+/* ── Sleek range + colour inputs (background layer options, etc.) ──────────── */
+input.mnemo-range {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: 999px; outline: none; cursor: pointer;
+  background: var(--border-subtle);
+}
+input.mnemo-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--text-primary); border: 2px solid var(--bg-panel);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); cursor: pointer;
+  transition: transform 120ms ease;
+}
+input.mnemo-range::-webkit-slider-thumb:hover { transform: scale(1.18); }
+input.mnemo-range::-moz-range-thumb {
+  width: 13px; height: 13px; border: 2px solid var(--bg-panel);
+  border-radius: 50%; background: var(--text-primary); cursor: pointer;
+}
+input.mnemo-color {
+  -webkit-appearance: none; appearance: none;
+  width: 34px; height: 22px; padding: 0; cursor: pointer;
+  border: 1px solid var(--border-subtle); border-radius: 6px; background: transparent;
+}
+input.mnemo-color::-webkit-color-swatch-wrapper { padding: 2px; }
+input.mnemo-color::-webkit-color-swatch { border: none; border-radius: 4px; }
+
+/* ── Rail tooltip entrance ─────────────────────────────────────────────────── */
+@keyframes mnemoTipIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(-4px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* Opacity-only fade for tooltips that manage their own centering transform
+   (useHoverTip). Animating transform here would override that centering. */
+/* [DOC-31 §14.14] The empty desktop's entrance (Tony, 2026-10-16: « un petit
+   scénario d'apparition, effet whaou »): each card around the orb lands in turn,
+   from its side (--owx / --owy), blurred then sharp, with a violet flash as it
+   settles. Its turn is --owd. Nothing moves for someone who asked for less motion. */
+@keyframes orbWelcomeIn {
+  0%   { opacity: 0; transform: translate(var(--owx, 0px), var(--owy, 16px)) scale(0.96); filter: blur(6px); }
+  60%  { opacity: 1; filter: blur(0); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-violet, #8b7bff) 60%, transparent), 0 0 34px color-mix(in srgb, var(--accent-violet, #8b7bff) 45%, transparent); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.orb-welcome-in { animation: orbWelcomeIn 680ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--owd, 0ms); }
+@media (prefers-reduced-motion: reduce) { .orb-welcome-in { animation: none; } }
+
+/* The rail's fold arrow (shell/nav/FoldChevron): a half turn on the shell ease (doc 59 §1.6). */
+.rail-fold-chevron { display: inline-flex; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .rail-fold-chevron { transition: none; } }
+
+/* Live thinking (chat/ChatReplyBody): the caret blinks only while a thought is being written. */
+@keyframes chatThoughtCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.chat-thought-caret {
+  display: inline-block; width: 6px; height: 11px; margin-left: 2px; vertical-align: -1px;
+  background: var(--accent);
+  animation: chatThoughtCaret 1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .chat-thought-caret { animation: none; } }
+
+/* The pill under the bare orb (OrbIsland): it widens out of her, then folds back. */
+@keyframes orbIslandOpen {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.2, 0.6); }
+  60%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.04, 1); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1, 1); }
+}
+@keyframes orbIslandClose {
+  from { opacity: 1; transform: translateX(-50%) translateY(0) scale(1, 1); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.2, 0.6); }
+}
+@keyframes orbIslandDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.orb-island {
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  animation: orbIslandOpen 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  box-shadow: var(--shadow-widget);
+}
+.orb-island--closing { animation: orbIslandClose 240ms ease-in both; }
+.orb-island__dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent-warning-text);
+  animation: orbIslandDot 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-island, .orb-island--closing, .orb-island__dot { animation: none; }
+}
+
+@keyframes mnemoTipFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Spinner used by the voice transcription / model-download loaders. */
+@keyframes mnemo-spin { to { transform: rotate(360deg); } }
+.mnemo-spin { animation: mnemo-spin 0.8s linear infinite; }
+
+/* An unknown size gets a sweep, not a bar parked at 0 % — see UpdateDownloadCard. */
+@keyframes mnemo-indeterminate {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(340%); }
+}
+.mnemo-indeterminate { animation: mnemo-indeterminate 1.4s ease-in-out infinite; }
+
+/* Gallery cell fav/pin icons: hidden until hover, always visible once ACTIVE
+   (a pinned image wears its pin — state is not a hover secret). */
+.mnemo-cell-actions { opacity: 0; transition: opacity 120ms ease; }
+.mnemo-gallery-cell:hover .mnemo-cell-actions,
+.mnemo-cell-actions[data-active="true"] { opacity: 1; }
+
+/* The local explorer's tiles (doc 174): a picture leans in under the pointer,
+   a keyboard focus is ringed. Off under reduced motion. */
+.mnemo-explorer-tile img { transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+.mnemo-explorer-tile:hover img { transform: scale(1.04); }
+.mnemo-explorer-tile:focus-visible { outline: 2px solid var(--accent-success-text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .mnemo-explorer-tile img { transition: none; }
+  .mnemo-explorer-tile:hover img { transform: none; }
+}
+
+/* Gallery ghost cells: the ∞ breathes while a capture ingests. */
+@keyframes mnemo-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+.mnemo-pulse { animation: mnemo-pulse 1.6s ease-in-out infinite; }
+
+/* Spinner class referenced across Notes / Retrieval / Kanban loaders.
+   It was used in 7 components but never defined — every one of those
+   spinners (incl. the Notes refresh button) was silently static. */
+.spin-animation { animation: mnemo-spin 0.9s linear infinite; }
+
+/* Same story for `animate-spin` and `spin`: written by the loaders of Settings
+   (P2P, Tailscale, Video, Splat, Agenda sources) and defined nowhere but in two
+   widgets' own <style>, so those icons sat still while their work ran
+   (audit 2026-11-14). */
+.animate-spin, .spin { animation: mnemo-spin 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  /* The words beside the icon still say it runs; only the turning goes.
+     `mnemo-spin` and `spin-animation` too: the loaders of Backup and of the
+     restore turned for a person who asked for less motion (review, 2026-11-14). */
+  .animate-spin, .spin, .mnemo-spin, .spin-animation { animation: none; }
+}
+
+/* Voice-assistant orb states. */
+@keyframes assistantOrbListen {
+  0%, 100% { transform: scale(1);    filter: brightness(1); }
+  50%      { transform: scale(1.08); filter: brightness(1.3); }
+}
+@keyframes assistantOrbIdle {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+/* Infinity logo pulse while the assistant is active. */
+@keyframes navLogoActive {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-violet, #7c4dff) 50%, transparent); }
+  50%      { box-shadow: 0 0 0 6px transparent; }
+}
+/* Interactive tours (doc 247): the ghost cursor's press, a ring that spreads from the tip. */
+@keyframes tourGhostPress {
+  0%   { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.tour-ghost-press { animation: tourGhostPress 520ms ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .tour-ghost-press { animation: none; }
+}
+/* Ambilight — ambient breathing glow behind the voice orb (color set inline). */
+@keyframes ambilightBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 0.30; }
+  50%      { transform: translate(-50%, -50%) scale(1.18); opacity: 0.55; }
+}
+
+/* ── Interaction perf: freeze decorative backdrops while dragging/resizing ──── */
+/* WidgetShell sets body.mnemo-widget-interacting for the duration of a drag or
+   resize. Pausing the CSS-animated background layers (e.g. the ∞ dot trail) keeps
+   the compositor from re-painting an animated backdrop on every interaction frame,
+   which is what made resizing a blurred/heavy widget feel frozen. The rAF-driven
+   NeuralBackdrop pauses itself by reading this same class. */
+body.mnemo-widget-interacting .mnemo-bg-layer,
+body.mnemo-widget-interacting .mnemo-bg-layer * {
+  animation-play-state: paused !important;
+}
+
+/* ── Perf "light" mode: strip non-essential display work ────────────────────── */
+/* Set on <body> by usePerfMode (manual toggle or hardware auto-detect). The blur
+   rule uses !important so it overrides the inline backdrop-filter every widget
+   sets — killing the compositor-heavy frosted-glass effect app-wide is the single
+   biggest GPU win on weak/integrated graphics. Decorative background animations
+   are frozen too; BackgroundLayer additionally unmounts the heavy WebGL/∞ layers. */
+body.mnemo-perf-lite *,
+body.mnemo-perf-lite *::before,
+body.mnemo-perf-lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.mnemo-perf-lite .mnemo-bg-layer,
+body.mnemo-perf-lite .mnemo-bg-layer * {
+  animation-play-state: paused !important;
+}
+
+/* ── The particle scene over a theme's wallpaper ────────────────────────────────
+   The scene (the brain, the assistant's face) clears its picture to an opaque
+   ground, so it covered the wallpaper a theme paints on the board (Glass's
+   coloured night, field 2026-11-11). Where the theme says its wallpaper shows
+   through (--board-particles-blend), the scene clears to black and marks its
+   host: blended this way, black adds nothing and the points add their light,
+   so the wallpaper stays as the theme drew it.
+   The blend is on the LAYER, read from the mark of the host inside it: the
+   layer is the stacking context (z-index, and an opacity for a face), so a
+   blend set on the host would be isolated in it and meet nothing. And the
+   mark is the scene's own, put in its first commit: a mark set by the layer
+   after the scene reported lagged one frame, a flash of the opaque ground.
+   The mark is put only by night (brainColors, wallpaperShowsThrough): by day
+   the points are ink on their own light ground. */
+.mnemo-bg-layer:has(> [data-through-wallpaper]) {
+  mix-blend-mode: var(--board-particles-blend);
+}
+/* The person's own picture on the board (BackgroundLayer marks the root while
+   it is shown): the scene lets it through in every theme, a flat-colour one
+   included, so the blend is light whatever the theme says (field 2026-11-17:
+   the face's night ground hid a sticker set as wallpaper). */
+:root[data-board-image] .mnemo-bg-layer:has(> [data-through-wallpaper]) {
+  mix-blend-mode: screen;
+}
+
+/* ── The board's wallpaper, and Glass's moving lights ─────────────────────────
+   The theme's wallpaper (--board-wallpaper, `none` but in Glass and HUD) is a
+   layer of its own under the board. In Glass it is drawn as four lights, one
+   element each, every one on its own path and its own period: they cross the
+   screen up, down, left and right, and where two meet their colours add
+   (`screen`). Each light starts where Glass's still wallpaper had it, so
+   without motion the board looks as it always did.
+   Only `transform` is animated, so the compositor moves pictures already
+   painted and the gradients are never repainted. The blur of the Glass windows
+   above is recomputed as they move, as it already is for the particle scene
+   that animates behind them every frame.
+   They stop where it would cost or bother: while a window is dragged or
+   resized (the blur behind it is the expensive part then), while a window is
+   full screen (nothing of the board is seen), in light mode, and for a person
+   who asked the system for less motion. A hidden window pauses them by itself. */
+.mnemo-board-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-image: var(--board-wallpaper);
+}
+.mnemo-board-blob { display: none; }
+:root[data-theme="glass"] .mnemo-board-wallpaper { background-image: none; }
+:root[data-theme="glass"] .mnemo-board-blob {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Centred on its transform point: the paths below are where its centre goes. */
+  width: 80vmax;
+  height: 80vmax;
+  margin: -40vmax 0 0 -40vmax;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  /* Where the four lights stack, their colours add, and the muted text of a
+     Glass window above fell to 3.65:1 (worst point over an hour of motion,
+     tools/glass-lights-contrast-probe.mjs). At 0.6 the worst point is about
+     4.7:1 (0.62 gives 4.62:1); the probe leaves out the blur and the
+     saturation, hence the margin. An opacity is composited, never repainted. */
+  opacity: 0.6;
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+:root[data-theme="glass"] .mnemo-board-blob:nth-child(1) {
+  background: radial-gradient(closest-side, var(--glass-light-1), transparent);
+  transform: translate3d(15vw, 20vh, 0);
+  animation-name: mnemo-blob-1;
+  animation-duration: 38s;
+}
+:root[data-theme="glass"] .mnemo-board-blob:nth-child(2) {
+  background: radial-gradient(closest-side, var(--glass-light-2), transparent);
+  transform: translate3d(85vw, 15vh, 0);
+  animation-name: mnemo-blob-2;
+  animation-duration: 46s;
+}
+:root[data-theme="glass"] .mnemo-board-blob:nth-child(3) {
+  background: radial-gradient(closest-side, var(--glass-light-3), transparent);
+  transform: translate3d(70vw, 85vh, 0);
+  animation-name: mnemo-blob-3;
+  animation-duration: 54s;
+}
+:root[data-theme="glass"] .mnemo-board-blob:nth-child(4) {
+  background: radial-gradient(closest-side, var(--glass-light-4), transparent);
+  transform: translate3d(20vw, 90vh, 0);
+  animation-name: mnemo-blob-4;
+  animation-duration: 42s;
+}
+/* The avatar keeps its face. While the particle scene is on the board (its
+   host carries data-through-wallpaper, inside the face's layer), a still veil of the night's colour
+   lies over the lights where the bust is drawn, thick at its centre and gone
+   at its edge, so the lights fade as they come near and no outline shows.
+   It is a layer that does not move, over layers that move: the compositor
+   only stacks it. A mask did the same on the moving layer and cost every
+   frame (the whole layer was re-rendered under it), and the avatar stuttered.
+   Two wide shapes, the head with the face and the shoulders, follow the bust;
+   a faint tint of the lights is left at the centre. Only under a face
+   (data-avatar-face, BackgroundLayer): the plain particle brain has no bust. */
+.mnemo-board-face-veil { display: none; }
+:root[data-theme="glass"] body:has([data-avatar-face] > [data-through-wallpaper]) .mnemo-board-face-veil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 27vw 50vh at 50% 40%, color-mix(in srgb, var(--bg-void) 90%, transparent) 0%, color-mix(in srgb, var(--bg-void) 84%, transparent) 30%, color-mix(in srgb, var(--bg-void) 62%, transparent) 55%, color-mix(in srgb, var(--bg-void) 32%, transparent) 75%, color-mix(in srgb, var(--bg-void) 10%, transparent) 90%, transparent 100%),
+    radial-gradient(ellipse 46vw 42vh at 50% 102%, color-mix(in srgb, var(--bg-void) 90%, transparent) 0%, color-mix(in srgb, var(--bg-void) 84%, transparent) 30%, color-mix(in srgb, var(--bg-void) 62%, transparent) 55%, color-mix(in srgb, var(--bg-void) 32%, transparent) 75%, color-mix(in srgb, var(--bg-void) 10%, transparent) 90%, transparent 100%);
+}
+body.mnemo-widget-interacting .mnemo-board-blob,
+body.mnemo-has-max .mnemo-board-blob {
+  animation-play-state: paused;
+}
+/* !important on both: the Glass rules above are more specific, and without it
+   the four 80vmax layers stayed promoted on the weak machine this mode is for. */
+body.mnemo-perf-lite .mnemo-board-blob {
+  animation: none !important;
+  will-change: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mnemo-board-blob { animation: none !important; will-change: auto !important; }
+}
+/* Each path starts and ends where Glass's still wallpaper had that light. */
+@keyframes mnemo-blob-1 {
+  0%   { transform: translate3d(15vw, 20vh, 0) scale(1); }
+  30%  { transform: translate3d(75vw, 35vh, 0) scale(1.2); }
+  65%  { transform: translate3d(45vw, 85vh, 0) scale(0.9); }
+  100% { transform: translate3d(15vw, 20vh, 0) scale(1); }
+}
+@keyframes mnemo-blob-2 {
+  0%   { transform: translate3d(85vw, 15vh, 0) scale(1); }
+  35%  { transform: translate3d(25vw, 45vh, 0) scale(0.85); }
+  70%  { transform: translate3d(80vw, 80vh, 0) scale(1.15); }
+  100% { transform: translate3d(85vw, 15vh, 0) scale(1); }
+}
+@keyframes mnemo-blob-3 {
+  0%   { transform: translate3d(70vw, 85vh, 0) scale(1); }
+  40%  { transform: translate3d(30vw, 15vh, 0) scale(1.1); }
+  75%  { transform: translate3d(90vw, 50vh, 0) scale(0.9); }
+  100% { transform: translate3d(70vw, 85vh, 0) scale(1); }
+}
+@keyframes mnemo-blob-4 {
+  0%   { transform: translate3d(20vw, 90vh, 0) scale(1); }
+  30%  { transform: translate3d(60vw, 10vh, 0) scale(1.25); }
+  70%  { transform: translate3d(10vw, 50vh, 0) scale(0.95); }
+  100% { transform: translate3d(20vw, 90vh, 0) scale(1); }
+}
+
+/* ── Vault tile: "here it is" ──────────────────────────────────────────────────
+   Played only when the Pad could NOT scroll to a freshly created vault (it was
+   already on screen, so nothing moved and the eye had no cue). When the Pad does
+   scroll, the motion IS the cue and this never runs — see revealVault in
+   VaultWidget. The ring is the tile's own accent, passed inline as
+   --flash-accent; keyframe declarations outrank the tile's inline box-shadow,
+   which is what lets a hover mid-flash keep both. */
+@keyframes flashRing {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50%      { box-shadow: 0 0 0 3px var(--flash-accent, rgba(167,139,250,0.55)); }
+}
+.vault-tile-flash {
+  animation: flashRing 620ms ease-in-out 3;
+}
+/* Same gesture, other surface: "here is the one you asked for", on a
+   highlighted passage the annotations panel just scrolled to. */
+.note-flash { animation: flashRing 620ms ease-in-out 3; }
+@media (prefers-reduced-motion: reduce) {
+  /* Still say WHICH one — just without the blinking. */
+  .vault-tile-flash,
+  .note-flash {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--flash-accent, rgba(167,139,250,0.55));
+  }
+}
+
+/* ── Nav rail: something is waiting for you ───────────────────────────────────
+   Replaces the count badge that used to sit on top of two rail buttons. The
+   badge was absolutely positioned inside a width:100% wrapper, and that wrapper
+   — not the badge — pushed those two icons off the rail's centre line while
+   every other icon stayed centred. The signal now costs no layout at all: a ring
+   on the button itself, which pulses briefly when the count GROWS and then holds
+   steady. It never blinks forever: a permanent flasher in the chrome is noise,
+   and the number itself moved into the button's tooltip. */
+.nav-attention {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #7c4dff) 45%, transparent);
+}
+@keyframes navAttentionPulse {
+  0%, 100% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #7c4dff) 45%, transparent); }
+  50%      { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #7c4dff) 70%, transparent),
+                         0 0 0 2px color-mix(in srgb, var(--accent, #7c4dff) 35%, transparent); }
+}
+.nav-attention.is-pulsing {
+  animation: navAttentionPulse 900ms ease-in-out 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the ring, drop the pulsing — it still says WHICH button. */
+  .nav-attention.is-pulsing { animation: none; }
+}
+
+/* An app just added to the dock from its right-click menu (NavBar's
+   addAndLaunch): a ring in the accent spreads from the icon three times, then
+   the class leaves. box-shadow only: the dock lens owns transform and filter. */
+.nav-just-added {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #7c4dff) 70%, transparent);
+  animation: navJustAdded 800ms ease-out 3;
+}
+@keyframes navJustAdded {
+  0%   { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #7c4dff) 70%, transparent),
+                     0 0 0 0 color-mix(in srgb, var(--accent, #7c4dff) 60%, transparent); }
+  100% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #7c4dff) 70%, transparent),
+                     0 0 0 7px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The ring stays, still: it says which icon is the new one. */
+  .nav-just-added { animation: none; }
+}
+
+/* ── Settings rail, collapsed: the « that opens it ─────────────────────────────
+   Field report 2026-11-07: the grey 24px « did not read as "this unfolds".
+   It now wears the accent, and its chevron nudges outward (to the left, where
+   the rail grows) once every few seconds: a small, slow movement, the button
+   itself never blinks. Hover holds it still and lights it fully. */
+/* The Settings list, board zoomed out (doc 59 §8.2): a row swollen out over
+   the page lays its tint over the ground of a surface raised inside a window,
+   so the page does not show through it (the glass theme's panel is a wash).
+   Only while swollen (`data-lens-on`, written by useDockLens): at rest the
+   rows keep the column's own ground. !important: the row's own background is
+   an inline style. The hairline tells a white row from the white page in the
+   light theme. */
+.settings-rail-far .settings-rail-row[data-lens-on] {
+  background: linear-gradient(var(--rail-row-tint), var(--rail-row-tint)), var(--widget-raised-bg) !important;
+  box-shadow: 0 0 0 1px var(--border-subtle);
+}
+
+.settings-rail-expand {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: background 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, color 150ms ease-out;
+}
+.settings-rail-expand:hover,
+.settings-rail-expand:focus-visible {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent) 28%, var(--bg-surface));
+  border-color: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.settings-rail-expand-chevron {
+  display: inline-block;
+  line-height: 1;
+  animation: settingsRailExpandNudge 3.2s ease-in-out infinite;
+}
+.settings-rail-expand:hover .settings-rail-expand-chevron { animation: none; transform: translateX(-2px); }
+@keyframes settingsRailExpandNudge {
+  0%, 62%, 100% { transform: translateX(0); }
+  72%           { transform: translateX(-4px); }
+  80%           { transform: translateX(0); }
+  88%           { transform: translateX(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The accent still says it opens; only the movement goes. */
+  .settings-rail-expand-chevron { animation: none; }
+}
+
+/* ── Note highlights (5 colours) + the remarks attached to them ───────────────
+   One definition for both surfaces — the WYSIWYG editor and the read-only
+   renderer — because a highlight that changes colour when you stop editing is
+   not the same highlight. Alpha washes rather than solid fills: the same class
+   has to stay readable on the dark IDE theme and on the light paper one, over
+   text that keeps its own colour. */
+mark.hl-yellow { background: color-mix(in srgb, #ffd54f 30%, transparent); }
+mark.hl-green  { background: color-mix(in srgb, #66bb6a 28%, transparent); }
+mark.hl-blue   { background: color-mix(in srgb, #42a5f5 28%, transparent); }
+mark.hl-pink   { background: color-mix(in srgb, #ec407a 26%, transparent); }
+mark.hl-purple { background: color-mix(in srgb, #ab47bc 28%, transparent); }
+mark[class*="hl-"] {
+  color: inherit;
+  padding: 1px 3px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+/* A remark is invisible until you look for it: a dotted rule under the passage
+   and a small raised dot. Generated content is not part of contenteditable's
+   text, so it never leaks into the Markdown on save. */
+mark[data-remark] {
+  border-bottom: 1.5px dotted currentColor;
+  cursor: pointer;
+}
+mark[data-remark]::after {
+  content: '•';
+  font-size: 0.7em;
+  vertical-align: super;
+  opacity: 0.75;
+  margin-left: 1px;
+}
+
+/* ── Widget activity ring: what the window is DOING ───────────────────────────
+   The state of a widget is written all over its body, which is the one place it
+   cannot be read from: collapsed to a header, or seen from across the canvas at
+   22%, a panel mid-inference and a panel idle for an hour look the same. The
+   frame survives distance, so it carries the state.
+
+   An inset ring on its own layer rather than the panel's border: the border and
+   shadow already carry FOCUS (which widget you are on), and a machine state
+   that overwrote them would make the two signals fight. Only the opacity is
+   animated — a pulsing box-shadow repaints the whole panel edge every frame,
+   an opacity fade is a compositor job. */
+.mnemo-widget-activity {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.85;
+  transition: opacity 200ms ease;
+}
+/* Working is the only breathing state. Load and error hold steady: a permanent
+   flasher in the chrome stops being read after ten minutes. */
+.mnemo-widget-activity.is-working {
+  animation: widgetActivityPulse 1900ms ease-in-out infinite;
+}
+@keyframes widgetActivityPulse {
+  0%, 100% { opacity: 0.32; }
+  50%      { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the ring, drop the breathing — it still says WHICH state. */
+  .mnemo-widget-activity.is-working { animation: none; opacity: 0.8; }
+}
+
+/* ── Which window is that, from across the board ──────────────────────────────
+   The title bar is 36 world pixels: at 22% zoom that is eight pixels on screen,
+   so the header cannot carry a window's identity at distance no matter how it
+   is styled. The glyph goes in the body, which has real size, and only there.
+
+   A colour with its own alpha, never `opacity` — opacity would multiply the
+   alpha the theme token already carries, and the wash would come out invisible
+   on one theme and heavy on the other. */
+.mnemo-widget-glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  line-height: 1;
+  /* Under the activity ring (z-index 4): a machine state outranks an identity. */
+  z-index: 3;
+  color: color-mix(in srgb, var(--text-primary) 14%, transparent);
+}
+
+/* ── NoteReader — one note, read-only (widgets/notes/NoteReader.tsx) ────────
+   Sibling of the detached editor, deliberately quieter: this window is for
+   following a reference, not for writing. */
+.note-reader{display:flex;flex-direction:column;height:100%;min-height:0}
+.note-reader-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border-subtle);color:var(--text-muted);flex-shrink:0}
+.note-reader-title{font-size:12px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.note-reader-open{display:flex;align-items:center;gap:5px;flex-shrink:0;font-size:11px;color:var(--accent);background:none;border:1px solid var(--border-subtle);border-radius:5px;padding:5px 9px;cursor:pointer;min-height:28px}
+.note-reader-open:hover{border-color:var(--accent);background:var(--bg-surface-hover)}
+.note-reader-body{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 20px;font-size:13.5px;line-height:1.65;color:var(--text-primary)}
+.note-reader-note{font-size:12px;color:var(--text-muted);margin:0}
+.note-reader-error{color:var(--accent-danger)}
+
+/* ── Cockpit card: the documents row (canvas/cockpit/CockpitCardView.tsx) ────
+   Folded, it is one chip and belongs BESIDE the conversation button — field,
+   2026-09-11: « tu peux aligner les icones car là tu as une ligne de plus ».
+   Open, it needs the whole width or six chips pack into a column.
+
+   🚨 `display:contents` is what makes the chip STAY on that line when the row
+   opens — field again, 2026-09-11: « quand je l'ouvre l'icone passe en bas ».
+   A <details> is ONE box holding both halves, so giving it `flex-basis:100%`
+   moved the summary down with the list. Dissolving its box promotes the summary
+   AND the list to flex items of the stats row: the summary keeps its place
+   beside the conversation button, and only the list claims the full width.
+
+   🚨 This lives in CSS and not in the inline styles beside it because it is the
+   ONE thing inline styles cannot say: the layout depends on `[open]`, which is
+   a state the DOM owns. Expressing it in React would mean holding the
+   disclosure in component state, which is what the <details> was chosen to
+   avoid.
+
+   ⚠️ The hiding is stated rather than inherited. A closed <details> normally
+   hides its own content, but with no box of its own that is exactly the kind of
+   UA behaviour worth writing down instead of trusting. Chromium is the only
+   engine this ships on, which is what makes `display:contents` safe here. */
+.cockpit-docs{display:contents}
+.cockpit-docs:not([open]) .cockpit-docs-list{display:none}
+
+/* Studio: the ∞ that draws itself while a long image job runs (doc 92 §16.3).
+   A loop and a clock, never a percentage: nothing measures how far the model
+   is, and a bar would be a number nobody measured. */
+@keyframes mnemo-infinity-draw { to { stroke-dashoffset: -240; } }
+.mnemo-infinity-draw { animation: mnemo-infinity-draw 2.4s linear infinite; }
+@keyframes mnemo-working-glow {
+  0%, 100% { box-shadow: 0 0 0 1px var(--accent-violet, #7c4dff), 0 0 10px 0 transparent; }
+  50%      { box-shadow: 0 0 0 1px var(--accent-violet, #7c4dff), 0 0 26px 4px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); }
+}
+.mnemo-working-glow { animation: mnemo-working-glow 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mnemo-infinity-draw, .mnemo-working-glow { animation: none; }
+}
+
+/* ── MnemoHub colours ─────────────────────────────────────────────────────
+   The store's own hues, as tokens so the light theme gets a readable value.
+   Dark keeps the exact colours the Hub always drew; light darkens each one
+   to stay legible on white. Tints are color-mix() of these at the alpha the
+   Hub used, so a token change reaches every wash and border at once. */
+:root,
+[data-theme="dark"] {
+  --hub-accent:    #00f0ff;  /* store cyan */
+  --hub-accent-2:  #33ffd6;  /* store teal, second stop of the CTA */
+  --hub-on-accent: #00121a;  /* text on the cyan → teal fill */
+  --hub-amber:     #f5b83d;
+  --hub-green:     #1d9e75;
+  --hub-red:       #ef4444;
+  --hub-sky:       #38bdf8;
+  --hub-blue:      #378add;  /* Memory Packs banner */
+  --hub-orchid:    #c77dff;  /* Memory Packs brain glyph */
+  --hub-pink:      #ff7ab8;
+  --hub-orange:    #f59e0b;  /* changes requested, apart from the amber of « in review » */
+}
+[data-theme="light"] {
+  --hub-accent:    #007a8c;
+  --hub-accent-2:  #0b7a6e;
+  --hub-on-accent: #ffffff;  /* white on the dark teals: ~4.9:1 and ~5.2:1 */
+  --hub-amber:     #8a5a00;
+  --hub-green:     #157a5b;
+  --hub-red:       #b41414;
+  --hub-sky:       #0369a1;
+  --hub-blue:      #1d5fa8;
+  --hub-orchid:    #7b2fbf;
+  --hub-pink:      #b0306f;
+  --hub-orange:    #9a4a00;
+}
+
+/*! ══════════════════════════════════════════════════════════════════════════
+   THEME: TOKYO NIGHT
+   Night blue ground, neon accents. Drawn on the dark base (useTheme.THEMES):
+   every token this block does not name is the Dark Void value, so only the
+   colours change, never a size or a motion.
+
+   Palette ported from "Tokyo Night" by Enkia,
+   https://github.com/tokyo-night/tokyo-night-vscode-theme (the "Tokyo Night"
+   variant, editor ground #1a1b26). Ported colour by colour onto this app's
+   tokens; two values are derived and say so (muted text, the alpha washes).
+
+   The MIT License (MIT)
+
+   Copyright (c) 2018-present Enkia
+
+   Permission is hereby granted, free of charge, to any person obtaining
+   a copy of this software and associated documentation files (the
+   "Software"), to deal in the Software without restriction, including
+   without limitation the rights to use, copy, modify, merge, publish,
+   distribute, sublicense, and/or sell copies of the Software, and to
+   permit persons to whom the Software is furnished to do so, subject to
+   the following conditions:
+
+   The above copyright notice and this permission notice shall be
+   included in all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+   OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+══════════════════════════════════════════════════════════════════════════════ */
+/* `:root[data-theme]` for the app: the dark baseline and the alias blocks
+   above are written on `:root`, at the same specificity, so a plain attribute
+   selector would only win by its place in the file. The plain one stays for a
+   NESTED element (the theme picker's preview in Settings › Appearance), where
+   nothing written on `:root` competes. */
+:root[data-theme="tokyo-night"],
+[data-theme="tokyo-night"] {
+  color-scheme: dark;
+
+  /* ── Backgrounds — editor #1a1b26, panels #16161e, inputs #14141b ──── */
+  --bg-void:          #1a1b26;
+  --bg-surface:       rgba(169, 177, 214, 0.05);
+  --bg-surface-hover: rgba(169, 177, 214, 0.09);
+  --bg-panel:         #16161e;
+  --bg-input:         #14141b;
+  --bg-menu:          #16161e;
+  --bg-void-image:    radial-gradient(circle at 50% 50%, rgba(122, 162, 247, 0.04) 0%, transparent 80%);
+  --board-wallpaper:  none;
+
+  /* Nav / sidebar */
+  --nav-bg:           rgba(22, 22, 30, 0.6);
+  --nav-btn-active:   rgba(122, 162, 247, 0.14);
+  --nav-btn-hover:    rgba(122, 162, 247, 0.08);
+  --nav-logo-border:  rgba(65, 72, 104, 0.7);
+  --nav-dot-active:   rgba(192, 202, 245, 0.6);
+
+  /* Canvas */
+  --canvas-dot:       rgba(169, 177, 214, 0.06);
+  --canvas-guide:     rgba(122, 162, 247, 0.45);
+  --canvas-guide-glow:rgba(122, 162, 247, 0.22);
+  --canvas-grid-line: rgba(122, 162, 247, 0.06);
+  --canvas-glow:      rgba(187, 154, 247, 0.08);
+
+  /* ── Borders — terminal black #414868, comments #565f89 ─────────────── */
+  --border-subtle:    rgba(65, 72, 104, 0.55);
+  --border-focus:     rgba(86, 95, 137, 0.8);
+  --border-active:    rgba(122, 162, 247, 0.5);
+
+  /* ── Typography — ratios on --bg-panel #16161e ──────────────────────── */
+  --text-primary:     #c0caf5;   /* 11.1:1 — variables, terminal white */
+  --text-secondary:   #a9b1d6;   /*  8.5:1 — editor foreground */
+  /* Derived: the palette's own grey (#787c99) is 4.4:1, under the 4.5:1 body
+     threshold, so it is lifted toward #9aa5ce until it clears it. */
+  --text-muted:       #828bb8;   /*  5.4:1 */
+  /* The accent below is a light blue: white on it is 2.5:1, the ground is 6.8:1. */
+  --text-on-accent:   #1a1b26;
+
+  /* ── Accents — yellow #e0af68, blue #7aa2f7, cyan #7dcfff, green #9ece6a,
+        red #f7768e, magenta #bb9af7, teal #73daca ─────────────────────── */
+  --accent-warning-bg:     rgba(224, 175, 104, 0.08);
+  --accent-warning-border: rgba(224, 175, 104, 0.22);
+  --accent-warning-text:   #e0af68;
+
+  --accent-info-bg:        rgba(122, 162, 247, 0.08);
+  --accent-info-border:    rgba(122, 162, 247, 0.22);
+  --accent-info-text:      #7dcfff;
+  --accent-info-bg-hover:     rgba(122, 162, 247, 0.15);
+  --accent-info-border-hover: rgba(122, 162, 247, 0.35);
+
+  --accent-success-bg:     rgba(158, 206, 106, 0.07);
+  --accent-success-border: rgba(158, 206, 106, 0.2);
+  --accent-success-text:   #9ece6a;
+
+  --accent-danger:         #f7768e;
+  --accent-danger-bg:      rgba(247, 118, 142, 0.08);
+  --accent-danger-border:  rgba(247, 118, 142, 0.28);
+  --accent-danger-text:    #f7768e;
+  --accent-danger-hover:   rgba(247, 118, 142, 0.6);
+
+  /* The ONE app accent (--accent / --accent-soft alias it): Tokyo Night's blue. */
+  --accent-violet:         #7aa2f7;
+
+  --accent-obsidian-bg:     rgba(187, 154, 247, 0.08);
+  --accent-obsidian-border: rgba(187, 154, 247, 0.25);
+  --accent-obsidian-text:   #bb9af7;
+  --accent-obsidian-glow:   rgba(187, 154, 247, 0.35);
+
+  --accent-teal-bg:     rgba(115, 218, 202, 0.07);
+  --accent-teal-border: rgba(115, 218, 202, 0.22);
+  --accent-teal-text:   #73daca;
+
+  --accent-fuchsia-bg:     rgba(187, 154, 247, 0.07);
+  --accent-fuchsia-border: rgba(187, 154, 247, 0.24);
+  --accent-fuchsia-text:   #bb9af7;
+
+  --infinity-flow-a:        #bb9af7;
+  --infinity-flow-b:        #7dcfff;
+  --infinity-glow:          rgba(187, 154, 247, 0.45);
+
+  --chip-bg:               rgba(169, 177, 214, 0.07);
+  --chip-border:           rgba(65, 72, 104, 0.6);
+  --chip-text:             #a9b1d6;
+
+  --active-bg:             rgba(122, 162, 247, 0.12);
+  --active-border:         rgba(122, 162, 247, 0.3);
+
+  --hint-bg:               rgba(169, 177, 214, 0.03);
+  --hint-border:           rgba(65, 72, 104, 0.45);
+
+  /* ── Scrollbar, selection — the theme's own #868bc4 and #515c7e washes ─ */
+  --scrollbar-thumb:  rgba(134, 139, 196, 0.15);
+  --scrollbar-hover:  rgba(134, 139, 196, 0.28);
+  --selection-bg:     rgba(81, 92, 126, 0.4);
+
+  /* ── Shadows ────────────────────────────────────────────────────────── */
+  --shadow-widget: 0 0 0 1px rgba(65, 72, 104, 0.35), 0 8px 32px rgba(0, 0, 0, 0.6);
+  --widget-active-border: rgba(122, 162, 247, 0.1);
+  --shadow-orb:    0 0 40px rgba(122, 162, 247, 0.1);
+
+  /* ── Synapse / toasts ───────────────────────────────────────────────── */
+  --synapse-pink:          #f7768e;
+  --synapse-cyan:          #7dcfff;
+  --synapse-card-bg:       rgba(20, 20, 27, 0.5);
+  --synapse-card-text:     #c0caf5;
+  --synapse-pink-bg:       rgba(247, 118, 142, 0.05);
+  --synapse-pink-border:   rgba(247, 118, 142, 0.22);
+  --synapse-cyan-border:   rgba(125, 207, 255, 0.2);
+  --synapse-btn-shadow-hover: 0 0 8px rgba(247, 118, 142, 0.25);
+  --synapse-btn-bg-hover:     rgba(247, 118, 142, 0.12);
+  --toast-bg:                 rgba(22, 22, 30, 0.85);
+  --toast-shadow:             0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(192, 202, 245, 0.06), 0 0 15px rgba(122, 162, 247, 0.15);
+  --toast-glow-bg:            radial-gradient(circle, rgba(122, 162, 247, 0.25) 0%, transparent 70%);
+  --toast-inner-bg:           rgba(20, 20, 27, 0.5);
+  --toast-text-primary:       #c0caf5;
+  --toast-text-muted:         #9aa5ce;
+  --toast-dismiss-text:       #9aa5ce;
+
+  /* ── Particle brain backdrop — the night ground, one engine per hue ─── */
+  --brain-ground:          #1a1b26;
+  --brain-base:            #9aa5ce;
+  --brain-glow:            #b4f9f8;
+  --brain-engine-memory:   #73daca;
+  --brain-engine-vision:   #e0af68;
+  --brain-engine-voice:    #f7768e;
+  --brain-engine-hands:    #9ece6a;
+  --brain-engine-agents:   #bb9af7;
+
+  /* ── MnemoHub ───────────────────────────────────────────────────────── */
+  --hub-accent:    #7dcfff;
+  --hub-accent-2:  #73daca;
+  --hub-on-accent: #1a1b26;
+  --hub-amber:     #e0af68;
+  --hub-green:     #9ece6a;
+  --hub-red:       #f7768e;
+  --hub-sky:       #2ac3de;
+  --hub-blue:      #7aa2f7;
+  --hub-orchid:    #bb9af7;
+  --hub-orange:    #ff9e64;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: GLASS
+   Translucent, blurred windows over a coloured night wallpaper, in the spirit
+   of Apple's desktop glass. Drawn on the dark base: every token not named here
+   is the Dark Void value. The wallpaper's hues are Apple's dark-mode system
+   colours (indigo #5E5CE6, blue #0A84FF, purple #BF5AF2, teal #40C8E0).
+
+   ONLY the window shells are glass. --bg-panel stays opaque at the root,
+   because modals and menus have no blur, and a translucent surface without
+   blur lets the text underneath ghost through (field report 2026-09-16, the
+   reason the panel is opaque in every other theme). A surface raised inside
+   a window (overlay page, detail pane, dialog) paints --widget-raised-bg,
+   opaque but for a hair (2026-11-06: the vault detail pane read through).
+
+   Contrast is measured on the COMPOSITE (wallpaper stop, then the window's
+   tint, then the in-window wash), not on a flat colour. Worst case, two
+   wallpaper stops overlapping under a window: muted text 5.1:1, secondary
+   8.1:1, primary 10:1.
+══════════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="glass"],
+[data-theme="glass"] {
+  color-scheme: dark;
+
+  --bg-void:          #0c0e1a;
+  /* The four lights of the night: the still wallpaper below and the moving
+     lights of the board (.mnemo-board-blob) both read them. */
+  --glass-light-1:    rgba(94, 92, 230, 0.55);
+  --glass-light-2:    rgba(10, 132, 255, 0.45);
+  --glass-light-3:    rgba(191, 90, 242, 0.45);
+  --glass-light-4:    rgba(64, 200, 224, 0.35);
+  --board-wallpaper:
+    radial-gradient(ellipse at 15% 20%, var(--glass-light-1) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, var(--glass-light-2) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 85%, var(--glass-light-3) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 90%, var(--glass-light-4) 0%, transparent 50%);
+  /* Opaque on purpose, see the header: modals, menus, an unblurred window. */
+  --bg-panel:         #161822;
+  --bg-menu:          #1b1d28;
+  --bg-surface:       rgba(255, 255, 255, 0.06);
+  --bg-surface-hover: rgba(255, 255, 255, 0.1);
+  --bg-input:         rgba(255, 255, 255, 0.07);
+
+  /* The glass itself: the panel colour at half strength, blurred. Mixed
+     from --bg-panel, so a body colour picked in Settings › Appearance (written
+     inline on <html>) tints the glass instead of being ignored. */
+  --widget-panel-bg:  color-mix(in srgb, var(--bg-panel) 50%, transparent);
+  --widget-backdrop:  blur(28px) saturate(170%);
+  /* A surface raised inside a window: opaque with a hair of transparency
+     (2026-11-06). Nested in the window's backdrop-filter, its own blur does
+     not see the window's text, so more than a few percent would ghost it. */
+  --widget-raised-bg: color-mix(in srgb, var(--widget-panel-solid) 93%, transparent);
+
+  --nav-bg:           rgba(255, 255, 255, 0.04);
+  --nav-btn-active:   rgba(255, 255, 255, 0.12);
+  --nav-btn-hover:    rgba(255, 255, 255, 0.07);
+
+  --canvas-dot:       rgba(255, 255, 255, 0.04);
+  --canvas-grid-line: rgba(255, 255, 255, 0.04);
+  --canvas-glow:      rgba(94, 92, 230, 0.08);
+
+  /* A glass edge is a line of light, not a dark seam. */
+  --border-subtle:    rgba(255, 255, 255, 0.1);
+  --border-focus:     rgba(255, 255, 255, 0.18);
+  --border-active:    rgba(255, 255, 255, 0.28);
+
+  /* Named although they are the Dark Void values: the theme picker draws a
+     preview of Glass inside a page that may be painted Light, and a token
+     this block leaves out is then inherited from the light theme (dark ink
+     on the night ground). Every token a preview reads is named here. */
+  --text-primary:        #F5F0E8;
+  --text-secondary:      rgba(245, 240, 232, 0.85);
+  --accent-danger:       #FF5050;
+  --accent-warning-text: rgba(255, 180, 80, 0.85);
+  --accent-success-text: rgba(120, 210, 150, 0.85);
+  /* Raised from 0.60: over the glass composite 0.60 fell to 4.1:1. */
+  --text-muted:       rgba(245, 240, 232, 0.68);
+
+  /* Apple's dark-mode blue. White on it is 3.6:1, the night ground 5.3:1. */
+  --accent-violet:    #0A84FF;
+  --text-on-accent:   #0c0e1a;
+  --infinity-flow-a:  #5E5CE6;
+  --infinity-flow-b:  #0A84FF;
+  --infinity-glow:    rgba(94, 92, 230, 0.45);
+
+  --active-bg:        rgba(255, 255, 255, 0.1);
+  --active-border:    rgba(255, 255, 255, 0.22);
+  --chip-bg:          rgba(255, 255, 255, 0.08);
+  --chip-border:      rgba(255, 255, 255, 0.14);
+
+  --shadow-widget: 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 40px rgba(0, 0, 0, 0.45);
+  --widget-active-border: rgba(255, 255, 255, 0.22);
+  --selection-bg:     rgba(10, 132, 255, 0.3);
+
+  --brain-ground:     #0c0e1a;
+  /* The coloured night shows through the particle scene on the board. */
+  --board-particles-blend: screen;
+}
+
+/* Inside a window the content's own grounds become glass, so it shows through
+   the widgets that paint their root with them: --bg-panel (Notes, To-do,
+   Agenda, Chat) turns into a faint wash, --bg-void (the vault panels, Wallet,
+   the translator, the notes' side panes) into a recessed one. The shell
+   behind is blurred, so nothing ghosts. --bg-menu stays opaque: a menu is
+   read over the content, not through it. */
+:root[data-theme="glass"] .mnemo-widget-panel {
+  --bg-panel: rgba(255, 255, 255, 0.04);
+  --bg-void:  rgba(0, 0, 0, 0.22);
+}
+
+/* A surface raised INSIDE a window (dialog, menu, list, tooltip, a toolbar
+   that sticks over scrolling text, a status bar like To-do's undo) is now
+   drawn with those washes too, over the window's own text, and gets a blur.
+   Measured in Chromium on 2026-11-05: nested in the window's own
+   backdrop-filter, that blur does NOT see the window's content, so the text
+   under it stays sharp (the wallet's credit form printed over the wallet).
+   The blur is kept for the light surfaces; it does not make them legible.
+   Surfaces without one of these roles are not reached by this rule. */
+:root[data-theme="glass"] .mnemo-widget-panel :is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [role="toolbar"], [role="status"]) {
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* So a dialog raised inside a window paints the raised ground, rescoped on
+   the dialog itself: its own `background: var(--bg-panel)` resolves there.
+   --widget-raised-bg is resolved on <html> (custom body colour included). */
+:root[data-theme="glass"] .mnemo-widget-panel :is([role="dialog"], [role="alertdialog"]) {
+  --bg-panel: var(--widget-raised-bg);
+  --bg-void:  #0c0e1a;
+}
+
+/* Light mode (usePerfMode, which a weak machine turns on BY ITSELF) strips
+   every backdrop-filter, the two rules above included. Glass without its
+   blur is the 2026-09-16 ghosting, so the window and everything drawn inside
+   it go back to the opaque grounds. */
+:root[data-theme="glass"]:has(body.mnemo-perf-lite) {
+  --widget-panel-bg:  var(--bg-panel);
+  --widget-raised-bg: var(--widget-panel-solid);
+}
+/* Inside a window --bg-panel is rescoped, so the opaque panel is read from
+   --widget-panel-solid, which <html> resolved (custom body colour included). */
+:root[data-theme="glass"]:has(body.mnemo-perf-lite) .mnemo-widget-panel {
+  --bg-panel: var(--widget-panel-solid);
+  --bg-void:  #0c0e1a;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   THEME: HUD
+   The house HUD of the cartridges (Lab 3D, Repo Discovery, skill
+   style-cartouche) as a theme of the app: a night ground, lines of cyan
+   light, green for what is chosen, amber for a price, red for an error.
+   Drawn on the dark base: every token not named here is the Dark Void value.
+
+   Two things are drawn on the window SHELLS and nowhere else: square corners
+   (--widget-shell-radius) and the lit corner brackets (the ::after rule under
+   this block). What a window draws inside keeps its own shapes.
+
+   The panel is opaque, like every theme but Glass: nothing here needs a
+   backdrop-filter, so light mode (usePerfMode) has nothing to undo.
+
+   Ratios measured in Chromium on --bg-panel #0a111b: primary 16.9:1,
+   secondary 11.7:1, muted 7.6:1 (7.0:1 on a card's wash), cyan 12.5:1,
+   amber 11.5:1, green 10.1:1, red 7.0:1.
+══════════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="hud"],
+[data-theme="hud"] {
+  color-scheme: dark;
+
+  /* ── Backgrounds: the night, and panels one step above it ───────────── */
+  --bg-void:          #03060c;
+  --bg-surface:       rgba(95, 227, 255, 0.05);
+  --bg-surface-hover: rgba(95, 227, 255, 0.09);
+  --bg-panel:         #0a111b;
+  --bg-input:         rgba(95, 227, 255, 0.04);
+  --bg-menu:          #0d1622;
+  --bg-void-image:    none;
+  /* The HUD's one light: a cyan glow falling from the top of the board. */
+  --board-wallpaper:  radial-gradient(ellipse 70% 45% at 50% 0%, rgba(95, 227, 255, 0.09), transparent 70%);
+
+  /* Nav / sidebar */
+  --nav-bg:           rgba(95, 227, 255, 0.02);
+  --nav-btn-active:   rgba(95, 227, 255, 0.12);
+  --nav-btn-hover:    rgba(95, 227, 255, 0.07);
+  --nav-logo-border:  rgba(95, 227, 255, 0.2);
+  --nav-dot-active:   rgba(95, 227, 255, 0.7);
+
+  /* Canvas */
+  --canvas-dot:       rgba(95, 227, 255, 0.05);
+  --canvas-guide:     rgba(95, 227, 255, 0.45);
+  --canvas-guide-glow:rgba(95, 227, 255, 0.22);
+  --canvas-grid-line: rgba(95, 227, 255, 0.05);
+  --canvas-glow:      rgba(95, 227, 255, 0.08);
+
+  /* ── Borders: lines of light ────────────────────────────────────────── */
+  --border-subtle:    rgba(95, 227, 255, 0.14);
+  --border-focus:     rgba(95, 227, 255, 0.32);
+  --border-active:    rgba(95, 227, 255, 0.5);
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  --text-primary:     #e6f4fb;
+  --text-secondary:   #b9cfdc;
+  --text-muted:       #8fa8ba;
+  /* The accent below is a light green: white on it is 1.9:1, this ink 10.2:1. */
+  --text-on-accent:   #03130a;
+
+  /* ── Accents: one role per colour ───────────────────────────────────── */
+  --accent-warning-bg:     rgba(255, 190, 92, 0.08);
+  --accent-warning-border: rgba(255, 190, 92, 0.22);
+  --accent-warning-text:   #ffbe5c;
+
+  --accent-info-bg:        rgba(95, 227, 255, 0.08);
+  --accent-info-border:    rgba(95, 227, 255, 0.22);
+  --accent-info-text:      #5fe3ff;
+  --accent-info-bg-hover:     rgba(95, 227, 255, 0.15);
+  --accent-info-border-hover: rgba(95, 227, 255, 0.35);
+
+  --accent-success-bg:     rgba(63, 214, 138, 0.08);
+  --accent-success-border: rgba(63, 214, 138, 0.22);
+  --accent-success-text:   #3fd68a;
+
+  --accent-danger:         #ff7070;
+  --accent-danger-bg:      rgba(255, 112, 112, 0.08);
+  --accent-danger-border:  rgba(255, 112, 112, 0.28);
+  --accent-danger-text:    #ff7070;
+  --accent-danger-hover:   rgba(255, 112, 112, 0.6);
+
+  /* The ONE app accent (--accent / --accent-soft alias it): what is chosen
+     is green in the HUD, the cyan stays the light of the lines. */
+  --accent-violet:         #3fd68a;
+
+  --infinity-flow-a:       #5fe3ff;
+  --infinity-flow-b:       #3fd68a;
+  --infinity-glow:         rgba(95, 227, 255, 0.45);
+
+  --chip-bg:               rgba(95, 227, 255, 0.06);
+  --chip-border:           rgba(95, 227, 255, 0.18);
+  --chip-text:             #b9cfdc;
+
+  --active-bg:             rgba(63, 214, 138, 0.12);
+  --active-border:         rgba(63, 214, 138, 0.5);
+
+  --hint-bg:               rgba(95, 227, 255, 0.03);
+  --hint-border:           rgba(95, 227, 255, 0.1);
+
+  /* ── Scrollbar, selection ───────────────────────────────────────────── */
+  --scrollbar-thumb:  rgba(95, 227, 255, 0.18);
+  --scrollbar-hover:  rgba(95, 227, 255, 0.32);
+  --selection-bg:     rgba(95, 227, 255, 0.25);
+
+  /* ── Window shells ──────────────────────────────────────────────────── */
+  /* The shell's corner only. --widget-radius is left alone: the empty-desk
+     line and the scenario panel read it, and they are not window shells. */
+  --widget-shell-radius: 0px;
+  --shadow-widget: 0 0 0 1px rgba(95, 227, 255, 0.05), 0 8px 32px rgba(0, 0, 0, 0.6);
+  --widget-active-border: rgba(95, 227, 255, 0.4);
+  --widget-active-shadow: 0 0 0 1px rgba(95, 227, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 28px -12px #5fe3ff;
+  --shadow-orb:    0 0 40px rgba(95, 227, 255, 0.12);
+  /* The corner brackets: dim at rest, lit on the focused window. */
+  --hud-bracket:     rgba(95, 227, 255, 0.32);
+  --hud-bracket-lit: #5fe3ff;
+
+  /* ── Toasts ─────────────────────────────────────────────────────────── */
+  --synapse-cyan:             #5fe3ff;
+  --synapse-card-bg:          rgba(3, 6, 12, 0.5);
+  --synapse-card-text:        #e6f4fb;
+  --toast-bg:                 rgba(10, 17, 27, 0.9);
+  --toast-shadow:             0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(95, 227, 255, 0.08), 0 0 15px rgba(95, 227, 255, 0.15);
+  --toast-glow-bg:            radial-gradient(circle, rgba(95, 227, 255, 0.25) 0%, transparent 70%);
+  --toast-inner-bg:           rgba(3, 6, 12, 0.5);
+  --toast-text-primary:       #e6f4fb;
+  --toast-text-muted:         #8fa8ba;
+  --toast-dismiss-text:       #8fa8ba;
+
+  /* ── Particle brain backdrop: the night ground, the HUD's light ─────── */
+  --brain-ground:          #03060c;
+  --brain-base:            #8fa8ba;
+  --brain-glow:            #c9f6ff;
+  /* The glow at the top of the board shows through the particle scene. */
+  --board-particles-blend: screen;
+
+  /* ── MnemoHub ───────────────────────────────────────────────────────── */
+  --hub-accent:    #5fe3ff;
+  --hub-accent-2:  #3fd68a;
+  --hub-on-accent: #03060c;
+  --hub-amber:     #ffbe5c;
+  --hub-green:     #3fd68a;
+  --hub-red:       #ff7070;
+}
+
+/* The corner brackets of a window: eight 1px strokes of light, drawn OVER the
+   content (a widget that paints its own ground would cover a background
+   layer), and never in the way of a click. A chromeless window (the bare orb,
+   an avatar) has no frame to mark, so it gets none. */
+:root[data-theme="hud"] .mnemo-widget-panel:not([data-widget-bare])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  --hud-c: var(--hud-bracket);
+  background:
+    linear-gradient(var(--hud-c), var(--hud-c)) 0 0 / 12px 1px no-repeat,
+    linear-gradient(var(--hud-c), var(--hud-c)) 0 0 / 1px 12px no-repeat,
+    linear-gradient(var(--hud-c), var(--hud-c)) 100% 0 / 12px 1px no-repeat,
+    linear-gradient(var(--hud-c), var(--hud-c)) 100% 0 / 1px 12px no-repeat,
+    linear-gradient(var(--hud-c), var(--hud-c)) 0 100% / 12px 1px no-repeat,
+    linear-gradient(var(--hud-c), var(--hud-c)) 0 100% / 1px 12px no-repeat,
+    linear-gradient(var(--hud-c), var(--hud-c)) 100% 100% / 12px 1px no-repeat,
+    linear-gradient(var(--hud-c), var(--hud-c)) 100% 100% / 1px 12px no-repeat;
+}
+:root[data-theme="hud"] .mnemo-widget-panel[data-widget-active]:not([data-widget-bare])::after {
+  --hud-c: var(--hud-bracket-lit);
+}

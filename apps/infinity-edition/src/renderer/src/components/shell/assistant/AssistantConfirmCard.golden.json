@@ -1,0 +1,442 @@
+{
+ "a web request: remembered, validated, starting, started": [
+  {
+   "label": "the question",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><label style=\"display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; color: var(--text-muted); cursor: pointer;\"><input type=\"checkbox\"><span>assistant.remember.web</span></label><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.validate</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.refuse</button></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "remembered: the warning",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><label style=\"display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; color: var(--text-muted); cursor: pointer;\"><input type=\"checkbox\"><span>assistant.remember.web</span></label><div style=\"font-size: 11.5px; color: var(--accent-warning-text);\">assistant.rememberWarning {\"name\":\"Irina\"}</div><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.validate</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.refuse</button></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=true"
+   ]
+  },
+  {
+   "label": "starting",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.starting {\"name\":\"Irina\",\"seconds\":0}</div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:assistant-trust\" \"[\\\"web\\\"]\"",
+    "window.dispatch mnemo:assistant-trust-changed",
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "starting, 3 s",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.starting {\"name\":\"Irina\",\"seconds\":3}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "started",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.started {\"name\":\"Irina\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: ok\")",
+    "call onOutcome({\"kind\":\"started\",\"run\":{\"runId\":\"run_1\",\"status\":\"running\"}})",
+    "clearInterval ",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.started {\"name\":\"Irina\"}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the question per kind; refused": [
+  {
+   "label": "external: it always asks",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">envoie un mail à Paul</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.alwaysAsks {\"name\":\"Irina\"}</div><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.validate</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.refuse</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "refused, without an id",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">envoie un mail à Paul</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.refused</div></div></div>",
+   "journal": [
+    "call onOutcome({\"kind\":\"refused\"})"
+   ]
+  },
+  {
+   "label": "another kind: nothing to remember",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">fais le ménage dans mes notes</span></div><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.validate</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.refuse</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "validated: started",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">fais le ménage dans mes notes</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.started {\"name\":\"Irina\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"fais le ménage dans mes notes\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: ok\")",
+    "call onOutcome({\"kind\":\"started\",\"run\":{\"runId\":\"run_1\",\"status\":\"running\"}})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "a summary",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">résume ce document</span></div><label style=\"display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; color: var(--text-muted); cursor: pointer;\"><input type=\"checkbox\"><span>assistant.remember.summary</span></label><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.validate</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.refuse</button></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "refused",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">résume ce document</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.refused</div></div></div>",
+   "journal": [
+    "call onOutcome({\"kind\":\"refused\"})"
+   ]
+  },
+  {
+   "label": "a picture: the forge",
+   "html": "<div></div><div></div><div></div><div><span data-stub=\"ImageForgeCard\" data-props=\"{&quot;request&quot;:&quot;dessine un chat qui dort&quot;,&quot;requestId&quot;:4,&quot;alwaysAsk&quot;:true}\"></span></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div><span data-stub=\"ImageForgeCard\" data-props=\"{&quot;request&quot;:&quot;dessine un chat qui dort&quot;,&quot;requestId&quot;:4,&quot;alwaysAsk&quot;:true}\"></span></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "trusted, an app gesture, the agent door": [
+  {
+   "label": "a trusted kind: started without the question",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.started {\"name\":\"Irina\"}</div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:assistant-trust\" \"[\\\"web\\\"]\"",
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: ok\")",
+    "call onOutcome({\"kind\":\"started\",\"run\":{\"runId\":\"run_1\",\"status\":\"running\"}})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "an app gesture: started without the question",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">ouvre Atlas</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.started {\"name\":\"Irina\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"ouvre Atlas\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: ok\")",
+    "call onOutcome({\"kind\":\"started\",\"run\":{\"runId\":\"run_1\",\"status\":\"running\"}})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "the agent door: asked anyway",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">ouvre Atlas</span></div><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.validate</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.refuse</button></div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:assistant-trust\" \"[\\\"web\\\"]\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the chain: not ready, timed out, refused, thrown, nobody left": [
+  {
+   "label": "not ready",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.failed.other {\"name\":\"Irina\",\"error\":\"STATUS_FAILED\"}</div></div></div>",
+   "journal": [
+    "call mnemo.logs.note(\"[assistant] not ready: STATUS_FAILED\")",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"STATUS_FAILED\",\"line\":\"assistant.failed.other {\\\"name\\\":\\\"Irina\\\",\\\"error\\\":\\\"STATUS_FAILED\\\"}\"})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "the gateway timed out",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.failed.timeout {\"name\":\"Irina\"}</div></div></div>",
+   "journal": [
+    "call mnemo.logs.note(\"[assistant] not ready: GATEWAY_TIMEOUT\")",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"GATEWAY_TIMEOUT\",\"line\":\"assistant.failed.timeout {\\\"name\\\":\\\"Irina\\\"}\"})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "the run refused",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.failed.other {\"name\":\"Irina\",\"error\":\"BUSY\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: refused (BUSY)\")",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"BUSY\",\"line\":\"assistant.failed.other {\\\"name\\\":\\\"Irina\\\",\\\"error\\\":\\\"BUSY\\\"}\"})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "the run refused, no reason",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.failed.other {\"name\":\"Irina\",\"error\":\"unknown\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: refused (unknown)\")",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"unknown\",\"line\":\"assistant.failed.other {\\\"name\\\":\\\"Irina\\\",\\\"error\\\":\\\"unknown\\\"}\"})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "the run with no data",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.failed.other {\"name\":\"Irina\",\"error\":\"unknown\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: ok\")",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"unknown\",\"line\":\"assistant.failed.other {\\\"name\\\":\\\"Irina\\\",\\\"error\\\":\\\"unknown\\\"}\"})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "the check thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.failed.other {\"name\":\"Irina\",\"error\":\"ipc gone\"}</div></div></div>",
+   "journal": [
+    "console.error [assistant] start chain failed: \"[Error ipc gone]\"",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"ipc gone\",\"line\":\"assistant.failed.other {\\\"name\\\":\\\"Irina\\\",\\\"error\\\":\\\"ipc gone\\\"}\"})"
+   ]
+  },
+  {
+   "label": "the run thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.failed.other {\"name\":\"Irina\",\"error\":\"run gone\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "console.error [assistant] start chain failed: \"[Error run gone]\"",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"run gone\",\"line\":\"assistant.failed.other {\\\"name\\\":\\\"Irina\\\",\\\"error\\\":\\\"run gone\\\"}\"})"
+   ]
+  },
+  {
+   "label": "checking (11)",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.checking {\"name\":\"Irina\"}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "closed meanwhile (11): nothing started",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "checking (no id)",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.checking {\"name\":\"Irina\"}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "closed meanwhile (no id): nothing started",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the install: later, refused, polled, failed, cancelled, thrown": [
+  {
+   "label": "needs the install",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.needsInstall {\"name\":\"Irina\"}</div><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.install</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.later</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "later",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.refused</div></div></div>",
+   "journal": [
+    "call onOutcome({\"kind\":\"refused\"})"
+   ]
+  },
+  {
+   "label": "refused: installing",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"DISK_FULL\"}</div></div></div>",
+   "journal": [
+    "call doors.managedInstall({\"locale\":\"fr\"})",
+    "setInterval 1000",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"DISK_FULL\",\"line\":\"assistant.installFailed {\\\"error\\\":\\\"DISK_FULL\\\"}\"})",
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "refused",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"DISK_FULL\"}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "refused, no reason: installing",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"unknown\"}</div></div></div>",
+   "journal": [
+    "call doors.managedInstall({\"locale\":\"fr\"})",
+    "setInterval 1000",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"unknown\",\"line\":\"assistant.installFailed {\\\"error\\\":\\\"unknown\\\"}\"})",
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "refused, no reason",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"unknown\"}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "thrown: installing",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"install gone\"}</div></div></div>",
+   "journal": [
+    "call doors.managedInstall({\"locale\":\"fr\"})",
+    "setInterval 1000",
+    "console.error [assistant] install failed: \"[Error install gone]\"",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"install gone\",\"line\":\"assistant.installFailed {\\\"error\\\":\\\"install gone\\\"}\"})",
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"install gone\"}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "already running, polled until installed: installing",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.installing {\"seconds\":0}</div></div></div>",
+   "journal": [
+    "call doors.managedInstall({\"locale\":\"fr\"})",
+    "setInterval 1000",
+    "setTimeout 2000"
+   ]
+  },
+  {
+   "label": "already running, polled until installed",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.started {\"name\":\"Irina\"}</div></div></div>",
+   "journal": [
+    "call doors.managedInstallStatus()",
+    "setTimeout 2000",
+    "call doors.managedInstallStatus()",
+    "setTimeout 2000",
+    "call doors.managedInstallStatus()",
+    "clearInterval ",
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: ok\")",
+    "call onOutcome({\"kind\":\"started\",\"run\":{\"runId\":\"run_1\",\"status\":\"running\"}})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "failed: installing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.installing {\"seconds\":0}</div></div></div>",
+   "journal": [
+    "call doors.managedInstall({\"locale\":\"fr\"})",
+    "setInterval 1000",
+    "setTimeout 2000"
+   ]
+  },
+  {
+   "label": "failed",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"PIP_FAILED\"}</div></div></div>",
+   "journal": [
+    "call doors.managedInstallStatus()",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"PIP_FAILED\",\"line\":\"assistant.installFailed {\\\"error\\\":\\\"PIP_FAILED\\\"}\"})",
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "failed, no reason: installing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.installing {\"seconds\":0}</div></div></div>",
+   "journal": [
+    "call doors.managedInstall({\"locale\":\"fr\"})",
+    "setInterval 1000",
+    "setTimeout 2000"
+   ]
+  },
+  {
+   "label": "failed, no reason",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"unknown\"}</div></div></div>",
+   "journal": [
+    "call doors.managedInstallStatus()",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"unknown\",\"line\":\"assistant.installFailed {\\\"error\\\":\\\"unknown\\\"}\"})",
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "cancelled: installing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.installing {\"seconds\":0}</div></div></div>",
+   "journal": [
+    "call doors.managedInstall({\"locale\":\"fr\"})",
+    "setInterval 1000",
+    "setTimeout 2000"
+   ]
+  },
+  {
+   "label": "cancelled",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--accent-danger-text);\">assistant.installFailed {\"error\":\"CANCELLED\"}</div></div></div>",
+   "journal": [
+    "call doors.managedInstallStatus()",
+    "call onOutcome({\"kind\":\"failed\",\"error\":\"CANCELLED\",\"line\":\"assistant.installFailed {\\\"error\\\":\\\"CANCELLED\\\"}\"})",
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "remounts: answered, in flight": [
+  {
+   "label": "answered: its last line, never the question",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.refused</div></div></div>",
+   "journal": [
+    "call onOutcome({\"kind\":\"refused\"})"
+   ]
+  },
+  {
+   "label": "in flight: the second card waits",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.checking {\"name\":\"Irina\"}</div></div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.checking {\"name\":\"Irina\"}</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "the outcome goes to the card still shown",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-secondary);\">assistant.started {\"name\":\"Irina\"}</div></div></div>",
+   "journal": [
+    "call doors.runStart({\"input\":\"cherche les horaires du musée\",\"memory\":true})",
+    "call mnemo.logs.note(\"[assistant] run start: ok\")",
+    "call onOutcome({\"kind\":\"started\",\"run\":{\"runId\":\"run_1\",\"status\":\"running\"}})",
+    "settle mnemo.logs.note -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "in flight, ended unanswered: the waiting card asks again",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">assistant.needsInstall {\"name\":\"Irina\"}</div><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.install</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.later</button></div></div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 13px; line-height: 1.45; max-width: 520px;\" role=\"group\" aria-label=\"assistant.willDo {&quot;name&quot;:&quot;Irina&quot;}\"><div><span style=\"font-weight: 600;\">assistant.willDo {\"name\":\"Irina\"}</span> <span style=\"color: var(--text-secondary);\">cherche les horaires du musée</span></div><label style=\"display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; color: var(--text-muted); cursor: pointer;\"><input type=\"checkbox\"><span>assistant.remember.web</span></label><div style=\"display: flex; gap: 8px;\"><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg-void);\">assistant.validate</button><button type=\"button\" style=\"padding: 6px 14px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);\">assistant.refuse</button></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

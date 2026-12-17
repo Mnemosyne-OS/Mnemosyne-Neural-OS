@@ -1,0 +1,3934 @@
+{
+ "mount: status read": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "mount: status refused": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": false,
+    "status": {
+     "cloudReady": false,
+     "cloudProvider": "",
+     "localReady": false
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": false,
+    "status": {
+     "cloudReady": false,
+     "cloudProvider": "",
+     "localReady": false
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "mount: status throws": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": false,
+    "status": {
+     "cloudReady": false,
+     "cloudProvider": "",
+     "localReady": false
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ],
+    [
+     "console.warn",
+     "[stt] failed to refresh engine status:",
+     "Error: bridge"
+    ]
+   ]
+  },
+  {
+   "step": "refresh",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": false,
+    "status": {
+     "cloudReady": false,
+     "cloudProvider": "",
+     "localReady": false
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ],
+    [
+     "console.warn",
+     "[stt] failed to refresh engine status:",
+     "Error: bridge"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "mount: a stored local engine": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": false,
+    "status": {
+     "cloudReady": false,
+     "cloudProvider": "",
+     "localReady": false
+    },
+    "engine": "local"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": false,
+    "status": {
+     "cloudReady": false,
+     "cloudProvider": "",
+     "localReady": false
+    },
+    "engine": "local"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "engine set, stored, and a storage that refuses": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "local",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "local"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": []
+  },
+  {
+   "step": "cloud",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": []
+  },
+  {
+   "step": "storage refuses",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "local"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: start, stages, partials, chunks, then stop with a clean final": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "stage loading",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": "loading",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "stage ready",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": "ready",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "partial «le»",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": "ready",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onPartial",
+     "bonjour le"
+    ]
+   ]
+  },
+  {
+   "step": "chunk 100",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": "ready",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.streamChunk",
+     {
+      "pcm": 100
+     }
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": "ready",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     1
+    ],
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "onPartial",
+     "Bonjour le monde"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: stopped, the final goes to onText when no partial handler": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     1
+    ],
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "onText",
+     "Salut"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     3
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     4
+    ],
+    [
+     "startPcmCapture",
+     2
+    ],
+    [
+     "offStage",
+     3
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     2
+    ],
+    [
+     "offPartial",
+     4
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "onError",
+     "GONE"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     5
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     6
+    ],
+    [
+     "startPcmCapture",
+     3
+    ],
+    [
+     "offStage",
+     5
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     3
+    ],
+    [
+     "offPartial",
+     6
+    ],
+    [
+     "stt.streamStop"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     7
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     8
+    ],
+    [
+     "startPcmCapture",
+     4
+    ],
+    [
+     "offStage",
+     7
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     4
+    ],
+    [
+     "offPartial",
+     8
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "onError",
+     "pipe"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     9
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     10
+    ],
+    [
+     "startPcmCapture",
+     5
+    ],
+    [
+     "offStage",
+     9
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     5
+    ],
+    [
+     "offPartial",
+     10
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "onError",
+     "raw"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: the final transcription aborted, then answering": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": true,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     1
+    ],
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "stt.streamStop"
+    ]
+   ]
+  },
+  {
+   "step": "abort()",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release streamStop",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     3
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     4
+    ],
+    [
+     "startPcmCapture",
+     2
+    ],
+    [
+     "offStage",
+     3
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": true,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     2
+    ],
+    [
+     "offPartial",
+     4
+    ],
+    [
+     "stt.streamStop"
+    ]
+   ]
+  },
+  {
+   "step": "abort()",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release streamStop",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: the start refused, with and without a reason": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onError",
+     "NO_GPU"
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     2
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onError",
+     "stream-failed"
+    ],
+    [
+     "offStage",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     3
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "offStage",
+     3
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: a double press while the engine warms up, then aborted": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "starting",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ]
+   ]
+  },
+  {
+   "step": "stage checking",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "checking",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "checking",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "abort()",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "stage loading",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release streamStart",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.streamStop"
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: unmounted while the engine warms up": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "starting",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": []
+  },
+  {
+   "step": "release streamStart",
+   "journal": [
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: aborted while the mic opens, the mic refuses to close": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "starting",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "abort()",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "partial «perdu»",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onPartial",
+     "perdu"
+    ]
+   ]
+  },
+  {
+   "step": "release capture",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "capture.stop",
+     1
+    ],
+    [
+     "console.warn",
+     "[stt] failed to stop the mic capture after cancellation:",
+     "Error: capture stuck"
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: the mic open times out, then opens anyway": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "starting",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "tick 15001",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "onError",
+     "stt-timeout:mic"
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "release capture",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     1
+    ],
+    [
+     "console.warn",
+     "[stt] failed to stop an orphaned mic capture:",
+     "Error: capture stuck"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: the mic times out and the start error teardown": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "starting",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "tick 15001",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "release capture",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: the engine never answers the start": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": true,
+    "startStage": "starting",
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ]
+   ]
+  },
+  {
+   "step": "tick 45001",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onError",
+     "stt-timeout:start"
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: unmounted while streaming, and its stops fail": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-small",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "capture.stop",
+     1
+    ],
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "console.warn",
+     "[stt] failed to stop the mic capture on unmount:",
+     "Error: capture stuck"
+    ],
+    [
+     "console.warn",
+     "[stt] failed to stop the sidecar stream on unmount:",
+     "Error: gone"
+    ]
+   ]
+  },
+  {
+   "step": "chunk 10",
+   "journal": []
+  },
+  {
+   "step": "partial «après»",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "live: a model changed since the mount is probed again": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "model changed",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-large"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onStreamStage",
+     1
+    ],
+    [
+     "stt.streamStart",
+     "gpu-large",
+     "fr",
+     "dictation"
+    ],
+    [
+     "onStreamPartial",
+     2
+    ],
+    [
+     "startPcmCapture",
+     1
+    ],
+    [
+     "offStage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "model changed again",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "toggle (live)",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "capture.stop",
+     1
+    ],
+    [
+     "offPartial",
+     2
+    ],
+    [
+     "stt.streamStop"
+    ],
+    [
+     "onPartial",
+     "Fin"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "batch: recorded, then transcribed locally": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "local"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "local"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": true,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "local"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": true,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=local duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeLocal",
+     {
+      "pcm": 16000
+     },
+     "en",
+     "gpu-small"
+    ],
+    [
+     "onText",
+     "Bonjour toi"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "batch: a stream model in batch mode transcribes locally, a cleaned-away text says nothing": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=local duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeLocal",
+     {
+      "pcm": 16000
+     },
+     "fr",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "batch: cloud, refused, refused silently, nothing, thrown": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "whisper-base"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeCloud",
+     {
+      "wav": 16000
+     },
+     "fr"
+    ],
+    [
+     "onError",
+     "KEY"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeCloud",
+     {
+      "wav": 16000
+     },
+     "fr"
+    ],
+    [
+     "onError",
+     "transcription-failed"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeCloud",
+     {
+      "wav": 16000
+     },
+     "fr"
+    ],
+    [
+     "onError",
+     "transcription-failed"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeCloud",
+     {
+      "wav": 16000
+     },
+     "fr"
+    ],
+    [
+     "onError",
+     "raw"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": false
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeCloud",
+     {
+      "wav": 16000
+     },
+     "fr"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "batch: no clip, no engine, too short, too quiet": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "no engine",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "onError",
+     "no-engine"
+    ]
+   ]
+  },
+  {
+   "step": "engine back",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=0.25s rms=0.1000 samples=4000"
+    ],
+    [
+     "onError",
+     "no-speech"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.0010 samples=16000"
+    ],
+    [
+     "onError",
+     "no-speech"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "batch: the transcription aborted, then answering or throwing": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": true,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeCloud",
+     {
+      "wav": 16000
+     },
+     "fr"
+    ]
+   ]
+  },
+  {
+   "step": "abort()",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release transcribeCloud",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": true,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": true,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [
+    "toggle"
+   ],
+   "journal": [
+    [
+     "mic.stop"
+    ],
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "blobToPcm16k",
+     1000
+    ],
+    [
+     "console.info",
+     "[stt] engine=cloud duration=1.00s rms=0.1000 samples=16000"
+    ],
+    [
+     "stt.transcribeCloud",
+     {
+      "wav": 16000
+     },
+     "fr"
+    ]
+   ]
+  },
+  {
+   "step": "abort()",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release transcribeCloud",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "batch: the mic refuses": [
+  {
+   "step": "mount",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "stt.status",
+     "gpu-small"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ],
+    [
+     "onError",
+     "mic-denied"
+    ]
+   ]
+  },
+  {
+   "step": "toggle",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "resolveSttEngine",
+     {
+      "cloudReady": true,
+      "cloudProvider": "openai",
+      "localReady": true
+     },
+     {
+      "chosenLocal": false,
+      "isGpuModel": true
+     }
+    ],
+    [
+     "mic.start"
+    ]
+   ]
+  },
+  {
+   "step": "cancel",
+   "state": {
+    "recording": false,
+    "transcribing": false,
+    "starting": false,
+    "startStage": null,
+    "available": true,
+    "status": {
+     "cloudReady": true,
+     "cloudProvider": "openai",
+     "localReady": true
+    },
+    "engine": "cloud"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "mic.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "empty note": [
+  "<div><br></div>"
+ ],
+ "one plain line": [
+  "<div>Bonjour <strong>tout</strong> le <em>monde</em></div>"
+ ],
+ "headings of every level, with a link and a highlight": [
+  "<h1 data-heading=\"Un\">Un</h1>",
+  "<h2 data-heading=\"Deux Lien\">Deux <span class=\"wysiwyg-wikilink\" data-target=\"Lien\" style=\"color: var(--accent-info-text, #007a8c); cursor: pointer; text-decoration: underline; font-weight: 500;\">[[Lien]]</span></h2>",
+  "<h3 data-heading=\"Trois jaune\">Trois <mark class=\"hl-yellow\">jaune</mark></h3>",
+  "<h4 data-heading=\"Quatre\">Quatre</h4>",
+  "<h5 data-heading=\"Cinq\">Cinq</h5>",
+  "<h6 data-heading=\"Six\">Six</h6>",
+  "<div>####### Sept</div>"
+ ],
+ "a heading holding a raw highlight with a remark": [
+  "<h2 data-heading=\"Bleu titre\"><mark class=\"hl-blue\" data-remark=\"à voir\">Bleu</mark> titre</h2>"
+ ],
+ "rules and things that look like them": [
+  "<hr />",
+  "<hr />",
+  "<hr />",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">- -</li>",
+  "</ul>",
+  "<div><em></em>*</div>",
+  "<div>--</div>"
+ ],
+ "lists switching kind, then closed by each block": [
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">un</li>",
+  "<li style=\"margin: 4px 0;\">deux</li>",
+  "</ul>",
+  "<ol style=\"padding-left: 20px;\">",
+  "<li style=\"margin: 4px 0;\">premier</li>",
+  "<li style=\"margin: 4px 0;\">second</li>",
+  "</ol>",
+  "<ul class=\"wysiwyg-checklist\" style=\"list-style: none; padding-left: 12px;\">",
+  "<li style=\"display: flex; align-items: center; gap: 8px; margin: 4px 0;\"><input type=\"checkbox\" style=\"cursor: pointer; width: 14px; height: 14px; accent-color: var(--accent-info-text, #007a8c);\"/><span style=\"text-decoration: none; color: var(--text-primary);\">à faire</span></li>",
+  "<li style=\"display: flex; align-items: center; gap: 8px; margin: 4px 0;\"><input type=\"checkbox\" checked style=\"cursor: pointer; width: 14px; height: 14px; accent-color: var(--accent-info-text, #007a8c);\"/><span style=\"text-decoration: line-through; color: var(--text-muted);\">fait</span></li>",
+  "<li style=\"display: flex; align-items: center; gap: 8px; margin: 4px 0;\"><input type=\"checkbox\" checked style=\"cursor: pointer; width: 14px; height: 14px; accent-color: var(--accent-info-text, #007a8c);\"/><span style=\"text-decoration: line-through; color: var(--text-muted);\">aussi</span></li>",
+  "</ul>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">puce</li>",
+  "</ul>",
+  "<h1 data-heading=\"Titre\">Titre</h1>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">après titre</li>",
+  "</ul>",
+  "<hr />",
+  "<ol style=\"padding-left: 20px;\">",
+  "<li style=\"margin: 4px 0;\">après règle</li>",
+  "</ol>",
+  "<blockquote style=\"border-left: 4px solid var(--border-focus); padding: 10px 16px; margin: 16px 0; color: var(--text-secondary); background: var(--bg-surface); border-radius: 4px;\">citation</blockquote>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">après citation</li>",
+  "</ul>",
+  "<table style=\"border-collapse: collapse; width: 100%; margin: 12px 0; border: 1px solid var(--border-subtle);\"><tbody><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><th style=\"border: 1px solid var(--border-subtle); padding: 8px; background: rgba(255,255,255,0.03); text-align: left;\">a</th><th style=\"border: 1px solid var(--border-subtle); padding: 8px; background: rgba(255,255,255,0.03); text-align: left;\">b</th></tr></tbody></table>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">après table</li>",
+  "</ul>"
+ ],
+ "nested and indented items": [
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">indenté</li>",
+  "</ul>",
+  "<ol style=\"padding-left: 20px;\">",
+  "<li style=\"margin: 4px 0;\">numéroté</li>",
+  "</ol>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">tab</li>",
+  "</ul>"
+ ],
+ "math blocks: closed, unclosed, refused by katex, inline": [
+  "<div>avant <span class=\"obsidian-math-inline\" data-math=\"x^2\" contenteditable=\"false\"><span class=\"katex-rendered\"><katex inline>x^2</katex></span><input class=\"katex-editor\" value=\"x^2\" style=\"display: none;\" /></span> et $ y $ et <span class=\"obsidian-math-inline\" data-math=\"a&lt;b\" contenteditable=\"false\"><span class=\"katex-rendered\"><katex inline>a<b</katex></span><input class=\"katex-editor\" value=\"a&lt;b\" style=\"display: none;\" /></span></div>",
+  "<div class=\"obsidian-math\" data-math=\"E = mc^2\" contenteditable=\"false\"><div class=\"katex-rendered\"><katex block>E = mc^2</katex></div><textarea class=\"katex-editor\" style=\"display: none;\">E = mc^2</textarea></div>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">liste</li>",
+  "</ul>",
+  "<div class=\"obsidian-math\" data-math=\"BOOM\" contenteditable=\"false\"><div class=\"katex-rendered\"><span style=\"color: var(--accent-error, #f44336)\">$$ BOOM $$</span></div><textarea class=\"katex-editor\" style=\"display: none;\">BOOM</textarea></div>",
+  "<div>inline <span class=\"obsidian-math-inline\" data-math=\"BOOM\" contenteditable=\"false\"><span class=\"katex-rendered\"><span style=\"color: var(--accent-error, #f44336)\">$BOOM$</span></span><input class=\"katex-editor\" value=\"BOOM\" style=\"display: none;\" /></span> ici</div>",
+  "<div class=\"obsidian-math\" data-math=\"never closed",
+  "still math\" contenteditable=\"false\"><div class=\"katex-rendered\"><katex block>never closed",
+  "still math</katex></div><textarea class=\"katex-editor\" style=\"display: none;\">never closed",
+  "still math</textarea></div>"
+ ],
+ "callouts of every colour, and a plain quote": [
+  "<blockquote class=\"obsidian-callout\" data-callout-type=\"WARNING\" data-callout-title=\"Attention\" style=\"border-left: 4px solid var(--accent-warning, #ff9800); background: rgba(255, 152, 0, 0.05); padding: 12px 16px; margin: 16px 0; border-radius: 4px;\"><strong style=\"color: var(--accent-warning, #ff9800); display: block; margin-bottom: 4px;\">💡 Attention</strong><div>ligne <strong>un</strong><br/>ligne deux</div></blockquote>",
+  "<div><br></div>",
+  "<blockquote class=\"obsidian-callout\" data-callout-type=\"CAUTION\" data-callout-title=\"CAUTION\" style=\"border-left: 4px solid var(--accent-warning, #ff9800); background: rgba(255, 152, 0, 0.05); padding: 12px 16px; margin: 16px 0; border-radius: 4px;\"><strong style=\"color: var(--accent-warning, #ff9800); display: block; margin-bottom: 4px;\">💡 CAUTION</strong><div>prudence</div></blockquote>",
+  "<div><br></div>",
+  "<blockquote class=\"obsidian-callout\" data-callout-type=\"ERROR\" data-callout-title=\"Erreur\" style=\"border-left: 4px solid var(--accent-error, #f44336); background: rgba(244, 67, 54, 0.05); padding: 12px 16px; margin: 16px 0; border-radius: 4px;\"><strong style=\"color: var(--accent-error, #f44336); display: block; margin-bottom: 4px;\">💡 Erreur</strong><div></div></blockquote>",
+  "<div><br></div>",
+  "<blockquote class=\"obsidian-callout\" data-callout-type=\"DANGER\" data-callout-title=\"Danger\" style=\"border-left: 4px solid var(--accent-error, #f44336); background: rgba(244, 67, 54, 0.05); padding: 12px 16px; margin: 16px 0; border-radius: 4px;\"><strong style=\"color: var(--accent-error, #f44336); display: block; margin-bottom: 4px;\">💡 Danger</strong><div>x</div></blockquote>",
+  "<div><br></div>",
+  "<blockquote class=\"obsidian-callout\" data-callout-type=\"NOTE\" data-callout-title=\"Note\" style=\"border-left: 4px solid var(--accent-info, #007a8c); background: rgba(0, 122, 140, 0.05); padding: 12px 16px; margin: 16px 0; border-radius: 4px;\"><strong style=\"color: var(--accent-info, #007a8c); display: block; margin-bottom: 4px;\">💡 Note</strong><div>corps</div></blockquote>",
+  "<div><br></div>",
+  "<blockquote class=\"obsidian-callout\" data-callout-type=\"TIP\" data-callout-title=\"TIP\" style=\"border-left: 4px solid var(--accent-info, #007a8c); background: rgba(0, 122, 140, 0.05); padding: 12px 16px; margin: 16px 0; border-radius: 4px;\"><strong style=\"color: var(--accent-info, #007a8c); display: block; margin-bottom: 4px;\">💡 TIP</strong><div></div></blockquote>",
+  "<div><br></div>",
+  "<blockquote style=\"border-left: 4px solid var(--border-focus); padding: 10px 16px; margin: 16px 0; color: var(--text-secondary); background: var(--bg-surface); border-radius: 4px;\">une citation<br/>sur deux lignes<br/><br/>[!notacallout because the first line] is not</blockquote>"
+ ],
+ "tables": [
+  "<table style=\"border-collapse: collapse; width: 100%; margin: 12px 0; border: 1px solid var(--border-subtle);\"><tbody><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><th style=\"border: 1px solid var(--border-subtle); padding: 8px; background: rgba(255,255,255,0.03); text-align: left;\">Nom</th><th style=\"border: 1px solid var(--border-subtle); padding: 8px; background: rgba(255,255,255,0.03); text-align: left;\">Prix</th></tr><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\">pain</td><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\"><strong>1</strong></td></tr><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\">lait</td><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\">2</td></tr></tbody></table>",
+  "<div>suite</div>",
+  "<table style=\"border-collapse: collapse; width: 100%; margin: 12px 0; border: 1px solid var(--border-subtle);\"><tbody><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><th style=\"border: 1px solid var(--border-subtle); padding: 8px; background: rgba(255,255,255,0.03); text-align: left;\">seul</th></tr><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\">---</td><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\">1</td></tr></tbody></table>"
+ ],
+ "code blocks: closed, after a list, unclosed": [
+  "<pre style=\"background: rgba(0,0,0,0.18); padding: 10px; border-radius: 6px; font-family: monospace; overflow-x: auto; border: 1px solid var(--border-subtle);\"><code>const a = 1 &lt; 2 &amp;&amp; b;</code></pre>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">item</li>",
+  "</ul>",
+  "<pre style=\"background: rgba(0,0,0,0.18); padding: 10px; border-radius: 6px; font-family: monospace; overflow-x: auto; border: 1px solid var(--border-subtle);\"><code># not a heading",
+  "- not a list</code></pre>",
+  "<pre style=\"background: rgba(0,0,0,0.18); padding: 10px; border-radius: 6px; font-family: monospace; overflow-x: auto; border: 1px solid var(--border-subtle);\"><code>never closed</code></pre>"
+ ],
+ "blank lines between lists": [
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">a</li>",
+  "</ul>",
+  "<div><br></div>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">b</li>",
+  "</ul>",
+  "<div><br></div>",
+  "<div><br></div>",
+  "<ol style=\"padding-left: 20px;\">",
+  "<li style=\"margin: 4px 0;\">c</li>",
+  "</ol>"
+ ],
+ "windows line ends": [
+  "<h1 data-heading=\"Titre\">Titre</h1>",
+  "<ul style=\"padding-left: 20px; list-style-type: disc;\">",
+  "<li style=\"margin: 4px 0;\">a</li>",
+  "</ul>",
+  "<div><br></div>",
+  "<div>texte</div>",
+  "<div><br></div>"
+ ],
+ "inline: underline, code, wiki with label, escapes": [
+  "<div><u>sous</u> <code>code &lt;b&gt;</code> <span class=\"wysiwyg-wikilink\" data-target=\"Cible\" style=\"color: var(--accent-info-text, #007a8c); cursor: pointer; text-decoration: underline; font-weight: 500;\">[[Libellé]]</span> <span class=\"wysiwyg-wikilink\" data-target=\"espace\" style=\"color: var(--accent-info-text, #007a8c); cursor: pointer; text-decoration: underline; font-weight: 500;\">[[espace]]</span> &amp; &lt;script&gt; <mark class=\"hl-yellow\">a</mark> <strong>b</strong> <em>c</em></div>"
+ ],
+ "a whole note": [
+  "<h1 data-heading=\"Courses\">Courses</h1>",
+  "<div><br></div>",
+  "<ul class=\"wysiwyg-checklist\" style=\"list-style: none; padding-left: 12px;\">",
+  "<li style=\"display: flex; align-items: center; gap: 8px; margin: 4px 0;\"><input type=\"checkbox\" style=\"cursor: pointer; width: 14px; height: 14px; accent-color: var(--accent-info-text, #007a8c);\"/><span style=\"text-decoration: none; color: var(--text-primary);\">pain</span></li>",
+  "<li style=\"display: flex; align-items: center; gap: 8px; margin: 4px 0;\"><input type=\"checkbox\" checked style=\"cursor: pointer; width: 14px; height: 14px; accent-color: var(--accent-info-text, #007a8c);\"/><span style=\"text-decoration: line-through; color: var(--text-muted);\">lait</span></li>",
+  "</ul>",
+  "<div><br></div>",
+  "<blockquote class=\"obsidian-callout\" data-callout-type=\"INFO\" data-callout-title=\"Rappel\" style=\"border-left: 4px solid var(--accent-info, #007a8c); background: rgba(0, 122, 140, 0.05); padding: 12px 16px; margin: 16px 0; border-radius: 4px;\"><strong style=\"color: var(--accent-info, #007a8c); display: block; margin-bottom: 4px;\">💡 Rappel</strong><div>le marché ferme à 13h</div></blockquote>",
+  "<div><br></div>",
+  "<table style=\"border-collapse: collapse; width: 100%; margin: 12px 0; border: 1px solid var(--border-subtle);\"><tbody><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><th style=\"border: 1px solid var(--border-subtle); padding: 8px; background: rgba(255,255,255,0.03); text-align: left;\">Jour</th><th style=\"border: 1px solid var(--border-subtle); padding: 8px; background: rgba(255,255,255,0.03); text-align: left;\">Heure</th></tr><tr style=\"border-bottom: 1px solid var(--border-subtle);\"><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\">lundi</td><td style=\"border: 1px solid var(--border-subtle); padding: 8px;\">9h</td></tr></tbody></table>",
+  "<div><br></div>",
+  "<ol style=\"padding-left: 20px;\">",
+  "<li style=\"margin: 4px 0;\">un</li>",
+  "<li style=\"margin: 4px 0;\">deux</li>",
+  "</ol>",
+  "<div><br></div>",
+  "<hr />",
+  "<div><br></div>",
+  "<div>Fin avec <span class=\"obsidian-math-inline\" data-math=\"\\pi\" contenteditable=\"false\"><span class=\"katex-rendered\"><katex inline>\\pi</katex></span><input class=\"katex-editor\" value=\"\\pi\" style=\"display: none;\" /></span>.</div>"
+ ]
+}

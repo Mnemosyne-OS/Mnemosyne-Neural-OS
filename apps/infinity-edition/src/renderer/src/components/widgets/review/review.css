@@ -1,0 +1,523 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* The review panel (doc 196 §5): the app's own theme (skill style-cartouche §0), the same
+   surfaces, borders, text colours and accent as Settings, scoped under .rv-root
+   so nothing leaks into the board. No colour is written here: every one is a
+   variable of globals.css, so the window follows the theme the person picked. */
+.rv-root {
+  color: var(--text-primary);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  /* The layout follows the WINDOW's width, never the screen's: a board window
+     can be narrow on a wide screen (doc 196 §18). */
+  container: rv-root / inline-size;
+}
+.rv-root .hud {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+.rv-root button,
+.rv-root .chip-tile {
+  cursor: pointer;
+  font: inherit;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.rv-root button:disabled { opacity: 0.45; cursor: default; }
+.rv-root button:hover:not(:disabled) { border-color: var(--border-active); color: var(--text-primary); }
+.rv-root button.primary,
+.rv-root .chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.rv-root .lab {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+/* Big enough to hit and to read without leaning in: 36 px high, 13 px text. */
+.rv-root button { padding: 8px 14px; min-height: 36px; cursor: pointer; font: inherit; font-size: 13px; position: relative; }
+.rv-root .chip-tile.chosen::after {
+  content: '✓';
+  position: absolute; top: -8px; right: -8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--text-on-accent); font-size: 11px; font-weight: 700;
+}
+.rv-root input, .rv-root textarea, .rv-root .segmented {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.rv-root .segmented { display: inline-flex; gap: 4px; padding: 2px; }
+.rv-root .segmented button { }
+.rv-root a { color: var(--accent-info-text); }
+
+.rv-pad { padding: 16px; }
+.rv-error { color: var(--accent-danger-text); font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.rv-ok { color: var(--accent-success-text); }
+.rv-grow { flex: 1; }
+.rv-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.rv-root .rv-icon { display: inline-grid; place-items: center; padding: 0; min-width: 36px; min-height: 36px; }
+.rv-filters .chip-tile { padding: 6px 10px; min-height: 32px; display: inline-flex; gap: 6px; align-items: center; }
+/* The chip already turns green: no tick on a filter. */
+.rv-root .rv-filters .chip-tile.chosen::after { content: none; }
+.rv-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.rv-filters .chosen .rv-count { color: var(--accent); }
+.rv-none { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin: 4px 0; }
+.rv-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid currentColor; }
+.rv-dot-waiting { color: var(--accent-info-text); background: color-mix(in srgb, var(--accent-info-text) 40%, transparent); }
+.rv-dot-approved { color: var(--accent-success-text); background: color-mix(in srgb, var(--accent-success-text) 40%, transparent); }
+.rv-dot-changes { color: var(--accent-warning-text); background: color-mix(in srgb, var(--accent-warning-text) 40%, transparent); }
+.rv-dot-rejected { color: var(--accent-danger-text); background: color-mix(in srgb, var(--accent-danger-text) 40%, transparent); }
+.rv-state { font-size: 11px; font-weight: 600; }
+.rv-state-waiting { color: var(--accent-info-text); }
+.rv-state-approved, .rv-state-approve { color: var(--accent-success-text); }
+.rv-state-changes { color: var(--accent-warning-text); }
+.rv-state-rejected, .rv-state-reject { color: var(--accent-danger-text); }
+
+/* A size container: its grid cell gives it both sides, so the picture can be
+   bounded by the detail's own height (cqh), never the screen's. */
+.rv-detail { overflow: auto; min-width: 0; min-height: 0; container: rv-detail / size; }
+/* The detail's grid cell: positioned, never scrolling, never contained, so the
+   delete dialog covers the detail column whatever it scrolled to. */
+.rv-detail-wrap { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
+/* Narrow: everything stacks and the detail scrolls as one. */
+.rv-detail-in { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 16px 4px; }
+.rv-stage-col, .rv-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.rv-stage { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.rv-stage.rv-two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.rv-fig { margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; box-sizing: border-box; }
+.rv-media { width: 100%; max-height: 52vh; object-fit: contain; background: var(--bg-panel); display: block; }
+.rv-title { margin: 0; font-size: 16px; font-weight: 600; flex: 1; min-width: 0; }
+.rv-question { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+/* Two columns once the detail is wide (960 px), or already at 720 px for a
+   Short (9:16), whose picture leaves half the width empty. The frame bar, the
+   answer, the thread and the publishing fill the right column, which alone
+   scrolls, so the answer is on screen at 1080p without scrolling. A landscape
+   picture keeps its ratio at the top of the left column, never taller than
+   the detail; a Short fills the left column's height. The bottom reserve
+   keeps the last button clear of the board's floating hand. */
+.rv-verdicts { margin-left: auto; justify-content: flex-end; }
+@container rv-detail (min-width: 960px) {
+  .rv-detail-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(400px, 1fr); height: 100%; box-sizing: border-box; padding-bottom: 12px; }
+  .rv-portrait .rv-detail-in { grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr); }
+  .rv-media { max-height: calc(100cqh - 56px); }
+  .rv-portrait .rv-stage-col, .rv-portrait .rv-stage, .rv-portrait .rv-fig { height: 100%; }
+  .rv-portrait .rv-media { flex: 1; height: 0; max-height: none; }
+  .rv-side { overflow: auto; padding: 0 4px 72px 0; }
+}
+@container rv-detail (min-width: 720px) and (max-width: 959.98px) {
+  .rv-portrait .rv-detail-in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(380px, 1.1fr); height: 100%; box-sizing: border-box; padding-bottom: 12px; }
+  .rv-portrait .rv-stage-col, .rv-portrait .rv-stage, .rv-portrait .rv-fig { height: 100%; }
+  .rv-portrait .rv-media { flex: 1; height: 0; max-height: none; }
+  .rv-portrait .rv-side { overflow: auto; padding: 0 4px 72px 0; }
+}
+/* Whether an agent is blocked in review.wait on this review right now. */
+.rv-listening { margin: 0; }
+.rv-listening.on { color: var(--accent); }
+.rv-answer { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.rv-answer textarea { width: 100%; resize: vertical; box-sizing: border-box; }
+.rv-root button.rv-rec { border-color: color-mix(in srgb, var(--accent-danger-text) 60%, transparent); color: var(--accent-danger-text); }
+.rv-thread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rv-thread li { padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.rv-thread p { margin: 0; font-size: 13px; }
+.rv-thread audio { width: 100%; max-width: 360px; height: 32px; }
+
+.rv-publish { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.rv-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rv-steps li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.rv-steps li > span { font-family: var(--font-mono); color: var(--text-muted); }
+.rv-steps li.done > span { color: var(--accent); }
+.rv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.rv-setup { overflow: auto; padding: 0 12px 16px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-content: start; }
+.rv-card { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.rv-code { margin: 0; font-size: 13px; }
+.rv-code strong { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.3em; color: var(--accent-info-text); display: block; margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-root * { transition: none !important; animation: none !important; }
+}
+
+/* Frame by frame: the step bar, the timecode, the notes pinned on frames. */
+.rv-root .rv-frames { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+.rv-root .rv-tc {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-warning-text);
+  min-width: 11ch;
+  font-variant-numeric: tabular-nums;
+}
+.rv-root .rv-fps { display: inline-flex; gap: 6px; align-items: center; }
+.rv-root .rv-fps input { width: 6ch; }
+.rv-root .rv-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rv-root .rv-notes li { display: flex; gap: 8px; align-items: center; }
+.rv-root .rv-note-go { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Deleting a film: the danger button and its dialog, over the panel only. */
+.rv-root { position: relative; }
+.rv-root button.rv-danger {
+  background: color-mix(in srgb, var(--accent-danger-text) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent-danger-text) 50%, transparent);
+}
+.rv-root .rv-modal-back {
+  position: absolute; inset: 0; z-index: 20;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg-void) 72%, transparent);
+  padding: 16px;
+}
+.rv-root .rv-modal { width: min(460px, 100%); padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg-panel); }
+.rv-root .rv-check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.rv-root .rv-files { margin: 0; padding-left: 18px; overflow-wrap: anywhere; }
+
+.rv-wake { align-items: center; }
+.rv-confirm { align-items: center; }
+
+/* Selects look like the fields beside them. */
+.rv-root select {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  min-height: 34px;
+  min-width: 0;
+}
+/* The drag-out handle: a button-sized grip, never a button (it starts a system drag). */
+.rv-root .rv-drag-out {
+  cursor: grab;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+}
+.rv-root .rv-drag-out:hover { border-color: var(--border-active); color: var(--text-primary); }
+
+/* The library (doc 196 §19): shelves of film pictures, one shelf per category. */
+.rv-lib-wrap { position: relative; flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.rv-lib { overflow: auto; padding: 0 12px 72px; display: flex; flex-direction: column; gap: 12px; }
+/* The bar stays over the films while they scroll, on the window's solid ground like the answer box
+   (Tony, 2026-11-17: the cards read through it and disturbed). In Glass a blur nested in the
+   window's own does not see the cards (globals.css, measured 2026-11-05), --bg-panel is a 4 % wash,
+   and the raised ground's 7 % still let them ghost. A short fade under the bar takes them out of
+   sight instead of cutting them; outside Glass its blur softens them too. */
+.rv-lib-tools { position: sticky; top: 0; z-index: 2; padding: 4px 0 8px; background: var(--widget-panel-solid); }
+.rv-lib-tools::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(var(--widget-panel-solid), transparent);
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(#000, transparent);
+}
+.rv-shelf {
+  border: 1px dashed transparent;
+  border-radius: 12px;
+  padding: 6px;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.rv-shelf.drop {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.rv-shelf-head { margin-bottom: 8px; }
+.rv-shelf-name { margin: 0; font-size: 14px; font-weight: 600; display: inline-flex; gap: 8px; align-items: baseline; }
+.rv-shelf-empty { margin: 0; padding: 18px; text-align: center; border: 1px dashed var(--border-subtle); border-radius: 10px; }
+.rv-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.rv-film { display: flex; flex-direction: column; gap: 6px; padding: 6px; min-width: 0; cursor: grab; }
+.rv-film:active { cursor: grabbing; }
+.rv-root .rv-thumb { padding: 0; min-height: 0; border-radius: 8px; overflow: hidden; display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg-void); }
+.rv-thumb-in { position: relative; display: block; width: 100%; height: 100%; }
+.rv-thumb-in img, .rv-thumb-play { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.rv-thumb-play { background: var(--bg-void); }
+/* The play button sits on the picture, beside the button that opens the film: never a button in a button. */
+.rv-thumb-wrap { position: relative; }
+.rv-root .rv-thumb-badge {
+  position: absolute; right: 6px; bottom: 6px;
+  width: 32px; height: 32px; min-width: 32px; min-height: 32px; border-radius: 50%; padding: 0; border: none;
+  display: grid; place-items: center;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--bg-void) 70%, transparent);
+}
+.rv-thumb-count {
+  position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px;
+  color: var(--text-primary); background: color-mix(in srgb, var(--bg-void) 70%, transparent);
+}
+.rv-thumb-none { display: grid; place-items: center; width: 100%; height: 100%; }
+.rv-film-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0 2px; }
+.rv-root button.rv-film-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The encoding queue and its dialog (doc 196 §20). */
+.rv-col { display: flex; flex-direction: column; gap: 6px; }
+.rv-plan { margin: 0; line-height: 1.5; min-height: 3em; }
+.rv-warn { color: var(--accent-warning-text); }
+.rv-notice { padding: 0 12px; margin: 0 0 6px; }
+.rv-queue { overflow: auto; padding: 0 12px 72px; display: flex; flex-direction: column; gap: 10px; }
+.rv-queue-warn { padding: 10px 12px; margin: 0; }
+.rv-jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rv-job { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.rv-job-title { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rv-root button.rv-link { border: none; background: none; padding: 0; min-height: 0; text-align: left; color: var(--text-primary); }
+.rv-root button.rv-link:hover { text-decoration: underline; }
+.rv-bar { height: 8px; border-radius: 4px; background: var(--bg-panel); border: 1px solid var(--border-subtle); overflow: hidden; }
+.rv-bar > span { display: block; height: 100%; background: var(--accent); transition: width 400ms linear; }
+.rv-copies { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: 10px; }
+.rv-copy .rv-icon { min-width: 32px; min-height: 32px; }
+/* A button that carries an icon and a word: both on one line, centred. */
+.rv-root button:has(> svg) { display: inline-flex; align-items: center; gap: 6px; }
+
+/* The languages of the films (doc 196 §22): a film's own flag, the
+   translations its family has, the ones it lacks greyed and crossed. */
+.rv-flag-lang {
+  position: relative; flex: none; display: inline-flex; line-height: 0;
+  border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px var(--border-subtle);
+}
+.rv-flag-lang.missing { filter: grayscale(1); opacity: 0.4; }
+.rv-flag-lang.missing::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--text-primary) 50%, transparent calc(50% + 1px));
+}
+.rv-film-top { flex-wrap: nowrap; gap: 4px; min-width: 0; }
+.rv-film-top .rv-age { flex: none; max-width: 45%; }
+.rv-root .rv-film.playing { border-color: color-mix(in srgb, var(--accent) 70%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* The window's player (doc 196 §22). ONE element whose class says where it
+   sits: docked in a corner, enlarged over the window, or large from afar. */
+.rv-root .rv-player { position: absolute; z-index: 15; }
+.rv-root .rv-player-box {
+  display: flex; flex-direction: column; gap: 6px; padding: 6px; min-height: 0;
+  background: var(--widget-panel-solid);
+  box-shadow: 0 10px 32px color-mix(in srgb, var(--bg-void) 55%, transparent);
+}
+.rv-player-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.rv-player-title { flex: 1; min-width: 0; padding: 0 4px; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-root .rv-player-head .rv-icon { min-width: 32px; min-height: 32px; }
+.rv-player-failed { margin: 0; padding: 0 4px; font-size: 13px; }
+.rv-player-video { display: block; width: 100%; min-height: 0; border-radius: 8px; background: var(--bg-void); object-fit: contain; }
+.rv-root .rv-player-dock { right: 12px; bottom: 12px; width: min(440px, calc(100% - 24px)); }
+/* Docked, the player sits over the end of the shelves: they scroll far enough to come out from under it. */
+.rv-root:has(.rv-player-dock) .rv-lib { padding-bottom: 320px; }
+.rv-player-dock .rv-player-video { aspect-ratio: 16 / 9; }
+/* Enlarged: over the window, the dark ring around it brings it back to the dock. Under the dialogs (20). */
+.rv-root .rv-player-large {
+  inset: 0; z-index: 18; padding: 24px; display: flex;
+  background: color-mix(in srgb, var(--bg-void) 78%, transparent);
+}
+.rv-player-large .rv-player-box { flex: 1; }
+.rv-player-large .rv-player-video { flex: 1; height: 0; }
+/* From afar: beside the waiting count, above the far face (30). */
+.rv-root .rv-player-far { top: 12px; right: 12px; bottom: 12px; left: 36%; z-index: 31; display: flex; }
+.rv-player-far .rv-player-box { flex: 1; }
+.rv-player-far .rv-player-video { flex: 1; height: 0; }
+.rv-player-far .rv-player-head .rv-icon { display: none; }
+
+/* The window from afar (doc 196 §22): how many films wait for a review. Drawn
+   over the still-mounted body, so its ground is the opaque panel colour. */
+.rv-far { position: absolute; inset: 0; z-index: 30; display: flex; background: var(--widget-panel-solid); container: rv-far / size; }
+.rv-root .rv-far-face {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqmin;
+  padding: 5cqmin; border: none; border-radius: 0; background: none;
+}
+.rv-root .rv-far-face:hover:not(:disabled) { border: none; }
+.rv-far-count { display: flex; flex-direction: column; align-items: center; gap: 1cqmin; line-height: 1; text-align: center; }
+.rv-far-count strong { font-size: 30cqmin; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.rv-far-count span { font-size: 6cqmin; color: var(--text-secondary); }
+.rv-far-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5cqmin; width: min(100%, 110cqmin); }
+.rv-far-sheet img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1.5cqmin; background: var(--bg-void); }
+/* A picture that could not be read leaves its place empty, never the browser's broken-image mark. */
+.rv-far-sheet img[data-failed] { opacity: 0; }
+/* A film playing: the count takes the left column, the player the rest. */
+/* Watched from afar (doc 244 §7, Tony 2026-11-17): the film page folds onto its video and the
+   film's language tabs. The same video element keeps playing; a tab takes another language at
+   the same moment. The steps, the buttons and the answer panel wait for the window to come near. */
+.rv-root.rv-far-watch .rv-page-head > :not(.rv-page-title),
+.rv-root.rv-far-watch .rv-page > .rv-notice,
+.rv-root.rv-far-watch .rv-step-bar,
+.rv-root.rv-far-watch .rv-side,
+.rv-root.rv-far-watch .rv-fig > figcaption,
+.rv-root.rv-far-watch .rv-stage.rv-two > .rv-fig:first-child { display: none; }
+.rv-root.rv-far-watch .rv-page-title { font-size: max(18px, 3.4cqw); }
+.rv-root.rv-far-watch .rv-video-tabs { gap: 1.2cqw; }
+.rv-root.rv-far-watch .rv-video-tabs .rv-pill { font-size: max(16px, 3cqw); min-height: max(40px, 6cqw); padding: 0 1.4cqw; gap: 0.5em; }
+.rv-root.rv-far-watch .rv-video-tabs .rv-flag-lang svg { width: 1.5em; height: 1em; }
+.rv-root.rv-far-watch .rv-video-tabs .rv-dot { width: 0.6em; height: 0.6em; }
+.rv-root.rv-far-watch .rv-video-tabs :is(.rv-pill-v, .rv-pill-code, .rv-pill-ratio) { font-size: 0.8em; }
+.rv-root.rv-far-watch .rv-detail-in { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 0 12px 12px; }
+.rv-root.rv-far-watch .rv-stage-col,
+.rv-root.rv-far-watch .rv-stage,
+.rv-root.rv-far-watch .rv-fig { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.rv-root.rv-far-watch .rv-media { flex: 1; height: 0; max-height: none; }
+
+.rv-root .rv-far.playing .rv-far-face { flex: none; width: 36%; }
+.rv-far.playing .rv-far-count strong { font-size: 24cqmin; }
+.rv-far.playing .rv-far-count span { font-size: 5cqmin; }
+@container rv-root (max-width: 640px) {
+  .rv-root .rv-player-far { top: 34%; left: 12px; }
+  .rv-root .rv-far.playing .rv-far-face { width: 100%; height: 34%; flex-direction: row; }
+}
+
+/* ── One library of films (doc 244 §6-§7) ──────────────────────────────── */
+/* The top of the library: search and icons, then the piles, then the languages. It stays over the films. */
+.rv-lib-tools { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+.rv-root .rv-piles .chip-tile { display: inline-flex; align-items: center; gap: 6px; }
+
+/* A video of a film: flag (or shape, or own title), version, state. The border says the state. */
+.rv-pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.rv-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; min-height: 26px; border-radius: 999px;
+  font-size: 12px; color: var(--text-secondary);
+  border: 1px solid var(--border-subtle); background: var(--bg-surface);
+}
+.rv-root button.rv-pill { padding: 2px 8px; min-height: 28px; font-size: 12px; }
+.rv-pill-waiting { border-color: color-mix(in srgb, var(--accent-info-text) 60%, transparent); color: var(--text-primary); }
+.rv-pill-changes { border-color: color-mix(in srgb, var(--accent-warning-text) 60%, transparent); }
+.rv-pill-approved { border-color: color-mix(in srgb, var(--accent-success-text) 60%, transparent); }
+.rv-pill-rejected { border-color: color-mix(in srgb, var(--accent-danger-text) 60%, transparent); }
+.rv-pill.aside { opacity: 0.55; }
+.rv-pill .rv-dot { width: 8px; height: 8px; }
+.rv-pill-v, .rv-pill-code, .rv-pill-ratio { font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; }
+.rv-pill-v { color: var(--text-muted); }
+.rv-pill-title { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* One line of icons (Tony, 2026-11-17): the file shared, the film's marks, its collection menu at the end.
+   A narrow card wraps it rather than cut an icon. */
+.rv-film-foot { flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+/* The ⋯ follows the icons: the slack after them is the room the lens swells into (dockLens lensRooms). */
+/* A video's file, shared (FilmBits FileShare): folder, copy, drag. The marks (FilmMarks) are the same size. */
+.rv-share { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+/* Small at rest, the main menu's lens swells the one under the pointer (FilmBits LensRow). Its
+   transform is the lens's alone: no transition on it, or the lens reads a moving box back. */
+.rv-root .rv-film-foot .rv-icon { min-width: 24px; min-height: 24px; border-radius: 6px; }
+.rv-film-foot .rv-icon svg { width: 14px; height: 14px; }
+/* Delete opens a dialog that asks first: quiet at rest, its danger shows under the pointer. */
+.rv-root .rv-mark-delete:hover:not(:disabled) { color: var(--accent-danger-text); border-color: color-mix(in srgb, var(--accent-danger-text) 50%, transparent); }
+.rv-platforms { display: inline-flex; gap: 5px; color: var(--text-secondary); }
+.rv-platform-icon { display: block; flex: none; }
+.rv-age { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* A film's "⋯" menu. Drawn in the body and placed from its button's screen rect (FilmBits), so
+   neither the window nor the library's scroll cuts it: it carries rv-root itself for its controls'
+   styles, and takes back the height and overflow the window's root sets. */
+.rv-menu { position: relative; display: inline-flex; }
+.rv-menu-pop {
+  height: auto; overflow-y: auto;
+  padding: 6px; display: flex; flex-direction: column; gap: 2px;
+  background: var(--widget-panel-solid);
+  border: 1px solid var(--border-subtle); border-radius: 12px;
+  box-shadow: 0 10px 32px color-mix(in srgb, var(--bg-void) 55%, transparent);
+}
+.rv-root.rv-menu-pop > button, .rv-root .rv-menu-group > button {
+  display: flex; align-items: center; gap: 8px; justify-content: flex-start; text-align: left;
+  min-height: 34px; padding: 6px 10px; border-color: transparent; background: none;
+}
+.rv-root.rv-menu-pop > button:hover:not(:disabled), .rv-root .rv-menu-group > button:hover:not(:disabled) { background: var(--bg-surface); }
+.rv-root .rv-menu-group > button.chosen { background: var(--accent-soft); }
+.rv-menu-group { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+.rv-menu-group > .lab { padding: 0 10px; }
+.rv-menu-new { flex-wrap: nowrap; padding: 0 4px; }
+.rv-menu-new input { flex: 1; min-width: 0; padding: 6px 8px; font-size: 13px; }
+
+/* A collection's tools show on its title when the pointer is there, or the keyboard. */
+.rv-shelf-tools { display: inline-flex; gap: 4px; opacity: 0; transition: opacity 120ms ease; }
+.rv-shelf-head:hover .rv-shelf-tools, .rv-shelf-tools:focus-within { opacity: 1; }
+
+/* A film's page: header, the tab of each video, the three steps, then the step itself. */
+.rv-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.rv-page-head { flex-wrap: nowrap; padding: 8px 12px 0; }
+.rv-page-title { margin: 0; min-width: 0; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-page-collection { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rv-video-tabs { display: flex; gap: 6px; padding: 2px 12px; overflow-x: auto; flex: none; }
+.rv-root .rv-video-tabs .rv-pill { min-height: 36px; padding: 4px 12px; font-size: 13px; flex: none; }
+.rv-step-bar { align-self: flex-start; margin: 0 12px; flex: none; }
+.rv-page-body { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding-left: 8px; }
+.rv-page-body > * { grid-area: 1 / 1; }
+.rv-detail-wrap[hidden] { display: none; }
+.rv-prepare {
+  overflow: auto; min-height: 0; padding: 0 12px 24px 4px;
+  display: grid; gap: 10px; align-content: start; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+}
+/* Each column stacks its own cards: a tall thumbnail never leaves a hole beside the content (2026-11-18). */
+.rv-prepare-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rv-card-title { margin: 0; font-size: 14px; font-weight: 600; }
+.rv-root .rv-platform-toggles .chip-tile { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; }
+.rv-join-list { list-style: none; margin: 0; padding: 0; max-height: 50cqh; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+
+/* The answer stays on screen while the notes and the thread scroll (doc 244 §7). */
+.rv-root .rv-answer { position: sticky; bottom: 0; z-index: 1; background: var(--widget-panel-solid); }
+.rv-thread-box { display: flex; flex-direction: column; gap: 6px; }
+.rv-thread-box > summary { cursor: pointer; padding: 4px 0; }
+
+/* A video's thumbnail (doc 244 §9): the one kept, the agent's proposals, the three ways to make one. */
+.rv-root .rv-thumb-card { grid-column: 1 / -1; position: relative; }
+.rv-thumb-kept { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.rv-thumb-kept img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 8px; background: var(--bg-void); }
+.rv-thumb-proposals { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.rv-thumb-canvas { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; border-radius: 8px; background: var(--bg-void); }
+/* The film the canvas draws from: decoded, never shown (the canvas is the preview). */
+.rv-thumb-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* The brand kit of a generated thumbnail (ThumbMaker Generator): its choice, then its pictures, small. */
+.rv-kit-choice { flex-wrap: wrap; gap: 6px; }
+.rv-kit-tiles { flex-wrap: wrap; gap: 6px; }
+.rv-kit-tiles img { width: 48px; height: 48px; object-fit: contain; border-radius: 6px; background: var(--bg-void); border: 1px solid var(--border-subtle); }
+
+/* The thumbnails a video's current one replaced (ThumbMaker): small, side by side, one click takes one back. */
+.rv-thumb-versions { flex-wrap: wrap; gap: 6px; }
+.rv-root .rv-thumb-versions button { padding: 0; min-height: 0; border-radius: 6px; overflow: hidden; }
+/* A fixed 16:9 box: sized by the picture, a tile was 0 px wide until its file loaded (Tony's capture, 2026-11-17). */
+.rv-thumb-versions img { display: block; width: 128px; height: 72px; object-fit: contain; border-radius: 6px; background: var(--bg-void); }
+
+/* The model that drew a thumbnail (ThumbMaker): a small tag, in the info colour. */
+.rv-model-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  color: var(--accent-info-text); border: 1px solid var(--border-subtle); background: var(--bg-panel); max-width: 160px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+.rv-thumb-version { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: none; width: 128px; }
+.rv-thumb-version .rv-model-badge { margin-left: 0; }
+.rv-root .rv-thumb-version .rv-version-forget { position: absolute; top: 4px; right: 4px; min-width: 24px; min-height: 24px; }
+.rv-root .rv-thumb-version .rv-version-reuse { position: absolute; top: 4px; left: 4px; min-width: 24px; min-height: 24px; }
+.rv-root .rv-thumb-version .rv-version-reuse svg { width: 14px; height: 14px; }
+.rv-root .rv-thumb-version .rv-version-forget svg { width: 14px; height: 14px; }
+.rv-thumb-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+
+/* A card's languages on one line (Tony, 2026-11-17): compact pills, the platforms after them. */
+.rv-film .rv-pills { flex-wrap: nowrap; gap: 3px; min-width: 0; }
+.rv-root .rv-film button.rv-pill { padding: 2px 5px; gap: 4px; min-height: 26px; flex: 0 1 auto; min-width: 0; }
+.rv-film .rv-pills .rv-platforms { flex: none; margin-left: 2px; }
+
+/* What the video says (doc 244 §16): the transcript scrolls in its own box. */
+.rv-transcript { margin: 6px 0 0; max-height: 220px; overflow-y: auto; white-space: pre-wrap; font-size: 13px; color: var(--text-muted); }
+.rv-content-card { container-type: inline-size; }
+.rv-content-card input { width: 100%; }
+/* The asking side and the proposals side by side once the card is wide enough. */
+.rv-content-body { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container (min-width: 720px) { .rv-content-body { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+.rv-proposal-grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.rv-root .rv-proposal-grid .chip-tile { text-align: left; white-space: normal; min-height: 0; padding: 6px 10px; }
+.rv-proposal-text { white-space: pre-wrap; }
+.rv-proposal-idea { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--border-subtle); border-radius: 8px; font-size: 13px; }
+.rv-proposal-idea button { align-self: flex-end; }
+
+/* The accent of a house template (doc 244 §17): one dot per colour, the chosen one ringed in the app accent. */
+.rv-accent-swatches { gap: 6px; }
+.rv-root .rv-swatch { min-width: 32px; min-height: 32px; padding: 4px; border-radius: 50%; display: inline-grid; place-items: center; }
+.rv-root .rv-swatch.chosen { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rv-swatch-dot { width: 20px; height: 20px; border-radius: 50%; display: block; }
+.rv-wrap { flex-wrap: wrap; }

@@ -1,0 +1,832 @@
+{
+ "the transcript: loading, refused, thrown, none, running, cancelled, failed, stale": [
+  {
+   "label": "loading",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"lab\">review.assist.loading</p></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-11",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "refused",
+   "styles": [],
+   "dom": "<div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"rv-error\" role=\"alert\">review.assist.loadFailed{\"error\":\"NO_FILE\"}</p></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12-22",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"rv-error\" role=\"alert\">review.assist.loadFailed{\"error\":\"door down\"}</p></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23-33",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "reject mnemo.review.transcript door down",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [review] transcript call failed: door down"
+   ]
+  },
+  {
+   "label": "none",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"lab\">review.assist.none</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.whisperHint</span><button>review.assist.transcribe</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34-47",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "running, no progress",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.runningStart</span><button>review.assist.cancel</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34-43,48-50",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"run\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)",
+    "setInterval 1500"
+   ]
+  },
+  {
+   "label": "running at a quarter",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.running{\"pct\":25}</span><button>review.assist.cancel</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34-43,48-50",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "cancel refused",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.running{\"pct\":25}</span><button>review.assist.cancel</button></div></div><p class=\"rv-error\" role=\"alert\">review.assist.transcribeFailed{\"error\":\"review.assist.err.BUSY\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34-43,48-51",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"cancel\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "failed, known code",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"rv-error\" role=\"alert\">review.assist.transcribeFailed{\"error\":\"review.assist.err.NO_MODEL\"}</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.whisperHint</span><button>review.assist.transcribeAgain</button></div></div><p class=\"rv-error\" role=\"alert\">review.assist.transcribeFailed{\"error\":\"review.assist.err.BUSY\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34-43,52-55,51",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)",
+    "clearInterval (setInterval 1500)"
+   ]
+  },
+  {
+   "label": "run refused then thrown",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"rv-error\" role=\"alert\">review.assist.transcribeFailed{\"error\":\"review.assist.err.NO_MODEL\"}</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.whisperHint</span><button>review.assist.transcribeAgain</button></div></div><p class=\"rv-error\" role=\"alert\">review.assist.transcribeFailed{\"error\":\"run down\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34-43,52-56",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"run\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"run\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "reject mnemo.review.transcript run down",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [review] transcript call failed: run down"
+   ]
+  },
+  {
+   "label": "failed, unknown code",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"rv-error\" role=\"alert\">review.assist.transcribeFailed{\"error\":\"ODD\"}</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.whisperHint</span><button>review.assist.transcribeAgain</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34,57-70",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "stale, old proposals, another language",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div></div><div></div><div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><p class=\"rv-warn lab\" role=\"status\">review.assist.stale</p><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.whisperHint</span><button>review.assist.transcribeAgain</button></div></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles<span class=\"rv-model-badge\" title=\"gpt-x\">gpt-x</span></span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>At home</strong><span class=\"rv-grow\">Irina by a safe</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.amber</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,12,23,34,57,71-106",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "transcript [{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"run\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"cancel\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"run\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"run\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"}]",
+    "rules [{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"}]",
+    "infer []"
+   ]
+  }
+ ],
+ "the rules: writing and thumbnail, imported, cut, too big, asked before losing": [
+  {
+   "label": "ready, both rules on, thumbnail rules cut",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"house-style text\">review.assist.rulesOn{\"name\":\"house-style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"thumbs text\">review.assist.thumbRulesOn{\"name\":\"thumbs\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"lab rv-warn\" role=\"status\">review.assist.thumbRulesCut</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-33",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "writing import refused",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"house-style text\">review.assist.rulesOn{\"name\":\"house-style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"thumbs text\">review.assist.thumbRulesOn{\"name\":\"thumbs\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"lab rv-warn\" role=\"status\">review.assist.thumbRulesCut</p><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"review.assist.rulesErr.TOO_BIG\"}</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-32,34,33",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"review.assist.rulesFilter\",\"extensions\":[\"md\",\"markdown\",\"txt\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.review.writingRules({\"action\":\"import\",\"path\":\"C:/r/a.md\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "writing imported, cut",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"n\">review.assist.rulesOn{\"name\":\"new\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"thumbs text\">review.assist.thumbRulesOn{\"name\":\"thumbs\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"lab rv-warn\" role=\"status\">review.assist.thumbRulesCut</p></div><p class=\"lab rv-ok\" role=\"status\">review.assist.rulesCut</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-32,35,33",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"review.assist.rulesFilter\",\"extensions\":[\"md\",\"markdown\",\"txt\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.review.writingRules({\"action\":\"import\",\"path\":\"C:/r/b.md\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "writing cleared",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"thumbs text\">review.assist.thumbRulesOn{\"name\":\"thumbs\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"lab rv-warn\" role=\"status\">review.assist.thumbRulesCut</p></div><p class=\"lab rv-ok\" role=\"status\">review.assist.rulesCut</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-32,35,33",
+   "journal": [
+    "call mnemo.review.writingRules({\"action\":\"clear\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "picker cancelled then thrown",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"thumbs text\">review.assist.thumbRulesOn{\"name\":\"thumbs\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"lab rv-warn\" role=\"status\">review.assist.thumbRulesCut</p><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"picker down\"}</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-32,36,33",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"review.assist.rulesFilter\",\"extensions\":[\"md\",\"markdown\",\"txt\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.dialog.selectFile([{\"name\":\"review.assist.rulesFilter\",\"extensions\":[\"md\",\"markdown\",\"txt\"]}])",
+    "reject mnemo.dialog.selectFile picker down",
+    "console.warn [review] the rules file picker failed: {}"
+   ]
+  },
+  {
+   "label": "thumbnail rules opened",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"thumbs text\">review.assist.thumbRulesOn{\"name\":\"thumbs\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"lab rv-warn\" role=\"status\">review.assist.thumbRulesCut</p><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"picker down\"}</p></div><p class=\"lab rv-ok\" role=\"status\">review.assist.thumbRulesOpened</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-32,36-37,33",
+   "journal": [
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"edit\",\"seed\":\"# Thumbnail rules\\n\\nThese rules are read each time thumbnail ideas are proposed for a video. Rewrite them freely: your channel, your style, what you never want to see. Delete the file to go back to the house rules.\\n\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "import asked: a file is there (too big)",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"opened text\">review.assist.thumbRulesOn{\"name\":\"opened\"}</span><button>review.assist.thumbRulesEdit</button><button disabled=\"\">review.assist.thumbRulesImport</button><button disabled=\"\">review.assist.thumbRulesClear</button></div><div class=\"rv-row rv-confirm\" role=\"alertdialog\" aria-label=\"review.assist.thumbRulesAskImport\"><span class=\"lab rv-grow\">review.assist.thumbRulesAskImport</span><button>review.assist.thumbRulesKeep</button><button class=\"rv-danger\">review.assist.replaceYes</button></div><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"picker down\"}</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-31,38-41,36,33",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"review.assist.rulesFilter\",\"extensions\":[\"md\",\"markdown\",\"txt\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "clear asked",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"opened text\">review.assist.thumbRulesOn{\"name\":\"opened\"}</span><button>review.assist.thumbRulesEdit</button><button disabled=\"\">review.assist.thumbRulesImport</button><button disabled=\"\">review.assist.thumbRulesClear</button></div><div class=\"rv-row rv-confirm\" role=\"alertdialog\" aria-label=\"review.assist.thumbRulesAskClear\"><span class=\"lab rv-grow\">review.assist.thumbRulesAskClear</span><button>review.assist.thumbRulesKeep</button><button class=\"rv-danger\">review.assist.thumbRulesYesClear</button></div><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"picker down\"}</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-31,42-45,36,33",
+   "journal": []
+  },
+  {
+   "label": "clear answered",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"thumbs text\">review.assist.thumbRulesOn{\"name\":\"thumbs\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"picker down\"}</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-31,36,33",
+   "journal": [
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"clear\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "import confirmed, then the picker thrown",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"imported text\">review.assist.thumbRulesOn{\"name\":\"imported\"}</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button><button>review.assist.thumbRulesClear</button></div><p class=\"rv-error\" role=\"alert\">review.assist.thumbRulesFailed{\"error\":\"picker down\"}</p><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"picker down\"}</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-31,46,36,33",
+   "journal": [
+    "call mnemo.dialog.selectFile([{\"name\":\"review.assist.rulesFilter\",\"extensions\":[\"md\",\"markdown\",\"txt\"]}])",
+    "resolve mnemo.dialog.selectFile",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"import\",\"path\":\"C:/r/u.md\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dialog.selectFile([{\"name\":\"review.assist.rulesFilter\",\"extensions\":[\"md\",\"markdown\",\"txt\"]}])",
+    "reject mnemo.dialog.selectFile picker down",
+    "console.warn [review] the thumbnail rules file picker failed: {}"
+   ]
+  },
+  {
+   "label": "edit refused then thrown",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div><p class=\"rv-error\" role=\"alert\">review.assist.rulesFailed{\"error\":\"picker down\"}</p></div><p class=\"lab rv-ok\" role=\"status\">review.assist.thumbRulesOpened</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-25,27-30,36,47,33",
+   "journal": [
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"edit\",\"seed\":\"# Thumbnail rules\\n\\nThese rules are read each time thumbnail ideas are proposed for a video. Rewrite them freely: your channel, your style, what you never want to see. Delete the file to go back to the house rules.\\n\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"edit\",\"seed\":\"# Thumbnail rules\\n\\nThese rules are read each time thumbnail ideas are proposed for a video. Rewrite them freely: your channel, your style, what you never want to see. Delete the file to go back to the house rules.\\n\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "transcript [{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"}]",
+    "rules [{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"action\":\"import\",\"path\":\"C:/r/a.md\"},{\"action\":\"import\",\"path\":\"C:/r/b.md\"},{\"action\":\"clear\"},{\"kind\":\"thumb\",\"action\":\"edit\",\"seed\":\"# Thumbnail rules\\n\\nThese rules are read each time thumbnail ideas are proposed for a video. Rewrite them freely: your channel, your style, what you never want to see. Delete the file to go back to the house rules.\\n\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"clear\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"import\",\"path\":\"C:/r/u.md\"},{\"kind\":\"thumb\",\"action\":\"edit\",\"seed\":\"# Thumbnail rules\\n\\nThese rules are read each time thumbnail ideas are proposed for a video. Rewrite them freely: your channel, your style, what you never want to see. Delete the file to go back to the house rules.\\n\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\"},{\"kind\":\"thumb\",\"action\":\"edit\",\"seed\":\"# Thumbnail rules\\n\\nThese rules are read each time thumbnail ideas are proposed for a video. Rewrite them freely: your channel, your style, what you never want to see. Delete the file to go back to the house rules.\\n\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\"}]",
+    "infer []"
+   ]
+  }
+ ],
+ "proposals: two calls, kept, chosen, then the ideas alone and their failures": [
+  {
+   "label": "cloud chosen",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-31",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "resolve mnemo.review.writingRules",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "proposals kept",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-54",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"Working title (from the author, not public): Film FR v3\\nPlatforms: YouTube\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You write the public text of a video from its transcript: what a viewer sees before pressing play.\\nWrite everything in French, the language of the video.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"titles\\\": [\\\"…\\\", \\\"…\\\", \\\"…\\\"], \\\"description\\\": \\\"…\\\"}\\n- titles: 3 different public titles, at most 70 characters each, faithful to what is said, no clickbait, no quotes around them.\\n- description: the post text, 2 to 5 short paragraphs, at most 1500 characters, saying what the video shows; no hashtags unless the transcript uses them.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash: write a comma, a colon or a new sentence instead.\\n\\nThe person's own writing rules follow, between the markers. Follow them: they win over the guidance above (style, length, vocabulary, the spelling of names), never over the JSON shape. A transcript word they spell otherwise is a hearing mistake: write it their way.\\n<<<RULES\\nstyle text\\nRULES>>>\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.infer({\"prompt\":\"Title of the video: Your memory, at home\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You design the thumbnail of a video from its transcript and its title. A picture model draws the whole thumbnail from your description and writes your words on it itself.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"ideas\\\": [{\\\"picture\\\": \\\"…\\\", \\\"words\\\": \\\"…\\\", \\\"template\\\": \\\"studio\\\", \\\"accent\\\": \\\"amber\\\"}, {…}, {…}]}\\n- picture: one or two sentences in English for the picture model: the subject, where it sits in the frame, the ground, the light, the style, and where the words sit. Do NOT quote the words in it: they are added to the sentence afterwards. At most 400 characters.\\n- words: the words written on the thumbnail. The \\\"words\\\" are in French, the language of the video.\\n- template: where the words sit, one of \\\"studio\\\", \\\"band\\\", \\\"center\\\": \\\"studio\\\" on the left, \\\"band\\\" across the bottom, \\\"center\\\" in the middle.\\n- accent: the colour of the key word, one of \\\"amber\\\", \\\"teal\\\", \\\"red\\\", \\\"purple\\\", \\\"green\\\".\\nExactly 3 ideas.\\n\\nThe rules of a thumbnail:\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash.\\n\\nThe writing rules of the person follow, between the markers. They hold for the \\\"words\\\" (vocabulary, the spelling of names), never over the JSON shape. A transcript word they spell otherwise is a hearing mistake: write it their way.\\n<<<RULES\\nstyle text\\nRULES>>>\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"assist\",\"lang\":\"fr\",\"assist\":{\"titles\":[\"Your memory, at home\",\"No cloud\"],\"description\":\"A local memory, yours.\",\"ideas\":[{\"picture\":\"A steel safe on the right, warm light inside.\",\"words\":\"Nothing *leaves*\",\"template\":\"studio\",\"accent\":\"teal\"},{\"picture\":\"A cut cable on a dark desk.\",\"words\":\"Cable *cut*\",\"template\":\"band\",\"accent\":\"red\"}],\"model\":\"\"}})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "a title chosen",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"No cloud\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"lab rv-ok\" role=\"status\">review.assist.titleSaved</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"No cloud\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-30,55,31-54",
+   "journal": [
+    "prop onMarkVideo({\"postTitle\":\"No cloud\"})"
+   ]
+  },
+  {
+   "label": "title typed",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"Mytitle\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"lab rv-ok\" role=\"status\">review.assist.titleSaved</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"Mytitle  \"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-30,55,31-54",
+   "journal": [
+    "prop onMarkVideo({\"postTitle\":\"Mytitle\"})"
+   ]
+  },
+  {
+   "label": "replace asked",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"Mytitle\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"lab rv-ok\" role=\"status\">review.assist.titleSaved</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\" role=\"alertdialog\" aria-label=\"review.assist.replaceAsk\"><span class=\"lab rv-grow\">review.assist.replaceAsk</span><button>review.assist.replaceYes</button><button>review.assist.replaceNo</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"Mytitle\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-30,55,31-38,40,56-59,41-54",
+   "journal": []
+  },
+  {
+   "label": "description taken",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"Mytitle\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"lab rv-ok\" role=\"status\">review.assist.descriptionSaved</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"Mytitle\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-30,55,31-38,60,40-54",
+   "journal": [
+    "prop onMarkVideo({\"caption\":\"A local memory, yours.\"})"
+   ]
+  },
+  {
+   "label": "ideas refused for credit",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; box-sizing: border-box; border: 1px solid var(--border-subtle); background: var(--bg-surface); text-align: left; cursor: pointer; transition: background 200ms, border-color 200ms;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "display: block; font-size: 10.5px; font-weight: 600; color: var(--text-primary);",
+    "display: block; margin-top: 3px; font-size: 10px; line-height: 1.4; color: var(--text-secondary);",
+    "font-size: 10px; flex-shrink: 0; color: var(--text-muted);"
+   ],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"Mytitle\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"rv-error\" role=\"alert\">review.assist.ideasFailed{\"error\":\"NO_CREDIT\"}</p><div data-testid=\"review-credit-packs\"><button type=\"button\" style=\"#1\"><span style=\"#2\"><span style=\"#3\">Buy credits</span><span style=\"#4\">Wallet › Add credit: card, USDT or a credit code</span></span><span style=\"#5\">→</span></button></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"Mytitle\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-30,61-67,31-38,60,40-54",
+   "journal": [
+    "prop onThumbIdea({\"picture\":\"A cut cable on a dark desk.\",\"words\":\"Cable *cut*\",\"template\":\"band\",\"accent\":\"red\"})",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.infer({\"prompt\":\"Title of the video: Your memory — at home\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You design the thumbnail of a video from its transcript and its title. A picture model draws the whole thumbnail from your description and writes your words on it itself.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"ideas\\\": [{\\\"picture\\\": \\\"…\\\", \\\"words\\\": \\\"…\\\", \\\"template\\\": \\\"studio\\\", \\\"accent\\\": \\\"amber\\\"}, {…}, {…}]}\\n- picture: one or two sentences in English for the picture model: the subject, where it sits in the frame, the ground, the light, the style, and where the words sit. Do NOT quote the words in it: they are added to the sentence afterwards. At most 400 characters.\\n- words: the words written on the thumbnail. The \\\"words\\\" are in French, the language of the video.\\n- template: where the words sit, one of \\\"studio\\\", \\\"band\\\", \\\"center\\\": \\\"studio\\\" on the left, \\\"band\\\" across the bottom, \\\"center\\\" in the middle.\\n- accent: the colour of the key word, one of \\\"amber\\\", \\\"teal\\\", \\\"red\\\", \\\"purple\\\", \\\"green\\\".\\nExactly 3 ideas.\\n\\nThe rules of a thumbnail:\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash.\\n\\nThe writing rules of the person follow, between the markers. They hold for the \\\"words\\\" (vocabulary, the spelling of names), never over the JSON shape. A transcript word they spell otherwise is a hearing mistake: write it their way.\\n<<<RULES\\nstyle text\\nRULES>>>\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.credits.purchaseOptions()",
+    "setTimeout 15000",
+    "resolve mnemo.credits.purchaseOptions",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "ideas unreadable then thrown",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"Mytitle\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"rv-error\" role=\"alert\">review.assist.ideasFailed{\"error\":\"model down\"}</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"Mytitle\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-30,68,31-38,60,40-54",
+   "journal": [
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.infer({\"prompt\":\"Title of the video: Your memory — at home\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You design the thumbnail of a video from its transcript and its title. A picture model draws the whole thumbnail from your description and writes your words on it itself.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"ideas\\\": [{\\\"picture\\\": \\\"…\\\", \\\"words\\\": \\\"…\\\", \\\"template\\\": \\\"studio\\\", \\\"accent\\\": \\\"amber\\\"}, {…}, {…}]}\\n- picture: one or two sentences in English for the picture model: the subject, where it sits in the frame, the ground, the light, the style, and where the words sit. Do NOT quote the words in it: they are added to the sentence afterwards. At most 400 characters.\\n- words: the words written on the thumbnail. The \\\"words\\\" are in French, the language of the video.\\n- template: where the words sit, one of \\\"studio\\\", \\\"band\\\", \\\"center\\\": \\\"studio\\\" on the left, \\\"band\\\" across the bottom, \\\"center\\\" in the middle.\\n- accent: the colour of the key word, one of \\\"amber\\\", \\\"teal\\\", \\\"red\\\", \\\"purple\\\", \\\"green\\\".\\nExactly 3 ideas.\\n\\nThe rules of a thumbnail:\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash.\\n\\nThe writing rules of the person follow, between the markers. They hold for the \\\"words\\\" (vocabulary, the spelling of names), never over the JSON shape. A transcript word they spell otherwise is a hearing mistake: write it their way.\\n<<<RULES\\nstyle text\\nRULES>>>\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.infer({\"prompt\":\"Title of the video: Your memory — at home\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You design the thumbnail of a video from its transcript and its title. A picture model draws the whole thumbnail from your description and writes your words on it itself.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"ideas\\\": [{\\\"picture\\\": \\\"…\\\", \\\"words\\\": \\\"…\\\", \\\"template\\\": \\\"studio\\\", \\\"accent\\\": \\\"amber\\\"}, {…}, {…}]}\\n- picture: one or two sentences in English for the picture model: the subject, where it sits in the frame, the ground, the light, the style, and where the words sit. Do NOT quote the words in it: they are added to the sentence afterwards. At most 400 characters.\\n- words: the words written on the thumbnail. The \\\"words\\\" are in French, the language of the video.\\n- template: where the words sit, one of \\\"studio\\\", \\\"band\\\", \\\"center\\\": \\\"studio\\\" on the left, \\\"band\\\" across the bottom, \\\"center\\\" in the middle.\\n- accent: the colour of the key word, one of \\\"amber\\\", \\\"teal\\\", \\\"red\\\", \\\"purple\\\", \\\"green\\\".\\nExactly 3 ideas.\\n\\nThe rules of a thumbnail:\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash.\\n\\nThe writing rules of the person follow, between the markers. They hold for the \\\"words\\\" (vocabulary, the spelling of names), never over the JSON shape. A transcript word they spell otherwise is a hearing mistake: write it their way.\\n<<<RULES\\nstyle text\\nRULES>>>\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"})",
+    "setTimeout 180000",
+    "reject mnemo.model.infer model down",
+    "console.error [review] the model call failed: model down",
+    "clearTimeout (setTimeout 180000)"
+   ]
+  },
+  {
+   "label": "new ideas not kept",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"Mytitle\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.cloud review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\" title=\"style text\">review.assist.rulesOn{\"name\":\"style\"}</span><button>review.assist.rulesReplace</button><button>review.assist.rulesClear</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div></div><p class=\"rv-error\" role=\"alert\">review.assist.keepFailed{\"error\":\"DISK\"}</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">Your memory, at home</button><button class=\"chip-tile\" aria-pressed=\"false\">No cloud</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">A local memory, yours.</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasAgain</button></div><div class=\"rv-proposal-grid\"><div class=\"rv-proposal-idea\"><strong>Nothing leaves</strong><span class=\"rv-grow\">A steel safe on the right, warm light inside.</span><span class=\"lab\">review.thumb.looks.studio · review.thumb.accents.teal</span><button>review.assist.toGenerator</button></div><div class=\"rv-proposal-idea\"><strong>Cable cut</strong><span class=\"rv-grow\">A cut cable on a dark desk.</span><span class=\"lab\">review.thumb.looks.band · review.thumb.accents.red</span><button>review.assist.toGenerator</button></div></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"Mytitle\"",
+    "select[review.assist.engine] value=\"cloud\""
+   ],
+   "focus": "body",
+   "identity": "1-30,69,31-38,60,40-54",
+   "journal": [
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.writingRules",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.infer({\"prompt\":\"Title of the video: Your memory — at home\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You design the thumbnail of a video from its transcript and its title. A picture model draws the whole thumbnail from your description and writes your words on it itself.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"ideas\\\": [{\\\"picture\\\": \\\"…\\\", \\\"words\\\": \\\"…\\\", \\\"template\\\": \\\"studio\\\", \\\"accent\\\": \\\"amber\\\"}, {…}, {…}]}\\n- picture: one or two sentences in English for the picture model: the subject, where it sits in the frame, the ground, the light, the style, and where the words sit. Do NOT quote the words in it: they are added to the sentence afterwards. At most 400 characters.\\n- words: the words written on the thumbnail. The \\\"words\\\" are in French, the language of the video.\\n- template: where the words sit, one of \\\"studio\\\", \\\"band\\\", \\\"center\\\": \\\"studio\\\" on the left, \\\"band\\\" across the bottom, \\\"center\\\" in the middle.\\n- accent: the colour of the key word, one of \\\"amber\\\", \\\"teal\\\", \\\"red\\\", \\\"purple\\\", \\\"green\\\".\\nExactly 3 ideas.\\n\\nThe rules of a thumbnail:\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash.\\n\\nThe writing rules of the person follow, between the markers. They hold for the \\\"words\\\" (vocabulary, the spelling of names), never over the JSON shape. A transcript word they spell otherwise is a hearing mistake: write it their way.\\n<<<RULES\\nstyle text\\nRULES>>>\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"assist\",\"lang\":\"fr\",\"assist\":{\"titles\":[\"Your memory — at home\",\"No cloud\"],\"description\":\"A local memory – yours.\",\"ideas\":[{\"picture\":\"A cut cable on a dark desk.\",\"words\":\"Cable *cut*\",\"template\":\"band\",\"accent\":\"red\"}],\"model\":\"auto\"}})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "transcript [{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"assist\",\"lang\":\"fr\",\"assist\":{\"titles\":[\"Your memory, at home\",\"No cloud\"],\"description\":\"A local memory, yours.\",\"ideas\":[{\"picture\":\"A steel safe on the right, warm light inside.\",\"words\":\"Nothing *leaves*\",\"template\":\"studio\",\"accent\":\"teal\"},{\"picture\":\"A cut cable on a dark desk.\",\"words\":\"Cable *cut*\",\"template\":\"band\",\"accent\":\"red\"}],\"model\":\"\"}},{\"id\":\"rv_0000000000000001\",\"action\":\"assist\",\"lang\":\"fr\",\"assist\":{\"titles\":[\"Your memory — at home\",\"No cloud\"],\"description\":\"A local memory – yours.\",\"ideas\":[{\"picture\":\"A cut cable on a dark desk.\",\"words\":\"Cable *cut*\",\"template\":\"band\",\"accent\":\"red\"}],\"model\":\"auto\"}}]",
+    "rules [{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"}]",
+    "infer [{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000,\"forceMode\":\"cloud\"}]"
+   ]
+  }
+ ],
+ "proposals refused: model, unreadable, timeout, thumbnail call failed": [
+  {
+   "label": "refused for credit",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; box-sizing: border-box; border: 1px solid var(--border-subtle); background: var(--bg-surface); text-align: left; cursor: pointer; transition: background 200ms, border-color 200ms;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "display: block; font-size: 10.5px; font-weight: 600; color: var(--text-primary);",
+    "display: block; margin-top: 3px; font-size: 10px; line-height: 1.4; color: var(--text-secondary);",
+    "font-size: 10px; flex-shrink: 0; color: var(--text-muted);"
+   ],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div><p class=\"rv-error\" role=\"alert\">review.assist.thumbRulesFailed{\"error\":\"thumb down\"}</p></div><p class=\"rv-error\" role=\"alert\">review.assist.modelFailed{\"error\":\"QUOTA\"}</p><div data-testid=\"review-credit-packs\"><button type=\"button\" style=\"#1\"><span style=\"#2\"><span style=\"#3\">Buy credits</span><span style=\"#4\">Wallet › Add credit: card, USDT or a credit code</span></span><span style=\"#5\">→</span></button></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-38",
+   "journal": [
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"action\":\"get\"})",
+    "setTimeout 15000",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "resolve mnemo.review.writingRules",
+    "reject mnemo.review.writingRules thumb down",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [review] thumbnail rules call failed: {}",
+    "call mnemo.model.infer({\"prompt\":\"Working title (from the author, not public): Film FR v3\\nPlatforms: YouTube\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You write the public text of a video from its transcript: what a viewer sees before pressing play.\\nWrite everything in French, the language of the video.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"titles\\\": [\\\"…\\\", \\\"…\\\", \\\"…\\\"], \\\"description\\\": \\\"…\\\"}\\n- titles: 3 different public titles, at most 70 characters each, faithful to what is said, no clickbait, no quotes around them.\\n- description: the post text, 2 to 5 short paragraphs, at most 1500 characters, saying what the video shows; no hashtags unless the transcript uses them.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash: write a comma, a colon or a new sentence instead.\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.credits.purchaseOptions()",
+    "setTimeout 15000",
+    "resolve mnemo.credits.purchaseOptions",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unreadable",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div><p class=\"rv-error\" role=\"alert\">review.assist.thumbRulesFailed{\"error\":\"thumb down\"}</p></div><p class=\"rv-error\" role=\"alert\">review.assist.unreadable</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-30,39,38",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"Working title (from the author, not public): Film FR v3\\nPlatforms: YouTube\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You write the public text of a video from its transcript: what a viewer sees before pressing play.\\nWrite everything in French, the language of the video.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"titles\\\": [\\\"…\\\", \\\"…\\\", \\\"…\\\"], \\\"description\\\": \\\"…\\\"}\\n- titles: 3 different public titles, at most 70 characters each, faithful to what is said, no clickbait, no quotes around them.\\n- description: the post text, 2 to 5 short paragraphs, at most 1500 characters, saying what the video shows; no hashtags unless the transcript uses them.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash: write a comma, a colon or a new sentence instead.\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)"
+   ]
+  },
+  {
+   "label": "asking",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\" disabled=\"\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\" disabled=\"\">review.assist.proposing</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button disabled=\"\">review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button disabled=\"\">review.assist.thumbRulesEdit</button><button disabled=\"\">review.assist.thumbRulesImport</button></div><p class=\"rv-error\" role=\"alert\">review.assist.thumbRulesFailed{\"error\":\"thumb down\"}</p></div><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\" disabled"
+   ],
+   "focus": "body",
+   "identity": "1-30,38",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"Working title (from the author, not public): Film FR v3\\nPlatforms: YouTube\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You write the public text of a video from its transcript: what a viewer sees before pressing play.\\nWrite everything in French, the language of the video.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"titles\\\": [\\\"…\\\", \\\"…\\\", \\\"…\\\"], \\\"description\\\": \\\"…\\\"}\\n- titles: 3 different public titles, at most 70 characters each, faithful to what is said, no clickbait, no quotes around them.\\n- description: the post text, 2 to 5 short paragraphs, at most 1500 characters, saying what the video shows; no hashtags unless the transcript uses them.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash: write a comma, a colon or a new sentence instead.\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000})",
+    "setTimeout 180000"
+   ]
+  },
+  {
+   "label": "timed out",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div><p class=\"rv-error\" role=\"alert\">review.assist.thumbRulesFailed{\"error\":\"thumb down\"}</p></div><p class=\"rv-error\" role=\"alert\">review.assist.modelFailed{\"error\":\"review.assist.timeout\"}</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-30,40,38",
+   "journal": [
+    "call mnemo.model.abort()",
+    "clearTimeout (setTimeout 180000)",
+    "resolve mnemo.model.abort"
+   ]
+  },
+  {
+   "label": "no answer",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.propose</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div><p class=\"rv-error\" role=\"alert\">review.assist.thumbRulesFailed{\"error\":\"thumb down\"}</p></div><p class=\"rv-error\" role=\"alert\">review.assist.modelFailed{\"error\":\"FAILED\"}</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-30,41,38",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"Working title (from the author, not public): Film FR v3\\nPlatforms: YouTube\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You write the public text of a video from its transcript: what a viewer sees before pressing play.\\nWrite everything in French, the language of the video.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"titles\\\": [\\\"…\\\", \\\"…\\\", \\\"…\\\"], \\\"description\\\": \\\"…\\\"}\\n- titles: 3 different public titles, at most 70 characters each, faithful to what is said, no clickbait, no quotes around them.\\n- description: the post text, 2 to 5 short paragraphs, at most 1500 characters, saying what the video shows; no hashtags unless the transcript uses them.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash: write a comma, a colon or a new sentence instead.\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)"
+   ]
+  },
+  {
+   "label": "first kept, thumbnail failed",
+   "styles": [],
+   "dom": "<div><section class=\"hud rv-card rv-content-card\" aria-label=\"review.assist.label\"><h4 class=\"rv-card-title\">review.assist.label</h4><div class=\"rv-content-body\"><div class=\"rv-col rv-content-ask\"><label class=\"rv-col\"><span class=\"lab\">review.assist.postTitle</span><input maxlength=\"100\" placeholder=\"review.assist.postTitlePlaceholder\" aria-label=\"review.assist.postTitle\" value=\"\"></label><div class=\"rv-col\" aria-live=\"polite\"><span class=\"lab\">review.assist.transcript</span><details><summary class=\"lab\">review.assist.source.agent · review.assist.chars{\"n\":30}</summary><p class=\"rv-transcript\">Hello.\nYour memory stays home.</p></details></div><div class=\"rv-col\"><div class=\"rv-row\"><select aria-label=\"review.assist.engine\"><option value=\"auto\">review.assist.engines.auto</option><option value=\"local\">review.assist.engines.local</option><option value=\"cloud\">review.assist.engines.cloud</option></select><span class=\"rv-grow\"></span><button class=\"primary\">review.assist.proposeAgain</button></div><p class=\"lab\">review.assist.pays.auto review.assist.twoCalls</p><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.rulesNone</span><button>review.assist.rulesImport</button></div><div class=\"rv-row rv-rules-row\"><span class=\"lab rv-grow\">review.assist.thumbRulesHouse</span><button>review.assist.thumbRulesEdit</button><button>review.assist.thumbRulesImport</button></div><p class=\"rv-error\" role=\"alert\">review.assist.thumbRulesFailed{\"error\":\"thumb down\"}</p></div><p class=\"rv-error\" role=\"alert\">review.assist.ideasFailed{\"error\":\"BUSY\"}</p><p class=\"lab rv-warn\">review.assist.otherLang{\"lang\":\"English\"}</p></div><div class=\"rv-col rv-proposals\"><span class=\"lab\">review.assist.titles</span><div class=\"rv-proposal-grid\" role=\"group\" aria-label=\"review.assist.titles\"><button class=\"chip-tile\" aria-pressed=\"false\">T</button></div><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.description</span><button>review.assist.useDescription</button></div><p class=\"rv-question rv-proposal-text\">D</p><div class=\"rv-row\"><span class=\"lab rv-grow\">review.assist.thumbs</span><button>review.assist.ideasFirst</button></div><div class=\"rv-proposal-grid\"></div></div></div></section></div>",
+   "controls": [
+    "input[review.assist.postTitle|review.assist.postTitlePlaceholder] value=\"\"",
+    "select[review.assist.engine] value=\"auto\""
+   ],
+   "focus": "body",
+   "identity": "1-30,42,38,43-54",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"Working title (from the author, not public): Film FR v3\\nPlatforms: YouTube\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You write the public text of a video from its transcript: what a viewer sees before pressing play.\\nWrite everything in French, the language of the video.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"titles\\\": [\\\"…\\\", \\\"…\\\", \\\"…\\\"], \\\"description\\\": \\\"…\\\"}\\n- titles: 3 different public titles, at most 70 characters each, faithful to what is said, no clickbait, no quotes around them.\\n- description: the post text, 2 to 5 short paragraphs, at most 1500 characters, saying what the video shows; no hashtags unless the transcript uses them.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash: write a comma, a colon or a new sentence instead.\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.review.writingRules({\"kind\":\"thumb\",\"action\":\"get\"})",
+    "setTimeout 15000",
+    "reject mnemo.review.writingRules thumb down",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [review] thumbnail rules call failed: {}",
+    "call mnemo.model.infer({\"prompt\":\"Title of the video: T\\nTranscript:\\n\\\"\\\"\\\"\\nHello.\\nYour memory stays home.\\n\\\"\\\"\\\"\",\"systemPrompt\":\"You design the thumbnail of a video from its transcript and its title. A picture model draws the whole thumbnail from your description and writes your words on it itself.\\nAnswer with ONE JSON object and nothing else, of this shape:\\n{\\\"ideas\\\": [{\\\"picture\\\": \\\"…\\\", \\\"words\\\": \\\"…\\\", \\\"template\\\": \\\"studio\\\", \\\"accent\\\": \\\"amber\\\"}, {…}, {…}]}\\n- picture: one or two sentences in English for the picture model: the subject, where it sits in the frame, the ground, the light, the style, and where the words sit. Do NOT quote the words in it: they are added to the sentence afterwards. At most 400 characters.\\n- words: the words written on the thumbnail. The \\\"words\\\" are in French, the language of the video.\\n- template: where the words sit, one of \\\"studio\\\", \\\"band\\\", \\\"center\\\": \\\"studio\\\" on the left, \\\"band\\\" across the bottom, \\\"center\\\" in the middle.\\n- accent: the colour of the key word, one of \\\"amber\\\", \\\"teal\\\", \\\"red\\\", \\\"purple\\\", \\\"green\\\".\\nExactly 3 ideas.\\n\\nThe rules of a thumbnail:\\n- A thumbnail is read in under a second, at the size of a stamp on a phone, beside the title.\\n- ONE subject, large, off centre. At most three things in the picture. No collage, no small detail, no crowd of objects.\\n- The subject is concrete and comes from THIS video: a thing, a place, a gesture or a situation the transcript names. Never a stock picture that fits any video: no generic desk, laptop, glowing brain, network of dots, floating folders or icons, robot, hologram, padlock or handshake.\\n- The picture shows the stake of the video: what the viewer gains, or the problem it solves. It does not illustrate the product name.\\n- Strong contrast between the subject and a calm, dark ground. One light, from one side.\\n- The picture model writes the words on the thumbnail itself. They are the ONLY text in the picture: no other letter, number, logo, screen content or interface.\\n- The picture leaves a calm zone for the words, beside the subject and never over it, and the description says where that zone is.\\n- The words: 2 to 5, in the language of the video. They do NOT repeat the title, they complete it: the title names the subject, the words say the stake. A concrete noun or a number beats an adjective. No punctuation at the end.\\n- Put the one part of the words that carries the stake between asterisks, like *this*: it takes the accent colour.\\n- The three ideas take three different angles: the result the viewer gets, the problem before it, and one object or image the transcript itself uses.\\n- Accent: \\\"amber\\\" for a promise or a warm subject, \\\"teal\\\" for a calm or technical one, \\\"red\\\" for a problem or a warning, \\\"green\\\" for a result or a success, \\\"purple\\\" for the unexpected.\\nNever invent a fact, a number or a name that is not in the transcript.\\nNever use an em dash or an en dash.\",\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000})",
+    "setTimeout 180000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 180000)",
+    "call mnemo.review.transcript({\"id\":\"rv_0000000000000001\",\"action\":\"assist\",\"lang\":\"fr\",\"assist\":{\"titles\":[\"T\"],\"description\":\"D\",\"ideas\":[],\"model\":\"\"}})",
+    "setTimeout 15000",
+    "resolve mnemo.review.transcript",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "transcript [{\"id\":\"rv_0000000000000001\",\"action\":\"get\",\"lang\":\"fr\"},{\"id\":\"rv_0000000000000001\",\"action\":\"assist\",\"lang\":\"fr\",\"assist\":{\"titles\":[\"T\"],\"description\":\"D\",\"ideas\":[],\"model\":\"\"}}]",
+    "rules [{\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"},{\"kind\":\"thumb\",\"action\":\"get\"}]",
+    "infer [{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000},{\"stream\":false,\"disableRAG\":true,\"disableImageRecall\":true,\"temperature\":0.5,\"maxTokens\":2000}]"
+   ]
+  }
+ ]
+}

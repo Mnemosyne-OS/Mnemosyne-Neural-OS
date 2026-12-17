@@ -1,0 +1,425 @@
+{
+ "the tiles and the listing": [
+  {
+   "label": "no provider: everything off",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" disabled=\"\" title=\"creation.cloudChoice.none\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" disabled=\"\" title=\"creation.cloudChoice.none\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" disabled=\"\" title=\"creation.cloudChoice.none\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" disabled=\"\" title=\"creation.cloudChoice.none\">creation.role.escalate</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "a provider, nothing chosen",
+   "html": "<div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "the plan alone: unlisted, typed by hand",
+   "html": "<div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"plan\"],\"model\":\"\"})",
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "settle mnemo.model.listCloudModels -> {\"success\":false,\"code\":\"UNSUPPORTED\"}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "all to the cloud",
+   "html": "<div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"plan\",\"section\",\"escalate\"],\"model\":\"\"})"
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "all back",
+   "html": "<div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[],\"model\":\"\"})"
+   ]
+  },
+  {
+   "label": "refused with a code",
+   "html": "<div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span><span class=\"cs-muted cs-small\" role=\"status\">creation.cloudChoice.listError {\"error\":\"NO_KEY\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "settle mnemo.model.listCloudModels -> {\"success\":false,\"code\":\"NO_KEY\",\"error\":\"key missing\"}",
+    "clearTimeout ",
+    "console.warn [CREATION] cloud models not listed: key missing"
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "refused, no code",
+   "html": "<div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span><span class=\"cs-muted cs-small\" role=\"status\">creation.cloudChoice.listError {\"error\":\"EMPTY\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "settle mnemo.model.listCloudModels -> {\"success\":false}",
+    "clearTimeout ",
+    "console.warn [CREATION] cloud models not listed: undefined"
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "no answer",
+   "html": "<div></div><div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span><span class=\"cs-muted cs-small\" role=\"status\">creation.cloudChoice.listError {\"error\":\"EMPTY\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "settle mnemo.model.listCloudModels -> null",
+    "clearTimeout ",
+    "console.warn [CREATION] cloud models not listed: undefined"
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span><span class=\"cs-muted cs-small\" role=\"status\">creation.cloudChoice.listError {\"error\":\"listing gone\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "reject mnemo.model.listCloudModels -> \"listing gone\"",
+    "clearTimeout ",
+    "console.warn [CREATION] cloud models unreadable: \"[Error listing gone]\""
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "thrown, not an Error",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span><span class=\"cs-muted cs-small\" role=\"status\">creation.cloudChoice.listError {\"error\":\"plain\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "reject mnemo.model.listCloudModels -> \"plain\"",
+    "clearTimeout ",
+    "console.warn [CREATION] cloud models unreadable: plain"
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "no door in main",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span><span class=\"cs-muted cs-small\" role=\"status\">creation.cloudChoice.listError {\"error\":\"window.mnemo.model.listCloudModels\"}</span></div></div>",
+   "journal": [
+    "missing mnemo.model.listCloudModels"
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "listing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"true\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000"
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "an answer after unmount: nothing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "settle mnemo.model.listCloudModels -> {\"success\":true,\"models\":[{\"id\":\"gpt-big\",\"label\":\"Big\",\"priceInPerM\":2.5,\"priceOutPerM\":10,\"contextTokens\":128000},{\"id\":\"gpt-free\",\"priceInPerM\":0,\"priceOutPerM\":0,\"contextTokens\":1000000},{\"id\":\"gpt-mini\",\"label\":\"Mini\",\"priceInPerM\":0.15},{\"id\":\"gpt-image\",\"textOut\":false}]}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "a provider that picks the model: no field, no listing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;mnemo&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;mnemo&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;mnemo&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;mnemo&quot;}\">creation.role.escalate</button><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"mnemo\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "disabled",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;mnemo&quot;}\" disabled=\"\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;mnemo&quot;}\" disabled=\"\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;mnemo&quot;}\" disabled=\"\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;mnemo&quot;}\" disabled=\"\">creation.role.escalate</button><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\" disabled=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"mnemo\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the model list": [
+  {
+   "label": "listed, closed",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "settle mnemo.model.listCloudModels -> {\"success\":true,\"models\":[{\"id\":\"gpt-big\",\"label\":\"Big\",\"priceInPerM\":2.5,\"priceOutPerM\":10,\"contextTokens\":128000},{\"id\":\"gpt-free\",\"priceInPerM\":0,\"priceOutPerM\":0,\"contextTokens\":1000000},{\"id\":\"gpt-mini\",\"label\":\"Mini\",\"priceInPerM\":0.15},{\"id\":\"gpt-image\",\"textOut\":false}]}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "focused: the list, prices and windows",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Big\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-big&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-big</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:128000}\">128k</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.priceTitle {&quot;in&quot;:&quot;2.5&quot;,&quot;out&quot;:&quot;10&quot;}\">creation.cloudChoice.price {\"in\":\"2.5\",\"out\":\"10\"}</span></li><li id=\":list:-1\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li><li id=\":list:-2\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Mini\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-mini&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-mini</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "escape: closed",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "down: open again",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Big\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-big&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-big</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:128000}\">128k</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.priceTitle {&quot;in&quot;:&quot;2.5&quot;,&quot;out&quot;:&quot;10&quot;}\">creation.cloudChoice.price {\"in\":\"2.5\",\"out\":\"10\"}</span></li><li id=\":list:-1\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li><li id=\":list:-2\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Mini\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-mini&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-mini</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "the second one active",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\" aria-activedescendant=\":list:-1\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Big\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-big&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-big</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:128000}\">128k</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.priceTitle {&quot;in&quot;:&quot;2.5&quot;,&quot;out&quot;:&quot;10&quot;}\">creation.cloudChoice.price {\"in\":\"2.5\",\"out\":\"10\"}</span></li><li id=\":list:-1\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option active\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li><li id=\":list:-2\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Mini\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-mini&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-mini</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "up past the top: the last one",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"\" aria-activedescendant=\":list:-2\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Big\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-big&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-big</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:128000}\">128k</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.priceTitle {&quot;in&quot;:&quot;2.5&quot;,&quot;out&quot;:&quot;10&quot;}\">creation.cloudChoice.price {\"in\":\"2.5\",\"out\":\"10\"}</span></li><li id=\":list:-1\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li><li id=\":list:-2\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option active\" title=\"Mini\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-mini&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-mini</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "enter: the last one chosen, closed",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-mini\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"section\"],\"model\":\"gpt-mini\"})"
+   ],
+   "form": [
+    "0 input value=\"gpt-mini\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "enter on a closed list: nothing",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-mini\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"gpt-mini\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "mini starred: on top",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-mini\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"true\" class=\"cs-cloud-option chosen\" title=\"Mini\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star on\" aria-pressed=\"true\" aria-label=\"creation.cloudChoice.unstar {&quot;model&quot;:&quot;gpt-mini&quot;}\">★</button><span class=\"cs-cloud-id\">gpt-mini</span></li><li id=\":list:-1\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Big\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-big&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-big</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:128000}\">128k</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.priceTitle {&quot;in&quot;:&quot;2.5&quot;,&quot;out&quot;:&quot;10&quot;}\">creation.cloudChoice.price {\"in\":\"2.5\",\"out\":\"10\"}</span></li><li id=\":list:-2\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo.creation.cloudFavorites\" \"{\\\"openai\\\":[\\\"gpt-mini\\\"]}\""
+   ],
+   "form": [
+    "0 input value=\"gpt-mini\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "unstarred",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-mini\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Big\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-big&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-big</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:128000}\">128k</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.priceTitle {&quot;in&quot;:&quot;2.5&quot;,&quot;out&quot;:&quot;10&quot;}\">creation.cloudChoice.price {\"in\":\"2.5\",\"out\":\"10\"}</span></li><li id=\":list:-1\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li><li id=\":list:-2\" role=\"option\" aria-selected=\"true\" class=\"cs-cloud-option chosen\" title=\"Mini\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-mini&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-mini</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo.creation.cloudFavorites\" \"{}\""
+   ],
+   "form": [
+    "0 input value=\"gpt-mini\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "typed: one match",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"fre\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"section\"],\"model\":\"fre\"})"
+   ],
+   "form": [
+    "0 input value=\"fre\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "typed: no match",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"zzz\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li class=\"cs-cloud-none\">creation.cloudChoice.noMatch</li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"section\"],\"model\":\"zzz\"})"
+   ],
+   "form": [
+    "0 input value=\"zzz\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "keys on an empty list: nothing",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"zzz\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li class=\"cs-cloud-none\">creation.cloudChoice.noMatch</li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"zzz\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "big clicked",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-big\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"section\"],\"model\":\"\"})",
+    "call onChange({\"roles\":[\"section\"],\"model\":\"gpt-big\"})"
+   ],
+   "form": [
+    "0 input value=\"gpt-big\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "the focus moved inside: still open",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-big\"><ul class=\"cs-cloud-list\" id=\":list:\" role=\"listbox\"><li id=\":list:-0\" role=\"option\" aria-selected=\"true\" class=\"cs-cloud-option chosen\" title=\"Big\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-big&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-big</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:128000}\">128k</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.priceTitle {&quot;in&quot;:&quot;2.5&quot;,&quot;out&quot;:&quot;10&quot;}\">creation.cloudChoice.price {\"in\":\"2.5\",\"out\":\"10\"}</span></li><li id=\":list:-1\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-free&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-free</span><span class=\"cs-cloud-ctx\" title=\"creation.cloudChoice.contextTitle {&quot;tokens&quot;:1000000}\">1M</span><span class=\"cs-cloud-price\" title=\"creation.cloudChoice.free\">creation.cloudChoice.free</span></li><li id=\":list:-2\" role=\"option\" aria-selected=\"false\" class=\"cs-cloud-option\" title=\"Mini\"><button type=\"button\" tabindex=\"-1\" class=\"cs-cloud-star\" aria-pressed=\"false\" aria-label=\"creation.cloudChoice.star {&quot;model&quot;:&quot;gpt-mini&quot;}\">☆</button><span class=\"cs-cloud-id\">gpt-mini</span></li></ul></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"gpt-big\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "the focus left: closed",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-big\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"gpt-big\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "disabled: the list hidden",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\" disabled=\"\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\" disabled=\"\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\" disabled=\"\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\" disabled=\"\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-big\" disabled=\"\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\" disabled=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input value=\"gpt-big\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the cap": [
+  {
+   "label": "a cap of three",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-big\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"3\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call mnemo.model.listCloudModels(\"openai\")",
+    "setTimeout 15000",
+    "settle mnemo.model.listCloudModels -> {\"success\":false,\"code\":\"UNSUPPORTED\"}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input value=\"gpt-big\"",
+    "1 input[number] value=\"3\""
+   ]
+  },
+  {
+   "label": "emptied: the default",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-big\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"escalate\"],\"model\":\"gpt-big\"})"
+   ],
+   "form": [
+    "0 input value=\"gpt-big\"",
+    "1 input[number] value=\"\""
+   ]
+  },
+  {
+   "label": "two and a half",
+   "html": "<div><div class=\"cs-cloud-row\" role=\"group\" aria-label=\"creation.cloudChoice.label\"><button type=\"button\" class=\"cs-cloud-tile cs-cloud-all\" aria-pressed=\"false\" title=\"creation.cloudChoice.allTitle {&quot;provider&quot;:&quot;openai&quot;}\">creation.cloudChoice.label</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.plan</button><button type=\"button\" class=\"cs-cloud-tile\" aria-pressed=\"false\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.section</button><button type=\"button\" class=\"cs-cloud-tile chosen\" aria-pressed=\"true\" title=\"creation.cloudChoice.title {&quot;provider&quot;:&quot;openai&quot;}\">creation.role.escalate</button><div class=\"cs-cloud-model-box\"><input class=\"cs-cloud-model\" maxlength=\"200\" spellcheck=\"false\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\":list:\" aria-autocomplete=\"list\" aria-busy=\"false\" placeholder=\"creation.cloudChoice.modelDefault\" aria-label=\"creation.cloudChoice.model\" value=\"gpt-big\"></div><input class=\"cs-cloud-cap\" type=\"number\" min=\"0.1\" max=\"100\" step=\"0.5\" inputmode=\"decimal\" placeholder=\"1\" aria-label=\"creation.cloudChoice.cap\" title=\"creation.cloudChoice.capTitle {&quot;usd&quot;:1}\" value=\"2.5\"><span class=\"cs-cloud-paid\">creation.cloudChoice.paid {\"provider\":\"openai\"}</span></div></div>",
+   "journal": [
+    "call onChange({\"roles\":[\"escalate\"],\"model\":\"gpt-big\",\"capUsd\":2.5})"
+   ],
+   "form": [
+    "0 input value=\"gpt-big\"",
+    "1 input[number] value=\"2.5\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

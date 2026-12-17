@@ -1,0 +1,217 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * The network journal's screen (doc 284 §12.4). The app's theme and nothing
+ * else: every colour is a variable of globals.css, without a fallback
+ * (style-cartouche §0). No scroll of its own (§10): the Settings page or the
+ * Journaux panel that mounts it has one. Desktop density (§11). The layout
+ * follows the width of the box it is in (§12). The only motion is the refresh
+ * icon while a read is in flight (§7).
+ */
+.ej-view {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.ej-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ej-seg { display: inline-flex; gap: 4px; }
+.ej-filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.ej-fact { font-size: 12px; color: var(--text-muted); }
+.ej-mono { font-family: ui-monospace, monospace; }
+.ej-refresh { margin-left: auto; }
+
+.ej-chip,
+.ej-icon-btn,
+.ej-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ej-btn { height: 32px; padding: 0 12px; }
+.ej-btn[data-primary] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--text-primary);
+}
+.ej-icon-btn { width: 28px; padding: 0; }
+.ej-chip b { font-weight: 600; color: var(--text-primary); }
+.ej-chip[data-chosen] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--text-primary);
+}
+.ej-chip[data-alert='unexpected'] b { color: var(--accent-warning-text); }
+.ej-chip[data-alert='blocked'] b { color: var(--accent-danger-text); }
+
+/* Hover, press and focus are a layer over the control, never another colour (§13). */
+.ej-chip::after,
+.ej-icon-btn::after,
+.ej-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.ej-chip:hover::after,
+.ej-icon-btn:hover::after,
+.ej-btn:hover::after { opacity: 0.08; }
+.ej-chip:active::after,
+.ej-icon-btn:active::after,
+.ej-btn:active::after,
+.ej-chip:focus-visible::after,
+.ej-icon-btn:focus-visible::after,
+.ej-btn:focus-visible::after { opacity: 0.12; }
+.ej-chip:focus-visible,
+.ej-icon-btn:focus-visible,
+.ej-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ej-icon-btn:disabled,
+.ej-btn:disabled { opacity: 0.38; cursor: default; }
+.ej-icon-btn:disabled::after,
+.ej-btn:disabled::after { opacity: 0; }
+
+/* The one thing that moves: the refresh icon, while a read is in flight. */
+.ej-refresh[data-busy] svg { animation: ej-turn 0.9s steps(9) infinite; }
+@keyframes ej-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ej-refresh[data-busy] svg { animation: none; }
+}
+
+.ej-note { margin: 0; font-size: 12px; color: var(--text-muted); }
+.ej-note[data-tone='danger'] { color: var(--accent-danger-text); }
+.ej-note code,
+.ej-code { font-family: ui-monospace, monospace; font-size: 11px; }
+
+.ej-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+
+.ej-row,
+.ej-hostrow {
+  display: grid;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+.ej-row { grid-template-columns: 84px 52px minmax(0, 1fr) 64px minmax(0, 150px) 72px 132px 28px; }
+.ej-hostrow { grid-template-columns: minmax(0, 1.4fr) 96px minmax(0, 120px) minmax(0, 150px) 132px 84px; }
+.ej-row[data-finding] .ej-host { color: var(--accent-warning-text); }
+
+.ej-where { display: flex; gap: 8px; min-width: 0; }
+.ej-host { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ej-path,
+.ej-paths { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ej-paths { grid-column: 1 / -1; }
+.ej-time,
+.ej-method,
+.ej-via,
+.ej-bytes,
+.ej-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ej-method { font-weight: 600; }
+.ej-bytes { text-align: right; color: var(--text-muted); }
+.ej-why { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ej-origin { margin-left: 6px; color: var(--accent-info-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ej-hostrow .ej-origin { margin-left: 0; }
+.ej-out { font-variant-numeric: tabular-nums; }
+.ej-out[data-tone='danger'] { color: var(--accent-danger-text); }
+.ej-out[data-tone='warn'] { color: var(--accent-warning-text); }
+.ej-out[data-tone='muted'] { color: var(--text-muted); }
+
+.ej-bodyview { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ej-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Two lines per request when the box is narrow: time, method and outcome, then where it went. */
+@container (max-width: 839px) {
+  .ej-row { grid-template-columns: 84px 52px minmax(0, 1fr) 64px 28px; row-gap: 2px; }
+  .ej-row .ej-where { grid-column: 1 / -1; grid-row: 2; }
+  .ej-row .ej-why { grid-column: 3; grid-row: 1; }
+  .ej-row .ej-via,
+  .ej-row .ej-bytes { display: none; }
+  .ej-hostrow { grid-template-columns: minmax(0, 1fr) 96px 84px; row-gap: 2px; }
+  .ej-hostrow .ej-via,
+  .ej-hostrow .ej-bytes { display: none; }
+  .ej-hostrow .ej-origin { grid-column: 1 / -1; }
+}
+
+/* The side lists of the Settings tab: listening ports, reads through the port. */
+.ej-side { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ej-siderow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+.ej-siderow:first-child { border-top: 0; }
+.ej-siderow .ej-grow { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary); }
+.ej-tag { white-space: nowrap; color: var(--text-muted); }
+.ej-tag[data-tone='warn'] { color: var(--accent-warning-text); }
+.ej-tag[data-tone='danger'] { color: var(--accent-danger-text); }
+
+/* The modes: a row per mode, its state under its name, its control at the end. */
+.ej-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.ej-mode[data-on] { border-color: var(--accent-warning-border); }
+.ej-mode-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.ej-mode-name { font-size: 12px; color: var(--text-primary); }
+.ej-mode-state { font-size: 11px; color: var(--text-secondary); }
+.ej-mode-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ej-consent { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); flex: 1 1 100%; cursor: pointer; }
+
+@media (pointer: coarse) {
+  .ej-chip,
+  .ej-icon-btn { height: 32px; }
+  .ej-icon-btn { width: 32px; }
+  .ej-btn { height: 40px; }
+  .ej-row,
+  .ej-hostrow,
+  .ej-siderow { min-height: 52px; }
+}

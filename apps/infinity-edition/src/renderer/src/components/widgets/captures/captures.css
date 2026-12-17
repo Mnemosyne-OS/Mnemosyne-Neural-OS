@@ -1,0 +1,70 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* Captures window (doc 220 §8). An internal window: the app's own theme
+   variables, never the HUD. */
+.cap-root { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; color: var(--text-primary); font-size: 13px; }
+.cap-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+.cap-bar .cap-spacer { flex: 1; }
+.cap-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border-active);
+  background: var(--bg-input); color: var(--text-primary); cursor: pointer; font: inherit; }
+.cap-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); }
+.cap-btn.danger { color: var(--accent-danger-text); border-color: var(--accent-danger-border); }
+.cap-btn:disabled { opacity: 0.5; cursor: default; }
+.cap-chip { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-input);
+  color: var(--text-secondary); cursor: pointer; font: inherit; font-size: 12px; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.cap-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); }
+.cap-muted { color: var(--text-muted); font-size: 12px; }
+.cap-warn { color: var(--accent-warning-text); font-size: 12px; }
+.cap-error { color: var(--text-danger); font-size: 12px; }
+.cap-kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-input); }
+
+.cap-body { flex: 1; display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 0; }
+.cap-body.has-detail { grid-template-columns: 180px minmax(0, 1fr) minmax(320px, 42%); }
+.cap-folders { border-right: 1px solid var(--border-subtle); overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.cap-folder { display: flex; justify-content: space-between; gap: 6px; padding: 6px 8px; border-radius: 6px; border: none; background: none;
+  color: var(--text-secondary); text-align: left; cursor: pointer; font: inherit; }
+.cap-folder[aria-pressed="true"] { background: var(--bg-surface-hover); color: var(--text-primary); }
+.cap-folder .cap-fresh { color: var(--accent); font-weight: 700; }
+
+.cap-grid { overflow-y: auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; align-content: start; }
+.cap-tile { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; border: 1px solid var(--border-subtle);
+  background: var(--bg-surface); cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.cap-tile[aria-pressed="true"] { border-color: var(--accent); }
+.cap-tile.is-new { box-shadow: inset 0 0 0 1px var(--accent); }
+.cap-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--bg-void); border-radius: 5px; }
+.cap-line { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.cap-head { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap-pill { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.cap-pill.new { color: var(--accent); border-color: var(--accent); }
+.cap-pill.done { color: var(--accent-success-text); border-color: var(--accent-success-border); }
+
+.cap-detail { border-left: 1px solid var(--border-subtle); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.cap-detail img { width: 100%; border-radius: 6px; background: var(--bg-void); cursor: zoom-in; }
+.cap-input { width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-subtle);
+  background: var(--bg-input); color: var(--text-primary); font: inherit; resize: vertical; }
+.cap-mark { display: flex; gap: 6px; align-items: flex-start; }
+.cap-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--text-on-accent); }
+.cap-section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 4px; }
+.cap-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cap-zoom { position: absolute; inset: 0; z-index: 30; background: var(--widget-panel-solid); display: grid; place-items: center; cursor: zoom-out; padding: 12px; }
+.cap-zoom img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* The burst (far view): over the mounted body, so an opaque ground. */
+.cap-far { position: absolute; inset: 0; z-index: 40; overflow: hidden; container-type: size; color: var(--text-primary);
+  background: var(--widget-panel-solid); }
+.cap-far-face { position: absolute; inset: 0; display: flex; gap: 4cqmin; align-items: center; padding: 5cqmin; margin: 0; border: none;
+  background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.cap-far-count { display: flex; flex-direction: column; align-items: center; gap: 1cqmin; min-width: 22cqmin; }
+.cap-far-count strong { font-size: 24cqmin; line-height: 1; color: var(--accent); }
+.cap-far-count span { font-size: 4.5cqmin; }
+.cap-far-total { color: var(--text-muted); }
+.cap-far-empty { font-size: 6cqmin; color: var(--text-muted); }
+.cap-far-sheet { flex: 1; height: 100%; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 1.6cqmin; }
+.cap-far-tile { position: relative; border-radius: 1.5cqmin; overflow: hidden; background: var(--bg-void); border: 0.4cqmin solid var(--border-subtle); }
+.cap-far-tile.is-new { border-color: var(--accent); }
+.cap-far-tile img { width: 100%; height: 100%; object-fit: cover; }
+.cap-far-marks { position: absolute; top: 1cqmin; left: 1cqmin; min-width: 4.5cqmin; height: 4.5cqmin; border-radius: 999px; display: grid; place-items: center;
+  font-size: 3cqmin; font-weight: 700; background: var(--accent); color: var(--text-on-accent); }

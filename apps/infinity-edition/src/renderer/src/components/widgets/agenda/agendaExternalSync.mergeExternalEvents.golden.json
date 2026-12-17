@@ -1,0 +1,984 @@
+{
+ "ics: a complete read": {
+  "data": {
+   "events": [
+    {
+     "id": "local",
+     "title": "T local",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000
+    },
+    {
+     "id": "same",
+     "title": "T same",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:same"
+    },
+    {
+     "id": "renamed",
+     "title": "New name",
+     "startAt": 1800003600000,
+     "description": "notes",
+     "location": "Hall",
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "ics:s1:renamed",
+     "sourceUrl": "https://example.com/e"
+    },
+    {
+     "id": "ics-gone",
+     "title": "T ics-gone",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone",
+     "upstreamMissingAt": 1800000000000
+    },
+    {
+     "id": "ics-gone-early",
+     "title": "T ics-gone-early",
+     "startAt": 1799135999999,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-early"
+    },
+    {
+     "id": "ics-gone-at-end",
+     "title": "T ics-gone-at-end",
+     "startAt": 1802592000000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-at-end"
+    },
+    {
+     "id": "ics-marked",
+     "title": "T ics-marked",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "ics:s1:ics-marked"
+    },
+    {
+     "id": "ics-other-source",
+     "title": "T ics-other-source",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s2:x"
+    },
+    {
+     "id": "dav-pending-kept",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fa.ics:dav-pending-kept",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-back",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fb.ics:dav-pending-back",
+     "syncPending": 1799982000000,
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "dav-pending-lost",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fc.ics:dav-pending-lost",
+     "syncPending": 1799982000000,
+     "color": "#0f0"
+    },
+    {
+     "id": "dav-marked-back",
+     "title": "T dav-marked-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fd.ics:dav-marked-back",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "dav-gone-work",
+     "title": "T dav-gone-work",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fe.ics:dav-gone-work"
+    },
+    {
+     "id": "dav-gone-private",
+     "title": "T dav-gone-private",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork-private%2Ff.ics:dav-gone-private"
+    },
+    {
+     "id": "dav-gone-unreadable",
+     "title": "T dav-gone-unreadable",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%E0%A4%A:uid-x"
+    },
+    {
+     "id": "dav-gone-no-resource",
+     "title": "T dav-gone-no-resource",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1::uid-y"
+    },
+    {
+     "id": "dav-dismissed-but-here",
+     "title": "T dav-dismissed-but-here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+    },
+    {
+     "id": "ev-mywpiww0-nhnnw",
+     "title": "New in the feed",
+     "startAt": 1800003600000,
+     "allDay": true,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "ics:s1:fresh"
+    }
+   ],
+   "dismissedSources": [
+    "ics:s1:dismissed",
+    "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+   ]
+  },
+  "added": 1,
+  "updated": 2,
+  "missing": 1,
+  "conflicts": 0,
+  "sameFile": false,
+  "inputUntouched": true,
+  "warnings": []
+ },
+ "ics: an empty read marks the window": {
+  "data": {
+   "events": [
+    {
+     "id": "local",
+     "title": "T local",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000
+    },
+    {
+     "id": "same",
+     "title": "T same",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:same",
+     "upstreamMissingAt": 1800000000000
+    },
+    {
+     "id": "renamed",
+     "title": "T renamed",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:renamed",
+     "upstreamMissingAt": 1800000000000
+    },
+    {
+     "id": "ics-gone",
+     "title": "T ics-gone",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone",
+     "upstreamMissingAt": 1800000000000
+    },
+    {
+     "id": "ics-gone-early",
+     "title": "T ics-gone-early",
+     "startAt": 1799135999999,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-early"
+    },
+    {
+     "id": "ics-gone-at-end",
+     "title": "T ics-gone-at-end",
+     "startAt": 1802592000000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-at-end"
+    },
+    {
+     "id": "ics-marked",
+     "title": "T ics-marked",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-marked",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "ics-other-source",
+     "title": "T ics-other-source",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s2:x"
+    },
+    {
+     "id": "dav-pending-kept",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fa.ics:dav-pending-kept",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-back",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fb.ics:dav-pending-back",
+     "syncPending": 1799982000000,
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "dav-pending-lost",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fc.ics:dav-pending-lost",
+     "syncPending": 1799982000000,
+     "color": "#0f0"
+    },
+    {
+     "id": "dav-marked-back",
+     "title": "T dav-marked-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fd.ics:dav-marked-back",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "dav-gone-work",
+     "title": "T dav-gone-work",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fe.ics:dav-gone-work"
+    },
+    {
+     "id": "dav-gone-private",
+     "title": "T dav-gone-private",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork-private%2Ff.ics:dav-gone-private"
+    },
+    {
+     "id": "dav-gone-unreadable",
+     "title": "T dav-gone-unreadable",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%E0%A4%A:uid-x"
+    },
+    {
+     "id": "dav-gone-no-resource",
+     "title": "T dav-gone-no-resource",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1::uid-y"
+    },
+    {
+     "id": "dav-dismissed-but-here",
+     "title": "T dav-dismissed-but-here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+    }
+   ],
+   "dismissedSources": [
+    "ics:s1:dismissed",
+    "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+   ]
+  },
+  "added": 0,
+  "updated": 0,
+  "missing": 3,
+  "conflicts": 0,
+  "sameFile": false,
+  "inputUntouched": true,
+  "warnings": []
+ },
+ "ics: nothing changed, a window that holds nothing: the same file": {
+  "data": {
+   "events": [
+    {
+     "id": "local",
+     "title": "T local",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000
+    },
+    {
+     "id": "same",
+     "title": "T same",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:same"
+    },
+    {
+     "id": "renamed",
+     "title": "T renamed",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:renamed"
+    },
+    {
+     "id": "ics-gone",
+     "title": "T ics-gone",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone"
+    },
+    {
+     "id": "ics-gone-early",
+     "title": "T ics-gone-early",
+     "startAt": 1799135999999,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-early"
+    },
+    {
+     "id": "ics-gone-at-end",
+     "title": "T ics-gone-at-end",
+     "startAt": 1802592000000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-at-end"
+    },
+    {
+     "id": "ics-marked",
+     "title": "T ics-marked",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-marked",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "ics-other-source",
+     "title": "T ics-other-source",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s2:x"
+    },
+    {
+     "id": "dav-pending-kept",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fa.ics:dav-pending-kept",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-back",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fb.ics:dav-pending-back",
+     "syncPending": 1799982000000,
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "dav-pending-lost",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fc.ics:dav-pending-lost",
+     "syncPending": 1799982000000,
+     "color": "#0f0"
+    },
+    {
+     "id": "dav-marked-back",
+     "title": "T dav-marked-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fd.ics:dav-marked-back",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "dav-gone-work",
+     "title": "T dav-gone-work",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fe.ics:dav-gone-work"
+    },
+    {
+     "id": "dav-gone-private",
+     "title": "T dav-gone-private",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork-private%2Ff.ics:dav-gone-private"
+    },
+    {
+     "id": "dav-gone-unreadable",
+     "title": "T dav-gone-unreadable",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%E0%A4%A:uid-x"
+    },
+    {
+     "id": "dav-gone-no-resource",
+     "title": "T dav-gone-no-resource",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1::uid-y"
+    },
+    {
+     "id": "dav-dismissed-but-here",
+     "title": "T dav-dismissed-but-here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+    }
+   ],
+   "dismissedSources": [
+    "ics:s1:dismissed",
+    "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+   ]
+  },
+  "added": 0,
+  "updated": 0,
+  "missing": 0,
+  "conflicts": 0,
+  "sameFile": true,
+  "inputUntouched": true,
+  "warnings": []
+ },
+ "caldav: work read": {
+  "data": {
+   "events": [
+    {
+     "id": "local",
+     "title": "T local",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000
+    },
+    {
+     "id": "same",
+     "title": "T same",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:same"
+    },
+    {
+     "id": "renamed",
+     "title": "T renamed",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:renamed"
+    },
+    {
+     "id": "ics-gone",
+     "title": "T ics-gone",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone"
+    },
+    {
+     "id": "ics-gone-early",
+     "title": "T ics-gone-early",
+     "startAt": 1799135999999,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-early"
+    },
+    {
+     "id": "ics-gone-at-end",
+     "title": "T ics-gone-at-end",
+     "startAt": 1802592000000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-at-end"
+    },
+    {
+     "id": "ics-marked",
+     "title": "T ics-marked",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-marked",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "ics-other-source",
+     "title": "T ics-other-source",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s2:x"
+    },
+    {
+     "id": "dav-pending-kept",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fa.ics:dav-pending-kept",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-back",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fb.ics:dav-pending-back",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-lost",
+     "title": "Changed on the server",
+     "startAt": 1800003600000,
+     "color": "#0f0",
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fc.ics:dav-pending-lost"
+    },
+    {
+     "id": "dav-marked-back",
+     "title": "T dav-marked-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fd.ics:dav-marked-back"
+    },
+    {
+     "id": "dav-gone-work",
+     "title": "T dav-gone-work",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fe.ics:dav-gone-work",
+     "upstreamMissingAt": 1800000000000
+    },
+    {
+     "id": "dav-gone-private",
+     "title": "T dav-gone-private",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork-private%2Ff.ics:dav-gone-private"
+    },
+    {
+     "id": "dav-gone-unreadable",
+     "title": "T dav-gone-unreadable",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%E0%A4%A:uid-x"
+    },
+    {
+     "id": "dav-gone-no-resource",
+     "title": "T dav-gone-no-resource",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1::uid-y"
+    },
+    {
+     "id": "dav-dismissed-but-here",
+     "title": "T dav-dismissed-but-here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+    },
+    {
+     "id": "ev-mywpiww0-nhnnw",
+     "title": "One time of a series",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fh.ics:series#20261020T100000"
+    }
+   ],
+   "dismissedSources": [
+    "ics:s1:dismissed",
+    "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+   ]
+  },
+  "added": 1,
+  "updated": 3,
+  "missing": 1,
+  "conflicts": 1,
+  "sameFile": false,
+  "inputUntouched": true,
+  "warnings": [
+   [
+    "[AgendaExternal] unreadable caldav resource:",
+    "URIError"
+   ]
+  ]
+ },
+ "caldav: both calendars read": {
+  "data": {
+   "events": [
+    {
+     "id": "local",
+     "title": "T local",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000
+    },
+    {
+     "id": "same",
+     "title": "T same",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:same"
+    },
+    {
+     "id": "renamed",
+     "title": "T renamed",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:renamed"
+    },
+    {
+     "id": "ics-gone",
+     "title": "T ics-gone",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone"
+    },
+    {
+     "id": "ics-gone-early",
+     "title": "T ics-gone-early",
+     "startAt": 1799135999999,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-early"
+    },
+    {
+     "id": "ics-gone-at-end",
+     "title": "T ics-gone-at-end",
+     "startAt": 1802592000000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-at-end"
+    },
+    {
+     "id": "ics-marked",
+     "title": "T ics-marked",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-marked",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "ics-other-source",
+     "title": "T ics-other-source",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s2:x"
+    },
+    {
+     "id": "dav-pending-kept",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fa.ics:dav-pending-kept",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-back",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fb.ics:dav-pending-back",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-lost",
+     "title": "Changed on the server",
+     "startAt": 1800003600000,
+     "color": "#0f0",
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fc.ics:dav-pending-lost"
+    },
+    {
+     "id": "dav-marked-back",
+     "title": "T dav-marked-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fd.ics:dav-marked-back"
+    },
+    {
+     "id": "dav-gone-work",
+     "title": "T dav-gone-work",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fe.ics:dav-gone-work",
+     "upstreamMissingAt": 1800000000000
+    },
+    {
+     "id": "dav-gone-private",
+     "title": "T dav-gone-private",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork-private%2Ff.ics:dav-gone-private",
+     "upstreamMissingAt": 1800000000000
+    },
+    {
+     "id": "dav-gone-unreadable",
+     "title": "T dav-gone-unreadable",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%E0%A4%A:uid-x"
+    },
+    {
+     "id": "dav-gone-no-resource",
+     "title": "T dav-gone-no-resource",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1::uid-y"
+    },
+    {
+     "id": "dav-dismissed-but-here",
+     "title": "T dav-dismissed-but-here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+    },
+    {
+     "id": "ev-mywpiww0-nhnnw",
+     "title": "One time of a series",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fh.ics:series#20261020T100000"
+    }
+   ],
+   "dismissedSources": [
+    "ics:s1:dismissed",
+    "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+   ]
+  },
+  "added": 1,
+  "updated": 3,
+  "missing": 2,
+  "conflicts": 1,
+  "sameFile": false,
+  "inputUntouched": true,
+  "warnings": [
+   [
+    "[AgendaExternal] unreadable calendar url:",
+    "TypeError"
+   ],
+   [
+    "[AgendaExternal] unreadable caldav resource:",
+    "URIError"
+   ]
+  ]
+ },
+ "caldav: no calendar list": {
+  "data": {
+   "events": [
+    {
+     "id": "local",
+     "title": "T local",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000
+    },
+    {
+     "id": "same",
+     "title": "T same",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:same"
+    },
+    {
+     "id": "renamed",
+     "title": "T renamed",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:renamed"
+    },
+    {
+     "id": "ics-gone",
+     "title": "T ics-gone",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone"
+    },
+    {
+     "id": "ics-gone-early",
+     "title": "T ics-gone-early",
+     "startAt": 1799135999999,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-early"
+    },
+    {
+     "id": "ics-gone-at-end",
+     "title": "T ics-gone-at-end",
+     "startAt": 1802592000000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-gone-at-end"
+    },
+    {
+     "id": "ics-marked",
+     "title": "T ics-marked",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s1:ics-marked",
+     "upstreamMissingAt": 1799913600000
+    },
+    {
+     "id": "ics-other-source",
+     "title": "T ics-other-source",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "ics:s2:x"
+    },
+    {
+     "id": "dav-pending-kept",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fa.ics:dav-pending-kept",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-back",
+     "title": "Edited here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fb.ics:dav-pending-back",
+     "syncPending": 1799982000000
+    },
+    {
+     "id": "dav-pending-lost",
+     "title": "Changed on the server",
+     "startAt": 1800003600000,
+     "color": "#0f0",
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fc.ics:dav-pending-lost"
+    },
+    {
+     "id": "dav-marked-back",
+     "title": "T dav-marked-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fd.ics:dav-marked-back"
+    },
+    {
+     "id": "dav-gone-work",
+     "title": "T dav-gone-work",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fe.ics:dav-gone-work"
+    },
+    {
+     "id": "dav-gone-private",
+     "title": "T dav-gone-private",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork-private%2Ff.ics:dav-gone-private"
+    },
+    {
+     "id": "dav-gone-unreadable",
+     "title": "T dav-gone-unreadable",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%E0%A4%A:uid-x"
+    },
+    {
+     "id": "dav-gone-no-resource",
+     "title": "T dav-gone-no-resource",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1::uid-y"
+    },
+    {
+     "id": "dav-dismissed-but-here",
+     "title": "T dav-dismissed-but-here",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+    },
+    {
+     "id": "ev-mywpiww0-nhnnw",
+     "title": "One time of a series",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fh.ics:series#20261020T100000"
+    }
+   ],
+   "dismissedSources": [
+    "ics:s1:dismissed",
+    "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+   ]
+  },
+  "added": 1,
+  "updated": 3,
+  "missing": 0,
+  "conflicts": 1,
+  "sameFile": false,
+  "inputUntouched": true,
+  "warnings": [
+   [
+    "[AgendaExternal] unreadable caldav resource:",
+    "URIError"
+   ]
+  ]
+ },
+ "an empty file": {
+  "data": {
+   "events": [
+    {
+     "id": "ev-mywpiww0-nhnnw",
+     "title": "T dav-pending-kept",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fa.ics:dav-pending-kept"
+    },
+    {
+     "id": "ev-mywpiww0-dqkkq",
+     "title": "T dav-pending-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fb.ics:dav-pending-back"
+    },
+    {
+     "id": "ev-mywpiww0-tzrvc",
+     "title": "Changed on the server",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fc.ics:dav-pending-lost"
+    },
+    {
+     "id": "ev-mywpiww0-bhyi3",
+     "title": "T dav-marked-back",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fd.ics:dav-marked-back"
+    },
+    {
+     "id": "ev-mywpiww0-dzom1",
+     "title": "Back from the server",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fg.ics:dav-dismissed-but-here"
+    },
+    {
+     "id": "ev-mywpiww0-oizq3",
+     "title": "One time of a series",
+     "startAt": 1800003600000,
+     "endAt": 1800007200000,
+     "createdAt": 1800000000000,
+     "updatedAt": 1800000000000,
+     "sourceId": "caldav:c1:%2Fcal%2Fwork%2Fh.ics:series#20261020T100000"
+    }
+   ]
+  },
+  "added": 6,
+  "updated": 0,
+  "missing": 0,
+  "conflicts": 0,
+  "sameFile": false,
+  "inputUntouched": true,
+  "warnings": []
+ }
+}

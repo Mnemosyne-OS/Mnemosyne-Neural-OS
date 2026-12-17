@@ -1,0 +1,3109 @@
+{
+ "mount": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "look",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "nothing drawn: no path, no url, a picture that does not decode": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "png",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "NOTHING_DRAWN",
+    "skipped": [
+     {
+      "label": "prompt np",
+      "reason": "pending"
+     },
+     {
+      "label": "prompt nu",
+      "reason": "pending"
+     },
+     {
+      "label": "prompt br",
+      "reason": "unreadable"
+     }
+    ],
+    "drawn": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:br"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "nothing drawn: an empty selection, a plane under the pointer that is not shown": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "selected, none",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "selected",
+    "reason": "NOTHING_DRAWN",
+    "skipped": [],
+    "drawn": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ]
+   ]
+  },
+  {
+   "step": "pointer on nothing",
+   "state": {
+    "phase": "failed",
+    "format": "jpeg",
+    "scope": "selected",
+    "reason": "NOTHING_DRAWN",
+    "skipped": [],
+    "drawn": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "png: free board, a text plane measured, a picture, one skipped, a blob written": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "png",
+   "state": {
+    "phase": "done",
+    "format": "png",
+    "scope": "board",
+    "filePath": "/out/board.png",
+    "bytes": 1234,
+    "drawn": 2,
+    "skipped": [
+     {
+      "label": "prompt nu",
+      "reason": "pending"
+     }
+    ]
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "fontCss",
+     {
+      "body": "Title",
+      "size": 20
+     }
+    ],
+    [
+     "ctx.font=",
+     "20px serif"
+    ],
+    [
+     "ctx.measureText",
+     "abcd"
+    ],
+    [
+     "textPlaneHeight",
+     {
+      "body": "Title",
+      "size": 20
+     },
+     300,
+     24
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "t1",
+       "url": null,
+       "w": 300,
+       "h": 55,
+       "naturalW": null
+      },
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     2,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "t1",
+       "url": null,
+       "w": 300,
+       "h": 55,
+       "naturalW": null
+      },
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "png: no gauge context, so the text plane is not measured": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "png",
+   "state": {
+    "phase": "done",
+    "format": "png",
+    "scope": "board",
+    "filePath": "/out/board.png",
+    "bytes": 10,
+    "drawn": 2,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "textPlaneHeight",
+     {
+      "body": "Title",
+      "size": 20
+     },
+     300,
+     "no gauge"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "t1",
+       "url": null,
+       "w": 300,
+       "h": 55,
+       "naturalW": null
+      },
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     2,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "t1",
+       "url": null,
+       "w": 300,
+       "h": 55,
+       "naturalW": null
+      },
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "jpeg: framed, quality clamped low, a white ground, the blob empty so a data url is sent": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "jpeg",
+   "state": {
+    "phase": "done",
+    "format": "jpeg",
+    "scope": "board",
+    "filePath": "/out/board.file",
+    "bytes": null,
+    "drawn": 2,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "img.src",
+     "blob:p2"
+    ],
+    [
+     "exportScale",
+     "a4"
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 0,
+      "y": 0,
+      "w": 210,
+      "h": 297
+     },
+     3,
+     true
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "ctx.scale",
+     1.904762,
+     1.010101
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      },
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ],
+     {
+      "x": 0,
+      "y": 0,
+      "w": 210,
+      "h": 297
+     },
+     [
+      "p1",
+      "p2"
+     ],
+     {
+      "background": "#ffffff",
+      "scale": 3
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.jpg",
+      "filters": [
+       {
+        "name": "JPEG",
+        "extensions": [
+         "jpg"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/jpeg",
+     0.4
+    ],
+    [
+     "canvas.toDataURL",
+     1200,
+     900,
+     "image/jpeg",
+     0.4
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "dataUrl": "data:image/png;base64,QQ",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "png: framed board but one plane under the pointer: not framed, quality clamped high": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "pointer on p2",
+   "state": {
+    "phase": "done",
+    "format": "png",
+    "scope": "selected",
+    "filePath": "/out/board.png",
+    "bytes": 10,
+    "drawn": 1,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p2"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p2"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     1
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "selection p1",
+   "state": {
+    "phase": "done",
+    "format": "png",
+    "scope": "selected",
+    "filePath": "/out/board.png",
+    "bytes": 10,
+    "drawn": 1,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p2",
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     0.5
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "png: no toBlob, a data url; then a canvas too large to serialize": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "png",
+   "state": {
+    "phase": "done",
+    "format": "png",
+    "scope": "board",
+    "filePath": "/out/board.png",
+    "bytes": 10,
+    "drawn": 1,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toDataURL",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "dataUrl": "data:image/png;base64,AAA",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "png refused",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "CANVAS_REFUSED: 1200×900",
+    "skipped": [],
+    "drawn": 1
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toDataURL",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "png: no drawing context": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "png",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "NO_CANVAS",
+    "skipped": [],
+    "drawn": 1
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "png: the save dialog backed out of": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "png",
+   "state": null,
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "png: the host refuses with and without a reason, and answers nothing": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "refused",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "TOO_LARGE",
+    "skipped": [],
+    "drawn": 1
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "refused silent",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "UNKNOWN",
+    "skipped": [],
+    "drawn": 1
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "nothing",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "UNKNOWN",
+    "skipped": [],
+    "drawn": 1
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "pdf: free board, every picture decoded by the host": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "pdf",
+   "state": {
+    "phase": "done",
+    "format": "pdf",
+    "scope": "board",
+    "filePath": "/out/b.pdf",
+    "bytes": 999,
+    "drawn": 3,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "fontCss",
+     {
+      "body": "Title",
+      "size": 20
+     }
+    ],
+    [
+     "ctx.font=",
+     "20px serif"
+    ],
+    [
+     "ctx.measureText",
+     "abcd"
+    ],
+    [
+     "textPlaneHeight",
+     {
+      "body": "Title",
+      "size": 20
+     },
+     300,
+     24
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "img.src",
+     "blob:p2"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "t1",
+       "url": null,
+       "w": 300,
+       "h": 55,
+       "naturalW": null
+      },
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      },
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "boardHtml",
+     [
+      {
+       "id": "t1",
+       "url": null,
+       "w": 300,
+       "h": 55,
+       "naturalW": null
+      },
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      },
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     {
+      "wMm": 210,
+      "hMm": 297
+     }
+    ],
+    [
+     "dialog.exportBoardPdf",
+     {
+      "html": "<html/>",
+      "filePath": "/out/board.file",
+      "widthMm": 210,
+      "heightMm": 297
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "pdf: framed, two pictures blank in the host, no size said, no path said": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "pdf",
+   "state": {
+    "phase": "done",
+    "format": "pdf",
+    "scope": "board",
+    "filePath": "/out/board.file",
+    "bytes": null,
+    "drawn": 0,
+    "skipped": [
+     {
+      "label": "prompt nu",
+      "reason": "pending"
+     },
+     {
+      "label": "T(imageStudio.exportPdfPicture)",
+      "reason": "unreadable"
+     },
+     {
+      "label": "T(imageStudio.exportPdfPicture)",
+      "reason": "unreadable"
+     }
+    ]
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "img.src",
+     "blob:p2"
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 0,
+      "y": 0,
+      "w": 210,
+      "h": 297
+     },
+     {
+      "w": 21,
+      "h": 29.7
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "boardHtml",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      },
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ],
+     {
+      "x": 0,
+      "y": 0,
+      "w": 210,
+      "h": 297
+     },
+     {
+      "wMm": 210,
+      "hMm": 297
+     }
+    ],
+    [
+     "dialog.exportBoardPdf",
+     {
+      "html": "<html/>",
+      "filePath": "/out/board.file",
+      "widthMm": 210,
+      "heightMm": 297
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportPdfPicture",
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportPdfPicture",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "pdf: the host counted more than were sent, and a count that is not a number": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "pdf",
+   "state": {
+    "phase": "done",
+    "format": "pdf",
+    "scope": "board",
+    "filePath": "/o.pdf",
+    "bytes": null,
+    "drawn": 1,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "boardHtml",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     {
+      "wMm": 210,
+      "hMm": 297
+     }
+    ],
+    [
+     "dialog.exportBoardPdf",
+     {
+      "html": "<html/>",
+      "filePath": "/out/board.file",
+      "widthMm": 210,
+      "heightMm": 297
+     }
+    ]
+   ]
+  },
+  {
+   "step": "pdf",
+   "state": {
+    "phase": "done",
+    "format": "pdf",
+    "scope": "board",
+    "filePath": "/out/board.file",
+    "bytes": null,
+    "drawn": 1,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "boardHtml",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     {
+      "wMm": 210,
+      "hMm": 297
+     }
+    ],
+    [
+     "dialog.exportBoardPdf",
+     {
+      "html": "<html/>",
+      "filePath": "/out/board.file",
+      "widthMm": 210,
+      "heightMm": 297
+     }
+    ]
+   ]
+  },
+  {
+   "step": "pdf",
+   "state": {
+    "phase": "done",
+    "format": "pdf",
+    "scope": "board",
+    "filePath": "/out/board.file",
+    "bytes": null,
+    "drawn": 1,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "boardHtml",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     {
+      "wMm": 210,
+      "hMm": 297
+     }
+    ],
+    [
+     "dialog.exportBoardPdf",
+     {
+      "html": "<html/>",
+      "filePath": "/out/board.file",
+      "widthMm": 210,
+      "heightMm": 297
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "pdf: backed out of, refused with and without a reason": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "cancel",
+   "state": null,
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "step": "refused",
+   "state": {
+    "phase": "failed",
+    "format": "pdf",
+    "scope": "board",
+    "reason": "PRINT_FAILED",
+    "skipped": [],
+    "drawn": 1
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "boardHtml",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     {
+      "wMm": 210,
+      "hMm": 297
+     }
+    ],
+    [
+     "dialog.exportBoardPdf",
+     {
+      "html": "<html/>",
+      "filePath": "/out/x.pdf",
+      "widthMm": 210,
+      "heightMm": 297
+     }
+    ]
+   ]
+  },
+  {
+   "step": "nothing",
+   "state": {
+    "phase": "failed",
+    "format": "pdf",
+    "scope": "board",
+    "reason": "UNKNOWN",
+    "skipped": [],
+    "drawn": 1
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "boardHtml",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     {
+      "wMm": 210,
+      "hMm": 297
+     }
+    ],
+    [
+     "dialog.exportBoardPdf",
+     {
+      "html": "<html/>",
+      "filePath": "/out/x.pdf",
+      "widthMm": 210,
+      "heightMm": 297
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a throw anywhere is reported: an error, then a raw value": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "png throws",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "dialog gone"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     1,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "console.error",
+     "[STUDIO] export threw:",
+     "Error: dialog gone"
+    ]
+   ]
+  },
+  {
+   "step": "pdf throws raw",
+   "state": {
+    "phase": "failed",
+    "format": "pdf",
+    "scope": "board",
+    "reason": "raw"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      }
+     ]
+    ],
+    [
+     "pdfPage",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     null
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.pdf",
+      "filters": [
+       {
+        "name": "PDF",
+        "extensions": [
+         "pdf"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "console.error",
+     "[STUDIO] export threw:",
+     "raw"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the report set by hand, and new planes make a new export": [
+  {
+   "step": "mount",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "set",
+   "state": {
+    "phase": "failed",
+    "format": "png",
+    "scope": "board",
+    "reason": "X",
+    "skipped": [],
+    "drawn": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "clear",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "rerender, same deps",
+   "state": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "rerender, new planes",
+   "state": null,
+   "changed": [
+    "runExport"
+   ],
+   "journal": []
+  },
+  {
+   "step": "png",
+   "state": {
+    "phase": "done",
+    "format": "png",
+    "scope": "board",
+    "filePath": "/out/board.png",
+    "bytes": 10,
+    "drawn": 2,
+    "skipped": []
+   },
+   "changed": [],
+   "journal": [
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "img.src",
+     "blob:p1"
+    ],
+    [
+     "img.src",
+     "blob:p2"
+    ],
+    [
+     "boardBounds",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      },
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ]
+    ],
+    [
+     "nativeScale",
+     2,
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     8000
+    ],
+    [
+     "createElement",
+     "canvas"
+    ],
+    [
+     "exportPixels",
+     "a4",
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     2,
+     false
+    ],
+    [
+     "canvas.getContext",
+     "2d"
+    ],
+    [
+     "drawBoard",
+     [
+      {
+       "id": "p1",
+       "url": "blob:p1",
+       "w": 300,
+       "h": 200,
+       "naturalW": 600
+      },
+      {
+       "id": "p2",
+       "url": "blob:p2",
+       "w": 300,
+       "h": 600,
+       "naturalW": 300
+      }
+     ],
+     {
+      "x": 10,
+      "y": 20,
+      "w": 400,
+      "h": 300
+     },
+     [
+      "p1",
+      "p2"
+     ],
+     {
+      "scale": 2
+     }
+    ],
+    [
+     "t",
+     "imageStudio.exportGo",
+     null
+    ],
+    [
+     "dialog.showSaveDialog",
+     {
+      "title": "T(imageStudio.exportGo)",
+      "defaultPath": "board-1796979600000.png",
+      "filters": [
+       {
+        "name": "PNG",
+        "extensions": [
+         "png"
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "canvas.toBlob",
+     1200,
+     900,
+     "image/png",
+     0.9
+    ],
+    [
+     "dialog.exportImage",
+     {
+      "bytes": {
+       "0": 1,
+       "1": 2,
+       "2": 3
+      },
+      "kind": "png",
+      "filePath": "/out/board.file"
+     }
+    ],
+    [
+     "withCeiling",
+     120000,
+     "STUDIO_CALL_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

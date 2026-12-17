@@ -1,0 +1,316 @@
+{
+ "the offers and the exits": [
+  {
+   "label": "no offer: nothing",
+   "html": "<div></div>",
+   "journal": [
+    "call mnemo.embedSpace.onOffer(\"[fn]\")",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")"
+   ]
+  },
+  {
+   "label": "empty vault, engine and model to download",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-why\">embedOffer.bodyEmpty {\"vault\":\"Notes\",\"files\":120}</p><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-download\">embedOffer.download {\"model\":\"1.29\",\"engine\":\"2.68\"}</p><p style=\"font-size: 10.5px; line-height: 1.5; color: var(--text-muted); margin: 0px;\">embedOffer.meanwhile</p><div style=\"display: flex; gap: 6px;\"><button style=\"flex: 1.4 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--brand-nvidia) 16%, transparent); border: 1px solid var(--brand-nvidia); color: var(--text-primary);\" data-testid=\"embed-offer-accept\">embedOffer.install</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\">embedOffer.later</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\" data-testid=\"embed-offer-never\">embedOffer.never</button></div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 10.5px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "a big folder, the model alone",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-why\">embedOffer.bodyBig {\"vault\":\"Notes\",\"files\":120,\"rows\":50000}</p><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-download\">embedOffer.downloadModel {\"model\":\"1.29\"}</p><p style=\"font-size: 10.5px; line-height: 1.5; color: var(--text-muted); margin: 0px;\">embedOffer.meanwhile</p><div style=\"display: flex; gap: 6px;\"><button style=\"flex: 1.4 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--brand-nvidia) 16%, transparent); border: 1px solid var(--brand-nvidia); color: var(--text-primary);\" data-testid=\"embed-offer-accept\">embedOffer.install</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\">embedOffer.later</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\" data-testid=\"embed-offer-never\">embedOffer.never</button></div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 10.5px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "installed: the switch, nothing to download",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-why\">embedOffer.bodyEmpty {\"vault\":\"Notes\",\"files\":120}</p><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-download\">embedOffer.noDownload</p><p style=\"font-size: 10.5px; line-height: 1.5; color: var(--text-muted); margin: 0px;\">embedOffer.meanwhile</p><div style=\"display: flex; gap: 6px;\"><button style=\"flex: 1.4 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--brand-nvidia) 16%, transparent); border: 1px solid var(--brand-nvidia); color: var(--text-primary);\" data-testid=\"embed-offer-accept\">embedOffer.switch</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\">embedOffer.later</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\" data-testid=\"embed-offer-never\">embedOffer.never</button></div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 10.5px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "the settings",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-why\">embedOffer.bodyEmpty {\"vault\":\"Notes\",\"files\":120}</p><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-download\">embedOffer.noDownload</p><p style=\"font-size: 10.5px; line-height: 1.5; color: var(--text-muted); margin: 0px;\">embedOffer.meanwhile</p><div style=\"display: flex; gap: 6px;\"><button style=\"flex: 1.4 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--brand-nvidia) 16%, transparent); border: 1px solid var(--brand-nvidia); color: var(--text-primary);\" data-testid=\"embed-offer-accept\">embedOffer.switch</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\">embedOffer.later</button><button style=\"flex: 1 1 0%; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);\" data-testid=\"embed-offer-never\">embedOffer.never</button></div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 10.5px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": [
+    "openSettingsAt {\"page\":\"vaults\",\"tab\":\"vaults\"}"
+   ]
+  },
+  {
+   "label": "× : later",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "later",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "never: refused",
+   "html": "<div></div>",
+   "journal": [
+    "call mnemo.embedSpace.declineOffer()",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.declineOffer -> {\"success\":false,\"error\":\"DISK\"}",
+    "clearTimeout ",
+    "console.warn [EMBED-OFFER] decline not kept: DISK"
+   ]
+  },
+  {
+   "label": "never: thrown",
+   "html": "<div></div>",
+   "journal": [
+    "call mnemo.embedSpace.declineOffer()",
+    "setTimeout 15000",
+    "reject mnemo.embedSpace.declineOffer -> \"decline gone\"",
+    "clearTimeout ",
+    "console.warn [EMBED-OFFER] decline not kept: \"[Error decline gone]\""
+   ]
+  },
+  {
+   "label": "never: kept",
+   "html": "<div></div>",
+   "journal": [
+    "call mnemo.embedSpace.declineOffer()",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.declineOffer -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onOffer",
+    "unsubscribe mnemo.embedSpace.onInstallProgress"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "accept, installed": [
+  {
+   "label": "switching: no cancel, no ×",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span></div><div style=\"display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-installing\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>embedOffer.starting</div></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.onOffer(\"[fn]\")",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000"
+   ]
+  },
+  {
+   "label": "switched",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-success-text); margin: 0px;\" data-testid=\"embed-offer-done\">embedOffer.done</p><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": [
+    "settle mnemo.embedSpace.migrate -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the settings",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-success-text); margin: 0px;\" data-testid=\"embed-offer-done\">embedOffer.done</p><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": [
+    "openSettingsAt {\"page\":\"vaults\",\"tab\":\"vaults\"}"
+   ]
+  },
+  {
+   "label": "switch refused with a code",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"BUSY\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.migrate -> {\"success\":false,\"error\":\"BUSY\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "switch refused, no code",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"?\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.migrate -> {\"success\":false}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "switch thrown",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"migrate gone\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "reject mnemo.embedSpace.migrate -> \"migrate gone\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "switch thrown, not an Error",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"plain\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "reject mnemo.embedSpace.migrate -> \"plain\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onOffer",
+    "unsubscribe mnemo.embedSpace.onInstallProgress"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "accept, to install": [
+  {
+   "label": "installing: starting",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span></div><div style=\"display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-installing\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>embedOffer.starting</div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">nvidia.embed.cancel</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.onOffer(\"[fn]\")",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})"
+   ]
+  },
+  {
+   "label": "downloading, with sizes",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span></div><div style=\"display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-installing\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>nvidia.embed.stage.download · nvidia.embed.bytes {\"done\":\"0.43\",\"total\":\"3.97\"} · nvidia.embed.pct {\"pct\":12}</div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">nvidia.embed.cancel</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "verifying, no sizes",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span></div><div style=\"display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-installing\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>nvidia.embed.stage.verify · nvidia.embed.pct {\"pct\":80}</div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">nvidia.embed.cancel</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "a total of zero: no sizes",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span></div><div style=\"display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-installing\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>nvidia.embed.stage.verify · nvidia.embed.pct {\"pct\":90}</div><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">nvidia.embed.cancel</button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "installed and switched",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-success-text); margin: 0px;\" data-testid=\"embed-offer-done\">embedOffer.done</p><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": [
+    "settle mnemo.embedSpace.install -> {\"success\":true,\"data\":{\"state\":{\"target\":\"fp32\"},\"refusal\":{\"fp32\":null}}}"
+   ]
+  },
+  {
+   "label": "install refused with a code",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"NO_SPACE\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "settle mnemo.embedSpace.install -> {\"success\":false,\"error\":\"NO_SPACE\"}"
+   ]
+  },
+  {
+   "label": "install refused, no code",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"?\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "settle mnemo.embedSpace.install -> {\"success\":false}"
+   ]
+  },
+  {
+   "label": "install cancelled: the engine missing",
+   "html": "<div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "settle mnemo.embedSpace.install -> {\"success\":true,\"data\":{\"state\":{\"target\":\"q8\"},\"refusal\":{\"fp32\":\"ENGINE_NOT_INSTALLED\"}}}"
+   ]
+  },
+  {
+   "label": "install cancelled: the model missing",
+   "html": "<div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "settle mnemo.embedSpace.install -> {\"success\":true,\"data\":{\"state\":{\"target\":\"q8\"},\"refusal\":{\"fp32\":\"MODEL_FILE_MISSING\"}}}"
+   ]
+  },
+  {
+   "label": "install installed, not switched",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-done\">embedOffer.doneNoSwitch</p><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "settle mnemo.embedSpace.install -> {\"success\":true,\"data\":{\"state\":{\"target\":\"q8\"},\"refusal\":{\"fp32\":\"GPU_REFUSED\"}}}"
+   ]
+  },
+  {
+   "label": "install no data",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p style=\"font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); margin: 0px;\" data-testid=\"embed-offer-done\">embedOffer.doneNoSwitch</p><button style=\"flex: 0 0 auto; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 400; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); align-self: flex-start;\">embedOffer.seeSettings</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "settle mnemo.embedSpace.install -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "install thrown",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"install gone\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "reject mnemo.embedSpace.install -> \"install gone\""
+   ]
+  },
+  {
+   "label": "install thrown, not an Error",
+   "html": "<div><div data-testid=\"embed-offer\" style=\"pointer-events: auto; width: 360px; max-width: 86vw; background: var(--bg-menu); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 13px 14px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 8px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"color: var(--brand-nvidia, var(--accent)); flex-shrink: 0;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg><span style=\"flex: 1 1 0%; font-size: 12.5px; font-weight: 600; color: var(--text-primary);\">embedOffer.title {\"name\":\"RTX 4070\"}</span><button style=\"background: none; border: medium; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px;\" aria-label=\"embedOffer.later\">×</button></div><p role=\"alert\" style=\"font-size: 11.5px; line-height: 1.5; color: var(--accent-danger); margin: 0px;\" data-testid=\"embed-offer-failed\">nvidia.embed.err {\"code\":\"plain\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "reject mnemo.embedSpace.install -> \"plain\""
+   ]
+  },
+  {
+   "label": "cancelled by hand",
+   "html": "<div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "call mnemo.embedSpace.cancelInstall()",
+    "settle mnemo.embedSpace.cancelInstall -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "an answer after unmount: nothing",
+   "html": "<div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onOffer",
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "settle mnemo.embedSpace.install -> {\"success\":true,\"data\":{\"state\":{\"target\":\"fp32\"},\"refusal\":{\"fp32\":null}}}"
+   ]
+  },
+  {
+   "label": "a failure after unmount: nothing",
+   "html": "<div></div><div></div>",
+   "journal": [
+    "call mnemo.embedSpace.onOffer(\"[fn]\")",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.install({\"thenSwitch\":true})",
+    "unsubscribe mnemo.embedSpace.onOffer",
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "reject mnemo.embedSpace.install -> \"late\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

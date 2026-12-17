@@ -1,0 +1,900 @@
+{
+ "composing until the ceiling, then the proposal; escape closes": [
+  {
+   "label": "composing",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: color-mix(in srgb, var(--bg-void) 55%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary); padding: 16px; gap: 10px;",
+    "display: flex; align-items: center; gap: 8px;",
+    "flex: 1 1 0%; font-size: 14px;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 1;",
+    "font-size: 12px; color: var(--text-muted);"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><span data-testid=\"journal-loading\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg> journal.composing</span></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-12",
+   "journal": [
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown"
+   ]
+  },
+  {
+   "label": "ceiling reached: proposal, vaults still loading",
+   "styles": [
+    "flex: 1 1 0%; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--text-primary); outline: none; font-family: var(--font-mono); resize: vertical; min-height: 220px; line-height: 1.5;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 10px;",
+    "font-size: 11px; color: var(--accent-danger);",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#7\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- briefing.unread\n</textarea><div style=\"#8\"><button type=\"button\" data-testid=\"journal-model\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#10\">journal.estimate{\"chars\":490,\"tokens\":123}</span></div><div style=\"#11\"><span role=\"alert\" style=\"#12\">journal.vaultsUnread</span><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- briefing.unread\\n\""
+   ],
+   "focus": "body",
+   "identity": "1-9,13-26",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [JOURNAL] recordings unreadable: recorder.list timed out",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [JOURNAL] destinations unreadable: {}"
+   ]
+  },
+  {
+   "label": "escape",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- briefing.unread\\n\""
+   ],
+   "focus": "body",
+   "identity": "1-9,13-26",
+   "journal": [
+    "window.dispatch keydown",
+    "window.dispatch keydown",
+    "prop onClose()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "a restored draft, recomposed; unreadable vaults": [
+  {
+   "label": "restored",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: color-mix(in srgb, var(--bg-void) 55%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary); padding: 16px; gap: 10px;",
+    "display: flex; align-items: center; gap: 8px;",
+    "flex: 1 1 0%; font-size: 14px;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 1;",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); display: flex; align-items: center; gap: 6px;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 9px; font-size: 10px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "flex: 1 1 0%; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--text-primary); outline: none; font-family: var(--font-mono); resize: vertical; min-height: 220px; line-height: 1.5;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 10px;",
+    "font-size: 11px; color: var(--accent-danger);",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><span data-testid=\"journal-restored\" style=\"#6\">journal.draftRestored<button type=\"button\" data-testid=\"journal-recompose\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg> journal.recompose</button></span><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#8\">my old draft</textarea><div style=\"#9\"><button type=\"button\" data-testid=\"journal-model\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#11\">journal.estimate{\"chars\":408,\"tokens\":102}</span></div><div style=\"#12\"><span style=\"#13\" role=\"alert\">journal.vaultsUnread</span><span style=\"#14\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#15\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"my old draft\""
+   ],
+   "focus": "body",
+   "identity": "1-30",
+   "journal": [
+    "localStorage.set mnemo:journal-draft:2026-12-10 my old draft",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [JOURNAL] destinations unreadable: DENIED"
+   ]
+  },
+  {
+   "label": "recomposed",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#8\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#9\"><button type=\"button\" data-testid=\"journal-model\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#11\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#12\"><span style=\"#13\" role=\"alert\">journal.vaultsUnread</span><span style=\"#14\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#15\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\""
+   ],
+   "focus": "body",
+   "identity": "1-9,17-30",
+   "journal": [
+    "setTimeout 0",
+    "localStorage.remove mnemo:journal-draft:2026-12-10",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "vaults: thrown, then empty": [
+  {
+   "label": "vaults thrown",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: color-mix(in srgb, var(--bg-void) 55%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary); padding: 16px; gap: 10px;",
+    "display: flex; align-items: center; gap: 8px;",
+    "flex: 1 1 0%; font-size: 14px;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 1;",
+    "flex: 1 1 0%; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--text-primary); outline: none; font-family: var(--font-mono); resize: vertical; min-height: 220px; line-height: 1.5;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 10px;",
+    "font-size: 11px; color: var(--accent-danger);",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><span role=\"alert\" style=\"#11\">journal.vaultsUnread</span><span style=\"#12\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#13\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\""
+   ],
+   "focus": "body",
+   "identity": "1-23",
+   "journal": [
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "reject mnemo.capture.destinations ipc down",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [JOURNAL] destinations unreadable: {}"
+   ]
+  },
+  {
+   "label": "no vault takes markdown",
+   "styles": [],
+   "dom": "<div></div><div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><span style=\"#9\">journal.noVault</span><span style=\"#12\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#13\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\""
+   ],
+   "focus": "body",
+   "identity": "1,24-46",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown",
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "typing keeps a draft; the model: cost read, cut kept, cut used": [
+  {
+   "label": "proposal",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: color-mix(in srgb, var(--bg-void) 55%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary); padding: 16px; gap: 10px;",
+    "display: flex; align-items: center; gap: 8px;",
+    "flex: 1 1 0%; font-size: 14px;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 1;",
+    "flex: 1 1 0%; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--text-primary); outline: none; font-family: var(--font-mono); resize: vertical; min-height: 220px; line-height: 1.5;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 10px;",
+    "flex: 1 1 200px; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 12px; color: var(--text-primary); outline: none; font-family: inherit;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text, var(--success)) 24%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text, var(--success)) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 0.5;",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-32",
+   "journal": [
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "typed, draft kept",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n extra</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":497,\"tokens\":124}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n extra\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "textarea[journal.editorTitle] \"# journal.title{\"date\":\"Thursday, Decemb\"",
+   "identity": "1-32",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 400",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "setTimeout 0",
+    "localStorage.set mnemo:journal-draft:2026-12-10 # journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n extra"
+   ]
+  },
+  {
+   "label": "written by the model, exact cost",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">The day, written.</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":413,\"tokens\":103}</span></div><span data-testid=\"journal-cost\" style=\"#9\">summary.costExact{\"calls\":\"1\",\"usd\":\"0.0012\"}</span><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"The day, written.\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,33-38,19,39,20-32",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n extra\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n extra\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "call mnemo.model.getCallLog(200)",
+    "setTimeout 15000",
+    "resolve mnemo.model.getCallLog",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "cut at the ceiling, floor cost, foreign calls",
+   "styles": [
+    "display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: var(--accent-danger);",
+    "display: flex; gap: 6px;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">The day, written.</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":413,\"tokens\":103}</span></div><div data-testid=\"journal-cut\" role=\"alert\" style=\"#15\">journal.cut{\"tokens\":900}<div style=\"#16\"><button type=\"button\" data-testid=\"journal-cut-use\" style=\"#8\">journal.cutUse</button><button type=\"button\" data-testid=\"journal-cut-drop\" style=\"#8\">journal.cutDrop</button></div></div><span data-testid=\"journal-cost\" style=\"#9\">summary.costFloor{\"calls\":\"3\",\"usd\":\"0.0010\"} · summary.costForeign{\"n\":\"2\"}</span><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"The day, written.\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,40-45,19,46-50,20-32",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"The day, written.\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"The day, written.\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "call mnemo.model.getCallLog(200)",
+    "setTimeout 15000",
+    "resolve mnemo.model.getCallLog",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "cut used",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">A long one, cut</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":411,\"tokens\":103}</span></div><span data-testid=\"journal-cost\" style=\"#9\">summary.costFloor{\"calls\":\"3\",\"usd\":\"0.0010\"} · summary.costForeign{\"n\":\"2\"}</span><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"A long one, cut\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-12,40-45,19,50,20-32",
+   "journal": [
+    "setTimeout 0",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "cut again, no price",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">A long one, cut</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":411,\"tokens\":103}</span></div><div data-testid=\"journal-cut\" role=\"alert\" style=\"#15\">journal.cut{\"tokens\":900}<div style=\"#16\"><button type=\"button\" data-testid=\"journal-cut-use\" style=\"#8\">journal.cutUse</button><button type=\"button\" data-testid=\"journal-cut-drop\" style=\"#8\">journal.cutDrop</button></div></div><span data-testid=\"journal-cost\" style=\"#9\">summary.costNone{\"calls\":\"1\"}</span><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"A long one, cut\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,51-56,19,57-61,20-32",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.model.infer({\"prompt\":\"A long one, cut\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"A long one, cut\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "call mnemo.model.getCallLog(200)",
+    "setTimeout 15000",
+    "resolve mnemo.model.getCallLog",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "cut dropped",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">A long one, cut</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":411,\"tokens\":103}</span></div><span data-testid=\"journal-cost\" style=\"#9\">summary.costNone{\"calls\":\"1\"}</span><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"A long one, cut\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-12,51-56,19,61,20-32",
+   "journal": [
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "localStorage.set mnemo:journal-draft:2026-12-10 A long one, cut",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 400)",
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "the model refused, credit refused, thrown, timed out, journal unreadable": [
+  {
+   "label": "refused",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: color-mix(in srgb, var(--bg-void) 55%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary); padding: 16px; gap: 10px;",
+    "display: flex; align-items: center; gap: 8px;",
+    "flex: 1 1 0%; font-size: 14px;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 1;",
+    "flex: 1 1 0%; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--text-primary); outline: none; font-family: var(--font-mono); resize: vertical; min-height: 220px; line-height: 1.5;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 10px;",
+    "flex: 1 1 200px; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 12px; color: var(--text-primary); outline: none; font-family: inherit;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text, var(--success)) 24%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text, var(--success)) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 0.5;",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;",
+    "font-size: 11px; color: var(--accent-danger);"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"BUSY\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-33",
+   "journal": [
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0",
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "credit refused",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; box-sizing: border-box; border: 1px solid var(--border-subtle); background: var(--bg-surface); text-align: left; cursor: pointer; transition: background 200ms, border-color 200ms;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "display: block; font-size: 10.5px; font-weight: 600; color: var(--text-primary);",
+    "display: block; margin-top: 3px; font-size: 10px; line-height: 1.4; color: var(--text-secondary);",
+    "font-size: 10px; flex-shrink: 0; color: var(--text-muted);"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"No credit\"}</span><div data-testid=\"journal-credit-packs\"><button type=\"button\" style=\"#16\"><span style=\"#17\"><span style=\"#18\">chat.creditDoors.buy</span><span style=\"#19\">chat.creditDoors.buyHint</span></span><span style=\"#20\">→</span></button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,34-39,19-32,40-46",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "setTimeout 0",
+    "call mnemo.credits.purchaseOptions()",
+    "setTimeout 15000",
+    "resolve mnemo.credits.purchaseOptions",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "no answer",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"MODEL_FAILED\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,47-52,19-32,53",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "blank text",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,54-59,19-32,60",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"engine down\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,61-66,19-32,67",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "reject mnemo.model.infer engine down",
+    "clearTimeout (setTimeout 120000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "thrown text",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"plain\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,68-73,19-32,74",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "reject mnemo.model.infer \"plain\"",
+    "clearTimeout (setTimeout 120000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "running",
+   "styles": [
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 0.4;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 0.5;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#21\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#22\" disabled=\"\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,75-76,19-32",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "timed out",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"TIMEOUT\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,77-82,19-32,83",
+   "journal": [
+    "window.dispatch keydown",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 120000)"
+   ]
+  },
+  {
+   "label": "journal thrown: cost unknown",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">Fine</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":400,\"tokens\":100}</span></div><span data-testid=\"journal-cost\" style=\"#9\">summary.costUnknown</span><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"Fine\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,84-89,19,90,20-32",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "call mnemo.model.getCallLog(200)",
+    "setTimeout 15000",
+    "reject mnemo.model.getCallLog log gone",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [JOURNAL] call journal unreadable: log gone",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "journal refused: cost unknown",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">Fine again</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":406,\"tokens\":102}</span></div><span data-testid=\"journal-cost\" style=\"#9\">summary.costUnknown</span><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"Fine again\"",
+    "select[summary.pickVault] value=\"\""
+   ],
+   "focus": "button[button] \" journal.withModel\"",
+   "identity": "1-12,91-96,19,97,20-32",
+   "journal": [
+    "call mnemo.model.infer({\"prompt\":\"Fine\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "prop model.infer({\"prompt\":\"Fine\",\"systemPrompt\":\"You turn a list of facts from one day into a short personal journal entry, in the first person. Write in the language whose code is \\\"en\\\". Use ONLY the facts given. Add no event, no person, no feeling, no number that is not in them. Keep the name of each source (Agenda, To-do, Recordings…) visible, as a short heading or in the sentence. Return Markdown, starting with the same first-level title.\",\"stream\":false,\"disableRAG\":true,\"temperature\":0.3,\"maxTokens\":900})",
+    "setTimeout 120000",
+    "resolve mnemo.model.infer",
+    "clearTimeout (setTimeout 120000)",
+    "call mnemo.model.getCallLog(200)",
+    "setTimeout 15000",
+    "resolve mnemo.model.getCallLog",
+    "setTimeout 0",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "localStorage.set mnemo:journal-draft:2026-12-10 Fine again",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 400)",
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "filing: refused, thrown, saved nothing, filed": [
+  {
+   "label": "protected vault picked",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: color-mix(in srgb, var(--bg-void) 55%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary); padding: 16px; gap: 10px;",
+    "display: flex; align-items: center; gap: 8px;",
+    "flex: 1 1 0%; font-size: 14px;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 1;",
+    "flex: 1 1 0%; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--text-primary); outline: none; font-family: var(--font-mono); resize: vertical; min-height: 220px; line-height: 1.5;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 10px;",
+    "flex: 1 1 200px; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 12px; color: var(--text-primary); outline: none; font-family: inherit;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text, var(--success)) 24%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text, var(--success)) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"w-private\""
+   ],
+   "focus": "body",
+   "identity": "1-32",
+   "journal": [
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "refused",
+   "styles": [
+    "font-size: 11px; color: var(--accent-danger);"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"DENIED\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"w-private\""
+   ],
+   "focus": "button[button] \" journal.file\"",
+   "identity": "1-26,33-36,31-32,37",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.capture.toVault({\"workspaceId\":\"w-private\",\"items\":[{\"bytesBase64\":\"IyBqb3VybmFsLnRpdGxleyJkYXRlIjoiVGh1cnNkYXksIERlY2VtYmVyIDEwIn0KCiMjIGpvdXJuYWwuc3JjLnJlY29yZGluZ3MKCi0gMDg6MzAgQU0gU3RhbmR1cAo=\",\"suggestedName\":\"journal-2026-12-10.md\",\"mime\":\"text/markdown\"}]})",
+    "setTimeout 15000",
+    "resolve mnemo.capture.toVault",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "saved nothing, named",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"DISK_FULL\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"w-private\""
+   ],
+   "focus": "button[button] \" journal.file\"",
+   "identity": "1-26,38-41,31-32,42",
+   "journal": [
+    "call mnemo.capture.toVault({\"workspaceId\":\"w-private\",\"items\":[{\"bytesBase64\":\"IyBqb3VybmFsLnRpdGxleyJkYXRlIjoiVGh1cnNkYXksIERlY2VtYmVyIDEwIn0KCiMjIGpvdXJuYWwuc3JjLnJlY29yZGluZ3MKCi0gMDg6MzAgQU0gU3RhbmR1cAo=\",\"suggestedName\":\"journal-2026-12-10.md\",\"mime\":\"text/markdown\"}]})",
+    "setTimeout 15000",
+    "resolve mnemo.capture.toVault",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "saved nothing",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"FILE_FAILED\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"w-private\""
+   ],
+   "focus": "button[button] \" journal.file\"",
+   "identity": "1-26,43-46,31-32,47",
+   "journal": [
+    "call mnemo.capture.toVault({\"workspaceId\":\"w-private\",\"items\":[{\"bytesBase64\":\"IyBqb3VybmFsLnRpdGxleyJkYXRlIjoiVGh1cnNkYXksIERlY2VtYmVyIDEwIn0KCiMjIGpvdXJuYWwuc3JjLnJlY29yZGluZ3MKCi0gMDg6MzAgQU0gU3RhbmR1cAo=\",\"suggestedName\":\"journal-2026-12-10.md\",\"mime\":\"text/markdown\"}]})",
+    "setTimeout 15000",
+    "resolve mnemo.capture.toVault",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div><span role=\"alert\" data-testid=\"journal-error\" style=\"#15\">journal.failed{\"code\":\"ipc down\"}</span></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\"",
+    "select[summary.pickVault] value=\"w-private\""
+   ],
+   "focus": "button[button] \" journal.file\"",
+   "identity": "1-26,48-51,31-32,52",
+   "journal": [
+    "call mnemo.capture.toVault({\"workspaceId\":\"w-private\",\"items\":[{\"bytesBase64\":\"IyBqb3VybmFsLnRpdGxleyJkYXRlIjoiVGh1cnNkYXksIERlY2VtYmVyIDEwIn0KCiMjIGpvdXJuYWwuc3JjLnJlY29yZGluZ3MKCi0gMDg6MzAgQU0gU3RhbmR1cAo=\",\"suggestedName\":\"journal-2026-12-10.md\",\"mime\":\"text/markdown\"}]})",
+    "setTimeout 15000",
+    "reject mnemo.capture.toVault ipc down",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "filed",
+   "styles": [
+    "font-size: 12px; color: var(--text-secondary);"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\" disabled=\"\"># journal.title{\"date\":\"Thursday, December 10\"}\n\n## journal.src.recordings\n\n- 08:30 AM Standup\n</textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":491,\"tokens\":123}</span></div><div style=\"#10\"><span data-testid=\"journal-filed\" style=\"#16\">journal.filed{\"vault\":\"JOURNAL\"}</span><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.close</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\" disabled"
+   ],
+   "focus": "body",
+   "identity": "1-20,53,31-32",
+   "journal": [
+    "call mnemo.capture.toVault({\"workspaceId\":\"w-private\",\"items\":[{\"bytesBase64\":\"IyBqb3VybmFsLnRpdGxleyJkYXRlIjoiVGh1cnNkYXksIERlY2VtYmVyIDEwIn0KCiMjIGpvdXJuYWwuc3JjLnJlY29yZGluZ3MKCi0gMDg6MzAgQU0gU3RhbmR1cAo=\",\"suggestedName\":\"journal-2026-12-10.md\",\"mime\":\"text/markdown\"}]})",
+    "setTimeout 15000",
+    "resolve mnemo.capture.toVault",
+    "clearTimeout (setTimeout 15000)",
+    "localStorage.remove mnemo:journal-draft:2026-12-10",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "closed after filing",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"# journal.title{\\\"date\\\":\\\"Thursday, December 10\\\"}\\n\\n## journal.src.recordings\\n\\n- 08:30 AM Standup\\n\" disabled"
+   ],
+   "focus": "button[button] \"routines.close\"",
+   "identity": "1-20,53,31-32",
+   "journal": [
+    "setTimeout 0",
+    "prop onClose({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "window.remove keydown"
+   ]
+  }
+ ],
+ "emptied text: nothing to send": [
+  {
+   "label": "blank text, vault picked",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 9999; background: color-mix(in srgb, var(--bg-void) 55%, transparent); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;",
+    "max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-widget); font-family: var(--font-family); color: var(--text-primary); padding: 16px; gap: 10px;",
+    "display: flex; align-items: center; gap: 8px;",
+    "flex: 1 1 0%; font-size: 14px;",
+    "background: transparent; border: medium; padding: 4px; color: var(--text-muted); cursor: pointer; display: flex; flex: 0 0 auto; opacity: 1;",
+    "flex: 1 1 0%; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--text-primary); outline: none; font-family: var(--font-mono); resize: vertical; min-height: 220px; line-height: 1.5;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);",
+    "font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: 10px;",
+    "flex: 1 1 200px; min-width: 0px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 7px; padding: 7px 10px; font-size: 12px; color: var(--text-primary); outline: none; font-family: inherit;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text, var(--success)) 24%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text, var(--success)) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;",
+    "flex: 1 1 0%;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent); opacity: 1;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\">   </textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":399,\"tokens\":100}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"   \"",
+    "select[summary.pickVault] value=\"w-notes\""
+   ],
+   "focus": "body",
+   "identity": "1-32",
+   "journal": [
+    "call mnemo.recorder.list()",
+    "setTimeout 15000",
+    "setTimeout 15000",
+    "call mnemo.capture.destinations()",
+    "setTimeout 15000",
+    "window.add keydown",
+    "resolve mnemo.recorder.list",
+    "resolve mnemo.capture.destinations",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 400",
+    "localStorage.set mnemo:journal-draft:2026-12-10    "
+   ]
+  },
+  {
+   "label": "empty text",
+   "styles": [],
+   "dom": "<div></div><div style=\"#1\"><div role=\"dialog\" aria-label=\"journal.editorTitle\" data-testid=\"journal-dialog\" style=\"#2\"><div style=\"#3\"><strong style=\"#4\">journal.editorTitle</strong><button type=\"button\" data-testid=\"journal-close\" aria-label=\"routines.close\" title=\"routines.close\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><textarea data-testid=\"journal-text\" aria-label=\"journal.editorTitle\" rows=\"14\" style=\"#6\"></textarea><div style=\"#7\"><button type=\"button\" data-testid=\"journal-model\" style=\"#8\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg> journal.withModel</button><span data-testid=\"journal-estimate\" style=\"#9\">journal.estimate{\"chars\":396,\"tokens\":99}</span></div><div style=\"#10\"><select aria-label=\"summary.pickVault\" data-testid=\"journal-vault\" style=\"#11\"><option value=\"\">summary.pickVault</option><option value=\"w-notes\">NOTES</option><option value=\"w-private\">journal.vaultProtected{\"name\":\"JOURNAL\"}</option><option value=\"w-bare\">journal.vaultUnknown{\"name\":\"CARNET\"}</option></select><button type=\"button\" data-testid=\"journal-file\" disabled=\"\" style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-input\"><path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"></path><path d=\"M2 13h10\"></path><path d=\"m9 16 3-3-3-3\"></path></svg> journal.file</button><span style=\"#13\"></span><button type=\"button\" data-testid=\"journal-cancel\" style=\"#14\">routines.cancel</button></div></div></div>",
+   "controls": [
+    "textarea[journal.editorTitle] value=\"\"",
+    "select[summary.pickVault] value=\"w-notes\""
+   ],
+   "focus": "body",
+   "identity": "1-32",
+   "journal": [
+    "clearTimeout (setTimeout 400)",
+    "setTimeout 400",
+    "localStorage.set mnemo:journal-draft:2026-12-10 "
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "localStorage.set mnemo:journal-draft:2026-12-10 ",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 400)",
+    "window.remove keydown"
+   ]
+  }
+ ]
+}

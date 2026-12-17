@@ -1,0 +1,156 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * Settings › Connectors, in the app's theme (style-cartouche §0).
+ *
+ * 2026-11-14 (connectors-hardcoded-hud): the page carried the SF game HUD of
+ * 2026-10-27 written in hard: its own cyan, green, amber and red, mono labels
+ * at 10 px in forced capitals, every button in 11 px mono capitals. On the
+ * light theme the amber alerts and the green state read at 1.6:1 to 1.9:1.
+ * Converted whole, as §9 asks of a HUD screen once it is touched: the theme's
+ * variables only, cards at 12 px radius, buttons at 6 px, the system font,
+ * labels and buttons at 12 px. The HUD look is now one of the app's themes,
+ * chosen in Settings › Appearance, never a look written into a screen.
+ *
+ * The class names stay: the page, GraphifyConnectorPanel and the tests use them.
+ */
+.cx-root {
+  color: var(--text-primary);
+  background: transparent;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* A label: the system font, 12 px, no forced capitals. */
+.cx-lab {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cx-head { display: flex; align-items: flex-start; gap: 12px; }
+.cx-head h2 { margin: 2px 0 6px; font-size: 18px; font-weight: 600; color: var(--text-primary); }
+.cx-lead { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.cx-head .cx-refresh { margin-left: auto; }
+
+/* A tile and a setup panel: a card of the theme. */
+.cx-hud {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+/* Every button of the page, the brick sections' included: the Settings button. */
+.cx-root button {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.cx-root button:hover:not(:disabled) { border-color: var(--border-focus); color: var(--text-primary); }
+.cx-root button:disabled { opacity: 0.5; cursor: default; }
+/* The main action: tinted with the accent, never a block of full colour (§1). */
+.cx-root button.cx-primary {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+/* A destructive button armed for its second click. */
+.cx-root button.cx-danger {
+  background: var(--accent-danger-bg);
+  border-color: var(--accent-danger-text);
+  color: var(--accent-danger-text);
+}
+/* …and still red under the pointer, where its first click left it: the hover
+   rule above (0,3,1) outweighs the armed one (0,2,1) and turned it neutral
+   until the pointer left the button (review 2026-11-14). */
+.cx-root button.cx-danger:hover:not(:disabled) {
+  border-color: var(--accent-danger-text);
+  color: var(--accent-danger-text);
+}
+.cx-root button.cx-icon { padding: 6px; line-height: 0; }
+
+/* Fields (the Notion section's token field). */
+.cx-root input[type='password'], .cx-root input[type='text'] {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 6px 9px;
+}
+
+/* At most three per row: six tiles fall 3 + 3, 2 + 2 + 2 or one column, never
+   a lone tile on the last line (measured: auto-fit alone gave 5 + 1 at 1600 px). */
+.cx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, calc((100% - 28px) / 3))), 1fr));
+  gap: 14px;
+}
+
+.cx-tile { position: relative; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+/* Set up and working: the app's accent and its ✓ pastille (§2). */
+.cx-tile.cx-connected {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.cx-tile.cx-connected::after {
+  content: '✓';
+  position: absolute; top: -8px; right: -8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--text-on-accent); font-size: 11px; font-weight: 700;
+}
+/* « Unknown » must not look like « not set up »: a dashed edge, the folders were not read. */
+.cx-tile.cx-unknown, .cx-state.cx-unknown { border-style: dashed; }
+.cx-tile.cx-issue { border-color: var(--accent-warning-border); }
+
+/* Wraps: in a narrow window the state chip goes under the name instead of
+   past the card's edge (measured at 375 px, 2026-11-14). */
+.cx-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.cx-num { font-size: 12px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* The connector's mark. */
+.cx-brand { color: var(--accent-info-text); display: inline-flex; }
+.cx-state {
+  margin-left: auto; font-size: 12px; font-weight: 500; padding: 2px 8px; white-space: nowrap;
+  border: 1px solid var(--border-subtle); border-radius: 6px; color: var(--text-muted);
+}
+.cx-state.cx-connected { color: var(--text-primary); background: var(--accent-soft); border-color: var(--accent); }
+.cx-state.cx-issue { color: var(--accent-warning-text); border-color: var(--accent-warning-border); }
+
+.cx-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: baseline; font-size: 12px; }
+.cx-row .cx-val { color: var(--text-primary); overflow-wrap: anywhere; min-width: 0; }
+/* A path, not a label: the only mono text of the page. */
+.cx-row .cx-val.cx-mono { font-family: var(--font-mono); font-size: 12px; }
+.cx-access { margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-secondary); border-left: 2px solid var(--border-subtle); padding-left: 8px; }
+.cx-issue-line { font-size: 12px; color: var(--accent-warning-text); }
+/* What is checked and fine (a graphify graph newer than the last commit, a folder let go). */
+.cx-ok-line { font-size: 12px; color: var(--accent-success-text); }
+.cx-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+
+/* The setup of a tile: a full row right under that tile's row, never far from the press. */
+.cx-panel { padding: 16px; grid-column: 1 / -1; border-color: var(--border-focus); }
+/* The tile it belongs to keeps the same edge, so the two read as one. */
+.cx-tile.cx-open { border-color: var(--border-focus); }
+.cx-folder-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cx-folder-list li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 12px; }
+.cx-folder-list .cx-mono { font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); overflow-wrap: anywhere; min-width: 0; }
+/* « Open the vault » and « Stop watching », at the end of a folder's line. */
+.cx-folder-actions { margin-left: auto; display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.cx-error {
+  padding: 10px 12px; border-radius: 8px; font-size: 12px;
+  border: 1px solid var(--accent-danger-border); background: var(--accent-danger-bg); color: var(--accent-danger-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-root * { transition: none !important; animation: none !important; }
+}

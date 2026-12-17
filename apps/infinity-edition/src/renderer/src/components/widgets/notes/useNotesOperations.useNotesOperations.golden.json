@@ -1,0 +1,2884 @@
+{
+ "delete a note: the dialog answers every way": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/f",
+     "[\"x.md\",\"sub\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[\"C:/ws/notes/a.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/f\",\"C:/ws/notes/f/sub\",\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/f/sub\",\"C:/ws/notes/g\"]"
+    ]
+   ]
+  },
+  {
+   "step": "from disk",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ],
+    [
+     "dialog.deleteFile",
+     "C:/ws/notes/a.md"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "C:/ws/notes/a.md"
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "cancelled",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ]
+   ]
+  },
+  {
+   "step": "a bare yes",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "x.md"
+    ],
+    [
+     "dialog.deleteFile",
+     "C:/ws/notes/f/x.md"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "C:/ws/notes/f/x.md"
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/f",
+     "[\"sub\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a bare no",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "x.md"
+    ]
+   ]
+  },
+  {
+   "step": "forget only",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/a.md\"]"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/.notes_vectors.json",
+     "{\n  \"C:/ws/notes/f/x.md\": [\n    2\n  ],\n  \"C:/ws/notes/f\": [\n    3\n  ],\n  \"C:/ws/notes/fother/z.md\": [\n    4\n  ]\n}"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "forget again (already listed)",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/.notes_vectors.json",
+     "{\n  \"C:/ws/notes/f/x.md\": [\n    2\n  ],\n  \"C:/ws/notes/f\": [\n    3\n  ],\n  \"C:/ws/notes/fother/z.md\": [\n    4\n  ]\n}"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "forget one not in the cache",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "none.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/none.md\"]"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "delete a note: refused, refused silently, thrown, cache unreadable, no notes folder": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/f",
+     "[\"x.md\",\"sub\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[\"C:/ws/notes/a.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/f\",\"C:/ws/notes/f/sub\",\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/f/sub\",\"C:/ws/notes/g\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "{broken"
+    ]
+   ]
+  },
+  {
+   "step": "refused",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ],
+    [
+     "dialog.deleteFile",
+     "C:/ws/notes/a.md"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.errorDeletingNote:EBUSY"
+    ]
+   ]
+  },
+  {
+   "step": "refused silently",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ],
+    [
+     "dialog.deleteFile",
+     "C:/ws/notes/a.md"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.errorDeletingNote:"
+    ]
+   ]
+  },
+  {
+   "step": "thrown",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ],
+    [
+     "dialog.deleteFile",
+     "C:/ws/notes/a.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Deletion error:",
+     "Error: bridge"
+    ]
+   ]
+  },
+  {
+   "step": "cache not JSON",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "a.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/a.md\"]"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Failed to update vector cache:",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Saved order unreadable, left as is:",
+     "C:/ws/notes",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "cache missing",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "b.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Saved order unreadable, left as is:",
+     "C:/ws/notes",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "no notes folder",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "from disk, no folder",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "loose.md"
+    ],
+    [
+     "dialog.deleteFile",
+     "loose.md"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "loose.md"
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "forget, no folder",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteNote:{error}",
+     "notes.deleteNoteConfirm:{error}",
+     true,
+     "loose.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/b.md\",\"loose.md\"]"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "delete a note: no dialog, window.confirm": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "yes",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteNoteConfirm:{error}"
+    ],
+    [
+     "dialog.deleteFile",
+     "C:/ws/notes/a.md"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "C:/ws/notes/a.md"
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "no",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteNoteConfirm:{error}"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "rename: notes, extensions, orders, folders": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/f",
+     "[\"x.md\",\"sub\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[\"C:/ws/notes/a.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/f\",\"C:/ws/notes/f/sub\",\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/f/sub\",\"C:/ws/notes/g\"]"
+    ]
+   ]
+  },
+  {
+   "step": "blank",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "same name",
+   "value": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "a note",
+   "value": {
+    "oldPath": "C:/ws/notes/a.md",
+    "newPath": "C:/ws/notes/c.md",
+    "isDir": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a.md",
+     "C:/ws/notes/c.md"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"c.md\",\"f\",\"b.md\"]"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key",
+      "C:/ws/notes/c.md": "a"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a note not in the order",
+   "value": {
+    "oldPath": "C:/ws/notes/q.md",
+    "newPath": "C:/ws/notes/r.md",
+    "isDir": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/q.md",
+     "C:/ws/notes/r.md"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a note with no order",
+   "value": {
+    "oldPath": "C:/ws/notes/g/k.md",
+    "newPath": "C:/ws/notes/g/k2.md",
+    "isDir": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/g/k.md",
+     "C:/ws/notes/g/k2.md"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a txt file",
+   "value": {
+    "oldPath": "C:/ws/notes/readme.txt",
+    "newPath": "C:/ws/notes/readme2.txt",
+    "isDir": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/readme.txt",
+     "C:/ws/notes/readme2.txt"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "an upper-case extension",
+   "value": {
+    "oldPath": "C:/ws/notes/A.MD.bak.MD",
+    "newPath": "C:/ws/notes/B.md",
+    "isDir": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/A.MD.bak.MD",
+     "C:/ws/notes/B.md"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a folder",
+   "value": {
+    "oldPath": "C:/ws/notes/f",
+    "newPath": "C:/ws/notes/f2",
+    "isDir": true
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/f",
+     "C:/ws/notes/f2"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"c.md\",\"f2\",\"b.md\"]"
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/f/sub",
+      "C:/ws/notes/g",
+      "C:/ws/notes/f2"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/f/sub": [],
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": [],
+      "C:/ws/notes/f2": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f2/x.md": "x",
+      "C:/ws/notes/f2/sub/y.md": "y",
+      "C:/ws/notes/f2": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f2",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f2/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a folder named like a note",
+   "value": {
+    "oldPath": "C:/ws/notes/g.md",
+    "newPath": "C:/ws/notes/h",
+    "isDir": true
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/g.md",
+     "C:/ws/notes/h"
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/f",
+      "C:/ws/notes/f/sub",
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/f": [],
+      "C:/ws/notes/f/sub": [],
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "corrupt order",
+   "value": {
+    "oldPath": "C:/ws/notes/b.md",
+    "newPath": "C:/ws/notes/bb.md",
+    "isDir": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "nope"
+    ],
+    [
+     "dialog.rename",
+     "C:/ws/notes/b.md",
+     "C:/ws/notes/bb.md"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Saved order unreadable, left as is:",
+     "C:/ws/notes",
+     "Error: Unexpected token 'o', \"nope\" is not valid JSON"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "rename: refused, refused silently, thrown, no notes folder": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "refused",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a.md",
+     "C:/ws/notes/b.md"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.renameFailed({\"error\":\"EEXIST\"})"
+    ]
+   ]
+  },
+  {
+   "step": "refused silently",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a.md",
+     "C:/ws/notes/b.md"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.renameFailed({\"error\":\"\"})"
+    ]
+   ]
+  },
+  {
+   "step": "thrown",
+   "value": null,
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a.md",
+     "C:/ws/notes/b.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Rename error:",
+     "Error: bridge"
+    ]
+   ]
+  },
+  {
+   "step": "no notes folder",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "renamed, no refresh",
+   "value": {
+    "oldPath": "C:/ws/notes/a.md",
+    "newPath": "C:/ws/notes/b.md",
+    "isDir": false
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.rename",
+     "C:/ws/notes/a.md",
+     "C:/ws/notes/b.md"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key",
+      "C:/ws/notes/b.md": "a"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "delete a folder: the dialog answers every way": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/f",
+     "[\"x.md\",\"sub\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[\"C:/ws/notes/a.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/f\",\"C:/ws/notes/f/sub\",\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/f/sub\",\"C:/ws/notes/g\"]"
+    ]
+   ]
+  },
+  {
+   "step": "from disk",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "f"
+    ],
+    [
+     "dialog.deleteDirectory",
+     "C:/ws/notes/f"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "C:/ws/notes/f"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/g\"]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/fother/z.md": "z"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "cancelled",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "f"
+    ]
+   ]
+  },
+  {
+   "step": "a bare yes",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "g"
+    ],
+    [
+     "dialog.deleteDirectory",
+     "C:/ws/notes/g"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "C:/ws/notes/g"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/f",
+      "C:/ws/notes/f/sub"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/f": [],
+      "C:/ws/notes/f/sub": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "a bare no",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "g"
+    ]
+   ]
+  },
+  {
+   "step": "forget only",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "f"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/f\"]"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/.notes_vectors.json",
+     "{\n  \"C:/ws/notes/a.md\": [\n    1\n  ],\n  \"C:/ws/notes/fother/z.md\": [\n    4\n  ]\n}"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/fother/z.md": "z"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "forget again, nothing left in the cache",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "f"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/.notes_vectors.json",
+     "{\n  \"C:/ws/notes/a.md\": [\n    1\n  ],\n  \"C:/ws/notes/fother/z.md\": [\n    4\n  ]\n}"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/fother/z.md": "z"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "delete a folder: refused, refused silently, thrown, cache unreadable, no notes folder, window.confirm": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[\"a.md\",\"f\",\"b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes/f",
+     "[\"x.md\",\"sub\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_files",
+     "[\"C:/ws/notes/a.md\",\"C:/ws/notes/b.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_files",
+     "[\"C:/ws/notes/a.md\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/f\",\"C:/ws/notes/f/sub\",\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/f/sub\",\"C:/ws/notes/g\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/ws/notes",
+     "[bad"
+    ]
+   ]
+  },
+  {
+   "step": "refused",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteFolderConfirm:{error}"
+    ],
+    [
+     "dialog.deleteDirectory",
+     "C:/ws/notes/f"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.errorDeletingFolder:EPERM"
+    ]
+   ]
+  },
+  {
+   "step": "refused silently",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteFolderConfirm:{error}"
+    ],
+    [
+     "dialog.deleteDirectory",
+     "C:/ws/notes/f"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.errorDeletingFolder:"
+    ]
+   ]
+  },
+  {
+   "step": "thrown",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteFolderConfirm:{error}"
+    ],
+    [
+     "dialog.deleteDirectory",
+     "C:/ws/notes/f"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Folder deletion error:",
+     "Error: bridge"
+    ]
+   ]
+  },
+  {
+   "step": "deleted, corrupt order",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteFolderConfirm:{error}"
+    ],
+    [
+     "dialog.deleteDirectory",
+     "C:/ws/notes/g"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "C:/ws/notes/g"
+     }
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Saved order unreadable, left as is:",
+     "C:/ws/notes",
+     "Error: Unexpected token 'b', \"[bad\" is not valid JSON"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/f\",\"C:/ws/notes/f/sub\",\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/f/sub\"]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/f",
+      "C:/ws/notes/f/sub"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/f": [],
+      "C:/ws/notes/f/sub": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "declined",
+   "value": false,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteFolderConfirm:{error}"
+    ]
+   ]
+  },
+  {
+   "step": "no notes folder",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "deleted, no folder",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "window.confirm",
+     "notes.deleteFolderConfirm:{error}"
+    ],
+    [
+     "dialog.deleteDirectory",
+     "loose"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo:note-deleted",
+     {
+      "path": "loose"
+     }
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[\"C:/ws/notes/f\",\"C:/ws/notes/f/sub\",\"C:/ws/notes/fother\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[\"C:/ws/notes/f/sub\"]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/f",
+      "C:/ws/notes/f/sub",
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/f": [],
+      "C:/ws/notes/f/sub": [],
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "delete a folder: forget only with an unreadable cache, and with no notes folder": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "cache not JSON",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "f"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/f\"]"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Failed to update vector cache:",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/fother/z.md": "z"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "cache refused",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "f"
+    ],
+    [
+     "dialog.readFile",
+     "C:/ws/notes/.notes_vectors.json"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/fother/z.md": "z"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "no notes folder",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "forget, no folder",
+   "value": true,
+   "changed": [],
+   "journal": [
+    [
+     "showConfirm",
+     "notes.deleteFolder:{error}",
+     "notes.deleteFolderConfirm:{error}",
+     true,
+     "loose"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/ws/notes/f\",\"loose\"]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_pinned_folders",
+     "[]"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_fav_folders",
+     "[]"
+    ],
+    [
+     "window.dispatchEvent",
+     "mnemo-notes-meta-change",
+     null
+    ],
+    [
+     "setExpandedFolders",
+     [
+      "C:/ws/notes/f",
+      "C:/ws/notes/f/sub",
+      "C:/ws/notes/g"
+     ]
+    ],
+    [
+     "setSubFolderFiles",
+     {
+      "C:/ws/notes/f": [],
+      "C:/ws/notes/f/sub": [],
+      "C:/ws/notes/g": [],
+      "C:/ws/notes/fother": []
+     }
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "import: a folder with notes, wrapped files, skipped ones, failures": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "import",
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFolder"
+    ],
+    [
+     "setLoading",
+     true
+    ],
+    [
+     "dialog.readDir",
+     "D:/src"
+    ],
+    [
+     "dialog.readFile",
+     "D:/src/note.md"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/note.md",
+     "# note"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key",
+      "C:/ws/notes/note.md": "# note"
+     }
+    ],
+    [
+     "dialog.readFile",
+     "D:/src/data.json"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/data.json.md",
+     "# data.json\n\n```json\n{\"a\":1}\n```\n"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key",
+      "C:/ws/notes/data.json.md": "# data.json\n\n```json\n{\"a\":1}\n```\n"
+     }
+    ],
+    [
+     "dialog.mkdir",
+     "C:/ws/notes/sub"
+    ],
+    [
+     "dialog.readDir",
+     "D:/src/sub"
+    ],
+    [
+     "dialog.readFile",
+     "D:/src/sub/deep.txt"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/sub/deep.txt",
+     "deep"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/ws/notes/sub/broken"
+    ],
+    [
+     "dialog.readDir",
+     "D:/src/sub/broken"
+    ],
+    [
+     "dialog.readFile",
+     "D:/src/sub/broken/ok.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Import could not read D:/src/sub/broken/ok.md:",
+     null
+    ],
+    [
+     "dialog.readFile",
+     "D:/src/sub/x.yaml"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/sub/x.yaml.md",
+     "# x.yaml\n\n````yaml\nk: ```v```\n````\n"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key",
+      "C:/ws/notes/sub/x.yaml.md": "# x.yaml\n\n````yaml\nk: ```v```\n````\n"
+     }
+    ],
+    [
+     "dialog.readFile",
+     "D:/src/bad.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Import could not read D:/src/bad.md:",
+     "EACCES"
+    ],
+    [
+     "dialog.readFile",
+     "D:/src/list.csv"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/list.csv.md",
+     "# list.csv\n\n```csv\na,b\n```\n"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key",
+      "C:/ws/notes/list.csv.md": "# list.csv\n\n```csv\na,b\n```\n"
+     }
+    ],
+    [
+     "dialog.mkdir",
+     "C:/ws/notes/gone"
+    ],
+    [
+     "dialog.readDir",
+     "D:/src/gone"
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ],
+    [
+     "notify",
+     "info",
+     "notes.importComplete({\"files\":4,\"folders\":2})\nnotes.importSkipped({\"count\":5,\"formats\":\".png, .unreadable, .noext\"})"
+    ],
+    [
+     "setLoading",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "import: cancelled, nothing skipped, thrown, no notes folder": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "cancelled",
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFolder"
+    ],
+    [
+     "setLoading",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "imported",
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFolder"
+    ],
+    [
+     "setLoading",
+     true
+    ],
+    [
+     "dialog.readDir",
+     "E:/clean"
+    ],
+    [
+     "dialog.readFile",
+     "E:/clean/one.md"
+    ],
+    [
+     "dialog.writeFile",
+     "C:/ws/notes/one.md",
+     "one"
+    ],
+    [
+     "setFileContents",
+     {
+      "C:/ws/notes/a.md": "a",
+      "C:/ws/notes/f/x.md": "x",
+      "C:/ws/notes/f/sub/y.md": "y",
+      "C:/ws/notes/fother/z.md": "z",
+      "C:/ws/notes/f": "folder-key",
+      "C:/ws/notes/one.md": "one"
+     }
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes",
+     null
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/f/sub",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/g",
+     true
+    ],
+    [
+     "refreshDir",
+     "C:/ws/notes/fother",
+     true
+    ],
+    [
+     "notify",
+     "info",
+     "notes.importComplete({\"files\":1,\"folders\":0})"
+    ],
+    [
+     "setLoading",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "thrown",
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFolder"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Import folder error:",
+     "Error: dialog"
+    ],
+    [
+     "notify",
+     "error",
+     "notes.importError({\"error\":\"Error: dialog\"})"
+    ],
+    [
+     "setLoading",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "no notes folder",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "no folder",
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "identities follow their inputs": [
+  {
+   "step": "mount",
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "new subFolderFiles",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new refreshDir",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new t",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new notify",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new setLoading",
+   "changed": [
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new showConfirm",
+   "changed": [
+    "deleteNote",
+    "handleDeleteFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new setExpandedFolders",
+   "changed": [
+    "handleRenameConfirm",
+    "handleDeleteFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new setSubFolderFiles",
+   "changed": [
+    "handleRenameConfirm",
+    "handleDeleteFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "new setFileContents",
+   "changed": [
+    "deleteNote",
+    "handleRenameConfirm",
+    "handleDeleteFolder",
+    "handleImportFolder"
+   ],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

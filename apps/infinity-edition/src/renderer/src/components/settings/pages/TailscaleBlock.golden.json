@@ -1,0 +1,485 @@
+{
+ "the read and every state": [
+  {
+   "label": "reading",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 4px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--text-muted);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader animate-spin\"><path d=\"M12 2v4\"></path><path d=\"m16.2 7.8 2.9-2.9\"></path><path d=\"M18 12h4\"></path><path d=\"m16.2 16.2 2.9 2.9\"></path><path d=\"M12 18v4\"></path><path d=\"m4.9 19.1 2.9-2.9\"></path><path d=\"M2 12h4\"></path><path d=\"m4.9 4.9 2.9 2.9\"></path></svg> p2p.tailscale.reading</span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()"
+   ]
+  },
+  {
+   "label": "refused",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 4px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.state.unreadable</span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":false,\"error\":\"NO_CLI\"}"
+   ]
+  },
+  {
+   "label": "refused, pro",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 4px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.state.unreadable<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · NO_CLI</span></span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":false,\"error\":\"NO_CLI\"}"
+   ]
+  },
+  {
+   "label": "thrown, pro",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 4px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.state.unreadable<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · status gone</span></span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "reject mnemo.p2p.tailscaleStatus -> \"status gone\""
+   ]
+  },
+  {
+   "label": "thrown, not an Error, pro",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 4px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.state.unreadable<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · plain</span></span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "reject mnemo.p2p.tailscaleStatus -> \"plain\""
+   ]
+  },
+  {
+   "label": "not installed, one click",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>p2p.tailscale.install</button></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "not installed, a download page",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>p2p.tailscale.download</button></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":false,\"error\":null}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "service down",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.daemon-down</span></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"daemon-down\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":\"no tailscaled\"}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "service down, pro",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.daemon-down<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · no tailscaled</span></span></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"daemon-down\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":\"no tailscaled\"}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "signed out",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.needs-login</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"needs-login\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "awaiting approval",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.needs-approval</span></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"needs-approval\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "stopped",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.stopped</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"stopped\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "starting",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.starting</span></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"starting\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "unreadable, pro",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.state.unreadable<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · garbled</span></span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg> p2p.tailscale.retry</button></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"unreadable\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":\"garbled\"}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "running, no address",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"—\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"running\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 30000"
+   ]
+  },
+  {
+   "label": "running, pro, a host name",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · desk</span></span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"running\",\"ipv4\":\"100.88.1.2\",\"hostName\":\"desk\",\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 30000"
+   ]
+  },
+  {
+   "label": "running, pro, no host name",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"running\",\"ipv4\":\"100.88.1.2\",\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 30000"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "polling and retry": [
+  {
+   "label": "unreadable",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.state.unreadable</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg> p2p.tailscale.retry</button></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"unreadable\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "retried: refused, the old state kept",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.state.unreadable</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg> p2p.tailscale.retry</button></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":false,\"error\":\"BUSY\"}"
+   ]
+  },
+  {
+   "label": "four seconds: signed out",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.needs-login</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"needs-login\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "clearInterval ",
+    "setInterval 4000"
+   ]
+  },
+  {
+   "label": "four more: running",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"running\",\"ipv4\":\"100.88.1.2\",\"hostName\":\"desk\",\"oneClickInstall\":true,\"error\":null}}",
+    "clearInterval ",
+    "setInterval 30000"
+   ]
+  },
+  {
+   "label": "running polls slower: nothing at four",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "thirty seconds: the read thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "reject mnemo.p2p.tailscaleStatus -> \"late\""
+   ]
+  },
+  {
+   "label": "unmount: no more reads",
+   "html": "<div></div>",
+   "journal": [
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "install and sign in": [
+  {
+   "label": "installing",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader animate-spin\"><path d=\"M12 2v4\"></path><path d=\"m16.2 7.8 2.9-2.9\"></path><path d=\"M18 12h4\"></path><path d=\"m16.2 16.2 2.9 2.9\"></path><path d=\"M12 18v4\"></path><path d=\"m4.9 19.1 2.9-2.9\"></path><path d=\"M2 12h4\"></path><path d=\"m4.9 4.9 2.9 2.9\"></path></svg>p2p.tailscale.installing</button></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000",
+    "call mnemo.p2p.tailscaleInstall()"
+   ]
+  },
+  {
+   "label": "the installer started",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>p2p.tailscale.install</button><span style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.installerLaunched</span></div></div>",
+   "journal": [
+    "settle mnemo.p2p.tailscaleInstall -> {\"success\":true,\"data\":{\"mode\":\"installer-launched\",\"file\":\"ts.exe\"}}",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "install: a download page",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>p2p.tailscale.install</button><span style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.downloadPage</span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleInstall()",
+    "settle mnemo.p2p.tailscaleInstall -> {\"success\":true,\"data\":{\"mode\":\"download-page\"}}",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "install: a refused signature, pro",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>p2p.tailscale.install</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.signatureRefused<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · SIGNER_NOT_TAILSCALE: O=Evil</span></span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleInstall()",
+    "settle mnemo.p2p.tailscaleInstall -> {\"success\":false,\"error\":\"SIGNER_NOT_TAILSCALE: O=Evil\"}",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "install: thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>p2p.tailscale.install</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.failed<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · install gone</span></span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleInstall()",
+    "reject mnemo.p2p.tailscaleInstall -> \"install gone\"",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "install: thrown, not an Error",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.not-installed</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line></svg>p2p.tailscale.install</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.failed<span style=\"font-family: var(--font-mono, monospace); font-size: 11px;\"> · plain</span></span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleInstall()",
+    "reject mnemo.p2p.tailscaleInstall -> \"plain\"",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "an answer after unmount: nothing",
+   "html": "<div></div><div></div>",
+   "journal": [
+    "clearInterval ",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000",
+    "call mnemo.p2p.tailscaleInstall()",
+    "clearInterval ",
+    "settle mnemo.p2p.tailscaleInstall -> {\"success\":true,\"data\":{\"mode\":\"download-page\"}}",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"not-installed\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "connect: the login page",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.stopped</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button><span style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.loginPage</span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"stopped\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 4000",
+    "call mnemo.p2p.tailscaleConnect()",
+    "settle mnemo.p2p.tailscaleConnect -> {\"success\":true,\"data\":{\"mode\":\"login-page\",\"url\":\"https://login\"}}",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"stopped\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "connect: connected",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.stopped</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleConnect()",
+    "settle mnemo.p2p.tailscaleConnect -> {\"success\":true,\"data\":{\"mode\":\"connected\"}}",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"stopped\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "connect: no answer",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.stopped</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.connectNoAnswer</span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleConnect()",
+    "settle mnemo.p2p.tailscaleConnect -> {\"success\":false,\"error\":\"CONNECT_NO_ANSWER\"}",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"stopped\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "connect: thrown",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.stopped</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.failed</span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleConnect()",
+    "reject mnemo.p2p.tailscaleConnect -> \"connect gone\"",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"stopped\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "connect: thrown, not an Error",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.5;\">p2p.tailscale.state.stopped</span><button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-in\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"></path><polyline points=\"10 17 15 12 10 7\"></polyline><line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\"></line></svg>p2p.tailscale.connect</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555);\">p2p.tailscale.failed</span></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleConnect()",
+    "reject mnemo.p2p.tailscaleConnect -> \"plain\"",
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"stopped\",\"ipv4\":null,\"hostName\":null,\"oneClickInstall\":true,\"error\":null}}"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div>",
+   "journal": [
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "running: share and the card": [
+  {
+   "label": "running, offline",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "call mnemo.p2p.tailscaleStatus()",
+    "settle mnemo.p2p.tailscaleStatus -> {\"success\":true,\"data\":{\"state\":\"running\",\"ipv4\":\"100.88.1.2\",\"hostName\":\"desk\",\"oneClickInstall\":true,\"error\":null}}",
+    "setInterval 30000"
+   ]
+  },
+  {
+   "label": "the share steps",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"true\">p2p.tailscale.shareToggleClose</button><div data-testid=\"tailscale-share-steps\" style=\"display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 8px;\"><p style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary);\">p2p.tailscale.shareIntro</p><ol style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin: 0px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;\"><li>p2p.tailscale.shareStep1 <button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg> p2p.tailscale.shareOpenConsole</button></li><li>p2p.tailscale.shareStep2 {\"name\":\"desk\"}</li><li>p2p.tailscale.shareStep3</li><li>p2p.tailscale.shareStep4</li></ol><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.shareScope</p></div><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "console refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"true\">p2p.tailscale.shareToggleClose</button><div data-testid=\"tailscale-share-steps\" style=\"display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 8px;\"><p style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary);\">p2p.tailscale.shareIntro</p><ol style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin: 0px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;\"><li>p2p.tailscale.shareStep1 <button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg> p2p.tailscale.shareOpenConsole</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555); display: block;\">p2p.tailscale.consoleFailed</span></li><li>p2p.tailscale.shareStep2 {\"name\":\"desk\"}</li><li>p2p.tailscale.shareStep3</li><li>p2p.tailscale.shareStep4</li></ol><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.shareScope</p></div><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "call mnemo.openExternal(\"https://login.tailscale.com/admin/machines\")",
+    "settle mnemo.openExternal -> {\"success\":false,\"error\":\"BLOCKED\"}"
+   ]
+  },
+  {
+   "label": "an old preload: no answer",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"true\">p2p.tailscale.shareToggleClose</button><div data-testid=\"tailscale-share-steps\" style=\"display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 8px;\"><p style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary);\">p2p.tailscale.shareIntro</p><ol style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin: 0px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;\"><li>p2p.tailscale.shareStep1 <button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg> p2p.tailscale.shareOpenConsole</button></li><li>p2p.tailscale.shareStep2 {\"name\":\"desk\"}</li><li>p2p.tailscale.shareStep3</li><li>p2p.tailscale.shareStep4</li></ol><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.shareScope</p></div><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "call mnemo.openExternal(\"https://login.tailscale.com/admin/machines\")",
+    "settle mnemo.openExternal -> undefined"
+   ]
+  },
+  {
+   "label": "console thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"true\">p2p.tailscale.shareToggleClose</button><div data-testid=\"tailscale-share-steps\" style=\"display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 8px;\"><p style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary);\">p2p.tailscale.shareIntro</p><ol style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin: 0px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;\"><li>p2p.tailscale.shareStep1 <button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg> p2p.tailscale.shareOpenConsole</button><span style=\"font-size: 11px; color: var(--accent-danger-text, #ff5555); display: block;\">p2p.tailscale.consoleFailed</span></li><li>p2p.tailscale.shareStep2 {\"name\":\"desk\"}</li><li>p2p.tailscale.shareStep3</li><li>p2p.tailscale.shareStep4</li></ol><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.shareScope</p></div><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "call mnemo.openExternal(\"https://login.tailscale.com/admin/machines\")",
+    "reject mnemo.openExternal -> \"shell gone\"",
+    "console.warn [TailscaleBlock] opening the Tailscale console failed: \"[Error shell gone]\""
+   ]
+  },
+  {
+   "label": "console opened",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"true\">p2p.tailscale.shareToggleClose</button><div data-testid=\"tailscale-share-steps\" style=\"display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 8px;\"><p style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary);\">p2p.tailscale.shareIntro</p><ol style=\"font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin: 0px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;\"><li>p2p.tailscale.shareStep1 <button type=\"button\" style=\"background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg> p2p.tailscale.shareOpenConsole</button></li><li>p2p.tailscale.shareStep2 {\"name\":\"desk\"}</li><li>p2p.tailscale.shareStep3</li><li>p2p.tailscale.shareStep4</li></ol><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.shareScope</p></div><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": [
+    "call mnemo.openExternal(\"https://login.tailscale.com/admin/machines\")",
+    "settle mnemo.openExternal -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "the share steps closed",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "online, no card",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.resendInvite</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "online, the address missing from the card",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.notOnCard</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "online, the address on the card",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.resendInvite</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "offline again, the card holds it",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.hint</p><span style=\"font-size: 12px; color: var(--accent-success-text, #22c55e); line-height: 1.5;\">p2p.tailscale.running {\"ip\":\"100.88.1.2\"}</span><p style=\"font-size: 11px; color: var(--text-muted);\">p2p.tailscale.sameAccount</p><button type=\"button\" style=\"background: none; border: medium; padding: 0px; font-size: 11px; color: var(--text-muted); text-decoration: underline; cursor: pointer; align-self: flex-start;\" aria-expanded=\"false\">p2p.tailscale.shareToggleOpen</button><p style=\"font-size: 11px; color: var(--accent-orange, #f59e0b);\">p2p.tailscale.goOnline</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": [
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

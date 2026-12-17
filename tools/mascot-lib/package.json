@@ -1,0 +1,21 @@
+{
+  "name": "@mnemosyne-workspace/mascot-lib",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kawaii animated mascot library (Canvas 2D + SVG + Web gallery + headless video/sticker exporter) for YouTube videos and Mnemosyne OS scenes.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "mascot-export": "./bin/mascot-export.mjs",
+    "mascot-gallery": "./serve.mjs"
+  },
+  "scripts": {
+    "gallery": "node serve.mjs",
+    "build": "node scripts/build-bundle.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}

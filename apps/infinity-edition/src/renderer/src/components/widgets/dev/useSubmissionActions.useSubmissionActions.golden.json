@@ -1,0 +1,1536 @@
+{
+ "catalog read, refresh with ids, refresh fails": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     [
+      "atlas",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Could not refresh submission statuses (E_GATE)"
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     [
+      "atlas",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Could not refresh submission statuses (UNKNOWN)"
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     [
+      "atlas",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "No sovereign wallet available to sign the submission. Set up your wallet first."
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     [
+      "atlas",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "+5000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  }
+ ],
+ "empty catalog said unread, refresh without ids": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "+5000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": []
+  }
+ ],
+ "catalog refused": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     null
+    ]
+   ]
+  }
+ ],
+ "catalog without data": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  }
+ ],
+ "catalog thrown": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ],
+    [
+     "error",
+     "[DevDesktop] could not read the catalog:"
+    ]
+   ]
+  }
+ ],
+ "catalog never answers: unreadable at the deadline": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "+14999 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "+1 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": []
+  }
+ ],
+ "catalog answers after the deadline": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "+15000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": []
+  },
+  {
+   "step": "+5000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog answers late"
+    ]
+   ]
+  }
+ ],
+ "catalog not read": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "+5000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  }
+ ],
+ "catalog read switched off then on": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "readCatalog off",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "+20000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog answers late"
+    ]
+   ]
+  },
+  {
+   "step": "readCatalog on",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "+20000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog answers late"
+    ]
+   ]
+  }
+ ],
+ "unmounted before the catalog answers": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "+20000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog answers late"
+    ]
+   ]
+  }
+ ],
+ "unmounted with the read pending leaves no deadline running": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "count timers",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "pending timers",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "count timers",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "pending timers",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "catalog read 0 answers",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "+20000 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  }
+ ],
+ "an answer to a read switched off is ignored": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "readCatalog off",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "count timers",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "pending timers",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "catalog read 0 answers",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "readCatalog on",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "catalog read 1 answers",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": []
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     null
+    ]
+   ]
+  }
+ ],
+ "resubmit: ok, refused, refused without reason": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "resubmit(l1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Sent back for review."
+   },
+   "journal": [
+    [
+     "store",
+     "resubmitSubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "l1",
+      "status": "listed",
+      "createdAt": "2026-09-01T00:00:00Z",
+      "serverId": "s1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "resubmit(l1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Resubmit failed (E_R)"
+   },
+   "journal": [
+    [
+     "store",
+     "resubmitSubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "l1",
+      "status": "listed",
+      "createdAt": "2026-09-01T00:00:00Z",
+      "serverId": "s1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "resubmit(l1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Resubmit failed (UNKNOWN)"
+   },
+   "journal": [
+    [
+     "store",
+     "resubmitSubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "l1",
+      "status": "listed",
+      "createdAt": "2026-09-01T00:00:00Z",
+      "serverId": "s1"
+     }
+    ]
+   ]
+  }
+ ],
+ "retry: sent, wallet locked, failed": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "retry(f1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Submission received. The founders will review it."
+   },
+   "journal": [
+    [
+     "store",
+     "retrySubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "f1",
+      "status": "failed",
+      "createdAt": "2026-10-23T00:00:00Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "retry(f1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "No sovereign wallet available to sign the submission. Set up your wallet first."
+   },
+   "journal": [
+    [
+     "store",
+     "retrySubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "f1",
+      "status": "failed",
+      "createdAt": "2026-10-23T00:00:00Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "retry(f1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Submission failed (queue_full)"
+   },
+   "journal": [
+    [
+     "store",
+     "retrySubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "f1",
+      "status": "failed",
+      "createdAt": "2026-10-23T00:00:00Z"
+     }
+    ]
+   ]
+  }
+ ],
+ "unmounted while the store works": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "refresh()",
+   "state": {
+    "refreshing": true,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "store",
+     "refreshSubmissions",
+     [
+      "atlas",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "resubmit(l1)",
+   "state": {
+    "refreshing": true,
+    "resubmittingId": "l1",
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "store",
+     "resubmitSubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "l1",
+      "status": "listed",
+      "createdAt": "2026-09-01T00:00:00Z",
+      "serverId": "s1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "retry(f1)",
+   "state": {
+    "refreshing": true,
+    "resubmittingId": "f1",
+    "form": null,
+    "remove": null,
+    "line": "Signing with your sovereign wallet and sending to the hub…"
+   },
+   "journal": [
+    [
+     "store",
+     "retrySubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "f1",
+      "status": "failed",
+      "createdAt": "2026-10-23T00:00:00Z"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "addApp()",
+   "state": {
+    "refreshing": true,
+    "resubmittingId": "f1",
+    "form": {},
+    "remove": null,
+    "line": "Signing with your sovereign wallet and sending to the hub…"
+   },
+   "journal": []
+  },
+  {
+   "step": "form onSubmit submitted",
+   "state": {
+    "refreshing": true,
+    "resubmittingId": "f1",
+    "form": null,
+    "remove": null,
+    "line": "Signing with your sovereign wallet and sending to the hub…"
+   },
+   "journal": [
+    [
+     "store",
+     "sendSubmission",
+     {
+      "path": "p",
+      "name": "N",
+      "appId": "n",
+      "category": "System",
+      "icon": "I",
+      "description": "x",
+      "repoUrl": "r"
+     },
+     {}
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "state": {
+    "refreshing": true,
+    "resubmittingId": "f1",
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "release held",
+   "state": {
+    "refreshing": true,
+    "resubmittingId": "f1",
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "release",
+     "refreshSubmissions"
+    ],
+    [
+     "release",
+     "resubmitSubmission"
+    ],
+    [
+     "release",
+     "retrySubmission"
+    ],
+    [
+     "release",
+     "sendSubmission"
+    ]
+   ]
+  }
+ ],
+ "send an update, then cancel": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "sendUpdate(l1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": {
+     "prefill": {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x"
+     }
+    },
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "form onCancel",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  }
+ ],
+ "resume: nothing local, a live update draft, a new app draft": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "resumeDraft([l1])",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "resumeDraft([d1 l1])",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": {
+     "prefill": {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "new copy",
+      "repoUrl": "https://x"
+     }
+    },
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "form onSubmit draft",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Draft saved locally."
+   },
+   "journal": [
+    [
+     "store",
+     "saveDraft",
+     {
+      "path": "p",
+      "name": "N",
+      "appId": "n",
+      "category": "System",
+      "icon": "I",
+      "description": "x",
+      "repoUrl": "r"
+     },
+     "d1"
+    ]
+   ]
+  },
+  {
+   "step": "resumeDraft([d2])",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": {
+     "seed": {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "fresh",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x"
+     }
+    },
+    "remove": null,
+    "line": "Draft saved locally."
+   },
+   "journal": []
+  },
+  {
+   "step": "form onSubmitAsync",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": {
+     "seed": {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "fresh",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x"
+     }
+    },
+    "remove": null,
+    "line": "Draft saved locally."
+   },
+   "journal": [
+    [
+     "store",
+     "sendSubmission",
+     {
+      "path": "p",
+      "name": "N",
+      "appId": "n",
+      "category": "System",
+      "icon": "I",
+      "description": "x",
+      "repoUrl": "r"
+     },
+     {
+      "replacesId": "d2"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "form onCancel",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Draft saved locally."
+   },
+   "journal": []
+  }
+ ],
+ "form submitted: sent, wallet locked, failed": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "resumeDraft([d1 l1])",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": {
+     "prefill": {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "new copy",
+      "repoUrl": "https://x"
+     }
+    },
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "form onSubmit submitted",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Submission received. The founders will review it."
+   },
+   "journal": [
+    [
+     "store",
+     "sendSubmission",
+     {
+      "path": "p",
+      "name": "N",
+      "appId": "n",
+      "category": "System",
+      "icon": "I",
+      "description": "x",
+      "repoUrl": "r"
+     },
+     {
+      "replacesId": "d1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "addApp()",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": {},
+    "remove": null,
+    "line": "Submission received. The founders will review it."
+   },
+   "journal": []
+  },
+  {
+   "step": "form onSubmit submitted",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "No sovereign wallet available to sign the submission. Set up your wallet first."
+   },
+   "journal": [
+    [
+     "store",
+     "sendSubmission",
+     {
+      "path": "p",
+      "name": "N",
+      "appId": "n",
+      "category": "System",
+      "icon": "I",
+      "description": "x",
+      "repoUrl": "r"
+     },
+     {}
+    ]
+   ]
+  },
+  {
+   "step": "publishLinked(n)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": {
+     "seed": {
+      "path": "p",
+      "name": "N",
+      "appId": "n",
+      "category": "System",
+      "icon": "I",
+      "description": "x",
+      "repoUrl": "r"
+     }
+    },
+    "remove": null,
+    "line": "No sovereign wallet available to sign the submission. Set up your wallet first."
+   },
+   "journal": []
+  },
+  {
+   "step": "form onSubmit submitted",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Submission failed (E_S)"
+   },
+   "journal": [
+    [
+     "store",
+     "sendSubmission",
+     {
+      "path": "p",
+      "name": "N",
+      "appId": "n",
+      "category": "System",
+      "icon": "I",
+      "description": "x",
+      "repoUrl": "r"
+     },
+     {}
+    ]
+   ]
+  }
+ ],
+ "remove: cancel, then confirm": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "askRemove([d1 l1])",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": [
+     "d1",
+     "l1"
+    ],
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "remove onCancel",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "askRemove([l1])",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": [
+     "l1"
+    ],
+    "line": null
+   },
+   "journal": []
+  },
+  {
+   "step": "remove onConfirm",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": null
+   },
+   "journal": [
+    [
+     "store",
+     "removeSubmissionGroup",
+     [
+      {
+       "path": "link",
+       "name": "Atlas",
+       "appId": "atlas",
+       "category": "System",
+       "icon": "A",
+       "description": "d",
+       "repoUrl": "https://x",
+       "id": "l1",
+       "status": "listed",
+       "createdAt": "2026-09-01T00:00:00Z",
+       "serverId": "s1"
+      }
+     ]
+    ]
+   ]
+  }
+ ],
+ "a notice hides the unread line, then expires": [
+  {
+   "step": "mount",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": [
+    [
+     "catalog.get"
+    ]
+   ]
+  },
+  {
+   "step": "resubmit(l1)",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Sent back for review."
+   },
+   "journal": [
+    [
+     "store",
+     "resubmitSubmission",
+     {
+      "path": "link",
+      "name": "Atlas",
+      "appId": "atlas",
+      "category": "System",
+      "icon": "A",
+      "description": "d",
+      "repoUrl": "https://x",
+      "id": "l1",
+      "status": "listed",
+      "createdAt": "2026-09-01T00:00:00Z",
+      "serverId": "s1"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "+4999 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "Sent back for review."
+   },
+   "journal": []
+  },
+  {
+   "step": "+1 ms",
+   "state": {
+    "refreshing": false,
+    "resubmittingId": null,
+    "form": null,
+    "remove": null,
+    "line": "The store catalog could not be read: statuses stay as the gate reports them, none is marked live in the store."
+   },
+   "journal": []
+  }
+ ]
+}

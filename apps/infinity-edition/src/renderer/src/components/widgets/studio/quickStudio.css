@@ -1,0 +1,630 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * The studio's far view: quick creation (doc 92 §32).
+ *
+ * Theme variables only (style-cartouche §0): no colour is written here. Two
+ * scales live in this file. `.qs-far` is painted IN the plane, at the board's
+ * zoom, so its sizes come from the component (one `unit` per window). `.qs-pop`
+ * is portalled to the body and drawn at screen size, like any menu.
+ *
+ * Motion only while something happens (§7): the sweep runs on a tile that is
+ * drawing, the bar moves with real steps, the develop wipe plays once when a
+ * picture lands. A tile at rest is still.
+ */
+
+/* ── In the plane ─────────────────────────────────────────────────────────── */
+
+.qs-far {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+
+/* Each figure carries its own card: once there are pictures the window frame
+   goes (doc 59 §6.1), and a control lying bare on the plane is unreadable. */
+.qs-card {
+  background: var(--widget-raised-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-widget);
+}
+
+.qs-create {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  flex: 0 0 auto;
+}
+.qs-create:hover { border-color: var(--border-focus); }
+.qs-create[aria-expanded='true'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.qs-create .qs-glyph { color: var(--accent); flex: 0 0 auto; line-height: 1; }
+.qs-draft {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.qs-draft.empty { color: var(--text-muted); font-weight: 500; }
+.qs-count {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.qs-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.qs-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+}
+
+.qs-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.qs-tile.done { cursor: pointer; }
+.qs-tile.done:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.qs-tile.failed { border-color: color-mix(in srgb, var(--accent-danger-text) 45%, transparent); }
+
+.qs-pic {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface);
+  display: grid;
+  place-items: center;
+}
+.qs-pic > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* The latents, as the engine sends them: soft by nature, sharpening step by step. */
+.qs-pic > img.qs-latent { image-rendering: auto; }
+
+/* The print develops once, top to bottom: a wipe, never an animated filter. */
+.qs-pic > img.qs-develop { animation: qs-develop 900ms cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes qs-develop {
+  from { clip-path: inset(0 0 100% 0); opacity: .4; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+/* A cloud door answers in one piece: the sweep says it is working, the clock
+   says for how long. No percentage, because nothing measures one. */
+.qs-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,
+    transparent 30%,
+    color-mix(in srgb, var(--accent) 22%, transparent) 50%,
+    transparent 70%);
+  background-size: 250% 100%;
+  animation: qs-sweep 1.6s linear infinite;
+}
+.qs-sweep.slow { animation-duration: 2.6s; }
+@keyframes qs-sweep {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+.qs-big {
+  position: relative;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.1;
+}
+.qs-big.waiting { color: var(--text-muted); }
+/* A fact laid on the picture (its step, its release), readable over any image. */
+.qs-chip {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  border-radius: 999px;
+  background: var(--widget-raised-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.qs-err {
+  position: relative;
+  color: var(--accent-danger-text);
+  text-align: center;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+.qs-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  overflow: hidden;
+}
+.qs-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 300ms ease-out;
+}
+.qs-bar.busy > i {
+  width: 30%;
+  animation: qs-indet 1.4s ease-in-out infinite;
+}
+@keyframes qs-indet {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+.qs-foot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.qs-model-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.qs-state {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.qs-state.ok { color: var(--accent-success-text); }
+.qs-state.bad { color: var(--accent-danger-text); }
+.qs-state.local { color: var(--accent-info-text); }
+
+.qs-corner {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--widget-raised-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  line-height: 1;
+  z-index: 1;
+}
+.qs-corner:hover { color: var(--text-primary); border-color: var(--border-focus); }
+
+/* ── At screen size: the composer ─────────────────────────────────────────── */
+
+/* The two places a picture can be drawn: cards, not a toggle (§33). */
+.qs-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.qs-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+.qs-side:hover { border-color: var(--border-focus); color: var(--text-primary); }
+.qs-side[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+}
+.qs-side-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.qs-side-name { font-size: 14px; font-weight: 700; }
+.qs-side-sub { font-size: 11px; color: var(--text-muted); }
+.qs-side[aria-pressed='true'] .qs-side-sub { color: var(--text-secondary); }
+
+/* The cloud's doors, one shown at a time. */
+.qs-doors {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.qs-door-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qs-door-chip:hover { color: var(--text-primary); border-color: var(--border-focus); }
+.qs-door-chip[aria-selected='true'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.qs-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+.qs-filter input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+/* What will be drawn, across both places. */
+.qs-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.qs-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 4px 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--text-primary);
+  font-size: 11.5px;
+}
+.qs-pick-rank {
+  min-width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+.qs-pick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.qs-pick > button {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+.qs-pick > button:hover { color: var(--text-primary); background: var(--bg-surface); }
+
+/* The delete question, centred at screen size. */
+.qs-dialog-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 12001;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg-void) 55%, transparent);
+}
+.qs-dialog {
+  position: relative;
+  width: min(420px, calc(100vw - 32px));
+}
+.qs-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.qs-choice:hover:not(:disabled) { border-color: var(--border-focus); }
+.qs-choice:disabled { opacity: .5; cursor: default; }
+.qs-choice.danger { border-color: color-mix(in srgb, var(--accent-danger-text) 45%, transparent); }
+.qs-choice.danger .qs-choice-name { color: var(--accent-danger-text); }
+.qs-choice-name { font-size: 13px; font-weight: 700; }
+.qs-choice-sub { font-size: 11.5px; color: var(--text-muted); }
+
+/* A tile's own acts, stacked in its corner. */
+.qs-acts {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+.qs-acts > .qs-corner { position: static; }
+
+.qs-pop {
+  position: fixed;
+  z-index: 12000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--widget-panel-solid);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-widget);
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.qs-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.qs-row.spread { justify-content: space-between; }
+
+.qs-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.qs-seg > button {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.qs-seg > button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.qs-seg > button:disabled { opacity: .45; cursor: default; }
+.qs-pop .qs-n {
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.qs-models {
+  max-height: 236px;
+  overflow-y: auto;
+  padding: 8px 8px 2px 2px;
+  align-content: start;
+}
+.qs-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.qs-model {
+  position: relative;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qs-model:hover { border-color: var(--border-focus); }
+.qs-model:disabled { opacity: .45; cursor: default; }
+.qs-model.chosen {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  overflow: visible;
+}
+/* ✓ on a cloud pick, its turn on a local one: the order IS the chain. */
+.qs-model.chosen::after {
+  content: attr(data-badge);
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.qs-model .qs-model-label,
+.qs-model .qs-model-sub { display: block; overflow: hidden; text-overflow: ellipsis; }
+.qs-model .qs-model-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+.qs-model.chosen .qs-model-sub { color: var(--text-secondary); }
+
+.qs-none {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  padding: 6px 2px;
+}
+
+.qs-prompt {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.qs-prompt:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.qs-prompt textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 84px;
+  max-height: 220px;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 10px 12px 40px;
+}
+.qs-prompt textarea::placeholder { color: var(--text-muted); }
+.qs-prompt .qs-tools {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.qs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qs-btn:hover:not(:disabled) { color: var(--text-primary); border-color: var(--border-focus); }
+.qs-btn:disabled { opacity: .45; cursor: default; }
+.qs-btn.primary {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 14px;
+}
+.qs-btn.working .qs-spin,
+.qs-none .qs-spin { animation: qs-turn 1s linear infinite; vertical-align: -2px; }
+@keyframes qs-turn { to { transform: rotate(360deg); } }
+
+.qs-shapes { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.qs-shapes > button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+.qs-shapes > button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.qs-shapes > button:hover { color: var(--text-primary); }
+
+.qs-fact { font-size: 11.5px; color: var(--text-muted); }
+.qs-fact.bad { color: var(--accent-danger-text); }
+
+@media (max-width: 480px) {
+  .qs-tiles { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .qs-row.spread { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-sweep,
+  .qs-bar.busy > i,
+  .qs-pic > img.qs-develop,
+  .qs-btn.working .qs-spin,
+  .qs-none .qs-spin { animation: none; }
+  .qs-bar > i { transition: none; }
+}

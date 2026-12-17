@@ -1,0 +1,160 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* The Films window (doc 200): the app's own theme (skill style-cartouche §0), the same
+   surfaces, borders, text colours and accent as Settings, scoped under .fp-root
+   so nothing leaks into the board. No colour is written here: every one is a
+   variable of globals.css, so the window follows the theme the person picked. */
+.fp-root {
+  color: var(--text-primary);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.fp-root .hud {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+.fp-root button {
+  cursor: pointer;
+  font: inherit;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.fp-root button:disabled { opacity: 0.45; cursor: default; }
+.fp-root button:hover:not(:disabled) { border-color: var(--border-active); color: var(--text-primary); }
+.fp-root button.primary,
+.fp-root .chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.fp-root .lab {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.fp-root button { padding: 6px 12px; cursor: pointer; font: inherit; font-size: 12px; }
+.fp-root audio { width: 100%; max-width: 320px; height: 30px; }
+
+.fp-top { display: flex; padding: 10px 12px; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fp-pad { padding: 16px; }
+.fp-error { color: var(--accent-danger-text); font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.fp-muted { color: var(--text-muted); font-size: 12px; margin: 0; }
+.fp-fault { color: var(--accent-danger-text); }
+.fp-ok-true { color: var(--accent-success-text); }
+
+.fp-body { flex: 1; display: grid; grid-template-columns: minmax(180px, 240px) 1fr; min-height: 0; }
+.fp-list { overflow: auto; padding: 0 8px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.fp-item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
+.fp-item-title { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+.fp-board { overflow: auto; padding: 0 12px 16px 4px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fp-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.fp-title { margin: 0; font-size: 17px; font-weight: 600; }
+.fp-root .fp-dir { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0.05em; text-transform: none; }
+
+/* The steps of the film: done in the accent, the current one in the info colour, the rest dim. */
+.fp-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.fp-step {
+  font-size: 11px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--border-subtle); border-radius: 999px; color: var(--text-muted);
+}
+.fp-step-done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.fp-step-now { color: var(--accent-info-text); border-color: var(--accent-info-text); background: color-mix(in srgb, var(--accent-info-text) 12%, transparent); }
+
+.fp-pieces { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.fp-piece { padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fp-piece-head { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.fp-badge { font-size: 11px; font-weight: 600; }
+.fp-badge.fp-st-missing { color: var(--text-muted); }
+.fp-badge.fp-st-draft { color: var(--accent-warning-text); }
+.fp-badge.fp-st-verified, .fp-badge.fp-st-approved { color: var(--accent-success-text); }
+.fp-badge.fp-st-fault { color: var(--accent-danger-text); }
+.fp-badge.fp-st-none { color: var(--text-muted); }
+.fp-piece.fp-st-fault { border-color: color-mix(in srgb, var(--accent-danger-text) 55%, transparent); }
+.fp-piece.fp-st-verified, .fp-piece.fp-st-approved { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.fp-piece.fp-st-none, .fp-piece.fp-st-missing { opacity: 0.75; }
+.fp-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fp-check { display: flex; gap: 6px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.fp-mark { font-family: var(--font-mono); width: 1.2em; flex: none; }
+.fp-check.fp-ok-true .fp-mark { color: var(--accent-success-text); }
+.fp-check.fp-ok-false .fp-mark, .fp-check.fp-ok-false { color: var(--accent-danger-text); }
+.fp-check.fp-ok-null .fp-mark { color: var(--accent-warning-text); }
+
+.fp-two { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.fp-card { padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fp-cost { margin: 0; font-family: var(--font-mono); font-size: 18px; color: var(--accent-warning-text); }
+
+.fp-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fp-line {
+  display: grid; grid-template-columns: 24ch 1fr minmax(160px, 320px); gap: 10px; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--border-subtle);
+}
+.fp-tc { font-family: var(--font-mono); font-size: 11px; color: var(--accent-warning-text); font-variant-numeric: tabular-nums; }
+.fp-line-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fp-line-text { margin: 0; font-size: 13px; }
+.fp-take { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.fp-thumbs { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.fp-stills { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.fp-thumb { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fp-thumb img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--bg-panel); border: 1px solid var(--border-subtle); }
+.fp-stills .fp-thumb img { aspect-ratio: 9 / 16; }
+.fp-thumb figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 12px; overflow-wrap: anywhere; }
+.fp-placeholder {
+  aspect-ratio: 1; display: grid; place-items: center; text-align: center; padding: 8px;
+  border: 1px dashed var(--border-focus); color: var(--text-muted); font-size: 12px;
+}
+
+.fp-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fp-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fp-reviews { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fp-review { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border-subtle); }
+.fp-answers { list-style: none; margin: 0; padding: 0 0 0 10px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.fp-unlinked summary { cursor: pointer; }
+.fp-rv-waiting { color: var(--accent-info-text); }
+.fp-rv-approved { color: var(--accent-success-text); }
+.fp-rv-changes { color: var(--accent-warning-text); }
+.fp-rv-rejected { color: var(--accent-danger-text); }
+
+/* The shooting script (doc 200 §14): parts fold, each shot is one row. */
+.fp-sc-part { border-top: 1px solid var(--border-subtle); padding-top: 8px; }
+.fp-sc-part > summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.fp-sc-part-title { font-size: 15px; font-weight: 600; }
+.fp-sc-seq { display: flex; flex-direction: column; gap: 4px; padding: 8px 0 0 12px; }
+.fp-sc-seq-head { display: flex; gap: 8px; align-items: baseline; }
+.fp-sc-seq-title { font-size: 13px; font-weight: 600; color: var(--accent-info-text); }
+.fp-sc-shots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fp-sc-shot {
+  display: grid; grid-template-columns: 12ch minmax(120px, 16ch) 1fr; gap: 8px; align-items: start;
+  padding: 4px 0; border-bottom: 1px solid var(--border-subtle);
+}
+.fp-sc-kinds { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.fp-sc-kind { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-subtle); }
+.fp-sc-cam { color: var(--accent-warning-text); }
+.fp-sc-screen { color: var(--accent-info-text); }
+.fp-sc-extract { color: var(--accent-danger-text); }
+.fp-sc-mg { color: var(--accent-success-text); }
+.fp-sc-say { margin: 0; font-size: 13px; }
+.fp-sc-todo { border-top: 1px solid var(--border-subtle); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.fp-sc-todo-done .fp-mark { color: var(--accent-success-text); }
+.fp-sc-todo-todo .fp-mark { color: var(--text-muted); }
+.fp-sc-todo-risk .fp-mark, .fp-sc-todo-risk { color: var(--accent-warning-text); }
+
+@media (max-width: 720px) {
+  .fp-sc-shot { grid-template-columns: 1fr; gap: 2px; }
+  .fp-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .fp-list { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+  .fp-item { min-width: 170px; }
+  .fp-line { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-root * { transition: none !important; animation: none !important; }
+}

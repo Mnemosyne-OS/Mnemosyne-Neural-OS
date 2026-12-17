@@ -1,0 +1,1180 @@
+{
+ "picker: opened for images, then videos; files chosen, one refused, one not media": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "open images",
+   "attachments": [],
+   "changed": [],
+   "journal": [
+    [
+     "input.click",
+     "image/*"
+    ]
+   ]
+  },
+  {
+   "step": "open videos",
+   "attachments": [],
+   "changed": [],
+   "journal": [
+    [
+     "input.click",
+     "video/*"
+    ]
+   ]
+  },
+  {
+   "step": "chosen",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.png"
+    },
+    {
+     "kind": "video",
+     "name": "c.mp4"
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "readFileAsMediaAttachment",
+     "a.png",
+     "image/png"
+    ],
+    [
+     "readFileAsMediaAttachment",
+     "b.png",
+     "image/png"
+    ],
+    [
+     "console.error",
+     "[chat] media attach failed:",
+     "Error: too big"
+    ],
+    [
+     "readFileAsMediaAttachment",
+     "c.mp4",
+     "video/mp4"
+    ]
+   ]
+  },
+  {
+   "step": "nothing chosen",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.png"
+    },
+    {
+     "kind": "video",
+     "name": "c.mp4"
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "remove first",
+   "attachments": [
+    {
+     "kind": "video",
+     "name": "c.mp4"
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "picker: no input mounted": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "open",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "document: chosen and extracted, truncated": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "attach",
+   "attachments": [
+    {
+     "kind": "document",
+     "name": "doc.pdf",
+     "text": "texte",
+     "truncated": true
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFile",
+     [
+      {
+       "name": "Documents",
+       "extensions": [
+        "pdf",
+        "docx",
+        "md",
+        "mdx",
+        "markdown",
+        "txt",
+        "text",
+        "rst",
+        "tex",
+        "csv",
+        "tsv",
+        "json",
+        "jsonl",
+        "yaml",
+        "yml",
+        "log",
+        "html",
+        "htm",
+        "xml"
+       ]
+      }
+     ]
+    ],
+    [
+     "conversation.extractDocument",
+     "C:/doc.pdf"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "document: cancelled, refused, refused silently, thrown": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "cancelled",
+   "attachments": [],
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFile",
+     [
+      {
+       "name": "Documents",
+       "extensions": [
+        "pdf",
+        "docx",
+        "md",
+        "mdx",
+        "markdown",
+        "txt",
+        "text",
+        "rst",
+        "tex",
+        "csv",
+        "tsv",
+        "json",
+        "jsonl",
+        "yaml",
+        "yml",
+        "log",
+        "html",
+        "htm",
+        "xml"
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "refused",
+   "attachments": [],
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFile",
+     [
+      {
+       "name": "Documents",
+       "extensions": [
+        "pdf",
+        "docx",
+        "md",
+        "mdx",
+        "markdown",
+        "txt",
+        "text",
+        "rst",
+        "tex",
+        "csv",
+        "tsv",
+        "json",
+        "jsonl",
+        "yaml",
+        "yml",
+        "log",
+        "html",
+        "htm",
+        "xml"
+       ]
+      }
+     ]
+    ],
+    [
+     "conversation.extractDocument",
+     "C:/a.pdf"
+    ],
+    [
+     "console.error",
+     "[chat] document extract failed:",
+     "UNREADABLE"
+    ]
+   ]
+  },
+  {
+   "step": "nothing",
+   "attachments": [],
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFile",
+     [
+      {
+       "name": "Documents",
+       "extensions": [
+        "pdf",
+        "docx",
+        "md",
+        "mdx",
+        "markdown",
+        "txt",
+        "text",
+        "rst",
+        "tex",
+        "csv",
+        "tsv",
+        "json",
+        "jsonl",
+        "yaml",
+        "yml",
+        "log",
+        "html",
+        "htm",
+        "xml"
+       ]
+      }
+     ]
+    ],
+    [
+     "conversation.extractDocument",
+     "C:/b.pdf"
+    ],
+    [
+     "console.error",
+     "[chat] document extract failed:",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "thrown",
+   "attachments": [],
+   "changed": [],
+   "journal": [
+    [
+     "dialog.selectFile",
+     [
+      {
+       "name": "Documents",
+       "extensions": [
+        "pdf",
+        "docx",
+        "md",
+        "mdx",
+        "markdown",
+        "txt",
+        "text",
+        "rst",
+        "tex",
+        "csv",
+        "tsv",
+        "json",
+        "jsonl",
+        "yaml",
+        "yml",
+        "log",
+        "html",
+        "htm",
+        "xml"
+       ]
+      }
+     ]
+    ],
+    [
+     "conversation.extractDocument",
+     "C:/c.pdf"
+    ],
+    [
+     "console.error",
+     "[chat] attachDocument error:",
+     "Error: ipc"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "document: no dialog bridge": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "attach",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "paste: media files, a data url, plain text, nothing": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "files",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "p.png"
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "readFileAsMediaAttachment",
+     "p.png",
+     "image/png"
+    ]
+   ]
+  },
+  {
+   "step": "data url",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "p.png"
+    },
+    {
+     "kind": "image",
+     "name": "pasted-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "text",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "p.png"
+    },
+    {
+     "kind": "image",
+     "name": "pasted-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "no clipboard",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "p.png"
+    },
+    {
+     "kind": "image",
+     "name": "pasted-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "drop: a collection, a bad collection, an empty one, files, a dragged thumbnail, plain text, nothing": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "collection",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/a.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/b.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/c.jpg"
+    ],
+    [
+     "console.warn",
+     "[chat] collection item skipped (unreadable and no thumb):",
+     "C:/c.jpg"
+    ]
+   ]
+  },
+  {
+   "step": "bad collection",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "console.warn",
+     "[chat] bad image-collection payload:",
+     "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    ]
+   ]
+  },
+  {
+   "step": "empty collection",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "files",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "video",
+     "name": "v.mp4"
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "readFileAsMediaAttachment",
+     "v.mp4",
+     "video/mp4"
+    ]
+   ]
+  },
+  {
+   "step": "uri list",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "video",
+     "name": "v.mp4"
+    },
+    {
+     "kind": "image",
+     "name": "dropped-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "plain",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "video",
+     "name": "v.mp4"
+    },
+    {
+     "kind": "image",
+     "name": "dropped-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "dropped-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ]
+   ]
+  },
+  {
+   "step": "text only",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "video",
+     "name": "v.mp4"
+    },
+    {
+     "kind": "image",
+     "name": "dropped-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "dropped-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "no transfer",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "a.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "b.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "video",
+     "name": "v.mp4"
+    },
+    {
+     "kind": "image",
+     "name": "dropped-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "dropped-image",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "drop: a collection over the cap": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "collection",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "0.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "1.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "2.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "3.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "4.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "5.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "6.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "7.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "8.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "9.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "10.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "image",
+     "name": "11.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "preventDefault"
+    ],
+    [
+     "console.warn",
+     "[chat] image collection capped at 12 (14 dropped in)"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/0.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/1.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/2.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/3.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/4.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/5.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/6.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/7.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/8.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/9.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/10.jpg"
+    ],
+    [
+     "readImageAsDataUrl",
+     "C:/11.jpg"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "routed images and documents, for this chat and others": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-images",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-images",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-images",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-images",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-images",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "readImageAsDataUrl",
+     "C:/x.jpg"
+    ]
+   ]
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[chat] a routed document had no name or no text, not attached"
+    ]
+   ]
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[chat] a routed document had no name or no text, not attached"
+    ]
+   ]
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[chat] a routed document had no name or no text, not attached"
+    ]
+   ]
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "console.warn",
+     "[chat] a routed document had no name or no text, not attached"
+    ]
+   ]
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "document",
+     "name": "r.md",
+     "text": "Rapport",
+     "truncated": true
+    }
+   ],
+   "changed": [],
+   "journal": [
+    [
+     "onDraft",
+     "Lis ceci"
+    ]
+   ]
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "document",
+     "name": "r.md",
+     "text": "Rapport",
+     "truncated": true
+    },
+    {
+     "kind": "document",
+     "name": "s.md",
+     "text": "Suite",
+     "truncated": false
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "image",
+     "name": "x.jpg",
+     "mimeType": "image/png",
+     "dataBase64": "iVBORw0KGgo="
+    },
+    {
+     "kind": "document",
+     "name": "r.md",
+     "text": "Rapport",
+     "truncated": true
+    },
+    {
+     "kind": "document",
+     "name": "s.md",
+     "text": "Suite",
+     "truncated": false
+    },
+    {
+     "kind": "document",
+     "name": "t.md",
+     "text": "Tiers",
+     "truncated": false
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "routed document without a draft receiver; no widget id hears nothing": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [
+    {
+     "kind": "document",
+     "name": "r.md",
+     "text": "Rapport",
+     "truncated": false
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "no widget id: routed events are not heard": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-document",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "event mnemo:attach-images",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the list set from outside": [
+  {
+   "step": "mount",
+   "attachments": [],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "set",
+   "attachments": [
+    {
+     "kind": "document",
+     "name": "x",
+     "text": "y",
+     "truncated": false
+    }
+   ],
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

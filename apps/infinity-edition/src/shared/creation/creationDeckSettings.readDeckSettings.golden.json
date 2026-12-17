@@ -1,0 +1,251 @@
+{
+ "null: every default": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "counts",
+    "split": "whole",
+    "look": {
+     "palette": "host",
+     "allure": "soft"
+    },
+    "motion": "full",
+    "modules": [],
+    "summaryModel": null,
+    "mascot": null
+   }
+  },
+  "asked": []
+ },
+ "a string: every default": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "counts",
+    "split": "whole",
+    "look": {
+     "palette": "host",
+     "allure": "soft"
+    },
+    "motion": "full",
+    "modules": [],
+    "summaryModel": null,
+    "mascot": null
+   }
+  },
+  "asked": []
+ },
+ "every field good": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "summary",
+    "split": "month",
+    "look": {
+     "palette": "plan",
+     "allure": "neon"
+    },
+    "motion": "calm",
+    "modules": [
+     "pixelfx",
+     "mascots"
+    ],
+    "summaryModel": "lfm",
+    "mascot": "chubi"
+   }
+  },
+  "asked": [
+   "chubi"
+  ]
+ },
+ "bad level, split, motion, look all at once": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "\"level\" must be one of counts, passages, summary.",
+    "\"split\" must be one of whole, month, quarter, year.",
+    "\"motion\" must be one of full, calm, still.",
+    "\"look.palette\" must be host or plan.",
+    "\"look.allure\" must be one of soft, crisp, glass, neon."
+   ]
+  },
+  "asked": []
+ },
+ "look not an object": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "counts",
+    "split": "whole",
+    "look": {
+     "palette": "host",
+     "allure": "soft"
+    },
+    "motion": "full",
+    "modules": [],
+    "summaryModel": null,
+    "mascot": null
+   }
+  },
+  "asked": []
+ },
+ "modules not a list": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "\"modules\" must be a list."
+   ]
+  },
+  "asked": []
+ },
+ "unknown module": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "\"modules\" holds an unknown extra: confetti."
+   ]
+  },
+  "asked": []
+ },
+ "module not installed": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "The extra mascots needs its cartridge, which is not installed."
+   ]
+  },
+  "asked": []
+ },
+ "summary without model": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "A summary needs the local model that writes it."
+   ]
+  },
+  "asked": []
+ },
+ "summary with an empty model": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "A summary needs the local model that writes it."
+   ]
+  },
+  "asked": []
+ },
+ "summary with an unknown model": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "The model gpt is not a local model installed on this machine."
+   ]
+  },
+  "asked": []
+ },
+ "summaryModel ignored below summary": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "passages",
+    "split": "whole",
+    "look": {
+     "palette": "host",
+     "allure": "soft"
+    },
+    "motion": "full",
+    "modules": [],
+    "summaryModel": null,
+    "mascot": null
+   }
+  },
+  "asked": []
+ },
+ "mascot default": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "counts",
+    "split": "whole",
+    "look": {
+     "palette": "host",
+     "allure": "soft"
+    },
+    "motion": "full",
+    "modules": [
+     "mascots"
+    ],
+    "summaryModel": null,
+    "mascot": "mnemo"
+   }
+  },
+  "asked": [
+   "mnemo"
+  ]
+ },
+ "mascot unknown": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "The character dragon is not one Mascot Studio draws."
+   ]
+  },
+  "asked": [
+   "dragon"
+  ]
+ },
+ "mascot not a string": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "The character 3 is not one Mascot Studio draws."
+   ]
+  },
+  "asked": []
+ },
+ "mascot ignored without the module": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "counts",
+    "split": "whole",
+    "look": {
+     "palette": "host",
+     "allure": "soft"
+    },
+    "motion": "full",
+    "modules": [],
+    "summaryModel": null,
+    "mascot": null
+   }
+  },
+  "asked": []
+ },
+ "first-pass problems stop before the mascot": {
+  "result": {
+   "ok": false,
+   "problems": [
+    "\"split\" must be one of whole, month, quarter, year."
+   ]
+  },
+  "asked": []
+ },
+ "null fields fall to defaults": {
+  "result": {
+   "ok": true,
+   "settings": {
+    "level": "counts",
+    "split": "whole",
+    "look": {
+     "palette": "host",
+     "allure": "soft"
+    },
+    "motion": "full",
+    "modules": [],
+    "summaryModel": null,
+    "mascot": null
+   }
+  },
+  "asked": []
+ }
+}

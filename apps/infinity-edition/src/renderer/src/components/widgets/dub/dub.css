@@ -1,0 +1,116 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* Dubbing window (doc 215 lot 3) — the house HUD (skill style-cartouche §1),
+   drawn on the APP THEME's variables, as the dream bridge explorer does:
+   Tony asked for the Jarvis look on the app's theme (2026-11-10). Every
+   colour below is a theme token or a mix of one; nothing is hardcoded. */
+.dub-root {
+  --h-holo: var(--accent);
+  --h-holo-dim: color-mix(in srgb, var(--accent) 45%, transparent);
+  --h-holo-faint: color-mix(in srgb, var(--accent) 22%, transparent);
+  --h-holo-glow: color-mix(in srgb, var(--accent) 8%, transparent);
+  --h-chosen: var(--accent-positive);
+  --h-chosen-fill: color-mix(in srgb, var(--accent-positive) 12%, transparent);
+  --h-chosen-edge: color-mix(in srgb, var(--accent-positive) 60%, transparent);
+  --h-warn: var(--accent-warning);
+  --h-danger: var(--accent-danger);
+  --glass-fill: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  --h-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  color: var(--text-primary);
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, var(--h-holo-glow), transparent 70%);
+  font-size: 13px;
+  overflow: hidden;
+}
+.dub-root *, .dub-root *::before, .dub-root *::after { box-sizing: border-box; }
+.dub-root .mono { font-family: var(--h-mono); font-variant-numeric: tabular-nums; }
+.dub-root .lab { color: var(--text-muted); font-size: 12px; }
+
+/* Corner brackets: eight 1 px strokes drawn by gradients over the glass. */
+.dub-hud, .dub-root button {
+  --h-c: var(--h-holo-dim);
+  border: 1px solid var(--h-holo-faint);
+  border-radius: 0;
+  background:
+    linear-gradient(var(--h-c), var(--h-c)) 0 0 / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 0 / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 0 / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 0 / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 100% / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 100% / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 100% / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 100% / 1px 12px no-repeat,
+    var(--glass-fill);
+}
+.dub-root button {
+  color: var(--text-primary);
+  font: inherit;
+  padding: 5px 11px;
+  cursor: pointer;
+}
+.dub-root button:hover:not(:disabled) { --h-c: var(--h-holo); }
+.dub-root button:disabled { opacity: 0.45; cursor: default; }
+.dub-root button.primary, .dub-root .chosen {
+  --h-c: var(--h-chosen);
+  --glass-fill: var(--h-chosen-fill);
+  border-color: var(--h-chosen-edge);
+}
+.dub-root select, .dub-root textarea {
+  border: 1px solid var(--h-holo-faint);
+  border-radius: 0;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font: inherit;
+  padding: 4px 6px;
+}
+.dub-root textarea { width: 100%; resize: vertical; min-height: 44px; }
+.dub-root textarea:focus, .dub-root select:focus { outline: 1px solid var(--h-holo); }
+
+.dub-form { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.dub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dub-file { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+.dub-consent { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+.dub-error { color: var(--accent-danger-text); }
+.dub-warn { color: var(--accent-warning-text); }
+
+.dub-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 10px; }
+.dub-list { display: flex; flex-direction: column; gap: 6px; overflow: auto; }
+.dub-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.dub-item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.dub-main { min-width: 0; overflow: auto; }
+.dub-pad { padding: 16px; }
+
+.dub-job { display: flex; flex-direction: column; gap: 10px; }
+.dub-job-head { display: flex; flex-direction: column; gap: 8px; }
+.dub-job-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.dub-steps { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.dub-step { padding: 3px 8px; border: 1px solid var(--h-holo-faint); color: var(--text-muted); font-family: var(--h-mono); font-size: 11px; }
+.dub-step.done { color: var(--text-secondary); border-color: var(--h-holo-dim); }
+.dub-step.current { color: var(--text-primary); border-color: var(--h-holo); box-shadow: 0 0 16px -6px var(--h-holo); }
+.dub-review { padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.dub-review p { margin: 0; }
+.dub-out { display: flex; flex-direction: column; gap: 4px; }
+.dub-out video { width: min(100%, 720px); background: var(--bg-void); }
+
+.dub-lines { width: 100%; border-collapse: collapse; }
+.dub-lines th { text-align: left; font-weight: 500; color: var(--text-muted); font-size: 11px; padding: 4px 6px; border-bottom: 1px solid var(--h-holo-faint); }
+.dub-lines td { vertical-align: top; padding: 6px; border-bottom: 1px solid var(--border-subtle); }
+.dub-lines td p { margin: 0 0 4px; }
+.dub-lines audio { height: 28px; max-width: 220px; display: block; margin-top: 4px; }
+.dub-line.too-long td { background: color-mix(in srgb, var(--h-danger) 7%, transparent); }
+.dub-badge { display: inline-block; font-family: var(--h-mono); font-size: 11px; padding: 2px 6px; border: 1px solid var(--h-holo-faint); color: var(--text-secondary); }
+.dub-badge.fits { border-color: var(--h-chosen-edge); color: var(--h-chosen); }
+.dub-badge.faster { border-color: var(--h-warn); color: var(--accent-warning-text); }
+.dub-badge.too-long { border-color: var(--h-danger); color: var(--accent-danger-text); }
+
+@media (max-width: 760px) {
+  .dub-body { grid-template-columns: 1fr; }
+  .dub-list { flex-direction: row; overflow-x: auto; }
+}

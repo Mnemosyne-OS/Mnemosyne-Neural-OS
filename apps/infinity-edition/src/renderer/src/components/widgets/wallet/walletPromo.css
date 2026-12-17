@@ -1,0 +1,444 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * walletPromo.css — the compact wallet's banner (WalletPromoRotator).
+ *
+ * Colours: every one is a variable of the app's theme (style-cartouche §0).
+ * `--wpr-tone` is only an alias that picks one of the theme's roles per slide: a
+ * price or a licence in the warning text, a feature in the accent, a team
+ * offer or the community in the info text (style-cartouche §1). It is a
+ * registered colour, so it glides from one slide's role to the next.
+ *
+ * Motion: a deliberate exception to style-cartouche §7, asked by Tony on
+ * 2026-11-12 (« fais péter le whaou »). The banner moves when a slide changes
+ * (halo sweep, shine, sparks, the text sliding in), while the pointer is on it
+ * (the halo orbits), and its progress bar runs while it waits. Hover and
+ * keyboard focus pause the bar, and so the rotation; reduced motion removes
+ * all of it and the dots turn the slides by hand. Transforms, opacity and
+ * box-shadow only, never an animated filter: the GPU also draws the scenes.
+ */
+
+@property --wpr-tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* Scoped to the banner: `data-tone` is also spoken by the cockpit cards and
+   the title bar's voice island, which must not catch this property. */
+.wpr[data-tone="licence"], .wpr-slide[data-tone="licence"] { --wpr-tone: var(--accent-warning-text); }
+.wpr[data-tone="accent"], .wpr-slide[data-tone="accent"] { --wpr-tone: var(--accent); }
+.wpr[data-tone="info"], .wpr-slide[data-tone="info"] { --wpr-tone: var(--accent-info-text); }
+
+/* The band left between the figures and « Expand ». A size container: the
+   banner fills what is left and leaves when too little is left to read. */
+.wpr-slot {
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wpr {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  max-height: 200px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--wpr-tone) 20%, transparent), transparent 62%),
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--wpr-tone) 10%, transparent), transparent 70%),
+    var(--bg-surface);
+  color: var(--text-primary);
+  transition: --wpr-tone 520ms ease;
+}
+
+/* The edge: a 1 px frame cut by a mask, with a conic light turning in it, so
+   a translucent theme (Glass) never shows the light through the card. Inside
+   the card's box, not over a border: `overflow: hidden` would clip that. */
+.wpr-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 1px;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--wpr-tone) 30%, var(--border-subtle));
+  /* Mask layers: only their alpha counts, the colour word is not drawn. */
+  -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+
+.wpr-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0turn,
+    transparent 0.55turn,
+    color-mix(in srgb, var(--wpr-tone) 60%, transparent) 0.75turn,
+    var(--wpr-tone) 0.86turn,
+    transparent 1turn
+  );
+  opacity: 0.55;
+  animation: wpr-sweep 1700ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.wpr:hover .wpr-halo {
+  opacity: 1;
+  animation: wpr-orbit 2600ms linear infinite;
+}
+
+@keyframes wpr-sweep {
+  from { rotate: 0deg; opacity: 1; }
+  to { rotate: 360deg; opacity: 0.55; }
+}
+
+@keyframes wpr-orbit {
+  to { rotate: 360deg; }
+}
+
+/* One pass of light across the card when a slide arrives. */
+.wpr-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--wpr-tone) 22%, transparent) 50%,
+    transparent 65%
+  );
+  translate: -100% 0;
+  animation: wpr-shine 1100ms 140ms ease-out both;
+}
+
+@keyframes wpr-shine {
+  to { translate: 100% 0; }
+}
+
+.wpr-eyebrow,
+.wpr-stage,
+.wpr-foot {
+  position: relative;
+  z-index: 1;
+}
+
+/* Small words in the tone are mixed toward the theme's text colour: a role
+   colour alone (the dark theme's violet accent) falls under 4.5:1 at 9 px. */
+.wpr-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--wpr-tone) 62%, var(--text-primary));
+}
+
+.wpr-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--wpr-tone) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wpr-tone) 45%, transparent);
+}
+
+/* The arriving and the leaving slide share one cell, so neither moves the
+   layout while they cross. */
+.wpr-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  align-items: center;
+}
+
+.wpr-stage > .wpr-slide {
+  grid-area: 1 / 1;
+}
+
+.wpr-slide {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.wpr-icon {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  /* A glyph needs 3:1: the dark theme's violet alone gave 2.85. */
+  color: color-mix(in srgb, var(--wpr-tone) 78%, var(--text-primary));
+  background: color-mix(in srgb, var(--wpr-tone) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wpr-tone) 40%, transparent);
+  transition: scale 260ms ease, box-shadow 260ms ease;
+}
+
+.wpr:hover .wpr-icon {
+  scale: 1.06;
+  box-shadow: 0 0 18px -4px var(--wpr-tone);
+}
+
+.wpr-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wpr-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--wpr-tone) 62%, var(--text-primary));
+}
+
+.wpr-title {
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.wpr-line {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Arrival: the icon pops with a ring and sparks, the words slide in after it.
+   `backwards`, not `both`: once arrived, the hover rules own scale again. */
+.wpr-in .wpr-icon {
+  animation:
+    wpr-pop 640ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards,
+    wpr-ring 1100ms 220ms ease-out;
+}
+
+.wpr-in .wpr-tag { animation: wpr-rise 420ms 40ms ease-out backwards; }
+.wpr-in .wpr-title { animation: wpr-rise 460ms 100ms ease-out backwards; }
+.wpr-in .wpr-line { animation: wpr-rise 480ms 180ms ease-out backwards; }
+
+.wpr-out {
+  pointer-events: none;
+  animation: wpr-leave 420ms ease-in both;
+}
+
+@keyframes wpr-pop {
+  from { scale: 0.55; rotate: -14deg; opacity: 0; }
+  60% { scale: 1.12; rotate: 4deg; opacity: 1; }
+  to { scale: 1; rotate: 0deg; opacity: 1; }
+}
+
+@keyframes wpr-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wpr-tone) 55%, transparent); }
+  to { box-shadow: 0 0 0 14px color-mix(in srgb, var(--wpr-tone) 0%, transparent); }
+}
+
+@keyframes wpr-rise {
+  from { opacity: 0; translate: 14px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes wpr-leave {
+  to { opacity: 0; translate: -18px 0; }
+}
+
+.wpr-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--wpr-tone);
+  opacity: 0;
+  pointer-events: none;
+  animation: wpr-spark 900ms var(--delay) ease-out both;
+}
+
+@keyframes wpr-spark {
+  0% { opacity: 0; translate: 0 0; scale: 0.4; }
+  20% { opacity: 1; }
+  100% { opacity: 0; translate: var(--dx) var(--dy); scale: 1; }
+}
+
+.wpr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+.wpr-dots {
+  display: flex;
+  align-items: center;
+}
+
+/* A 16 px target around a 6 px pill: the pill is the look, the button the aim. */
+.wpr-dot {
+  display: grid;
+  place-items: center;
+  height: 16px;
+  padding: 0 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.wpr-pill {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+.wpr-dot:hover .wpr-pill {
+  background: var(--text-muted);
+}
+
+.wpr-dot[aria-current="true"] .wpr-pill {
+  width: 22px;
+  background: color-mix(in srgb, var(--wpr-tone) 25%, transparent);
+}
+
+.wpr-dot:focus-visible {
+  outline: 2px solid var(--wpr-tone);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+
+/* The clock of the rotation: its end turns the slide (WalletPromoRotator). */
+.wpr-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--wpr-tone);
+  transform-origin: left center;
+  scale: 0 1;
+  animation: wpr-progress var(--wpr-slide-ms) linear forwards;
+}
+
+/* `:focus-visible`, not `:focus-within`: Chromium focuses a button on a mouse
+   click too, and a pressed dot would have held the rotation until the
+   person clicked elsewhere. A keyboard focus still holds it. */
+.wpr:hover .wpr-fill,
+.wpr:has(:focus-visible) .wpr-fill {
+  animation-play-state: paused;
+}
+
+@keyframes wpr-progress {
+  to { scale: 1 1; }
+}
+
+.wpr-cta {
+  position: relative;
+  overflow: hidden;
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--wpr-tone) 60%, transparent);
+  background: color-mix(in srgb, var(--wpr-tone) 16%, transparent);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, translate 200ms ease, box-shadow 200ms ease;
+}
+
+.wpr-cta:hover {
+  background: color-mix(in srgb, var(--wpr-tone) 26%, transparent);
+  border-color: var(--wpr-tone);
+  translate: 0 -1px;
+  box-shadow: 0 6px 16px -8px var(--wpr-tone);
+}
+
+/* A glint across the button under the pointer. */
+.wpr-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    color-mix(in srgb, var(--text-primary) 16%, transparent) 50%,
+    transparent 70%
+  );
+  translate: -120% 0;
+  transition: translate 650ms ease;
+  pointer-events: none;
+}
+
+.wpr-cta:hover::after {
+  translate: 120% 0;
+}
+
+.wpr-cta:focus-visible {
+  outline: 2px solid var(--wpr-tone);
+  outline-offset: 2px;
+}
+
+/* Too short a band to read a slide: the banner leaves rather than being cut.
+   Last in the file on purpose: a container query adds no specificity, so
+   placed before `.wpr` its `display: none` lost to `display: flex`. */
+@container (max-height: 112px) {
+  .wpr { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpr,
+  .wpr *,
+  .wpr *::before,
+  .wpr *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .wpr-fill { scale: 1 1; }
+  .wpr-out,
+  .wpr-spark,
+  .wpr-shine { display: none; }
+}

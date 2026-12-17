@@ -1,0 +1,662 @@
+{
+ "the status read, on both pages": [
+  {
+   "label": "reading",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.unreadable {\"error\":\"NO_ORCHESTRATOR\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":false,\"error\":\"NO_ORCHESTRATOR\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.unreadable {\"error\":\"NO_ORCHESTRATOR\"}</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "refused, no code",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.unreadable {\"error\":\"status failed\"}</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "thrown, a known code",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.unreadable {\"error\":\"nvidia.embed.errCode.IPC_TIMEOUT\"}</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "reject mnemo.embedSpace.status -> \"IPC_TIMEOUT\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "thrown, another code",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.unreadable {\"error\":\"boom\"}</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "reject mnemo.embedSpace.status -> \"boom\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the Vaults page: unreadable, hidden",
+   "html": "<div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":false,\"error\":\"X\"}",
+    "clearTimeout ",
+    "console.warn [EMBED-SPACE] vaults page: status unreadable, section hidden: X"
+   ]
+  },
+  {
+   "label": "the Vaults page: no card, hidden",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":null,\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\":null,\"outcome\":null},\"install…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the Vaults page: a card, framed",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button></div></section></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the Vaults page: reading, hidden",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button></div></section></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "closed before the status: nothing set",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "every now line, every refusal": [
+  {
+   "label": "on the CPU, a q8 file",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on the CPU, fp32 only, no counts",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpuFp32</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.counting</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" disabled=\"\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":\"—\"}</button></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":false},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":null,\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\":null,\"outcome\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on the card since a date",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCard {\"date\":\"20/05/2026\"}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.back {\"n\":900}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-back\">nvidia.embed.backBtn</button></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"done\",\"finishedAt\":\"2026-05-20T08:00:00Z\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":0,\"q8\":900},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on the card, no date, no q8 file",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCard {\"date\":\"—\"}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.back {\"n\":0}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" disabled=\"\" data-testid=\"embed-space-back\">nvidia.embed.backBtn</button></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":false},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"done\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"ra…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on the card, no counts",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCard {\"date\":\"—\"}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.back {\"n\":\"—\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" disabled=\"\" data-testid=\"embed-space-back\">nvidia.embed.backBtn</button></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"done\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":null,\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\":null,\"outcome…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "no card",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-refusal\">nvidia.embed.refusal.NO_GPU</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"NO_GPU\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"r…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "a slow probe",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-refusal\">nvidia.embed.refusal.GPU_PROBE_SLOW</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"GPU_PROBE_SLOW\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "another embedder",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-refusal\">nvidia.embed.refusal.EMBEDDER_NOT_LOCAL_E5</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"EMBEDDER_NOT_LOCAL_E5\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"sta…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "an unknown refusal",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"MARS\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rat…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "paused at boot",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-paused\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.pausedAtBoot</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-resume\">nvidia.embed.resume</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"migrating\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "ended with a reason and an error",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.q8\"}</p><div data-testid=\"embed-space-paused\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.endedWith {\"reason\":\"nvidia.embed.reason.DISK_FULL\"} (ENOSPC)</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-resume\">nvidia.embed.resume</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"migrating\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "ended, no reason",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-paused\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.endedWith {\"reason\":\"nvidia.embed.reason.STOPPED\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-resume\">nvidia.embed.resume</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"migrating\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "a card error",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-card-error\">nvidia.embed.cardError {\"error\":\"CUDA out of memory\"}</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress"
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the install": [
+  {
+   "label": "to install",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.installWhat {\"gb\":\"2.4\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-install\">nvidia.embed.install</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"ENGINE_NOT_INSTALLED\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"star…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "started",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><div data-testid=\"embed-space-installing\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.stage.start · nvidia.embed.pct {\"pct\":0}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\">nvidia.embed.cancel</button></div></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install()"
+   ]
+  },
+  {
+   "label": "a tick with bytes",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><div data-testid=\"embed-space-installing\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.stage.model · nvidia.embed.bytes {\"done\":\"0.3\",\"total\":\"2.4\"} · nvidia.embed.pct {\"pct\":12}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\">nvidia.embed.cancel</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "a tick without a total",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><div data-testid=\"embed-space-installing\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.stage.engine · nvidia.embed.pct {\"pct\":50}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\">nvidia.embed.cancel</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "ended: read again, a model file missing",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.installWhat {\"gb\":\"2.4\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-install\">nvidia.embed.install</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.cancelInstall()",
+    "settle mnemo.embedSpace.cancelInstall -> {\"success\":true}",
+    "settle mnemo.embedSpace.install -> {\"success\":true}",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"MODEL_FILE_MISSING\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"starte…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.installWhat {\"gb\":\"2.4\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-install\">nvidia.embed.install</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"nvidia.embed.errCode.NO_CUDA\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install()",
+    "settle mnemo.embedSpace.install -> {\"success\":false,\"error\":\"NO_CUDA\"}",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"MODEL_FILE_MISSING\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"starte…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused, no code",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.installWhat {\"gb\":\"2.4\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-install\">nvidia.embed.install</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"?\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install()",
+    "settle mnemo.embedSpace.install -> {\"success\":false}",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"MODEL_FILE_MISSING\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"starte…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.installWhat {\"gb\":\"2.4\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-install\">nvidia.embed.install</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"install gone\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.install()",
+    "reject mnemo.embedSpace.install -> \"install gone\"",
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":\"MODEL_FILE_MISSING\",\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"starte…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.installWhat {\"gb\":\"2.4\"}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-install\">nvidia.embed.install</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"install gone\"}</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress"
+   ]
+  }
+ ],
+ "the measure, the switch": [
+  {
+   "label": "ready to switch",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"q8\",\"phase\":\"idle\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null,\"rate\"…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the measure refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"nvidia.embed.errCode.UNPROVEN\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.bench()",
+    "setTimeout 180000",
+    "settle mnemo.embedSpace.bench -> {\"success\":false,\"error\":\"UNPROVEN\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the measure without data",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"?\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.bench()",
+    "setTimeout 180000",
+    "settle mnemo.embedSpace.bench -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the measure thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\">nvidia.embed.bench</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"bench gone\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.bench()",
+    "setTimeout 180000",
+    "reject mnemo.embedSpace.bench -> \"bench gone\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "measuring",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-bench\" disabled=\"\">nvidia.embed.benching</button><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.bench()",
+    "setTimeout 180000"
+   ]
+  },
+  {
+   "label": "the estimate",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-estimate\">nvidia.embed.estimate {\"ms\":\"4.3\",\"min\":1}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button></div></div>",
+   "journal": [
+    "settle mnemo.embedSpace.bench -> {\"success\":true,\"data\":{\"msPerPassage\":4.25}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the switch refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-estimate\">nvidia.embed.estimate {\"ms\":\"4.3\",\"min\":1}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"nvidia.embed.errCode.ALREADY_RUNNING\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.migrate -> {\"success\":false,\"error\":\"ALREADY_RUNNING\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the switch, no progress back",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-estimate\">nvidia.embed.estimate {\"ms\":\"4.3\",\"min\":1}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.migrate -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the switch thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-count\">nvidia.embed.toMove {\"n\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-estimate\">nvidia.embed.estimate {\"ms\":\"4.3\",\"min\":1}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--text-on-accent); border: medium;\" data-testid=\"embed-space-go\">nvidia.embed.go {\"n\":1200}</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"migrate gone\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "reject mnemo.embedSpace.migrate -> \"migrate gone\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the switch started",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":0,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":0}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.migrate -> {\"success\":true,\"data\":{\"running\":true,\"target\":\"fp32\",\"total\":1200,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":\"2026-06-01T10:00:00Z\",\"rate\":null,\"outcome\":null}}",
+    "clearTimeout ",
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCpu</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":0,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":0}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "clearInterval "
+   ]
+  }
+ ],
+ "the pass running, then done; the way back": [
+  {
+   "label": "running, 30 s in",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":10,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":30}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"migrating\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":true,\"target\":\"fp32\",\"total\":1200,\"done\":10,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":\"…",
+    "clearTimeout ",
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "the clock",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":10,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":33}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "a rate, failures, the vault",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":300,\"total\":1200} · NOTES</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":33} · nvidia.embed.rate {\"r\":\"12.5\",\"min\":2} · nvidia.embed.failed {\"n\":2}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "stop thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":300,\"total\":1200} · NOTES</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":33} · nvidia.embed.rate {\"r\":\"12.5\",\"min\":2} · nvidia.embed.failed {\"n\":2}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"stop gone\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.stop()",
+    "reject mnemo.embedSpace.stop -> \"stop gone\""
+   ]
+  },
+  {
+   "label": "done: read again, on the card",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCard {\"date\":\"01/06/2026\"}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.back {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-back\">nvidia.embed.backBtn</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"stop gone\"}</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "clearInterval ",
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"done\",\"finishedAt\":\"2026-06-01T10:05:00Z\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":0,\"q8\":1200},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,…",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the clock stopped",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCard {\"date\":\"01/06/2026\"}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.back {\"n\":1200}</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-back\">nvidia.embed.backBtn</button><p style=\"color: var(--accent-danger); font-size: 12px; line-height: 1.5; margin: 0px;\" role=\"alert\">nvidia.embed.err {\"code\":\"stop gone\"}</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "the way back started",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCard {\"date\":\"01/06/2026\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":0,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":0}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.migrate(\"q8\")",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.migrate -> {\"success\":true,\"data\":{\"running\":true,\"target\":\"q8\",\"total\":1200,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":\"2026-06-01T10:06:00Z\",\"rate\":null,\"outcome\":null}}",
+    "clearTimeout ",
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowCard {\"date\":\"01/06/2026\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":0,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":0}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "clearInterval "
+   ]
+  }
+ ],
+ "progress before any status; resumed": [
+  {
+   "label": "progress before the status: ignored",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.reading</p></div></div>",
+   "journal": [
+    "call mnemo.embedSpace.status({\"counts\":true})",
+    "setTimeout 15000",
+    "call mnemo.embedSpace.onInstallProgress(\"[fn]\")",
+    "call mnemo.embedSpace.onProgress(\"[fn]\")"
+   ]
+  },
+  {
+   "label": "resumed",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":0,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":0}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": [
+    "settle mnemo.embedSpace.status -> {\"success\":true,\"data\":{\"gpu\":{\"name\":\"RTX 4070\",\"vramMb\":12000},\"install\":null,\"files\":{\"card\":true,\"cpuFp32\":true,\"q8\":true},\"downloadBytes\":2400000000,\"state\":{\"target\":\"fp32\",\"phase\":\"migrating\"},\"refusal\":{\"fp32\":null,\"q8\":null},\"counts\":{\"fp32\":1200,\"q8\":0},\"progress\":{\"running\":false,\"target\":\"fp32\",\"total\":0,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":null…",
+    "clearTimeout ",
+    "call mnemo.embedSpace.migrate(\"fp32\")",
+    "setTimeout 15000",
+    "settle mnemo.embedSpace.migrate -> {\"success\":true,\"data\":{\"running\":true,\"target\":\"fp32\",\"total\":1200,\"done\":0,\"failed\":0,\"vaultsDone\":0,\"vaultsTotal\":0,\"current\":null,\"startedAt\":\"2026-06-01T10:00:00Z\",\"rate\":null,\"outcome\":null}}",
+    "clearTimeout ",
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 10px; font-size: 13px;\" data-testid=\"embed-space\"><p style=\"margin: 0px;\">nvidia.embed.sub</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\" data-testid=\"embed-space-now\">nvidia.embed.nowMigrating {\"target\":\"nvidia.embed.space.fp32\"}</p><div data-testid=\"embed-space-running\" style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"margin: 0px;\">nvidia.embed.progress {\"done\":0,\"total\":1200}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.clock {\"s\":0}</p><p style=\"color: var(--text-muted); font-size: 12px; line-height: 1.5; margin: 0px;\">nvidia.embed.duringPass</p><button style=\"align-self: flex-start; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle);\" data-testid=\"embed-space-stop\">nvidia.embed.stop</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.embedSpace.onInstallProgress",
+    "unsubscribe mnemo.embedSpace.onProgress",
+    "clearInterval "
+   ]
+  }
+ ]
+}

@@ -1,0 +1,563 @@
+{
+ "the card read": [
+  {
+   "label": "probing",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "an NVIDIA card",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": []
+  },
+  {
+   "label": "an NVIDIA card without a name or memory",
+   "html": "<div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected GeForce</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"vendor\":\"NVIDIA Corporation\",\"model\":\"GeForce\"},{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "an AMD card",
+   "html": "<div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--accent-success-text, #7dd3a0) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--accent-success-text, #7dd3a0) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--accent-success-text, #7dd3a0);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detectedOther AMD Radeon RX 7800 · 16000 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.gpuToggleSub\">nvidia.gpuToggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"AMD Radeon RX 7800\",\"vendor\":\"AMD\",\"vramTotal\":16000}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "an Intel card without a model",
+   "html": "<div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--accent-success-text, #7dd3a0) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--accent-success-text, #7dd3a0) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--accent-success-text, #7dd3a0);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detectedOther Intel</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.gpuToggleSub\">nvidia.gpuToggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"vendor\":\"Intel\",\"model\":\"\"}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "no card recognised",
+   "html": "<div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: var(--border-subtle); border-image: none; background: var(--bg-void, rgba(0,0,0,0.18)); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-muted);\"><span style=\"font-size: 16px;\">ⓘ</span><span>nvidia.noneDetected</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"Microsoft Basic Display\",\"vendor\":\"Microsoft\"}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "an empty list",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: var(--border-subtle); border-image: none; background: var(--bg-void, rgba(0,0,0,0.18)); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-muted);\"><span style=\"font-size: 16px;\">ⓘ</span><span>nvidia.detectUnknown</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "no metrics",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: var(--border-subtle); border-image: none; background: var(--bg-void, rgba(0,0,0,0.18)); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-muted);\"><span style=\"font-size: 16px;\">ⓘ</span><span>nvidia.detectUnknown</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> undefined",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "metrics thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: var(--border-subtle); border-image: none; background: var(--bg-void, rgba(0,0,0,0.18)); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-muted);\"><span style=\"font-size: 16px;\">ⓘ</span><span>nvidia.detectUnknown</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "reject mnemo.metrics.get -> \"metrics gone\"",
+    "clearTimeout ",
+    "console.error [NvidiaSettings] metrics.get failed — GPU list unknown: \"[Error metrics gone]\""
+   ]
+  },
+  {
+   "label": "the config off",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"false\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"cpu\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the config empty",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "no config",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"false\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> undefined",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the config thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"false\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error Error: config gone</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "reject mnemo.model.getConfig -> \"config gone\"",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "closed before the config: nothing set",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"cpu\"}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the config read, the card still probing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: var(--border-subtle); border-image: none; background: var(--bg-void, rgba(0,0,0,0.18)); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-muted);\"><span style=\"font-size: 16px;\">ⓘ</span><span>nvidia.detecting</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000"
+   ]
+  },
+  {
+   "label": "closed before the card: nothing set",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "reject mnemo.metrics.get -> \"late\"",
+    "clearTimeout ",
+    "console.error [NvidiaSettings] metrics.get failed — GPU list unknown: \"[Error late]\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the backend the model loaded on": [
+  {
+   "label": "unread: not an object",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.unreadable</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> \"nope\"",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "none loaded",
+   "html": "<div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.none</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":null}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on the CPU",
+   "html": "<div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.cpu</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"false\"}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on Vulkan, no layer count",
+   "html": "<div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpu {\"backend\":\"Vulkan\"}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"vulkan\"}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "partial on CUDA",
+   "html": "<div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":20,\"total\":33}<div style=\"color: var(--accent-warning-text, #ff9800); margin-top: 2px;\">nvidia.load.partial</div></div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":20,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "an unknown backend",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"rocm\",\"gpu\":33,\"total\":33}</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"rocm\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.unreadable</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "reject mnemo.model.getStatus -> \"status gone\"",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "console.error [NvidiaSettings] model.getStatus failed — backend unknown: \"[Error status gone]\"",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "asking: no line",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "closed before the status",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "settle mnemo.model.getStatus -> {\"localLoad\":null}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the switch and the restart": [
+  {
+   "label": "off: saved, the restart asked",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"false\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div style=\"padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.4; background: var(--accent-warning-bg, rgba(255,152,0,0.08)); border: 1px solid var(--accent-warning-border, rgba(255,152,0,0.2)); color: var(--accent-warning-text, #ff9800); display: flex; align-items: center; justify-content: space-between; gap: 12px;\"><span>⚠ nvidia.restartNotice</span><button style=\"flex-shrink: 0; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; background: rgb(245, 158, 11); border: medium; color: rgb(255, 255, 255); opacity: 1; transition: opacity 150ms;\">nvidia.restartBtn</button></div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "call mnemo.model.getStatus()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "settle mnemo.model.getStatus -> {\"localLoad\":{\"backend\":\"cuda\",\"gpuLayers\":33,\"totalLayers\":33}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.metrics.get()",
+    "setTimeout 15000",
+    "settle mnemo.metrics.get -> {\"gpuInfo\":{\"controllers\":[{\"model\":\"NVIDIA GeForce RTX 4070\",\"vendor\":\"NVIDIA\",\"vramTotal\":12281.6}]}}",
+    "clearTimeout ",
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"gpuBackend\":\"auto\",\"modelId\":\"lfm\"}}",
+    "clearTimeout ",
+    "call mnemo.model.saveConfig({\"local\":{\"gpuBackend\":\"cpu\",\"modelId\":\"lfm\"}})",
+    "setTimeout 15000",
+    "settle mnemo.model.saveConfig -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on: refused, reverted",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"false\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error Error: LOCKED</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> undefined",
+    "clearTimeout ",
+    "call mnemo.model.saveConfig({\"local\":{\"gpuBackend\":\"auto\"}})",
+    "setTimeout 15000",
+    "settle mnemo.model.saveConfig -> {\"success\":false,\"error\":\"LOCKED\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused, no reason",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"false\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error Error: save refused</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{}}",
+    "clearTimeout ",
+    "call mnemo.model.saveConfig({\"local\":{\"gpuBackend\":\"auto\"}})",
+    "setTimeout 15000",
+    "settle mnemo.model.saveConfig -> {\"success\":false}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the config thrown",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"false\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error Error: config gone</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "reject mnemo.model.getConfig -> \"config gone\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "saved again",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div style=\"padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.4; background: var(--accent-warning-bg, rgba(255,152,0,0.08)); border: 1px solid var(--accent-warning-border, rgba(255,152,0,0.2)); color: var(--accent-warning-text, #ff9800); display: flex; align-items: center; justify-content: space-between; gap: 12px;\"><span>⚠ nvidia.restartNotice</span><button style=\"flex-shrink: 0; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; background: rgb(245, 158, 11); border: medium; color: rgb(255, 255, 255); opacity: 1; transition: opacity 150ms;\">nvidia.restartBtn</button></div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.model.getConfig()",
+    "setTimeout 15000",
+    "settle mnemo.model.getConfig -> {\"local\":{\"modelId\":\"lfm\"}}",
+    "clearTimeout ",
+    "call mnemo.model.saveConfig({\"local\":{\"modelId\":\"lfm\",\"gpuBackend\":\"auto\"}})",
+    "setTimeout 15000",
+    "settle mnemo.model.saveConfig -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "restart refused",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div style=\"padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.4; background: var(--accent-warning-bg, rgba(255,152,0,0.08)); border: 1px solid var(--accent-warning-border, rgba(255,152,0,0.2)); color: var(--accent-warning-text, #ff9800); display: flex; align-items: center; justify-content: space-between; gap: 12px;\"><span>⚠ nvidia.restartNotice</span><button style=\"flex-shrink: 0; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; background: rgb(245, 158, 11); border: medium; color: rgb(255, 255, 255); opacity: 1; transition: opacity 150ms;\">nvidia.restartBtn</button></div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error NO_RELAUNCH</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.system.restart()",
+    "settle mnemo.system.restart -> {\"success\":false,\"error\":\"NO_RELAUNCH\"}"
+   ]
+  },
+  {
+   "label": "restart refused, no reason",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div style=\"padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.4; background: var(--accent-warning-bg, rgba(255,152,0,0.08)); border: 1px solid var(--accent-warning-border, rgba(255,152,0,0.2)); color: var(--accent-warning-text, #ff9800); display: flex; align-items: center; justify-content: space-between; gap: 12px;\"><span>⚠ nvidia.restartNotice</span><button style=\"flex-shrink: 0; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; background: rgb(245, 158, 11); border: medium; color: rgb(255, 255, 255); opacity: 1; transition: opacity 150ms;\">nvidia.restartBtn</button></div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error restart failed</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.system.restart()",
+    "settle mnemo.system.restart -> {\"success\":false}"
+   ]
+  },
+  {
+   "label": "restart thrown",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div style=\"padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.4; background: var(--accent-warning-bg, rgba(255,152,0,0.08)); border: 1px solid var(--accent-warning-border, rgba(255,152,0,0.2)); color: var(--accent-warning-text, #ff9800); display: flex; align-items: center; justify-content: space-between; gap: 12px;\"><span>⚠ nvidia.restartNotice</span><button style=\"flex-shrink: 0; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; background: rgb(245, 158, 11); border: medium; color: rgb(255, 255, 255); opacity: 1; transition: opacity 150ms;\">nvidia.restartBtn</button></div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error Error: restart gone</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.system.restart()",
+    "reject mnemo.system.restart -> \"restart gone\""
+   ]
+  },
+  {
+   "label": "restarting",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div style=\"padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.4; background: var(--accent-warning-bg, rgba(255,152,0,0.08)); border: 1px solid var(--accent-warning-border, rgba(255,152,0,0.2)); color: var(--accent-warning-text, #ff9800); display: flex; align-items: center; justify-content: space-between; gap: 12px;\"><span>⚠ nvidia.restartNotice</span><button style=\"flex-shrink: 0; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: default; white-space: nowrap; background: rgb(245, 158, 11); border: medium; color: rgb(255, 255, 255); opacity: 0.6; transition: opacity 150ms;\" disabled=\"\">nvidia.restarting</button></div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error Error: restart gone</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": [
+    "call mnemo.system.restart()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><section data-stub=\"SettingsCard\" data-title=\"nvidia.card.gpu\" data-wide=\"undefined\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 512 512\" role=\"img\" aria-label=\"NVIDIA\"><path fill=\"#76B900\" d=\"M189 202v-38c4-.3 8-.5 12-.5 104-3 172 89 172 89s-73 101-152 101c-11 0-21-2-32-5V314c40 6 48-11 72-51l-53-44c-7 6-13 15-21 27v-44zm0-125v57l12-1c144-9 238 118 238 118s-108 131-220 131c-10 0-20-1-30-3v35c8 1 17 2 26 2 105 0 181-54 254-117 12 10 62 33 72 44-70 58-232 105-324 105-9 0-17-1-25-1V77h-3zm0 373v30c-97-17-124-118-124-118s47-52 124-56v33h-1c-40-5-72 33-72 33s18 65 73 78z\"></path></svg><div data-testid=\"nvidia-detection\" style=\"padding: 10px 12px; border-radius: 10px; border-width: 1px; border-style: solid; border-color: color-mix(in srgb, var(--brand-nvidia, #8fce00) 35%, transparent); border-image: none; background: color-mix(in srgb, var(--brand-nvidia, #8fce00) 8%, transparent); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--brand-nvidia, #8fce00);\"><span style=\"font-size: 16px;\">✓</span><span>nvidia.detected NVIDIA GeForce RTX 4070 · 12282 MB VRAM</span></div><button type=\"button\" data-stub=\"Toggle\" aria-pressed=\"true\" data-sub=\"nvidia.toggleSub\">nvidia.toggleLabel</button><div data-testid=\"gpu-load\" style=\"font-size: 12px; line-height: 1.45; color: var(--text-secondary);\">nvidia.load.gpuLayers {\"backend\":\"CUDA\",\"gpu\":33,\"total\":33}</div><div style=\"padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.4; background: var(--accent-warning-bg, rgba(255,152,0,0.08)); border: 1px solid var(--accent-warning-border, rgba(255,152,0,0.2)); color: var(--accent-warning-text, #ff9800); display: flex; align-items: center; justify-content: space-between; gap: 12px;\"><span>⚠ nvidia.restartNotice</span><button style=\"flex-shrink: 0; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: default; white-space: nowrap; background: rgb(245, 158, 11); border: medium; color: rgb(255, 255, 255); opacity: 0.6; transition: opacity 150ms;\" disabled=\"\">nvidia.restarting</button></div><div role=\"alert\" style=\"padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.2)); color: var(--accent-danger-text, #ff5555);\">nvidia.error Error: restart gone</div></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.whyTitle\" data-wide=\"undefined\"><ul style=\"margin: 0px; padding: 0px; list-style: none; display: flex; flex-direction: column; gap: 10px;\"><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whySpeed</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyOffload</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyBattery</span></li><li style=\"display: flex; gap: 10px; font-size: 13px; color: var(--text-secondary, #ddd); line-height: 1.5;\"><span style=\"color: var(--brand-nvidia); flex-shrink: 0;\">▸</span><span>nvidia.whyLocal</span></li></ul></section><section data-stub=\"SettingsCard\" data-title=\"nvidia.embed.title\" data-wide=\"true\"><span data-stub=\"BetaBadge\"></span><span data-stub=\"EmbedSpaceSection\"></span></section></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

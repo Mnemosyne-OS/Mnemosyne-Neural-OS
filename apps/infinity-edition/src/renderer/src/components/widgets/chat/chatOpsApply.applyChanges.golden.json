@@ -1,0 +1,980 @@
+{
+ "an empty selection writes nothing": {
+  "report": {
+   "lines": [],
+   "applied": 0,
+   "failed": 0
+  },
+  "journal": []
+ },
+ "every kind, every door says yes": {
+  "report": {
+   "lines": [
+    {
+     "key": "c1",
+     "ok": true,
+     "subject": "Task one"
+    },
+    {
+     "key": "c2",
+     "ok": true,
+     "subject": "t2"
+    },
+    {
+     "key": "n1",
+     "ok": true,
+     "subject": "S Buy milk"
+    },
+    {
+     "key": "n3",
+     "ok": true,
+     "subject": "S Buy eggs"
+    },
+    {
+     "key": "n2",
+     "ok": true,
+     "subject": "S Call Bob"
+    },
+    {
+     "key": "a1",
+     "ok": true,
+     "subject": "Event one"
+    },
+    {
+     "key": "a2",
+     "ok": true,
+     "subject": "ev2"
+    },
+    {
+     "key": "e1",
+     "ok": true,
+     "subject": "Dentist"
+    },
+    {
+     "key": "e2",
+     "ok": true,
+     "subject": "Gym"
+    }
+   ],
+   "applied": 9,
+   "failed": 0
+  },
+  "journal": [
+   [
+    "mutateTodos"
+   ],
+   [
+    "applyTodoOps",
+    {
+     "todo": "file"
+    },
+    [
+     {
+      "op": "complete",
+      "task": "t1",
+      "done": true
+     },
+     {
+      "op": "complete",
+      "task": "t2",
+      "done": true
+     }
+    ],
+    "t:probe"
+   ],
+   [
+    "mutateTodos returned",
+    {
+     "todo": "next"
+    }
+   ],
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "name",
+      "name": "Groceries",
+      "create": true
+     },
+     "tasks": [
+      {
+       "text": "Buy milk"
+      },
+      {
+       "text": "Buy eggs"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "categoriesOf",
+    {
+     "todo": "file"
+    }
+   ],
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "key",
+      "key": "wip"
+     },
+     "tasks": [
+      {
+       "text": "Call Bob"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "mutateAgenda"
+   ],
+   [
+    "applyAgendaOps",
+    {
+     "agenda": "file"
+    },
+    [
+     {
+      "op": "move",
+      "event": "ev1",
+      "startAt": 1
+     },
+     {
+      "op": "move",
+      "event": "ev2",
+      "startAt": 1
+     }
+    ]
+   ],
+   [
+    "mutateAgenda returned",
+    {
+     "agenda": "next"
+    }
+   ],
+   [
+    "importAgendaPlan",
+    {
+     "events": [
+      {
+       "title": "Dentist",
+       "start": "2026-12-12 10:00"
+      },
+      {
+       "title": "Gym",
+       "start": "2026-12-12 10:00"
+      }
+     ]
+    }
+   ],
+   [
+    "opsLog",
+    "applied 9/9"
+   ]
+  ]
+ },
+ "stores not loaded: the mutators never run": {
+  "report": {
+   "lines": [
+    {
+     "key": "c1",
+     "ok": false,
+     "subject": "t1",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "c2",
+     "ok": false,
+     "subject": "t2",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "n1",
+     "ok": false,
+     "subject": "S Buy milk",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "n3",
+     "ok": false,
+     "subject": "S Buy eggs",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "n2",
+     "ok": false,
+     "subject": "S Call Bob",
+     "error": "LIST_NOT_FOUND"
+    },
+    {
+     "key": "a1",
+     "ok": false,
+     "subject": "ev1",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "a2",
+     "ok": false,
+     "subject": "ev2",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "e1",
+     "ok": false,
+     "subject": "Dentist",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "e2",
+     "ok": false,
+     "subject": "Gym",
+     "error": "WRITE_FAILED"
+    }
+   ],
+   "applied": 0,
+   "failed": 9
+  },
+  "journal": [
+   [
+    "mutateTodos"
+   ],
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "name",
+      "name": "Groceries",
+      "create": true
+     },
+     "tasks": [
+      {
+       "text": "Buy milk"
+      },
+      {
+       "text": "Buy eggs"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "categoriesOf",
+    {
+     "todo": "file"
+    }
+   ],
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "key",
+      "key": "wip"
+     },
+     "tasks": [
+      {
+       "text": "Call Bob"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "mutateAgenda"
+   ],
+   [
+    "importAgendaPlan",
+    {
+     "events": [
+      {
+       "title": "Dentist",
+       "start": "2026-12-12 10:00"
+      },
+      {
+       "title": "Gym",
+       "start": "2026-12-12 10:00"
+      }
+     ]
+    }
+   ],
+   [
+    "opsLog",
+    "applied 0/9 — refused: t1 (WRITE_FAILED), t2 (WRITE_FAILED), S Buy milk (WRITE_FAILED), S Buy eggs (WRITE_FAILED), S Call Bob (LIST_NOT_FOUND), ev1 (WRITE_FAILED), ev2 (WRITE_FAILED), Dentist (WRITE_FAILED), Gym (WRITE_FAILED)"
+   ]
+  ]
+ },
+ "the disk refuses what changed": {
+  "report": {
+   "lines": [
+    {
+     "key": "c1",
+     "ok": false,
+     "subject": "t1",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "c2",
+     "ok": false,
+     "subject": "t2",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "n1",
+     "ok": true,
+     "subject": "S Buy milk"
+    },
+    {
+     "key": "n3",
+     "ok": false,
+     "subject": "S Buy eggs",
+     "error": "TEXT_EMPTY"
+    },
+    {
+     "key": "n2",
+     "ok": false,
+     "subject": "S Call Bob",
+     "error": "TEXT_EMPTY"
+    },
+    {
+     "key": "a1",
+     "ok": false,
+     "subject": "Gone",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "a2",
+     "ok": false,
+     "subject": "ev2",
+     "error": "WRITE_FAILED"
+    },
+    {
+     "key": "e1",
+     "ok": false,
+     "subject": "Dentist",
+     "error": "BAD_START"
+    },
+    {
+     "key": "e2",
+     "ok": true,
+     "subject": "Gym"
+    }
+   ],
+   "applied": 2,
+   "failed": 7
+  },
+  "journal": [
+   [
+    "mutateTodos"
+   ],
+   [
+    "applyTodoOps",
+    {
+     "todo": "file"
+    },
+    [
+     {
+      "op": "complete",
+      "task": "t1",
+      "done": true
+     },
+     {
+      "op": "complete",
+      "task": "t2",
+      "done": true
+     }
+    ],
+    "t:probe"
+   ],
+   [
+    "mutateTodos returned",
+    {
+     "todo": "next"
+    }
+   ],
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "name",
+      "name": "Groceries",
+      "create": true
+     },
+     "tasks": [
+      {
+       "text": "Buy milk"
+      },
+      {
+       "text": "Buy eggs"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "readTodos"
+   ],
+   [
+    "categoriesOf",
+    {
+     "todo": "file"
+    }
+   ],
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "key",
+      "key": "wip"
+     },
+     "tasks": [
+      {
+       "text": "Call Bob"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "mutateAgenda"
+   ],
+   [
+    "applyAgendaOps",
+    {
+     "agenda": "file"
+    },
+    [
+     {
+      "op": "move",
+      "event": "ev1",
+      "startAt": 1
+     },
+     {
+      "op": "move",
+      "event": "ev2",
+      "startAt": 1
+     }
+    ]
+   ],
+   [
+    "mutateAgenda returned",
+    {
+     "agenda": "next"
+    }
+   ],
+   [
+    "importAgendaPlan",
+    {
+     "events": [
+      {
+       "title": "Dentist",
+       "start": "2026-12-12 10:00"
+      },
+      {
+       "title": "Gym",
+       "start": "2026-12-12 10:00"
+      }
+     ]
+    }
+   ],
+   [
+    "opsLog",
+    "applied 2/9 — refused: t1 (WRITE_FAILED), t2 (WRITE_FAILED), S Buy eggs (TEXT_EMPTY), S Call Bob (TEXT_EMPTY), Gone (WRITE_FAILED), ev2 (WRITE_FAILED), Dentist (BAD_START)"
+   ]
+  ]
+ },
+ "nothing changed and no write: each refusal keeps its own code": {
+  "report": {
+   "lines": [
+    {
+     "key": "c1",
+     "ok": false,
+     "subject": "t1",
+     "error": "TASK_NOT_FOUND"
+    },
+    {
+     "key": "c2",
+     "ok": false,
+     "subject": "t2",
+     "error": "BAD_OP"
+    },
+    {
+     "key": "a1",
+     "ok": false,
+     "subject": "ev1",
+     "error": "BAD_OP"
+    },
+    {
+     "key": "a2",
+     "ok": false,
+     "subject": "Late",
+     "error": "BAD_START"
+    }
+   ],
+   "applied": 0,
+   "failed": 4
+  },
+  "journal": [
+   [
+    "mutateTodos"
+   ],
+   [
+    "applyTodoOps",
+    {
+     "todo": "file"
+    },
+    [
+     {
+      "op": "complete",
+      "task": "t1",
+      "done": true
+     },
+     {
+      "op": "complete",
+      "task": "t2",
+      "done": true
+     }
+    ],
+    "t:probe"
+   ],
+   [
+    "mutateTodos returned",
+    {
+     "todo": "next"
+    }
+   ],
+   [
+    "mutateAgenda"
+   ],
+   [
+    "applyAgendaOps",
+    {
+     "agenda": "file"
+    },
+    [
+     {
+      "op": "move",
+      "event": "ev1",
+      "startAt": 1
+     },
+     {
+      "op": "move",
+      "event": "ev2",
+      "startAt": 1
+     }
+    ]
+   ],
+   [
+    "mutateAgenda returned",
+    {
+     "agenda": "next"
+    }
+   ],
+   [
+    "opsLog",
+    "applied 0/4 — refused: t1 (TASK_NOT_FOUND), t2 (BAD_OP), ev1 (BAD_OP), Late (BAD_START)"
+   ]
+  ]
+ },
+ "more results than ops": {
+  "report": {
+   "lines": [
+    {
+     "key": "c1",
+     "ok": true,
+     "subject": "t1"
+    },
+    {
+     "key": "c2",
+     "ok": true,
+     "subject": "t2"
+    },
+    {
+     "key": "a1",
+     "ok": true,
+     "subject": "ev1"
+    },
+    {
+     "key": "a2",
+     "ok": true,
+     "subject": "ev2"
+    }
+   ],
+   "applied": 4,
+   "failed": 0
+  },
+  "journal": [
+   [
+    "mutateTodos"
+   ],
+   [
+    "applyTodoOps",
+    {
+     "todo": "file"
+    },
+    [
+     {
+      "op": "complete",
+      "task": "t1",
+      "done": true
+     },
+     {
+      "op": "complete",
+      "task": "t2",
+      "done": true
+     }
+    ],
+    "t:probe"
+   ],
+   [
+    "mutateTodos returned",
+    {
+     "todo": "next"
+    }
+   ],
+   [
+    "mutateAgenda"
+   ],
+   [
+    "applyAgendaOps",
+    {
+     "agenda": "file"
+    },
+    [
+     {
+      "op": "move",
+      "event": "ev1",
+      "startAt": 1
+     },
+     {
+      "op": "move",
+      "event": "ev2",
+      "startAt": 1
+     }
+    ]
+   ],
+   [
+    "mutateAgenda returned",
+    {
+     "agenda": "next"
+    }
+   ],
+   [
+    "opsLog",
+    "applied 4/4"
+   ]
+  ]
+ },
+ "no list named and no list to default to": {
+  "report": {
+   "lines": [
+    {
+     "key": "n1",
+     "ok": false,
+     "subject": "S Orphan",
+     "error": "LIST_NOT_FOUND"
+    },
+    {
+     "key": "n2",
+     "ok": false,
+     "subject": "S Other orphan",
+     "error": "LIST_NOT_FOUND"
+    },
+    {
+     "key": "n3",
+     "ok": true,
+     "subject": "S Named"
+    }
+   ],
+   "applied": 1,
+   "failed": 2
+  },
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "categoriesOf",
+    {
+     "todo": "file"
+    }
+   ],
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "name",
+      "name": "Home",
+      "create": true
+     },
+     "tasks": [
+      {
+       "text": "Named"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "opsLog",
+    "applied 1/3 — refused: S Orphan (LIST_NOT_FOUND), S Other orphan (LIST_NOT_FOUND)"
+   ]
+  ]
+ },
+ "a first category with no record": {
+  "report": {
+   "lines": [
+    {
+     "key": "n1",
+     "ok": false,
+     "subject": "S Orphan",
+     "error": "LIST_NOT_FOUND"
+    }
+   ],
+   "applied": 0,
+   "failed": 1
+  },
+  "journal": [
+   [
+    "readTodos"
+   ],
+   [
+    "categoriesOf",
+    {
+     "todo": "file"
+    }
+   ],
+   [
+    "opsLog",
+    "applied 0/1 — refused: S Orphan (LIST_NOT_FOUND)"
+   ]
+  ]
+ },
+ "two lines with the same text, the door wrote one": {
+  "report": {
+   "lines": [
+    {
+     "key": "n1",
+     "ok": true,
+     "subject": "S Same"
+    },
+    {
+     "key": "n2",
+     "ok": false,
+     "subject": "S Same",
+     "error": "TEXT_EMPTY"
+    },
+    {
+     "key": "e1",
+     "ok": true,
+     "subject": "Twice"
+    },
+    {
+     "key": "e2",
+     "ok": false,
+     "subject": "Twice",
+     "error": "BAD_START"
+    }
+   ],
+   "applied": 2,
+   "failed": 2
+  },
+  "journal": [
+   [
+    "importTaskPlan",
+    {
+     "target": {
+      "kind": "name",
+      "name": "L",
+      "create": true
+     },
+     "tasks": [
+      {
+       "text": "Same"
+      },
+      {
+       "text": "Same"
+      }
+     ],
+     "origin": {
+      "by": "chat"
+     }
+    },
+    "t:probe"
+   ],
+   [
+    "importAgendaPlan",
+    {
+     "events": [
+      {
+       "title": "Twice",
+       "start": "2026-12-12 10:00"
+      },
+      {
+       "title": "Twice",
+       "start": "2026-12-12 10:00"
+      }
+     ]
+    }
+   ],
+   [
+    "opsLog",
+    "applied 2/4 — refused: S Same (TEXT_EMPTY), Twice (BAD_START)"
+   ]
+  ]
+ },
+ "refusals with no subject": {
+  "report": {
+   "lines": [
+    {
+     "key": "z1",
+     "ok": false,
+     "subject": "",
+     "error": ""
+    }
+   ],
+   "applied": 0,
+   "failed": 1
+  },
+  "journal": [
+   [
+    "importAgendaPlan",
+    {
+     "events": [
+      {
+       "title": ""
+      }
+     ]
+    }
+   ],
+   [
+    "opsLog",
+    "applied 0/1 — refused: ? ()"
+   ]
+  ]
+ },
+ "only appointments": {
+  "report": {
+   "lines": [
+    {
+     "key": "a1",
+     "ok": true,
+     "subject": "Moved"
+    },
+    {
+     "key": "e1",
+     "ok": true,
+     "subject": "Alone"
+    }
+   ],
+   "applied": 2,
+   "failed": 0
+  },
+  "journal": [
+   [
+    "mutateAgenda"
+   ],
+   [
+    "applyAgendaOps",
+    {
+     "agenda": "file"
+    },
+    [
+     {
+      "op": "move",
+      "event": "ev1",
+      "startAt": 1
+     }
+    ]
+   ],
+   [
+    "mutateAgenda returned",
+    {
+     "agenda": "next"
+    }
+   ],
+   [
+    "importAgendaPlan",
+    {
+     "events": [
+      {
+       "title": "Alone",
+       "start": "2026-12-12 10:00"
+      }
+     ]
+    }
+   ],
+   [
+    "opsLog",
+    "applied 2/2"
+   ]
+  ]
+ },
+ "a refusal the door gives no reason for": {
+  "report": {
+   "lines": [
+    {
+     "key": "e1",
+     "ok": false,
+     "subject": "Lost"
+    },
+    {
+     "key": "e2",
+     "ok": false,
+     "subject": "Also lost"
+    }
+   ],
+   "applied": 0,
+   "failed": 2
+  },
+  "journal": [
+   [
+    "importAgendaPlan",
+    {
+     "events": [
+      {
+       "title": "Lost",
+       "start": "2026-12-12 10:00"
+      },
+      {
+       "title": "Also lost",
+       "start": "2026-12-12 10:00"
+      }
+     ]
+    }
+   ],
+   [
+    "opsLog",
+    "applied 0/2 — refused: Lost (no reason), Also lost (no reason)"
+   ]
+  ]
+ }
+}

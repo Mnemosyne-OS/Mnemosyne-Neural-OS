@@ -1,0 +1,57 @@
+{
+ "neither read": {
+  "block": "",
+  "decision": "neither the To-do nor the Agenda had been read",
+  "detailed": false
+ },
+ "both read, not about the day": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 6 open tasks across 5 lists.\nAgenda: next appointment 2026-10-15 11:00 (today) — RDV today.\n(The full list is not included this turn. Do not bring up the To-do or the Agenda unless the question is about them; if it is, answer from the counts above and say they can ask about their tasks or their week to see the detail.)\n[END TODAY]\n",
+  "decision": "the question did not look like it was about the day; header only",
+  "detailed": false
+ },
+ "both read, about the day": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 6 open tasks across 5 lists.\nAgenda: next appointment 2026-10-15 11:00 (today) — RDV today.\n\nDue today or overdue:\n- task overdue (due 2026-10-12 09:00 (3 days ago))\n- task due-later-today (due 2026-10-15 18:00 (today))\n\nOpen tasks, by list:\n- <todo.tabs.wip> (4 open):\n    · task due-later-today\n    · task overdue [step: Step 1]\n    · task tomorrow\n    · task plain\n- <todo.tabs.other> (1 open):\n    · task other-1\n- garden (1 open):\n    · task g1\n\nAppointments in the next 7 days:\n- 2026-10-15 11:00 (today) — RDV today @ Room 4\n- 2026-10-16 10:00 (tomorrow) — RDV tomorrow\n- 2026-10-16 19:00 (tomorrow) — RDV rrule [repeats FREQ=DAILY;INTERVAL=3]\n- 2026-10-22 08:00 (in 7 days) — RDV weekly [repeats weekly]\n[END TODAY]\n",
+  "decision": "the question mentioned \"aujourd\"; full list included",
+  "detailed": true
+ },
+ "todo only, about the day": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 6 open tasks across 5 lists.\nAgenda: could not be read this turn.\n\nDue today or overdue:\n- task overdue (due 2026-10-12 09:00 (3 days ago))\n- task due-later-today (due 2026-10-15 18:00 (today))\n\nOpen tasks, by list:\n- <todo.tabs.wip> (4 open):\n    · task due-later-today\n    · task overdue [step: Step 1]\n    · task tomorrow\n    · task plain\n- <todo.tabs.other> (1 open):\n    · task other-1\n- garden (1 open):\n    · task g1\n[END TODAY]\n",
+  "decision": "the question mentioned \"tasks\"; full list included",
+  "detailed": true
+ },
+ "agenda only, about the day": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: could not be read this turn.\nAgenda: next appointment 2026-10-15 11:00 (today) — RDV today.\n\nAppointments in the next 7 days:\n- 2026-10-15 11:00 (today) — RDV today @ Room 4\n- 2026-10-16 10:00 (tomorrow) — RDV tomorrow\n- 2026-10-16 19:00 (tomorrow) — RDV rrule [repeats FREQ=DAILY;INTERVAL=3]\n- 2026-10-22 08:00 (in 7 days) — RDV weekly [repeats weekly]\n[END TODAY]\n",
+  "decision": "the question mentioned \"calendar\"; full list included",
+  "detailed": true
+ },
+ "agenda read but null, todo read": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 1 open task across 1 list.\nAgenda: could not be read this turn.\n\nOpen tasks, by list:\n- <todo.tabs.wip> (1 open):\n    · task only\n[END TODAY]\n",
+  "decision": "the question mentioned \"hoy\"; full list included",
+  "detailed": true
+ },
+ "empty question": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 1 open task across 1 list.\nAgenda: next appointment 2026-11-14 09:00 (in 30 days) — RDV far.\n(The full list is not included this turn. Do not bring up the To-do or the Agenda unless the question is about them; if it is, answer from the counts above and say they can ask about their tasks or their week to see the detail.)\n[END TODAY]\n",
+  "decision": "the question did not look like it was about the day; header only",
+  "detailed": false
+ },
+ "one task, nothing this week": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 1 open task across 1 list.\nAgenda: next appointment 2026-11-14 09:00 (in 30 days) — RDV far.\n\nOpen tasks, by list:\n- <todo.tabs.wip> (1 open):\n    · task only\n\nAppointments in the next 7 days:\n- (none in the next 7 days)\n[END TODAY]\n",
+  "decision": "the question mentioned \"this week\"; full list included",
+  "detailed": true
+ },
+ "past the title cap and the event cap": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 39 open tasks across 3 lists.\nAgenda: next appointment 2026-10-15 10:00 (today) — RDV m0.\n\nOpen tasks, by list:\n- <todo.tabs.wip> (25 open):\n    · task w0\n    · task w1\n    · task w2\n    · task w3\n    · task w4\n    · task w5\n    · task w6\n    · task w7\n    · task w8\n    · task w9\n    · task w10\n    · task w11\n    · task w12\n    · task w13\n    · task w14\n    · task w15\n    · task w16\n    · task w17\n    · task w18\n    · task w19\n    · task w20\n    · task w21\n    · task w22\n    · task w23\n    · task w24\n- <todo.tabs.perso> (10 open):\n    · task p0\n    · task p1\n    · task p2\n    · task p3\n    · task p4\n- <todo.tabs.other> (4 open):\n(9 more open tasks sit under the counts above and are not listed here. Ask about one list to see it in full.)\n\nAppointments in the next 7 days:\n- 2026-10-15 10:00 (today) — RDV m0\n- 2026-10-15 11:00 (today) — RDV m1\n- 2026-10-15 12:00 (today) — RDV m2\n- 2026-10-15 13:00 (today) — RDV m3\n- 2026-10-15 14:00 (today) — RDV m4\n- 2026-10-15 15:00 (today) — RDV m5\n- 2026-10-15 16:00 (today) — RDV m6\n- 2026-10-15 17:00 (today) — RDV m7\n- 2026-10-15 18:00 (today) — RDV m8\n- 2026-10-15 19:00 (today) — RDV m9\n- 2026-10-15 20:00 (today) — RDV m10\n- 2026-10-15 21:00 (today) — RDV m11\n- 2026-10-15 22:00 (today) — RDV m12\n- 2026-10-15 23:00 (today) — RDV m13\n- 2026-10-16 00:00 (tomorrow) — RDV m14\n- 2026-10-16 01:00 (tomorrow) — RDV m15\n- 2026-10-16 02:00 (tomorrow) — RDV m16\n- 2026-10-16 03:00 (tomorrow) — RDV m17\n- 2026-10-16 04:00 (tomorrow) — RDV m18\n- 2026-10-16 05:00 (tomorrow) — RDV m19\n- …and 3 more not listed here.\n[END TODAY]\n",
+  "decision": "the question mentioned \"schedule\"; full list included",
+  "detailed": true
+ },
+ "every list empty of open tasks, no appointment at all": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 09:30 (today).\nTo-do: 0 open tasks across 3 lists.\nAgenda: no upcoming appointment at all.\n\nOpen tasks, by list:\n- (every list is empty of open tasks)\n\nAppointments in the next 7 days:\n- (none in the next 7 days)\n[END TODAY]\n",
+  "decision": "the question mentioned \"tasks\"; full list included",
+  "detailed": true
+ },
+ "late evening": {
+  "block": "[TODAY] The user's own To-do and Agenda, read live from their files. This is NOT retrieved memory: never say you \"remember\" it or that they \"told you\", it is what their widgets show right now. It covers OPEN tasks and appointments within 7 days and nothing else: no finished tasks, no archive. Times are their own local clock.\nNow: 2026-10-15 23:59 (today).\nTo-do: 6 open tasks across 5 lists.\nAgenda: next appointment 2026-10-16 10:00 (tomorrow) — RDV tomorrow.\n\nDue today or overdue:\n- task overdue (due 2026-10-12 09:00 (3 days ago))\n- task due-later-today (due 2026-10-15 18:00 (today))\n\nOpen tasks, by list:\n- <todo.tabs.wip> (4 open):\n    · task due-later-today\n    · task overdue [step: Step 1]\n    · task tomorrow\n    · task plain\n- <todo.tabs.other> (1 open):\n    · task other-1\n- garden (1 open):\n    · task g1\n\nAppointments in the next 7 days:\n- 2026-10-16 10:00 (tomorrow) — RDV tomorrow\n- 2026-10-16 19:00 (tomorrow) — RDV rrule [repeats FREQ=DAILY;INTERVAL=3]\n- 2026-10-22 08:00 (in 7 days) — RDV weekly [repeats weekly]\n[END TODAY]\n",
+  "decision": "the question mentioned \"tomorrow\"; full list included",
+  "detailed": true
+ }
+}

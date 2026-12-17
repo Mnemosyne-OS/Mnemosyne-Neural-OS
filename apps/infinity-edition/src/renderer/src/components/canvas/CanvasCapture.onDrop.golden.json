@@ -1,0 +1,389 @@
+{
+ "a widget owns the drop": {
+  "prevented": false,
+  "journal": [],
+  "screen": ""
+ },
+ "no data transfer": {
+  "prevented": false,
+  "journal": [],
+  "screen": ""
+ },
+ "a review film is not captured": {
+  "prevented": false,
+  "journal": [],
+  "screen": ""
+ },
+ "gallery: placed, skipped, at the cap": {
+  "prevented": true,
+  "journal": [
+   [
+    "addImageItem",
+    "stickers",
+    "C:/v/a.png",
+    {
+     "x": 190,
+     "y": 121
+    }
+   ],
+   [
+    "addImageItem",
+    "stickers",
+    "C:/v/full.png",
+    {
+     "x": 190,
+     "y": 121
+    }
+   ],
+   [
+    "addImageItem",
+    "stickers",
+    "C:/v/b.png",
+    {
+     "x": 190,
+     "y": 121
+    }
+   ]
+  ],
+  "screen": "2 sticker(s) placed on the canvas · Limit reached"
+ },
+ "gallery: all at the cap": {
+  "prevented": true,
+  "journal": [
+   [
+    "addImageItem",
+    "stickers",
+    "C:/v/full.png",
+    {
+     "x": 190,
+     "y": 121
+    }
+   ]
+  ],
+  "screen": "Limit reached"
+ },
+ "gallery: nothing usable": {
+  "prevented": true,
+  "journal": [],
+  "screen": ""
+ },
+ "gallery: broken payload": {
+  "prevented": true,
+  "journal": [
+   [
+    "warn",
+    "[CanvasCapture] bad image-collection payload:",
+    "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+   ]
+  ],
+  "screen": ""
+ },
+ "folder with no path": {
+  "prevented": true,
+  "journal": [],
+  "screen": "This folder has no readable path here: open it and drop its files"
+ },
+ "folder, the question cancelled": {
+  "prevented": true,
+  "journal": [
+   [
+    "triage",
+    "C:/w/repo"
+   ]
+  ],
+  "screen": ""
+ },
+ "folder split as a repo": {
+  "prevented": true,
+  "journal": [
+   [
+    "triage",
+    "C:/w/repo"
+   ]
+  ],
+  "screen": "REPO now watches C:/w/repo"
+ },
+ "folder kept whole, others counted": {
+  "prevented": true,
+  "journal": [
+   [
+    "triage",
+    "C:/w/docs"
+   ]
+  ],
+  "screen": "Folder dropped: docsC:/w/docsThe folder stays where it is: it will be watched and its files memorized as they come, nothing is copied.2 other item(s) of this gesture ignored: one folder per dropWatch this folder in a new vaultCreate and watch Add this folder to an existing vaultCancel"
+ },
+ "two files go to the capture": {
+  "prevented": true,
+  "journal": [
+   [
+    "collect",
+    [
+     "a.txt",
+     "b.md"
+    ],
+    24
+   ]
+  ],
+  "screen": "Send to a vault2 item(s) to memorizeNOTES.json .md .txt New vault…Remember this choiceHold Shift on the next paste or drop to choose again.Cancel"
+ },
+ "one plain file": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"note.txt\" (5 B): not an export name"
+   ],
+   [
+    "collect",
+    [
+     "note.txt"
+    ],
+    24
+   ]
+  ],
+  "screen": "Read and edit before sendingnote.txt · 1 charactersPreviewSourcexCancelContinue → choose the vault"
+ },
+ "a project its app opens": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"Studio v1.json\" (39 B): export name, but no file path"
+   ],
+   [
+    "collect",
+    [
+     "Studio v1.json"
+    ],
+    24
+   ],
+   [
+    "launch",
+    "@mnemosyne-plugins/mnemo-budget"
+   ]
+  ],
+  "screen": ""
+ },
+ "a project its app refuses": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"Studio v1.json\" (39 B): export name, but no file path"
+   ],
+   [
+    "collect",
+    [
+     "Studio v1.json"
+    ],
+    24
+   ],
+   [
+    "launch",
+    "@mnemosyne-plugins/mnemo-budget"
+   ]
+  ],
+  "screen": "This file could not open in its app (NOT_INSTALLED)."
+ },
+ "two apps claim it, main says export": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"Studio v1.json\" (39 B): asking main whether it is an export"
+   ],
+   [
+    "warn",
+    "[CanvasCapture] several apps open",
+    "mnemo-budget/project",
+    "— the capture keeps the file"
+   ],
+   [
+    "info",
+    "[CanvasCapture] drop \"Studio v1.json\": main says an export → Conversations"
+   ],
+   [
+    "handOver",
+    {
+     "path": "C:/d/Studio v1.json"
+    }
+   ]
+  ],
+  "screen": ""
+ },
+ "an export main turns down": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"conversations.json\" (2 B): asking main whether it is an export"
+   ],
+   [
+    "info",
+    "[CanvasCapture] drop \"conversations.json\": main says UNKNOWN_FORMAT → the capture"
+   ],
+   [
+    "readFiles",
+    [
+     "conversations.json"
+    ],
+    24
+   ]
+  ],
+  "screen": "Read and edit before sendingconversations.json · 1 charactersPreviewSourcexCancelContinue → choose the vault"
+ },
+ "an export main refuses as too slow": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"chats.zip\" (2 B): asking main whether it is an export"
+   ],
+   [
+    "info",
+    "[CanvasCapture] drop \"chats.zip\": main says TIMEOUT → Conversations"
+   ],
+   [
+    "handOver",
+    {
+     "path": "C:/d/chats.zip"
+    }
+   ]
+  ],
+  "screen": ""
+ },
+ "the ask itself fails": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"chats.zip\" (2 B): asking main whether it is an export"
+   ],
+   [
+    "warn",
+    "[chat-import] could not ask whether the drop is an export:",
+    "Error: bridge down"
+   ],
+   [
+    "info",
+    "[CanvasCapture] drop \"chats.zip\": main says nothing (the ask failed) → the capture"
+   ],
+   [
+    "readFiles",
+    [
+     "chats.zip"
+    ],
+    24
+   ]
+  ],
+  "screen": "Read and edit before sendingchats.zip · 1 charactersPreviewSourcexCancelContinue → choose the vault"
+ },
+ "an export name with no path": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"chats.zip\" (2 B): export name, but no file path"
+   ],
+   [
+    "collect",
+    [
+     "chats.zip"
+    ],
+    24
+   ]
+  ],
+  "screen": "Read and edit before sendingchats.zip · 1 charactersPreviewSourcexCancelContinue → choose the vault"
+ },
+ "shift keeps the capture": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"Studio v1.json\" (39 B): export name, but no file path"
+   ],
+   [
+    "collect",
+    [
+     "Studio v1.json"
+    ],
+    24
+   ]
+  ],
+  "screen": "Read and edit before sendingStudio v1.json · 1 charactersPreviewSourcexCancelContinue → choose the vault"
+ },
+ "shift with a path asks main": {
+  "prevented": true,
+  "journal": [
+   [
+    "info",
+    "[CanvasCapture] drop \"Studio v1.json\" (39 B): asking main whether it is an export"
+   ],
+   [
+    "info",
+    "[CanvasCapture] drop \"Studio v1.json\": main says EMPTY_ZIP → the capture"
+   ],
+   [
+    "readFiles",
+    [
+     "Studio v1.json"
+    ],
+    24
+   ]
+  ],
+  "screen": "Read and edit before sendingStudio v1.json · 1 charactersPreviewSourcexCancelContinue → choose the vault"
+ },
+ "unreadable files are said": {
+  "prevented": true,
+  "journal": [
+   [
+    "collect",
+    [
+     "a.txt",
+     "b.txt"
+    ],
+    24
+   ]
+  ],
+  "screen": "Read and edit before sendinga.txt · 1 charactersPreviewSourcexCancelContinue → choose the vault2 file(s) could not be read and were left out"
+ },
+ "nothing readable at all": {
+  "prevented": true,
+  "journal": [
+   [
+    "collect",
+    [
+     "a.txt",
+     "b.txt"
+    ],
+    24
+   ]
+  ],
+  "screen": "1 file(s) could not be read and were left out"
+ },
+ "the reader throws": {
+  "prevented": true,
+  "journal": [
+   [
+    "collect",
+    [
+     "a.txt",
+     "b.txt"
+    ],
+    24
+   ],
+   [
+    "warn",
+    "[CanvasCapture] drop read failed:",
+    "Error: reader gone"
+   ],
+   [
+    "warn",
+    "[CanvasCapture] drop read failed:",
+    "Error: reader gone"
+   ]
+  ],
+  "screen": "reader gone"
+ }
+}

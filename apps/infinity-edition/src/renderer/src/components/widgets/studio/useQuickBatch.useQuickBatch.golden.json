@@ -1,0 +1,4508 @@
+{
+ "mount": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "start: an empty prompt, no models": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "blank",
+   "state": [],
+   "returned": 0,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "no models",
+   "state": [],
+   "returned": 0,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "start: two cloud models land, one with no aspect": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "a cat",
+     "aspect": "16:9",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "c2",
+      "route": "gemini",
+      "id": "id-c2",
+      "label": "c2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "a cat",
+     "aspect": "16:9",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 2,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "newId",
+     1001
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000",
+      "b1001"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "a cat",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "16:9",
+      "jobId": "quick-b1000"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "a cat",
+      "route": "gemini",
+      "model": {
+       "id": "id-c2",
+       "method": "generateContent"
+      },
+      "aspectRatio": "16:9",
+      "jobId": "quick-b1001"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "land",
+     "b1001",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/2.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "start no aspect",
+   "state": [
+    {
+     "jobId": "quick-b1100",
+     "boardId": "b1100",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "a dog",
+     "aspect": "",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1100
+    ],
+    [
+     "addPlanes",
+     [
+      "b1100"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "a dog",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "jobId": "quick-b1100"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1100",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/2.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "cloud answers: refused with and without a reason, thrown, thrown raw, drawn with no path": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start 1",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "one",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1000,
+     "error": "QUOTA",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "one",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1000",
+     {
+      "success": false,
+      "error": "QUOTA"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "start 2",
+   "state": [
+    {
+     "jobId": "quick-b1100",
+     "boardId": "b1100",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "two",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": "FAILED",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1100
+    ],
+    [
+     "addPlanes",
+     [
+      "b1100"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "two",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1100"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1100",
+     {
+      "success": false
+     }
+    ]
+   ]
+  },
+  {
+   "step": "start 3",
+   "state": [
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "three",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1200,
+     "error": "IMAGE_TIMEOUT",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1200
+    ],
+    [
+     "addPlanes",
+     [
+      "b1200"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "three",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1200"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "console.error",
+     "[STUDIO] quick job failed:",
+     "c1",
+     "Error: IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1200",
+     {
+      "success": false,
+      "error": "IMAGE_TIMEOUT"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "start 4",
+   "state": [
+    {
+     "jobId": "quick-b1300",
+     "boardId": "b1300",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "four",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1300,
+     "error": "raw",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1300
+    ],
+    [
+     "addPlanes",
+     [
+      "b1300"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "four",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1300"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "console.error",
+     "[STUDIO] quick job failed:",
+     "c1",
+     "raw"
+    ],
+    [
+     "land",
+     "b1300",
+     {
+      "success": false,
+      "error": "raw"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "start 5",
+   "state": [
+    {
+     "jobId": "quick-b1400",
+     "boardId": "b1400",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "five",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1400,
+     "error": "FAILED",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1400
+    ],
+    [
+     "addPlanes",
+     [
+      "b1400"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "five",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1400"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1400",
+     {
+      "success": true,
+      "data": {}
+     }
+    ]
+   ]
+  },
+  {
+   "step": "start 6",
+   "state": [
+    {
+     "jobId": "quick-b1500",
+     "boardId": "b1500",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "six",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1500,
+     "error": "FAILED",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1500
+    ],
+    [
+     "addPlanes",
+     [
+      "b1500"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "six",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1500"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1500",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "landing: unreadable, thrown, nothing said": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "unreadable",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "a",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1000,
+     "error": "NO_IMAGE_RETURNED",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "a",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/a.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "thrown",
+   "state": [
+    {
+     "jobId": "quick-b1100",
+     "boardId": "b1100",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "b",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": "NO_IMAGE_RETURNED",
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1100
+    ],
+    [
+     "addPlanes",
+     [
+      "b1100"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "b",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1100"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1100",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/a.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "console.error",
+     "[STUDIO] quick job could not land:",
+     "b1100",
+     "Error: board gone"
+    ]
+   ]
+  },
+  {
+   "step": "nothing said",
+   "state": [
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1200
+    ],
+    [
+     "addPlanes",
+     [
+      "b1200"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "c",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1200"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1200",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/a.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "true",
+   "state": [
+    {
+     "jobId": "quick-b1300",
+     "boardId": "b1300",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "d",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1300,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1300
+    ],
+    [
+     "addPlanes",
+     [
+      "b1300"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "d",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1300"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1300",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/a.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "local chain: one at a time, released after each, a cloud one leaves at once": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "drawing",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 3,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "newId",
+     1001
+    ],
+    [
+     "newId",
+     1002
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000",
+      "b1001",
+      "b1002"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "mix",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "3:2",
+      "jobId": "quick-b1001"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "mix",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "3:2",
+      "jobId": "quick-b1000",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1001",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/c.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/l1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "mix",
+      "route": "local",
+      "model": {
+       "id": "id-l2",
+       "method": "generateContent"
+      },
+      "aspectRatio": "3:2",
+      "jobId": "quick-b1002",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "mix",
+     "aspect": "3:2",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1200,
+     "error": "OOM",
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1002",
+     {
+      "success": false,
+      "error": "OOM"
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ],
+    [
+     "console.warn",
+     "[STUDIO] quick batch: the local model could not be released:",
+     "Error: UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "local chain: a press while it runs joins the queue": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "first",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000"
+     ]
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "first",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "start two more",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "first",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1201",
+     "boardId": "b1201",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 2,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1200
+    ],
+    [
+     "newId",
+     1201
+    ],
+    [
+     "addPlanes",
+     [
+      "b1200",
+      "b1201"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "first",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1300,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1201",
+     "boardId": "b1201",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "second",
+      "route": "local",
+      "model": {
+       "id": "id-l2",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1200",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "first",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1300,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1201",
+     "boardId": "b1201",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1400,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1200",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/2.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "second",
+      "route": "local",
+      "model": {
+       "id": "id-l3",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1201",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "first",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1300,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1201",
+     "boardId": "b1201",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "second",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1400,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1201",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/3.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "progress pushed: another kind, no job, another prefix, a job of the batch, an unknown quick job": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000"
+     ]
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "p",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "another kind",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "no job",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "another prefix",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "ours",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": 42,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "ours, null pct",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": 42,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "unknown quick job",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": 42,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "p",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "remove: unknown, a running job, a queued one": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 3,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "newId",
+     1001
+    ],
+    [
+     "newId",
+     1002
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000",
+      "b1001",
+      "b1002"
+     ]
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "q",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "remove unknown",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "remove the running one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "remove a queued one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "dropPlane",
+     "b1001"
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "q",
+      "route": "local",
+      "model": {
+       "id": "id-l3",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1002",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1002",
+     "boardId": "b1002",
+     "model": {
+      "key": "l3",
+      "route": "local",
+      "id": "id-l3",
+      "label": "l3",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "q",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1002",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/2.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "retry: unknown, not failed, a failed cloud job, a failed local job": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1000,
+     "error": "E1",
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": "E2",
+     "released": true
+    }
+   ],
+   "returned": 2,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "newId",
+     1001
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000",
+      "b1001"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "r",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "r",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1001",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1000",
+     {
+      "success": false,
+      "error": "E1"
+     }
+    ],
+    [
+     "land",
+     "b1001",
+     {
+      "success": false,
+      "error": "E2"
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "retry unknown",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1000,
+     "error": "E1",
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": "E2",
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "retry the cloud one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": "E2",
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "resetPlane",
+     "b1000"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "r",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/ok.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "retry it again (done now)",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "failed",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": "E2",
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "retry the local one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "r",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1300,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "resetPlane",
+     "b1001"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "r",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1001",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1001",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/ok2.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "clear, dismiss and again": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 2,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "newId",
+     1001
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000",
+      "b1001"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "c",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "c",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1001",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "again unknown",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "again an unfinished one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "dismiss an unfinished one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "again the cloud one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": "b1000",
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1200
+    ],
+    [
+     "addPlanes",
+     [
+      "b1200"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "c",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1200"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1200",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/3.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": "b1000",
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "land",
+     "b1001",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/2.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "again the local one",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": "b1000",
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1300",
+     "boardId": "b1300",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": "b1001",
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1400,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1300
+    ],
+    [
+     "addPlanes",
+     [
+      "b1300"
+     ]
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "c",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1300",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1300",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/4.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "dismiss the cloud one",
+   "state": [
+    {
+     "jobId": "quick-b1200",
+     "boardId": "b1200",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": "b1000",
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1200,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": true
+    },
+    {
+     "jobId": "quick-b1300",
+     "boardId": "b1300",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "c",
+     "aspect": "1:1",
+     "parentId": "b1001",
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1400,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "start more",
+   "state": [
+    {
+     "jobId": "quick-b1500",
+     "boardId": "b1500",
+     "model": {
+      "key": "c2",
+      "route": "gemini",
+      "id": "id-c2",
+      "label": "c2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "d",
+     "aspect": "",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1500,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 1,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1500
+    ],
+    [
+     "addPlanes",
+     [
+      "b1500"
+     ]
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "d",
+      "route": "gemini",
+      "model": {
+       "id": "id-c2",
+       "method": "generateContent"
+      },
+      "jobId": "quick-b1500"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1500",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/5.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "step": "clear",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ],
+ "unmounted mid-chain: the answer lands, nothing new starts": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "doors.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1000",
+     "boardId": "b1000",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "u",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "loading",
+     "pct": null,
+     "preview": null,
+     "startedAt": 1100,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1001",
+     "boardId": "b1001",
+     "model": {
+      "key": "l2",
+      "route": "local",
+      "id": "id-l2",
+      "label": "l2",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "u",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "queued",
+     "pct": null,
+     "preview": null,
+     "startedAt": null,
+     "error": null,
+     "released": null
+    }
+   ],
+   "returned": 2,
+   "changed": [],
+   "journal": [
+    [
+     "now"
+    ],
+    [
+     "newId",
+     1000
+    ],
+    [
+     "newId",
+     1001
+    ],
+    [
+     "addPlanes",
+     [
+      "b1000",
+      "b1001"
+     ]
+    ],
+    [
+     "now"
+    ],
+    [
+     "doors.generateImage",
+     {
+      "prompt": "u",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1000",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "doors.onProgress.unsubscribe"
+    ]
+   ]
+  },
+  {
+   "step": "release generate",
+   "journal": [
+    [
+     "land",
+     "b1000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "doors.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the app bridge and the wall clock": [
+  {
+   "step": "mount",
+   "state": [],
+   "returned": null,
+   "changed": [],
+   "journal": [
+    [
+     "theia.onProgress.subscribe"
+    ]
+   ]
+  },
+  {
+   "step": "start",
+   "state": [
+    {
+     "jobId": "quick-b1796979600000",
+     "boardId": "b1796979600000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "w",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1796979600000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1796979600001",
+     "boardId": "b1796979600001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "w",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1796979600000,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": 2,
+   "changed": [],
+   "journal": [
+    [
+     "newId",
+     1796979600000
+    ],
+    [
+     "newId",
+     1796979600001
+    ],
+    [
+     "addPlanes",
+     [
+      "b1796979600000",
+      "b1796979600001"
+     ]
+    ],
+    [
+     "theia.generateImage",
+     {
+      "prompt": "w",
+      "route": "gemini",
+      "model": {
+       "id": "id-c1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1796979600000"
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "theia.generateImage",
+     {
+      "prompt": "w",
+      "route": "local",
+      "model": {
+       "id": "id-l1",
+       "method": "generateContent"
+      },
+      "aspectRatio": "1:1",
+      "jobId": "quick-b1796979600001",
+      "preview": true
+     }
+    ],
+    [
+     "withCeiling",
+     1800000,
+     "IMAGE_TIMEOUT"
+    ],
+    [
+     "land",
+     "b1796979600000",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "land",
+     "b1796979600001",
+     {
+      "success": true,
+      "data": {
+       "path": "/p/1.png",
+       "model": "m",
+       "device": "gpu",
+       "costUsd": 0.01
+      }
+     }
+    ],
+    [
+     "forge.unload"
+    ],
+    [
+     "withCeiling",
+     30000,
+     "UNLOAD_TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "retry nothing",
+   "state": [
+    {
+     "jobId": "quick-b1796979600000",
+     "boardId": "b1796979600000",
+     "model": {
+      "key": "c1",
+      "route": "gemini",
+      "id": "id-c1",
+      "label": "c1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": false
+     },
+     "prompt": "w",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1796979600000,
+     "error": null,
+     "released": null
+    },
+    {
+     "jobId": "quick-b1796979600001",
+     "boardId": "b1796979600001",
+     "model": {
+      "key": "l1",
+      "route": "local",
+      "id": "id-l1",
+      "label": "l1",
+      "method": "generateContent",
+      "vendor": "",
+      "local": true
+     },
+     "prompt": "w",
+     "aspect": "1:1",
+     "parentId": null,
+     "stage": "done",
+     "pct": 100,
+     "preview": null,
+     "startedAt": 1796979600000,
+     "error": null,
+     "released": true
+    }
+   ],
+   "returned": null,
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "theia.onProgress.unsubscribe"
+    ]
+   ]
+  }
+ ]
+}

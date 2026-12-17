@@ -1,0 +1,5968 @@
+{
+ "mount: no speech engine in this window": [
+  {
+   "step": "mount",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "speak k",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "mount: no voices, then voices arrive": [
+  {
+   "step": "mount",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "voices change",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "mount: a local family is available without voices": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "mount: ElevenLabs needs a voice": [
+  {
+   "step": "mount",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "voice set",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "rerender look",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "system: a message in chunks, a matching voice, ends and an error": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak m1",
+   "state": {
+    "available": true,
+    "activeKey": "m1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Gras et Première phrase assez longue pour remplir un morceau. Deuxième phrase, avec une virgule, puis la suite. Troisième phrase pour finir le texte. Première phrase assez longue pour remplir un morceau. Deuxième phrase, avec une virgule, puis la suite. Troisième phrase pour finir le texte. Première phrase assez longue pour remplir un morceau. Deuxième phrase, avec une virgule, puis la suite.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ],
+    [
+     "synth.speak",
+     2,
+     "Troisième phrase pour finir le texte.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": "m1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 2 errors",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 3 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "system: a language with no voice": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak m1",
+   "state": {
+    "available": true,
+    "activeKey": "m1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Hello there.",
+     0.5,
+     "de",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "system: no language": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak m1",
+   "state": {
+    "available": true,
+    "activeKey": "m1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Bonjour à tous.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "system: nothing speakable": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak m1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "speak m2",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "system: superseded, the old utterance ends late": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak m1",
+   "state": {
+    "available": true,
+    "activeKey": "m1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Un.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "speak m2",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     2,
+     "Deux.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 2 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "toggle: speak, then stop the same key, then another": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "toggle m1",
+   "state": {
+    "available": true,
+    "activeKey": "m1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Un.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "toggle m1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "toggle m2",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     2,
+     "Deux.",
+     0.5,
+     "en-GB",
+     "Daniel"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "eleven: read aloud packed, no lead, played to the end": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "e1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte.",
+      "Première phrase assez longue pour remplir un morceau. Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième phrase, avec une virgule, puis la suite."
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.get",
+     2,
+     "Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.get",
+     3,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase, avec une virgule, puis la suite."
+    ],
+    [
+     "pipe1.schedule",
+     "c3",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.enqueue",
+     6
+    ],
+    [
+     "pipe1.get",
+     4,
+     "Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.schedule",
+     "c4",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "first audio",
+   "state": {
+    "available": true,
+    "activeKey": "e1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "settle",
+   "state": {
+    "available": true,
+    "activeKey": "e1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "eleven: read aloud by sentence, a lead of two": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "e1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième phrase, avec une virgule, puis la suite."
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.enqueue",
+     6
+    ],
+    [
+     "pipe1.get",
+     2,
+     "Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "first audio",
+   "state": {
+    "available": true,
+    "activeKey": "e1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "eleven: superseded while the lead is built": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "e1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     2
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ]
+   ]
+  }
+ ],
+ "eleven: a chunk fails, the rest goes to the system voice": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": "e1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième phrase, avec une virgule, puis la suite."
+    ],
+    [
+     "pipe1.drain"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Deuxième phrase, avec une virgule, puis la suite. Troisième phrase pour finir le texte.",
+     0.5,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "eleven: stopped while a chunk is fetched, while draining, while waiting for room": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "e1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau."
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release get",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "speak e2",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "e2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     2,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     2
+    ],
+    [
+     "pipe2.enqueue",
+     0
+    ],
+    [
+     "pipe2.enqueue",
+     1
+    ],
+    [
+     "pipe2.enqueue",
+     2
+    ],
+    [
+     "pipe2.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau."
+    ],
+    [
+     "pipe2.drain"
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe2.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release drain",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "speak e3",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "e3"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     3,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     2
+    ],
+    [
+     "pipe3.enqueue",
+     0
+    ],
+    [
+     "pipe3.enqueue",
+     1
+    ],
+    [
+     "pipe3.enqueue",
+     2
+    ],
+    [
+     "pipe3.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau."
+    ],
+    [
+     "pipe3.schedule",
+     "c0",
+     false
+    ],
+    [
+     "pipe3.waitForCapacity",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe3.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release capacity",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "eleven: stopped during the final drain": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "e1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     "no-gov"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "chunk",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Une seule phrase."
+     ],
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Une seule phrase."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release drain",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "eleven: protected memory keeps the voice local": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": "e1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "console.warn",
+     "[TTS] [VAULT-GOV] cloud voice skipped — grounded in: JOURNAL | SANTE"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Secret.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "eleven: no voice chosen falls to the system voice": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak e1",
+   "state": {
+    "available": true,
+    "activeKey": "e1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     1,
+     "Bonjour.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "speak e2",
+   "state": {
+    "available": true,
+    "activeKey": "e2",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     2,
+     "Bonjour.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "local: read aloud on the local engine": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speak l1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "l1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "warmLocalIfConfigured",
+     null
+    ],
+    [
+     "speakingLocalEngine",
+     ""
+    ],
+    [
+     "makeLocalSynth",
+     "app-engine",
+     "fr"
+    ],
+    [
+     "localChunkChars",
+     "chatterbox"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "chunk",
+      "synth": "local-synth",
+      "breathMs": null,
+      "streamWhenBehind": null,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "buildReadAloudLead",
+     [
+      "Première phrase assez longue pour remplir un morceau.",
+      "Deuxième phrase, avec une virgule, puis la suite.",
+      "Troisième phrase pour finir le texte."
+     ],
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     5
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.enqueue",
+     6
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième phrase, avec une virgule, puis la suite."
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     5
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.enqueue",
+     6
+    ],
+    [
+     "pipe1.enqueue",
+     7
+    ],
+    [
+     "pipe1.get",
+     2,
+     "Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     5
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "first audio",
+   "state": {
+    "available": true,
+    "activeKey": "l1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream system: pushes, reveals, ends": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "push «Bonjour **toi**.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.speak",
+     1,
+     "Bonjour toi.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deuxième phrase.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.speak",
+     2,
+     "Deuxième phrase.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "push «   »",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onStart",
+     "   "
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 starts",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onStart",
+     "Bonjour **toi**."
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 starts",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 2 starts",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onStart",
+     "Deuxième phrase."
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 2 errors",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream system: no language, ended before the audio": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.speak",
+     1,
+     "Un.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "push «après la fin»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream system: no speech engine in this window": [
+  {
+   "step": "mount",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onStart",
+     "Un."
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": false,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "stream system: superseded mid-turn": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "push «One.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.speak",
+     1,
+     "One.",
+     0.5,
+     "en-GB",
+     "Daniel"
+    ]
+   ]
+  },
+  {
+   "step": "speak m2",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.speak",
+     2,
+     "Autre.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "utterance 1 starts",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "push «Two.»",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": "m2",
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream: ElevenLabs without a voice speaks on the system queue": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.speak",
+     1,
+     "Un.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream: protected memory on ElevenLabs speaks on the system queue": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "console.warn",
+     "[TTS] [VAULT-GOV] cloud voice skipped for the stream — grounded in: JOURNAL"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.speak",
+     1,
+     "Un.",
+     0.5,
+     "fr-FR",
+     "Amélie"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 1 ends",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: fast lead policy, pushes ramp, a failed chunk reveals": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     []
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "first audio",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "push «Première phrase assez longue p»",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase,"
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première phrase asse"
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     1,
+     "avec une virgule,"
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     2,
+     "puis la suite. Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Court.»",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.get",
+     3,
+     "Court."
+    ],
+    [
+     "pipe1.schedule",
+     "c3",
+     true
+    ],
+    [
+     "onStart",
+     "Court."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «»",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "onStart",
+     ""
+    ]
+   ]
+  },
+  {
+   "step": "push «Première phrase assez longue p»",
+   "state": {
+    "available": true,
+    "activeKey": "s1",
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.get",
+     4,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase, avec une virgule,"
+    ],
+    [
+     "pipe1.schedule",
+     "c4",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.enqueue",
+     5
+    ],
+    [
+     "pipe1.get",
+     5,
+     "puis la suite. Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.schedule",
+     "c5",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, the first chunk out, then nothing measured": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deuxième.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième."
+    ],
+    [
+     "ttsNote",
+     "[tts] stream lead: 0.00× realtime over 0ch → nothing measured: chunk 1 waited 0ms, 0ms into the turn, 1.0s in hand (needed 0.0s of 1s) across 1 chunk(s)"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Deuxième."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     3
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, faster than speech": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deuxième.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième."
+    ],
+    [
+     "ttsNote",
+     "[tts] stream lead: 0.50× realtime over 80ch → faster than speech: chunk 1 waited 0ms, 0ms into the turn, 1.0s in hand (needed 0.0s of 1s) across 1 chunk(s)"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Deuxième."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     3
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, measured on too few characters": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deuxième.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième."
+    ],
+    [
+     "ttsNote",
+     "[tts] stream lead: 1.60× realtime over 9ch → measured on 9ch, under 30: chunk 1 waited 0ms, 0ms into the turn, 1.0s in hand (needed 0.2s of 1s) across 1 chunk(s)"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Deuxième."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     3
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, a chunk that streamed": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deuxième.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième."
+    ],
+    [
+     "ttsNote",
+     "[tts] stream lead: 1.60× realtime over 80ch → chunk 1 streamed: chunk 1 waited 0ms, 0ms into the turn, 1.0s in hand (needed 0.2s of 1s) across 1 chunk(s)"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Deuxième."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     3
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, the lead built from chunks in hand": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deuxième.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième."
+    ],
+    [
+     "ttsNote",
+     "[tts] stream lead: 1.60× realtime over 80ch → lead built: chunk 1 waited 0ms, 0ms into the turn, 30.0s in hand (needed 0.2s of 1s) across 1 chunk(s)"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Deuxième."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     3
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Troisième.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     2,
+     "Troisième."
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     true
+    ],
+    [
+     "onStart",
+     "Troisième."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     3
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, the turn over before the lead": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deuxième.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Deuxième."
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, holds, then the clock releases the lead": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première phrase assez longue p»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase,"
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     2,
+     "avec une virgule, puis la suite. Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Encore une phrase.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.get",
+     3,
+     "Encore une phrase."
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "tick 4000",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "push «Après.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     4
+    ],
+    [
+     "pipe1.get",
+     4,
+     "Après."
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "tick 6000",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "ttsNote",
+     "[tts] stream lead: 1.60× realtime over 80ch → budget spent (clock): chunk 1 waited 9000ms, 9000ms into the turn, 0.4s in hand (needed 4.3s of 11s) across 4 chunk(s)"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Première phrase asse"
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     false
+    ],
+    [
+     "pipe1.schedule",
+     "c3",
+     true
+    ],
+    [
+     "onStart",
+     "Encore une phrase."
+    ],
+    [
+     "pipe1.schedule",
+     "c4",
+     true
+    ],
+    [
+     "onStart",
+     "Après."
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, holds until the budget is spent": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première phrase assez longue p»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase,"
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     2,
+     "avec une virgule, puis la suite. Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "tick 9500",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "ttsNote",
+     "[tts] stream lead: 1.60× realtime over 80ch → budget spent (clock): chunk 1 waited 9000ms, 9000ms into the turn, 0.2s in hand (needed 3.7s of 10s) across 2 chunk(s)"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Première phrase asse"
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     false
+    ]
+   ]
+  },
+  {
+   "step": "push «Plus tard.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     3
+    ],
+    [
+     "pipe1.get",
+     3,
+     "Plus tard."
+    ],
+    [
+     "pipe1.schedule",
+     "c3",
+     true
+    ],
+    [
+     "onStart",
+     "Plus tard."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, the clock fires after a stop": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première phrase assez longue p»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     1,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase,"
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     2,
+     "avec une virgule, puis la suite. Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "tick 10000",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: smooth holds chunk 0": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première phrase assez longue p»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase,"
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     1,
+     "avec une virgule,"
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     2,
+     "puis la suite. Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "tick 500",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: superseded while a chunk is fetched, while waiting for room, while draining": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Un."
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release get",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "speakStream s2",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     2,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe2.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe2.wakeUp"
+    ],
+    [
+     "pipe2.enqueue",
+     0
+    ],
+    [
+     "pipe2.get",
+     0,
+     "Un."
+    ],
+    [
+     "pipe2.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Un."
+    ],
+    [
+     "pipe2.waitForCapacity",
+     2
+    ],
+    [
+     "pipe2.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Deux.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe2.wakeUp"
+    ],
+    [
+     "pipe2.enqueue",
+     1
+    ],
+    [
+     "pipe2.get",
+     1,
+     "Deux."
+    ],
+    [
+     "pipe2.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Deux."
+    ],
+    [
+     "pipe2.waitForCapacity",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe2.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release capacity",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "speakStream s3",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s3"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     3,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe3.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s3"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe3.wakeUp"
+    ],
+    [
+     "pipe3.enqueue",
+     0
+    ],
+    [
+     "pipe3.get",
+     0,
+     "Un."
+    ],
+    [
+     "pipe3.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Un."
+    ],
+    [
+     "pipe3.waitForCapacity",
+     2
+    ],
+    [
+     "pipe3.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s3"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe3.wakeUp"
+    ],
+    [
+     "pipe3.drain"
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe3.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release drain",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream eleven: B, superseded while the first chunk waits for room, and while held": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Un."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Un."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release capacity",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "speakStream s2",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     2,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe2.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe2.wakeUp"
+    ],
+    [
+     "pipe2.enqueue",
+     0
+    ],
+    [
+     "pipe2.get",
+     0,
+     "Un."
+    ],
+    [
+     "pipe2.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Un."
+    ],
+    [
+     "pipe2.waitForCapacity",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "push «Deux.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe2.wakeUp"
+    ]
+   ]
+  },
+  {
+   "step": "release capacity",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s2"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe2.enqueue",
+     1
+    ],
+    [
+     "pipe2.get",
+     1,
+     "Deux."
+    ],
+    [
+     "ttsNote",
+     "[tts] stream lead: 0.50× realtime over 80ch → faster than speech: chunk 1 waited 0ms, 0ms into the turn, 1.0s in hand (needed 0.0s of 0s) across 1 chunk(s)"
+    ],
+    [
+     "pipe2.schedule",
+     "c1",
+     true
+    ],
+    [
+     "onStart",
+     "Deux."
+    ],
+    [
+     "pipe2.waitForCapacity",
+     3
+    ],
+    [
+     "pipe2.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "stop()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe2.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "release capacity",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream local: qwen3 streams when behind": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     "qwen3"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "speakingLocalEngine",
+     "qwen3"
+    ],
+    [
+     "makeLocalSynth",
+     "qwen3",
+     "fr"
+    ],
+    [
+     "localChunkChars",
+     "qwen3"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "local-synth",
+      "breathMs": null,
+      "streamWhenBehind": true,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Première phrase assez longue p»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Première phrase assez longue pour remplir un morceau. Deuxième phrase,"
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Première phrase asse"
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     1
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     1,
+     "avec une virgule,"
+    ],
+    [
+     "pipe1.schedule",
+     "c1",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.enqueue",
+     2
+    ],
+    [
+     "pipe1.get",
+     2,
+     "puis la suite. Troisième phrase pour finir le texte."
+    ],
+    [
+     "pipe1.schedule",
+     "c2",
+     false
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "stream local: another engine does not": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "speakingLocalEngine",
+     ""
+    ],
+    [
+     "makeLocalSynth",
+     "app-engine",
+     "fr-FR"
+    ],
+    [
+     "localChunkChars",
+     "chatterbox"
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "local-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Une phrase.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Une phrase."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Une phrase."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     4
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.drain"
+    ]
+   ]
+  },
+  {
+   "step": "push «trop tard»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "end()",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ]
+   ]
+  }
+ ],
+ "unmount while a stream plays": [
+  {
+   "step": "mount",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "synth.addEventListener",
+     "voiceschanged"
+    ]
+   ]
+  },
+  {
+   "step": "speakStream s1",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "warmLocalIfConfigured",
+     ""
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "makeElevenSynth",
+     null
+    ],
+    [
+     "createGaplessPipeline",
+     1,
+     {
+      "label": "stream",
+      "synth": "eleven-synth",
+      "breathMs": null,
+      "streamWhenBehind": false,
+      "ctx": {
+       "fake": "ctx"
+      }
+     }
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "push «Un.»",
+   "state": {
+    "available": true,
+    "activeKey": null,
+    "loadingKey": "s1"
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pipe1.wakeUp"
+    ],
+    [
+     "pipe1.enqueue",
+     0
+    ],
+    [
+     "pipe1.get",
+     0,
+     "Un."
+    ],
+    [
+     "pipe1.schedule",
+     "c0",
+     true
+    ],
+    [
+     "onStart",
+     "Un."
+    ],
+    [
+     "pipe1.waitForCapacity",
+     2
+    ],
+    [
+     "pipe1.untilWoken"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "synth.removeEventListener",
+     "voiceschanged"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "synth.cancel"
+    ],
+    [
+     "pipe1.stopAll"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

@@ -1,0 +1,815 @@
+{
+ "the probes": [
+  {
+   "label": "probing",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div></div></div>",
+   "journal": [
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "images: nothing installed",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "images: enable only",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesEnableOnly</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.enableLabel</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "images: the model missing",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "images: ready",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":true},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call onAllReady()"
+   ]
+  },
+  {
+   "label": "images: refused",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":false}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "images: no data",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "images: thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "reject mnemo.theia.status -> \"theia gone\"",
+    "clearTimeout ",
+    "console.warn [EngineSetup] theia probe failed: \"[Error theia gone]\""
+   ]
+  },
+  {
+   "label": "pdf: the active one not ready",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR</span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "clearTimeout ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "pdf: the active one ready",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call onAllReady()"
+   ]
+  },
+  {
+   "label": "pdf: another one ready",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR</span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">engineSetup.use</button></div></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "pdf: no engine",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[],\"active\":\"rapidocr\"}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "pdf: refused",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.ocr.engines -> {\"success\":false}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "pdf: a status thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "reject mnemo.ocr.status -> \"status gone\"",
+    "clearTimeout ",
+    "clearTimeout ",
+    "console.warn [EngineSetup] ocr probe failed: \"[Error status gone]\""
+   ]
+  },
+  {
+   "label": "pdf: thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "reject mnemo.ocr.engines -> \"ocr gone\"",
+    "clearTimeout ",
+    "console.warn [EngineSetup] ocr probe failed: \"[Error ocr gone]\""
+   ]
+  },
+  {
+   "label": "both ready",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":true},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call onAllReady()"
+   ]
+  },
+  {
+   "label": "both: images ready, pdf refused",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":true},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":false}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "nothing asked",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "call onAllReady()"
+   ]
+  },
+  {
+   "label": "both failed: two retries",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div><div style=\"font-size: 11.5px; color: var(--text-muted);\">engineSetup.probeFailed <button style=\"background: none; border: medium; cursor: pointer; color: var(--text-secondary); text-decoration: underline; font-size: 11.5px; padding: 0px;\">theia.retry</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":false}",
+    "clearTimeout ",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "reject mnemo.ocr.engines -> \"ocr gone\"",
+    "clearTimeout ",
+    "console.warn [EngineSetup] ocr probe failed: \"[Error ocr gone]\""
+   ]
+  },
+  {
+   "label": "retried: all ready, told once",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": [
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":true},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call onAllReady()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress"
+   ]
+  }
+ ],
+ "the image chain": [
+  {
+   "label": "installing: the spinner",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\"> </div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.install</button></div></div></div>",
+   "journal": [
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.theia.install()",
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "a push with bytes",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\">12% runtime<br>appUpdate.ofTotal · appUpdate.rate</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.install</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "the clock ran",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\">12% runtime<br>appUpdate.ofTotal · appUpdate.rate · theia.elapsed</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.install</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "an OCR push: ignored",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\">12% runtime<br>appUpdate.ofTotal · appUpdate.rate · theia.elapsed</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.install</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "a push without a percentage",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\"> <br>theia.elapsed</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.install</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "installed, the model busy",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">theia.busy</div></div></div>",
+   "journal": [
+    "settle mnemo.theia.install -> {\"success\":true}",
+    "call mnemo.theia.downloadModel()",
+    "settle mnemo.theia.downloadModel -> {\"success\":false,\"error\":\"ALREADY_RUNNING\"}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "clearInterval ",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the model busy again: refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesEnableOnly</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.enableLabel</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">theia.busy</div></div></div>",
+   "journal": [
+    "call mnemo.theia.downloadModel()",
+    "setInterval 1000",
+    "settle mnemo.theia.downloadModel -> {\"success\":false,\"error\":\"ALREADY_RUNNING\"}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "enable refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesEnableOnly</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.enableLabel</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">NO_WRITE</div></div></div>",
+   "journal": [
+    "call mnemo.theia.setEnabled(true)",
+    "setInterval 1000",
+    "settle mnemo.theia.setEnabled -> {\"success\":false,\"error\":\"NO_WRITE\"}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "enable refused, no reason",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesEnableOnly</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.enableLabel</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">enable failed</div></div></div>",
+   "journal": [
+    "call mnemo.theia.setEnabled(true)",
+    "setInterval 1000",
+    "settle mnemo.theia.setEnabled -> {\"success\":false}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "enable thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesEnableOnly</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.enableLabel</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">enable gone</div></div></div>",
+   "journal": [
+    "call mnemo.theia.setEnabled(true)",
+    "setInterval 1000",
+    "reject mnemo.theia.setEnabled -> \"enable gone\"",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "enabled: all ready",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": [
+    "call mnemo.theia.setEnabled(true)",
+    "setInterval 1000",
+    "settle mnemo.theia.setEnabled -> {\"success\":true}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":true,\"config\":{\"enabled\":true},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout ",
+    "call onAllReady()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress"
+   ]
+  }
+ ],
+ "the image refusals": [
+  {
+   "label": "install busy",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">theia.busy</div></div></div>",
+   "journal": [
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.theia.install()",
+    "setInterval 1000",
+    "settle mnemo.theia.install -> {\"success\":false,\"error\":\"ALREADY_RUNNING\"}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "install refused",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">PIP_FAILED</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.theia.install()",
+    "setInterval 1000",
+    "settle mnemo.theia.install -> {\"success\":false,\"error\":\"PIP_FAILED\"}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "install refused, no reason",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">install failed</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.theia.install()",
+    "setInterval 1000",
+    "settle mnemo.theia.install -> {\"success\":false}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "install thrown",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">install gone</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.theia.install()",
+    "setInterval 1000",
+    "reject mnemo.theia.install -> \"install gone\"",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":false,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the model refused, no reason",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">download failed</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.theia.downloadModel()",
+    "setInterval 1000",
+    "settle mnemo.theia.downloadModel -> {\"success\":false}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the model refused",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-images\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"></path><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"></rect></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.imagesTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.imagesSub</div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.install</button></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">HF_DOWN</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearTimeout ",
+    "call mnemo.theia.downloadModel()",
+    "setInterval 1000",
+    "settle mnemo.theia.downloadModel -> {\"success\":false,\"error\":\"HF_DOWN\"}",
+    "call mnemo.theia.status()",
+    "setTimeout 15000",
+    "settle mnemo.theia.status -> {\"success\":true,\"data\":{\"engineReady\":true,\"modelReady\":false,\"config\":{\"enabled\":false},\"device\":\"cpu\",\"modelId\":\"siglip2\"}}",
+    "clearInterval ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress"
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "the OCR row": [
+  {
+   "label": "downloading RapidOCR",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR<div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\"> </div></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\">engineSetup.use</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "call mnemo.theia.onProgress(\"[fn]\")",
+    "call mnemo.ocr.onDownloadProgress(\"[fn]\")",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call mnemo.ocr.download(\"rapidocr\")",
+    "setInterval 1000"
+   ]
+  },
+  {
+   "label": "a push for another engine: ignored",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR<div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\"> </div></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\">engineSetup.use</button></div></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "its own push",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR<div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\">40% weights</div></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\">engineSetup.use</button></div></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "a Theia push: ignored",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR<div style=\"font-size: 10px; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums;\">40% weights</div></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: wait; font-size: 11.5px; white-space: nowrap; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);\" disabled=\"\">engineSetup.use</button></div></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "downloaded, set active refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR</span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">engineSetup.use</button></div></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">UNKNOWN_ENGINE</div></div></div>",
+   "journal": [
+    "settle mnemo.ocr.download -> {\"success\":true}",
+    "call mnemo.ocr.setActive(\"rapidocr\")",
+    "settle mnemo.ocr.setActive -> {\"success\":false,\"error\":\"UNKNOWN_ENGINE\"}",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "clearInterval ",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "download refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR</span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">engineSetup.use</button></div></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">DISK_FULL</div></div></div>",
+   "journal": [
+    "call mnemo.ocr.download(\"rapidocr\")",
+    "setInterval 1000",
+    "settle mnemo.ocr.download -> {\"success\":false,\"error\":\"DISK_FULL\"}",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearInterval ",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "download refused, no reason",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR</span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">engineSetup.use</button></div></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">download failed</div></div></div>",
+   "journal": [
+    "call mnemo.ocr.download(\"rapidocr\")",
+    "setInterval 1000",
+    "settle mnemo.ocr.download -> {\"success\":false}",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearInterval ",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "download thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR</span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">engineSetup.use</button></div></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">download gone</div></div></div>",
+   "journal": [
+    "call mnemo.ocr.download(\"rapidocr\")",
+    "setInterval 1000",
+    "reject mnemo.ocr.download -> \"download gone\"",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearInterval ",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "a ready engine used: set active refused, no reason",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--text-muted);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">RapidOCR</span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">theia.download</button></div><div style=\"display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 25px;\"><span style=\"flex: 1 1 0%; min-width: 0px; font-size: 11.5px; color: var(--text-primary);\">MinerU<span style=\"margin-left: 6px; font-size: 9px; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1px 4px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cpu\" style=\"vertical-align: -1px;\"><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path></svg> GPU</span></span><button style=\"display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; flex-shrink: 0; cursor: pointer; font-size: 11.5px; white-space: nowrap; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 18%, transparent); border: 1px solid var(--accent-violet, #7c4dff); color: var(--text-primary);\">engineSetup.use</button></div></div><div style=\"font-size: 11px; color: var(--accent-danger-text, #e58b8b);\">setActive failed</div></div></div>",
+   "journal": [
+    "call mnemo.ocr.setActive(\"mineru\")",
+    "setInterval 1000",
+    "settle mnemo.ocr.setActive -> {\"success\":false}",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"rapidocr\"}}",
+    "clearInterval ",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "used: all ready",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": [
+    "call mnemo.ocr.setActive(\"mineru\")",
+    "setInterval 1000",
+    "settle mnemo.ocr.setActive -> {\"success\":true}",
+    "call mnemo.ocr.engines()",
+    "setTimeout 15000",
+    "settle mnemo.ocr.engines -> {\"success\":true,\"data\":{\"engines\":[{\"id\":\"rapidocr\",\"label\":\"RapidOCR\",\"gpu\":false},{\"id\":\"mineru\",\"label\":\"MinerU\",\"gpu\":true},{\"id\":\"glm\",\"label\":\"GLM-OCR\",\"gpu\":true,\"available\":false}],\"active\":\"mineru\"}}",
+    "clearInterval ",
+    "clearTimeout ",
+    "call mnemo.ocr.status(\"rapidocr\")",
+    "setTimeout 15000",
+    "call mnemo.ocr.status(\"mineru\")",
+    "setTimeout 15000",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":false}}",
+    "settle mnemo.ocr.status -> {\"success\":true,\"data\":{\"ready\":true}}",
+    "clearTimeout ",
+    "clearTimeout ",
+    "call onAllReady()"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); flex-direction: column;\"><div style=\"display: flex; align-items: center; gap: 10px; width: 100%;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" style=\"flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg><div style=\"flex: 1 1 0%; min-width: 0px;\"><div style=\"font-size: 12px; font-weight: 500; color: var(--text-primary);\">engineSetup.pdfTitle</div><div style=\"font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;\">engineSetup.pdfSub</div></div><span style=\"display: flex; align-items: center; gap: 4px; font-size: 11px; flex-shrink: 0; color: var(--accent-success-text, #7dd3a0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg> theia.ready</span></div></div><div style=\"font-size: 11.5px; color: var(--accent-success-text, #7dd3a0);\">engineSetup.allReady</div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.theia.onProgress",
+    "unsubscribe mnemo.ocr.onDownloadProgress"
+   ]
+  }
+ ]
+}

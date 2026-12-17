@@ -1,0 +1,992 @@
+{
+ "loading, an error, the morning report, then the dashboard": [
+  {
+   "label": "refused",
+   "styles": [
+    "font-size: 10px; padding: 3px 8px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-subtle); color: var(--text-primary); background: rgba(255, 255, 255, 0.05);",
+    "flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; background: var(--bg-surface); overflow-y: auto; padding: 12px; min-height: 0px; color: var(--text-secondary); font-size: 12px;",
+    "padding: 12px; border-radius: 8px; border: 1px solid var(--danger, #f87171); color: var(--danger, #f87171); background: rgba(248, 113, 113, 0.08);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\">dreamlab.error — NO_ENGINE</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-6",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\">dreamlab.error — dash down</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,7",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "reject mnemo.dream.getDashboard dash down",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "the night greeted once",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div data-probe=\"wake\" data-props=\"{&quot;night&quot;:{&quot;startedAt&quot;:&quot;2026-12-10T01:00:00.000Z&quot;,&quot;finishedAt&quot;:&quot;2026-12-10T02:30:00.000Z&quot;,&quot;running&quot;:false},&quot;nightTopics&quot;:[&quot;Code snippet&quot;],&quot;nightMinutes&quot;:90}\"><button>wake.onGreet</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,8-9",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "dashboard",
+   "styles": [
+    "border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-panel, rgba(10,12,20,0.4)); padding: 12px; display: flex; flex-direction: column; gap: 8px;",
+    "display: flex; align-items: center; justify-content: space-between;",
+    "font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 12px;",
+    "display: flex; align-items: center; gap: 6px; font-size: 11px; cursor: pointer;",
+    "display: flex; flex-wrap: wrap; gap: 6px; align-items: center;",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap;",
+    "font-size: 11px; background: transparent; border: medium; color: var(--text-primary); cursor: pointer;",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; cursor: pointer;",
+    "font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; color: var(--accent); background: rgba(255, 255, 255, 0.05); border-color: var(--accent);",
+    "color: var(--text-muted);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "flex: 1 1 0%; min-width: 140px; color: var(--text-primary);",
+    "font-size: 11px; padding: 3px 6px; border-radius: 6px; background: var(--bg-panel, rgba(10,12,20,0.6)); color: var(--text-primary); border: 1px solid var(--border-subtle);",
+    "font-size: 11px; padding: 3px 6px; border-radius: 6px; max-width: 180px; background: var(--bg-panel, rgba(10,12,20,0.6)); color: var(--text-primary); border: 1px solid var(--border-subtle);",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; min-width: 130px; text-align: right;",
+    "font-size: 10px; color: var(--warning, #facc15);",
+    "font-size: 10px; color: var(--text-muted);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#4\"><div style=\"#5\"><span style=\"#6\">dreamlab.status_title</span><div style=\"#7\"><label style=\"#8\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#8\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#4\"><div style=\"#5\"><span style=\"#6\">dreamlab.deep_title</span><button style=\"#13\">☾ dreamlab.sleep_now</button></div><span style=\"#14\">dreamlab.never_ran</span></div><div style=\"#4\"><span style=\"#6\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#4\"><div style=\"#5\"><span style=\"#6\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-5,10-104",
+   "journal": [
+    "localStorage.set mnemo:dream-wake-ack 2026-12-10T01:00:00.000Z"
+   ]
+  },
+  {
+   "label": "no config, no ledgers, greeted already",
+   "styles": [],
+   "dom": "<div></div><div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#4\"><div style=\"#5\"><span style=\"#6\">dreamlab.status_title</span></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: 2</span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: —</span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button></div></div><div style=\"#4\"><div style=\"#5\"><span style=\"#6\">dreamlab.deep_title</span><button style=\"#13\">☾ dreamlab.sleep_now</button></div><span style=\"#14\">dreamlab.never_ran</span></div><div style=\"#4\"><span style=\"#6\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#4\"><div style=\"#5\"><span style=\"#6\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><span style=\"#14\">dreamlab.no_ledgers</span></div></div></div></div>",
+   "controls": [
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1,105-173",
+   "journal": [
+    "localStorage.set mnemo:dream-wake-ack 2026-12-10T01:00:00.000Z",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  }
+ ],
+ "idle reasons and turning the dream on": [
+  {
+   "label": "mounting",
+   "styles": [
+    "font-size: 10px; padding: 3px 8px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-subtle); color: var(--text-primary); background: rgba(255, 255, 255, 0.05);",
+    "flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; background: var(--bg-surface); overflow-y: auto; padding: 12px; min-height: 0px; color: var(--text-secondary); font-size: 12px;",
+    "padding: 24px; text-align: center; color: var(--text-muted);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\">dreamlab.loading</div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-6",
+   "journal": [
+    "localStorage.set mnemo:dream-wake-ack 2026-12-10T01:00:00.000Z",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "setInterval 3000"
+   ]
+  },
+  {
+   "label": "no memory",
+   "styles": [
+    "border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-panel, rgba(10,12,20,0.4)); padding: 12px; display: flex; flex-direction: column; gap: 8px;",
+    "font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#4\"><span style=\"#5\">dreamlab.no_memory_title</span><span>dreamlab.no_memory_hint</span></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-5,7-9",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "clearInterval (setInterval 3000)"
+   ]
+  },
+  {
+   "label": "unavailable",
+   "styles": [
+    "font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-subtle); color: var(--text-primary); background: rgba(255, 255, 255, 0.05); align-self: flex-start;"
+   ],
+   "dom": "<div></div><div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#4\"><span style=\"#5\">dreamlab.unavailable_title</span><span>dreamlab.unavailable_hint</span><button style=\"#6\">dreamlab.refresh</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,10-18",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "disabled",
+   "styles": [
+    "font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; color: var(--accent); background: rgba(255, 255, 255, 0.05); align-self: flex-start; border-color: var(--accent);"
+   ],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#4\"><span style=\"#5\">dreamlab.disabled_title</span><span>dreamlab.disabled_hint</span><button style=\"#7\">dreamlab.enable</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,10,19-27",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "enable 0",
+   "styles": [
+    "padding: 12px; border-radius: 8px; border: 1px solid var(--danger, #f87171); color: var(--danger, #f87171); background: rgba(248, 113, 113, 0.08);"
+   ],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#8\">dreamlab.error — dreamSettings.configWriteFailed</div><div style=\"#4\"><span style=\"#5\">dreamlab.disabled_title</span><span>dreamlab.disabled_hint</span><button style=\"#7\">dreamlab.enable</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,10,19-23,28,24-27",
+   "journal": [
+    "call mnemo.dream.setConfig({\"categories\":{},\"enabled\":true})",
+    "setTimeout 15000",
+    "resolve mnemo.dream.setConfig",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "enable 1",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#8\">dreamlab.error — config save failed</div><div style=\"#4\"><span style=\"#5\">dreamlab.disabled_title</span><span>dreamlab.disabled_hint</span><button style=\"#7\">dreamlab.enable</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,10,19-23,28,24-27",
+   "journal": [
+    "call mnemo.dream.setConfig({\"categories\":{},\"enabled\":true})",
+    "setTimeout 15000",
+    "resolve mnemo.dream.setConfig",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "enable 2",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#8\">dreamlab.error — cfg down</div><div style=\"#4\"><span style=\"#5\">dreamlab.disabled_title</span><span>dreamlab.disabled_hint</span><button style=\"#7\">dreamlab.enable</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,10,19-23,28,24-27",
+   "journal": [
+    "call mnemo.dream.setConfig({\"categories\":{},\"enabled\":true})",
+    "setTimeout 15000",
+    "reject mnemo.dream.setConfig cfg down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "enable 3",
+   "styles": [
+    "padding: 10px; border-radius: 8px; border: 1px solid var(--warning, #facc15); color: var(--warning, #facc15); background: rgba(250, 204, 21, 0.08); font-size: 11px;"
+   ],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#9\">dreamlab.restart_needed</div><div style=\"#4\"><span style=\"#5\">dreamlab.disabled_title</span><span>dreamlab.disabled_hint</span><button style=\"#7\">dreamlab.enable</button></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,10,19-23,29,24-27",
+   "journal": [
+    "call mnemo.dream.setConfig({\"categories\":{},\"enabled\":true})",
+    "setTimeout 15000",
+    "resolve mnemo.dream.setConfig",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  }
+ ],
+ "settings, the deep dream, routing": [
+  {
+   "label": "interrupted, never ran deep",
+   "styles": [
+    "font-size: 10px; padding: 3px 8px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-subtle); color: var(--text-primary); background: rgba(255, 255, 255, 0.05);",
+    "flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; background: var(--bg-surface); overflow-y: auto; padding: 12px; min-height: 0px; color: var(--text-secondary); font-size: 12px;",
+    "border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-panel, rgba(10,12,20,0.4)); padding: 12px; display: flex; flex-direction: column; gap: 8px;",
+    "display: flex; align-items: center; justify-content: space-between;",
+    "font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 12px;",
+    "display: flex; align-items: center; gap: 6px; font-size: 11px; cursor: pointer;",
+    "padding: 8px; border-radius: 6px; border: 1px solid var(--warning, #facc15); color: var(--warning, #facc15); font-size: 11px;",
+    "display: flex; flex-wrap: wrap; gap: 6px; align-items: center;",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap;",
+    "font-size: 11px; background: transparent; border: medium; color: var(--text-primary); cursor: pointer;",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; cursor: pointer;",
+    "font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; color: var(--accent); background: rgba(255, 255, 255, 0.05); border-color: var(--accent);",
+    "color: var(--text-muted);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "flex: 1 1 0%; min-width: 140px; color: var(--text-primary);",
+    "font-size: 11px; padding: 3px 6px; border-radius: 6px; background: var(--bg-panel, rgba(10,12,20,0.6)); color: var(--text-primary); border: 1px solid var(--border-subtle);",
+    "font-size: 11px; padding: 3px 6px; border-radius: 6px; max-width: 180px; background: var(--bg-panel, rgba(10,12,20,0.6)); color: var(--text-primary); border: 1px solid var(--border-subtle);",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; min-width: 130px; text-align: right;",
+    "font-size: 10px; color: var(--warning, #facc15);",
+    "font-size: 10px; color: var(--text-muted);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div data-testid=\"dream-interrupted-notice\" style=\"#8\">dreamlab.interrupted_notice</div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#13\">☾ dreamlab.sleep_now</button></div><span style=\"#14\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-101",
+   "journal": [
+    "localStorage.set mnemo:dream-wake-ack 2026-12-10T01:00:00.000Z",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "settings saved",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-101",
+   "journal": [
+    "call mnemo.dream.setConfig({\"categories\":{},\"autoDream\":{\"enabled\":false}})",
+    "setTimeout 15000",
+    "call mnemo.dream.setConfig({\"categories\":{},\"autoSeal\":false})",
+    "setTimeout 15000",
+    "call mnemo.dream.setConfig({\"categories\":{},\"dreamLayer\":5})",
+    "setTimeout 15000",
+    "call mnemo.dream.setConfig({\"categories\":{},\"maxTopicsPerRun\":32})",
+    "setTimeout 15000",
+    "resolve mnemo.dream.setConfig",
+    "resolve mnemo.dream.setConfig",
+    "resolve mnemo.dream.setConfig",
+    "resolve mnemo.dream.setConfig",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "bridges open",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div data-testid=\"dream-interrupted-notice\" style=\"#8\">dreamlab.interrupted_notice</div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#13\">☾ dreamlab.sleep_now</button></div><span style=\"#14\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div><div data-probe=\"bridges\" data-props=\"{}\"><button>bridges.onClose</button></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-103",
+   "journal": []
+  },
+  {
+   "label": "start refused and thrown",
+   "styles": [
+    "padding: 12px; border-radius: 8px; border: 1px solid var(--danger, #f87171); color: var(--danger, #f87171); background: rgba(248, 113, 113, 0.08);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#23\">dreamlab.error — run down</div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div data-testid=\"dream-interrupted-notice\" style=\"#8\">dreamlab.interrupted_notice</div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#13\">☾ dreamlab.sleep_now</button></div><span style=\"#14\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-5,104,6-101",
+   "journal": [
+    "call mnemo.dream.runDeepDream()",
+    "resolve mnemo.dream.runDeepDream",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "call mnemo.dream.runDeepDream()",
+    "reject mnemo.dream.runDeepDream run down"
+   ]
+  },
+  {
+   "label": "dreaming",
+   "styles": [
+    "font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; color: var(--danger, #f87171); background: rgba(255, 255, 255, 0.05); border-color: var(--danger, #f87171);",
+    "display: flex; flex-direction: column; gap: 4px;",
+    "display: flex; gap: 6px; flex-wrap: wrap; align-items: center;",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; border-color: var(--accent);",
+    "font-size: 11px; color: var(--text-muted); font-style: italic;",
+    "font-size: 11px; color: var(--text-muted);",
+    "font-size: 11px; color: var(--danger, #f87171);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_consolidate</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.runDeepDream()",
+    "resolve mnemo.dream.runDeepDream",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "setInterval 2500"
+   ]
+  },
+  {
+   "label": "polled",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase idle",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_idle</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase spine-sort",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_sort</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase conv-facts",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_conv_facts</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase octave",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_octave</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase octave-vec",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_octave_vec</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase bridges",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_bridges</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase done",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● dreamlab.phase_done</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "phase mystery",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#24\">dreamlab.wake_up</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#27\">● mystery</span><span style=\"#10\">dreamlab.sorted: 3/9</span><span style=\"#10\">dreamlab.leftDeclared</span><span style=\"#10\">dreamlab.consolidated: 4 (3✓ 1◐)</span><span style=\"#10\">dreamlab.new_bridges: 6</span></div><span style=\"#28\">☁ dreamlab.dreaming_about « Code snippet »</span><span style=\"#29\">dreamlab.skip.cloud-embedder</span><span style=\"#30\">one topic failed</span><span style=\"#22\">dreamlab.route_sort: local · dreamlab.route_consolidate: cloud</span></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-115,44-101",
+   "journal": [
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "awake",
+   "styles": [
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; border-color: var(--border-subtle);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#9\"><span style=\"#10\">☾ dreamlab.dream_layer: <select style=\"#11\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#10\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#11\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#10\">dreamlab.ledgers: 7</span><span style=\"#10\">dreamlab.drafts: 2</span><span style=\"#10\">dreamlab.leads: 1</span><button type=\"button\" style=\"#12\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#10\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#13\">☾ dreamlab.sleep_now</button></div><div style=\"#25\"><div style=\"#26\"><span style=\"#31\">dreamlab.phase_done</span><span style=\"#10\">dreamlab.sorted: 1/1</span></div></div></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#15\"><div style=\"#16\"><span style=\"#17\">dreamlab.task_spine_sort</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">local · lfm</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_consolidate</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#21\">dreamlab.model_pin_missing</span><span style=\"#20\">local · ?</span></div><div style=\"#16\"><span style=\"#17\">dreamlab.task_interpret</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#20\">cloud · gpt</span></div><div style=\"#16\"><span style=\"#17\">other.task</span><select style=\"#18\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#19\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#22\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-108,44-101",
+   "journal": [
+    "call mnemo.dream.stopDeepDream()",
+    "reject mnemo.dream.stopDeepDream stop down",
+    "call mnemo.dream.stopDeepDream()",
+    "resolve mnemo.dream.stopDeepDream",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "clearInterval (setInterval 2500)"
+   ]
+  },
+  {
+   "label": "routing saved",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-108,44-101",
+   "journal": [
+    "call mnemo.tasks.setRouting({\"tasks\":{\"spine.sort\":{\"route\":\"cloud\",\"localModelId\":\"lfm\",\"cloudModelId\":\"gpt\"},\"dream.consolidate\":{\"route\":\"local\",\"localModelId\":\"gone\",\"cloudModelId\":\"∅\"},\"dream.interpret\":{\"route\":\"cloud\",\"localModelId\":\"∅\",\"cloudModelId\":\"gpt\"},\"other.task\":{\"route\":\"auto\",\"localModelId\":\"∅\",\"cloudModelId\":\"∅\"}}})",
+    "resolve mnemo.tasks.setRouting",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "call mnemo.tasks.setRouting({\"tasks\":{\"spine.sort\":{\"route\":\"auto\",\"localModelId\":\"qwen\",\"cloudModelId\":\"gpt\"},\"dream.consolidate\":{\"route\":\"local\",\"localModelId\":\"gone\",\"cloudModelId\":\"∅\"},\"dream.interpret\":{\"route\":\"cloud\",\"localModelId\":\"∅\",\"cloudModelId\":\"gpt\"},\"other.task\":{\"route\":\"auto\",\"localModelId\":\"∅\",\"cloudModelId\":\"∅\"}}})",
+    "reject mnemo.tasks.setRouting route down",
+    "call mnemo.tasks.setRouting({\"tasks\":{\"spine.sort\":{\"route\":\"auto\",\"localModelId\":\"lfm\",\"cloudModelId\":\"gpt\"},\"dream.consolidate\":{\"route\":\"auto\",\"localModelId\":\"gone\",\"cloudModelId\":\"∅\"},\"dream.interpret\":{\"route\":\"cloud\",\"localModelId\":\"∅\",\"cloudModelId\":\"gpt\"},\"other.task\":{\"route\":\"auto\",\"localModelId\":\"∅\",\"cloudModelId\":\"∅\"}}})",
+    "resolve mnemo.tasks.setRouting",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "routing again",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-13,15-42,105-108,44-101",
+   "journal": [
+    "call mnemo.tasks.setRouting({\"tasks\":{\"spine.sort\":{\"route\":\"auto\",\"localModelId\":\"lfm\",\"cloudModelId\":\"gpt\"},\"dream.consolidate\":{\"route\":\"local\",\"localModelId\":\"lfm\",\"cloudModelId\":\"∅\"},\"dream.interpret\":{\"route\":\"cloud\",\"localModelId\":\"∅\",\"cloudModelId\":\"gpt\"},\"other.task\":{\"route\":\"auto\",\"localModelId\":\"∅\",\"cloudModelId\":\"∅\"}}})",
+    "resolve mnemo.tasks.setRouting",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "call mnemo.tasks.setRouting({\"tasks\":{\"spine.sort\":{\"route\":\"auto\",\"localModelId\":\"lfm\",\"cloudModelId\":\"gpt\"},\"dream.consolidate\":{\"route\":\"local\",\"localModelId\":\"gone\",\"cloudModelId\":\"∅\"},\"dream.interpret\":{\"route\":\"local\",\"localModelId\":\"∅\",\"cloudModelId\":\"gpt\"},\"other.task\":{\"route\":\"auto\",\"localModelId\":\"∅\",\"cloudModelId\":\"∅\"}}})",
+    "resolve mnemo.tasks.setRouting",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  }
+ ],
+ "the ledgers: detail, revoke, review": [
+  {
+   "label": "detail open",
+   "styles": [
+    "font-size: 10px; padding: 3px 8px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-subtle); color: var(--text-primary); background: rgba(255, 255, 255, 0.05);",
+    "flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; background: var(--bg-surface); overflow-y: auto; padding: 12px; min-height: 0px; color: var(--text-secondary); font-size: 12px;",
+    "border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-panel, rgba(10,12,20,0.4)); padding: 12px; display: flex; flex-direction: column; gap: 8px;",
+    "display: flex; align-items: center; justify-content: space-between;",
+    "font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 12px;",
+    "display: flex; align-items: center; gap: 6px; font-size: 11px; cursor: pointer;",
+    "display: flex; flex-wrap: wrap; gap: 6px; align-items: center;",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap;",
+    "font-size: 11px; background: transparent; border: medium; color: var(--text-primary); cursor: pointer;",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; cursor: pointer;",
+    "font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer; color: var(--accent); background: rgba(255, 255, 255, 0.05); border-color: var(--accent);",
+    "color: var(--text-muted);",
+    "display: flex; flex-direction: column; gap: 6px;",
+    "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;",
+    "flex: 1 1 0%; min-width: 140px; color: var(--text-primary);",
+    "font-size: 11px; padding: 3px 6px; border-radius: 6px; background: var(--bg-panel, rgba(10,12,20,0.6)); color: var(--text-primary); border: 1px solid var(--border-subtle);",
+    "font-size: 11px; padding: 3px 6px; border-radius: 6px; max-width: 180px; background: var(--bg-panel, rgba(10,12,20,0.6)); color: var(--text-primary); border: 1px solid var(--border-subtle);",
+    "font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); white-space: nowrap; min-width: 130px; text-align: right;",
+    "font-size: 10px; color: var(--warning, #facc15);",
+    "font-size: 10px; color: var(--text-muted);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#8\"><span style=\"#9\">☾ dreamlab.dream_layer: <select style=\"#10\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#9\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#10\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#9\">dreamlab.ledgers: 7</span><span style=\"#9\">dreamlab.drafts: 2</span><span style=\"#9\">dreamlab.leads: 1</span><button type=\"button\" style=\"#11\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#9\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#12\">☾ dreamlab.sleep_now</button></div><span style=\"#13\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#14\"><div style=\"#15\"><span style=\"#16\">dreamlab.task_spine_sort</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">local · lfm</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_consolidate</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">dreamlab.model_pin_missing</span><span style=\"#19\">local · ?</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_interpret</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#19\">cloud · gpt</span></div><div style=\"#15\"><span style=\"#16\">other.task</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#21\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:true,&quot;detail&quot;:{&quot;ledger&quot;:&quot;L&quot;,&quot;model&quot;:&quot;m&quot;,&quot;route&quot;:&quot;cloud&quot;,&quot;gate&quot;:&quot;pass&quot;,&quot;updatedAt&quot;:&quot;u&quot;,&quot;sources&quot;:[{&quot;vault&quot;:&quot;NOTES&quot;,&quot;count&quot;:3}]},&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-100",
+   "journal": [
+    "localStorage.set mnemo:dream-wake-ack 2026-12-10T01:00:00.000Z",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig",
+    "call mnemo.dream.getConsolidation(1)",
+    "resolve mnemo.dream.getConsolidation"
+   ]
+  },
+  {
+   "label": "closed",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#8\"><span style=\"#9\">☾ dreamlab.dream_layer: <select style=\"#10\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#9\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#10\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#9\">dreamlab.ledgers: 7</span><span style=\"#9\">dreamlab.drafts: 2</span><span style=\"#9\">dreamlab.leads: 1</span><button type=\"button\" style=\"#11\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#9\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#12\">☾ dreamlab.sleep_now</button></div><span style=\"#13\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#14\"><div style=\"#15\"><span style=\"#16\">dreamlab.task_spine_sort</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">local · lfm</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_consolidate</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">dreamlab.model_pin_missing</span><span style=\"#19\">local · ?</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_interpret</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#19\">cloud · gpt</span></div><div style=\"#15\"><span style=\"#16\">other.task</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#21\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:false,&quot;detail&quot;:{&quot;ledger&quot;:&quot;L&quot;,&quot;model&quot;:&quot;m&quot;,&quot;route&quot;:&quot;cloud&quot;,&quot;gate&quot;:&quot;pass&quot;,&quot;updatedAt&quot;:&quot;u&quot;,&quot;sources&quot;:[{&quot;vault&quot;:&quot;NOTES&quot;,&quot;count&quot;:3}]},&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-100",
+   "journal": []
+  },
+  {
+   "label": "refused then thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#8\"><span style=\"#9\">☾ dreamlab.dream_layer: <select style=\"#10\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#9\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#10\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#9\">dreamlab.ledgers: 7</span><span style=\"#9\">dreamlab.drafts: 2</span><span style=\"#9\">dreamlab.leads: 1</span><button type=\"button\" style=\"#11\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#9\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#12\">☾ dreamlab.sleep_now</button></div><span style=\"#13\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#14\"><div style=\"#15\"><span style=\"#16\">dreamlab.task_spine_sort</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">local · lfm</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_consolidate</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">dreamlab.model_pin_missing</span><span style=\"#19\">local · ?</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_interpret</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#19\">cloud · gpt</span></div><div style=\"#15\"><span style=\"#16\">other.task</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#21\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:true,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-100",
+   "journal": [
+    "call mnemo.dream.getConsolidation(2)",
+    "resolve mnemo.dream.getConsolidation",
+    "call mnemo.dream.getConsolidation(1)",
+    "reject mnemo.dream.getConsolidation detail down"
+   ]
+  },
+  {
+   "label": "revoke asked",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#8\"><span style=\"#9\">☾ dreamlab.dream_layer: <select style=\"#10\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#9\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#10\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#9\">dreamlab.ledgers: 7</span><span style=\"#9\">dreamlab.drafts: 2</span><span style=\"#9\">dreamlab.leads: 1</span><button type=\"button\" style=\"#11\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#9\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#12\">☾ dreamlab.sleep_now</button></div><span style=\"#13\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#14\"><div style=\"#15\"><span style=\"#16\">dreamlab.task_spine_sort</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">local · lfm</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_consolidate</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">dreamlab.model_pin_missing</span><span style=\"#19\">local · ?</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_interpret</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#19\">cloud · gpt</span></div><div style=\"#15\"><span style=\"#16\">other.task</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#21\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:true,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:true}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-100",
+   "journal": []
+  },
+  {
+   "label": "review revoke",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#8\"><span style=\"#9\">☾ dreamlab.dream_layer: <select style=\"#10\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#9\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#10\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#9\">dreamlab.ledgers: 7</span><span style=\"#9\">dreamlab.drafts: 2</span><span style=\"#9\">dreamlab.leads: 1</span><button type=\"button\" style=\"#11\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#9\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#12\">☾ dreamlab.sleep_now</button></div><span style=\"#13\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#14\"><div style=\"#15\"><span style=\"#16\">dreamlab.task_spine_sort</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">local · lfm</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_consolidate</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">dreamlab.model_pin_missing</span><span style=\"#19\">local · ?</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_interpret</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#19\">cloud · gpt</span></div><div style=\"#15\"><span style=\"#16\">other.task</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#21\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:true,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-100",
+   "journal": [
+    "call mnemo.dream.reviewConsolidation({\"id\":1,\"action\":\"revoke\"})",
+    "resolve mnemo.dream.reviewConsolidation",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  },
+  {
+   "label": "review approve",
+   "styles": [
+    "padding: 12px; border-radius: 8px; border: 1px solid var(--danger, #f87171); color: var(--danger, #f87171); background: rgba(248, 113, 113, 0.08);"
+   ],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#22\">dreamlab.error — review down</div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#8\"><span style=\"#9\">☾ dreamlab.dream_layer: <select style=\"#10\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#9\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#10\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#9\">dreamlab.ledgers: 7</span><span style=\"#9\">dreamlab.drafts: 2</span><span style=\"#9\">dreamlab.leads: 1</span><button type=\"button\" style=\"#11\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#9\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#12\">☾ dreamlab.sleep_now</button></div><span style=\"#13\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#14\"><div style=\"#15\"><span style=\"#16\">dreamlab.task_spine_sort</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">local · lfm</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_consolidate</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">dreamlab.model_pin_missing</span><span style=\"#19\">local · ?</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_interpret</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#19\">cloud · gpt</span></div><div style=\"#15\"><span style=\"#16\">other.task</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#21\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:true,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-5,101,6-100",
+   "journal": [
+    "call mnemo.dream.reviewConsolidation({\"id\":1,\"action\":\"approve\"})",
+    "reject mnemo.dream.reviewConsolidation review down"
+   ]
+  },
+  {
+   "label": "review reset",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"dreamlab.title\"><div data-slot=\"header\"><button style=\"#1\" title=\"dreamlab.refresh\">⟳</button></div><div style=\"#2\"><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.status_title</span><div style=\"#6\"><label style=\"#7\" title=\"dreamlab.auto_dream_hint\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_dream</label><label style=\"#7\"><input type=\"checkbox\" checked=\"\">dreamlab.auto_seal</label></div></div><div style=\"#8\"><span style=\"#9\">☾ dreamlab.dream_layer: <select style=\"#10\"><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option></select></span><span style=\"#9\" title=\"dreamlab.topics_per_run_hint\">☾ dreamlab.topics_per_run: <select style=\"#10\"><option value=\"4\">4</option><option value=\"8\">8</option><option value=\"16\">16</option><option value=\"32\">32</option><option value=\"64\">64</option></select></span><span style=\"#9\">dreamlab.ledgers: 7</span><span style=\"#9\">dreamlab.drafts: 2</span><span style=\"#9\">dreamlab.leads: 1</span><button type=\"button\" style=\"#11\" title=\"bridges.open\">bridges.open ↗</button><span style=\"#9\">π 0.123</span></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.deep_title</span><button style=\"#12\">☾ dreamlab.sleep_now</button></div><span style=\"#13\">dreamlab.never_ran</span></div><div style=\"#3\"><span style=\"#5\">dreamlab.routing_title</span><div style=\"#14\"><div style=\"#15\"><span style=\"#16\">dreamlab.task_spine_sort</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">local · lfm</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_consolidate</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#20\">dreamlab.model_pin_missing</span><span style=\"#19\">local · ?</span></div><div style=\"#15\"><span style=\"#16\">dreamlab.task_interpret</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><span style=\"#19\">cloud · gpt</span></div><div style=\"#15\"><span style=\"#16\">other.task</span><select style=\"#17\"><option value=\"auto\">dreamlab.route_auto</option><option value=\"local\">dreamlab.route_local</option><option value=\"cloud\">dreamlab.route_cloud</option></select><select title=\"dreamlab.model_pick_hint\" style=\"#18\"><option value=\"\">dreamlab.model_default</option><option value=\"lfm\">LFM 8B</option><option value=\"qwen\">Qwen (dreamlab.model_not_ready)</option></select><span style=\"#19\">auto</span></div></div></div><div style=\"#3\"><div style=\"#4\"><span style=\"#5\">dreamlab.ledgers_title</span><span style=\"#21\">5✓ · 2◐ · 1✕</span></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:1,&quot;spine&quot;:&quot;CODE_SNIPPET&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T01:30:00.000Z&quot;,&quot;title&quot;:&quot;topic 1&quot;},&quot;isOpen&quot;:true,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div><div data-probe=\"ledger\" data-props=\"{&quot;c&quot;:{&quot;id&quot;:2,&quot;spine&quot;:&quot;NOTE&quot;,&quot;status&quot;:&quot;sealed&quot;,&quot;updatedAt&quot;:&quot;2026-12-01T00:00:00.000Z&quot;,&quot;title&quot;:&quot;topic 2&quot;},&quot;isOpen&quot;:false,&quot;detail&quot;:&quot;error&quot;,&quot;busy&quot;:false,&quot;confirmingRevoke&quot;:false}\"><button>ledger.onToggleDetail</button><button>ledger.onAskRevoke</button><button>ledger.onCancelRevoke</button><button>ledger.onReview</button></div></div></div></div></div>",
+   "controls": [
+    "input[checkbox] checked=true",
+    "input[checkbox] checked=true",
+    "select value=\"3\"",
+    "select value=\"16\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"lfm\"",
+    "select value=\"local\"",
+    "select[dreamlab.model_pick_hint] value=\"\"",
+    "select value=\"cloud\"",
+    "select value=\"auto\"",
+    "select[dreamlab.model_pick_hint] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-100",
+   "journal": [
+    "call mnemo.dream.reviewConsolidation({\"id\":1,\"action\":\"reset\"})",
+    "resolve mnemo.dream.reviewConsolidation",
+    "call mnemo.dream.getDashboard()",
+    "call mnemo.dream.getConfig()",
+    "resolve mnemo.dream.getDashboard",
+    "resolve mnemo.dream.getConfig"
+   ]
+  }
+ ]
+}

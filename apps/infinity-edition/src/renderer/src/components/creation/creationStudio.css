@@ -1,0 +1,1128 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * The Création screen (doc 270 §5.3). The app's theme and nothing else
+ * (style-cartouche §0): every colour is a variable of globals.css.
+ * Motion only while something happens (§7): a lasting animation moves by
+ * transform and opacity, in steps, and repaints nothing; prefers-reduced-motion
+ * stops all of it.
+ */
+
+.cs-root {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────────────── */
+
+.cs-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.cs-root.is-running .cs-top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 25%;
+  height: 2px;
+  background: var(--accent);
+  animation: cs-sweep 2.4s steps(24) infinite;
+}
+.cs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.cs-brand svg { color: var(--accent); }
+.cs-root.is-running .cs-brand svg { animation: cs-spin 3s steps(24) infinite; }
+.cs-request {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+.cs-top-gap { flex: 1; }
+.cs-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.cs-mono { font-variant-numeric: tabular-nums; }
+
+/* ── Buttons (§11 density, §13 layers) ──────────────────────────────────── */
+
+.cs-btn,
+.cs-icon-btn,
+.cs-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-icon-btn { width: 32px; padding: 0; border-color: transparent; color: var(--text-secondary); }
+.cs-link { height: 28px; margin-left: 8px; border-color: transparent; color: var(--accent-info-text); text-decoration: underline; }
+.cs-btn::after,
+.cs-icon-btn::after,
+.cs-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.cs-btn:hover::after, .cs-icon-btn:hover::after, .cs-link:hover::after { opacity: 0.08; }
+.cs-btn:active::after, .cs-icon-btn:active::after, .cs-link:active::after,
+.cs-btn:focus-visible::after, .cs-icon-btn:focus-visible::after, .cs-link:focus-visible::after { opacity: 0.12; }
+.cs-btn:focus-visible, .cs-icon-btn:focus-visible, .cs-link:focus-visible, .cs-prompt:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.cs-btn.is-primary {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.cs-btn.is-primary svg { color: var(--accent); }
+.cs-btn.is-danger {
+  color: var(--accent-danger-text);
+  border-color: color-mix(in srgb, var(--accent-danger-text) 45%, transparent);
+}
+.cs-btn:disabled { opacity: 0.38; cursor: default; }
+.cs-btn:disabled::after { opacity: 0; }
+
+/* ── Home and result views ───────────────────────────────────────────────── */
+
+/* Home: the prompt, the deck line, the creations; the view's one scroll (§10). */
+.cs-home { flex: 1; min-height: 0; overflow: auto; padding-bottom: 12px; }
+.cs-home > .cs-composer { margin-top: 8vh; }
+.cs-home-btn { border-color: transparent; font-weight: 600; }
+/* Result: the finished app, large, under one line of actions; no scroll of its own beyond the app's. */
+.cs-result {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.cs-result-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 12px 0; }
+.cs-result > .cs-result-actions { margin: 0; }
+/* The app takes all the height left, whatever line sits above it: a grid row counted for an optional
+   note let it fall into an `auto` row, and the frame shrank to the iframe's 150 px default. */
+.cs-result-app { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); width: 100%; align-self: center; }
+/* Phone and tablet: the widths an app is most often read at; the whole pane otherwise. */
+.cs-result-app.is-phone { width: min(390px, 100%); }
+.cs-result-app.is-tablet { width: min(820px, 100%); }
+.cs-segmented { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid var(--border-subtle); }
+.cs-segmented .cs-icon-btn { height: 28px; width: 28px; }
+.cs-segmented .cs-icon-btn.is-chosen { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--text-primary); }
+
+/* ── Composer ────────────────────────────────────────────────────────────── */
+
+.cs-composer {
+  display: grid;
+  gap: 8px;
+  width: min(760px, calc(100% - 24px));
+  margin: 12vh auto 0;
+  animation: cs-in 0.35s ease-out backwards;
+}
+.cs-composer.is-compact {
+  width: auto;
+  margin: 12px 12px 0;
+}
+.cs-prompt {
+  width: 100%;
+  resize: none;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.cs-prompt::placeholder { color: var(--text-muted); }
+.cs-prompt:focus { border-color: var(--accent); }
+.cs-composer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.cs-models { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 0; }
+.cs-muted {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.cs-loading { margin: 12px; }
+
+/* ── The memory deck line (doc 280 §17) ──────────────────────────────────── */
+
+.cs-deck { display: flex; flex-direction: column; gap: 4px; }
+.cs-select {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font: inherit;
+}
+.cs-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-select:disabled { opacity: 0.38; }
+.cs-deck-note { margin: 4px 12px 0; }
+.cs-vaults { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-vault {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-vault::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; }
+.cs-vault:hover:not(:disabled)::after { opacity: 0.08; }
+.cs-vault:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-vault.is-chosen { border-color: var(--accent); color: var(--text-primary); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cs-vault:disabled { cursor: default; opacity: 0.6; }
+.cs-vault.is-out { cursor: default; opacity: 0.45; border-style: dashed; }
+.cs-vault-why { color: var(--text-muted); }
+.cs-vault-img { flex: none; color: var(--accent-info-text); }
+/* « Only this one »: a small button on the pill's edge, seen on hover or keyboard focus. */
+.cs-vault-wrap { position: relative; display: inline-flex; }
+.cs-vault-only {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-focus);
+  border-radius: 50%;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.cs-vault-wrap:hover .cs-vault-only:not(:disabled),
+.cs-vault-only:focus-visible { opacity: 1; pointer-events: auto; }
+.cs-vault-only:hover { color: var(--accent); border-color: var(--accent); }
+.cs-vault-only:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (pointer: coarse) { .cs-vault-only:not(:disabled) { opacity: 1; pointer-events: auto; } }
+
+/* The chooser: a search bar, then one folding group per kind of vault. */
+.cs-pick { display: flex; flex-direction: column; gap: 8px; }
+.cs-pick-bar { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cs-search {
+  flex: 0 1 280px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+}
+.cs-search::placeholder { color: var(--text-muted); }
+.cs-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-group { display: flex; flex-direction: column; gap: 4px; }
+.cs-group-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cs-group-name,
+.cs-group-all {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cs-group-name { font-weight: 600; color: var(--text-primary); padding-left: 4px; }
+.cs-group-all { color: var(--accent-info-text); }
+.cs-group-name::after,
+.cs-group-all::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; }
+.cs-group-name:hover:not(:disabled)::after,
+.cs-group-all:hover:not(:disabled)::after { opacity: 0.08; }
+.cs-group-name:focus-visible,
+.cs-group-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-group-name:disabled { cursor: default; }
+.cs-group-all:disabled { cursor: default; opacity: 0.38; }
+.cs-group > .cs-vaults { padding-left: 22px; }
+.cs-chevron { flex: none; color: var(--text-muted); }
+.cs-chevron.is-open { transform: rotate(90deg); }
+.cs-out .cs-group-name { font-weight: 400; color: var(--text-muted); }
+.cs-error {
+  margin: 8px 12px 0;
+  color: var(--accent-danger-text);
+  font-size: 13px;
+}
+
+/* ── Outcome ─────────────────────────────────────────────────────────────── */
+
+.cs-outcome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 12px 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  animation: cs-in 0.35s ease-out backwards;
+  min-width: 0;
+}
+.cs-outcome-text { font-weight: 600; white-space: nowrap; }
+.cs-outcome-why { color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-outcome.is-done { border-color: color-mix(in srgb, var(--accent-success-text) 50%, transparent); }
+.cs-outcome.is-done .cs-outcome-icon { color: var(--accent-success-text); animation: cs-pop 0.45s ease-out backwards; }
+.cs-outcome.is-planned .cs-outcome-icon { color: var(--accent-info-text); }
+.cs-outcome.is-stopped .cs-outcome-icon { color: var(--accent-warning-text); }
+.cs-outcome.is-blocked .cs-outcome-icon,
+.cs-outcome.is-failed .cs-outcome-icon,
+.cs-outcome.is-refused .cs-outcome-icon { color: var(--accent-danger-text); }
+.cs-outcome-icon { display: inline-flex; }
+.cs-outcome.is-open-failed .cs-outcome-why { color: var(--accent-danger-text); }
+
+/* ── Body: three columns, one scroll per panel (§10) ─────────────────────── */
+
+.cs-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1.25fr) minmax(320px, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+.cs-col { display: grid; gap: 12px; min-height: 0; min-width: 0; }
+.cs-left { grid-template-rows: minmax(0, 1fr); }
+.cs-center { grid-template-rows: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+/* Nothing is being written once the job ended: the sections take the height. */
+.cs-root:not(.is-running) .cs-center { grid-template-rows: minmax(0, 0.5fr) minmax(0, 1.5fr); }
+.cs-right { grid-template-rows: minmax(0, 1fr) auto; }
+/* A panel's one scroll (§10): what it holds grows inside, never a box that scrolls in it. */
+.cs-scroll { flex: 1; min-height: 0; overflow: auto; }
+
+/* The panes a narrow window shows one at a time (§12); hidden while they all fit. */
+.cs-tabs {
+  display: none;
+  gap: 4px;
+  margin: 12px 12px 0;
+  overflow-x: auto;
+}
+.cs-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-tab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.cs-tab:hover::after { opacity: 0.08; }
+.cs-tab:active::after, .cs-tab:focus-visible::after { opacity: 0.12; }
+.cs-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-tab.is-chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.cs-tab.is-chosen svg { color: var(--accent); }
+
+.cs-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.cs-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.cs-panel-head .cs-muted { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-count { margin-left: auto; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.cs-ok { color: var(--accent-success-text); font-weight: 600; }
+.cs-bad { color: var(--accent-danger-text); font-weight: 600; }
+.cs-run { color: var(--accent-info-text); font-weight: 600; }
+.cs-empty { list-style: none; color: var(--text-muted); font-size: 12px; padding: 12px; margin: 0; }
+.cs-small { font-size: 12px; }
+.cs-pad { margin: 0 12px 8px; }
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+
+.cs-progress { height: 3px; background: var(--bg-panel); }
+.cs-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.6s ease-out;
+}
+.cs-secs {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.cs-sec {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  overflow: hidden;
+  animation: cs-in 0.3s ease-out backwards;
+}
+.cs-sec-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cs-sec-label { font-weight: 600; color: var(--text-primary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-sec-name { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+.cs-sec-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.cs-sec-chip.is-run { color: var(--accent-info-text); border-color: color-mix(in srgb, var(--accent-info-text) 45%, transparent); }
+.cs-sec-chip.is-ok { color: var(--accent-success-text); border-color: color-mix(in srgb, var(--accent-success-text) 45%, transparent); }
+.cs-sec-chip.is-bad { color: var(--accent-danger-text); border-color: color-mix(in srgb, var(--accent-danger-text) 45%, transparent); }
+.cs-sec-role { margin: 0; color: var(--text-secondary); font-size: 12px; }
+.cs-sec-io { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-muted); font-size: 11px; }
+
+.cs-sec.is-writing { border-color: var(--accent); background: var(--accent-soft); }
+.cs-sec.is-writing .cs-tile-num { border-color: var(--accent); color: var(--accent); }
+.cs-sec.is-writing::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30%;
+  height: 2px;
+  background: var(--accent);
+  animation: cs-sweep 1.6s steps(16) infinite;
+}
+.cs-sec.is-checking { border-color: var(--border-active); }
+.cs-sec.is-checking .cs-sec-chip { animation: cs-blink 0.8s steps(4) infinite; }
+.cs-sec.is-green .cs-tile-num { border-color: color-mix(in srgb, var(--accent-success-text) 60%, transparent); color: var(--accent-success-text); }
+.cs-sec.is-green .cs-sec-chip { animation: cs-pop 0.45s ease-out backwards; }
+.cs-sec.is-red { border-color: color-mix(in srgb, var(--accent-danger-text) 50%, transparent); animation: cs-shake 0.4s ease-out backwards; }
+
+/* A try, a send-back, a check: one line of facts, then every reason whole. */
+.cs-atts { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.cs-att {
+  display: grid;
+  gap: 2px;
+  padding: 4px 8px;
+  border-left: 2px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+  animation: cs-in 0.3s ease-out backwards;
+}
+.cs-att.is-ok { border-left-color: color-mix(in srgb, var(--accent-success-text) 60%, transparent); }
+.cs-att.is-bad, .cs-att.is-back { border-left-color: color-mix(in srgb, var(--accent-danger-text) 60%, transparent); }
+.cs-att.is-live { border-left-color: var(--accent); }
+.cs-att.is-live .cs-run { animation: cs-blink 1.2s steps(6) infinite; }
+.cs-att-head { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; }
+.cs-att-head b { color: var(--text-primary); font-weight: 600; }
+.cs-att-head > * + *::before { content: '·'; margin: 0 6px; color: var(--text-muted); font-weight: 400; }
+.cs-why {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--accent-danger-text);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.cs-att-note { color: var(--text-muted); font-size: 11px; overflow-wrap: anywhere; }
+.cs-before { color: var(--text-muted); font-style: italic; }
+
+/* ── Plan: request, plan, tries, journal ─────────────────────────────────── */
+
+.cs-block { display: grid; gap: 4px; padding: 8px 12px 12px; }
+.cs-block + .cs-block { border-top: 1px solid var(--border-subtle); }
+.cs-block p { margin: 0; overflow-wrap: anywhere; }
+.cs-block-head { margin: 4px 0 2px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.cs-request-text { color: var(--text-primary); }
+.cs-journal {
+  margin: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A checked page framed in the app's pane: the link that asks for it, chosen while it shows. */
+.cs-page-btn { justify-self: start; height: 24px; margin: 2px 0 0; padding: 0 4px; font-size: 12px; }
+.cs-page-btn.is-chosen { color: var(--accent); text-decoration: none; font-weight: 600; }
+.cs-back { width: 28px; height: 28px; margin-left: auto; }
+
+/* The answer, or what the model was told: two segments in the pane's head (§2). */
+.cs-seg { display: inline-flex; margin-left: auto; border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; flex: none; }
+.cs-muted + .cs-seg { margin-left: 8px; }
+.cs-seg-btn {
+  position: relative;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-seg-btn + .cs-seg-btn { border-left: 1px solid var(--border-subtle); }
+.cs-seg-btn::after { content: ''; position: absolute; inset: 0; background: currentColor; opacity: 0; pointer-events: none; }
+.cs-seg-btn:hover::after { opacity: 0.08; }
+.cs-seg-btn:active::after, .cs-seg-btn:focus-visible::after { opacity: 0.12; }
+.cs-seg-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.cs-seg-btn.is-chosen { background: var(--accent-soft); color: var(--text-primary); }
+.cs-code.is-told { color: var(--text-secondary); }
+
+/* ── The creations on disk, on the home view ── */
+
+.cs-past {
+  width: min(760px, calc(100% - 24px));
+  margin: 20px auto 12px;
+}
+.cs-past-head { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.cs-past-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cs-past-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  animation: cs-in 0.3s ease-out backwards;
+}
+.cs-past-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-past-when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cs-past-note { width: min(760px, calc(100% - 24px)); margin: 16px auto 0; }
+.cs-past-row.is-pinned { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.cs-past-pin { flex: none; color: var(--text-muted); }
+.cs-past-pin.is-chosen { color: var(--accent); }
+.cs-past-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; flex: none; }
+.cs-past-delete:not(:disabled):hover { color: var(--accent-danger-text); }
+.cs-icon-btn:disabled { opacity: 0.38; cursor: default; }
+.cs-icon-btn:disabled::after { opacity: 0; }
+.cs-past-ask { display: flex; align-items: center; gap: 8px; width: 100%; flex-wrap: wrap; }
+.cs-past-ask-text { flex: 1 1 240px; min-width: 0; color: var(--text-primary); }
+@container (max-width: 700px) {
+  .cs-past-row { flex-wrap: wrap; }
+}
+
+/* ── Draft of the plan, while it is written ──────────────────────────────── */
+
+.cs-tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 18px;
+  align-items: start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  overflow: hidden;
+  animation: cs-in 0.3s ease-out backwards;
+}
+.cs-tile-num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.cs-tile-main { display: grid; gap: 2px; min-width: 0; }
+.cs-tile-name { font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-tile-sub { font-size: 11px; color: var(--text-muted); }
+.cs-tile.is-draft { border-style: dashed; background: transparent; }
+
+/* ── Coder ───────────────────────────────────────────────────────────────── */
+
+.cs-coder { background: var(--bg-surface); }
+.cs-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.cs-step-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+  animation: cs-blink 1.2s steps(6) infinite;
+}
+.cs-step.is-checking .cs-step-pulse { background: var(--accent-info-text); }
+.cs-step.is-finished .cs-step-pulse { animation: none; opacity: 0.4; }
+.cs-step-text { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-step-model { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+.cs-step-time { margin-left: auto; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+/* What such a step usually takes; past it, the clock says so in the warning colour. */
+.cs-step-est { color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cs-step-est.is-over { color: var(--accent-warning-text); }
+
+/* ── The plan's variables: tables and shared state (doc 270 §14.13) ─────────── */
+
+.cs-vars {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.cs-var {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: 11px;
+  animation: cs-in 0.3s ease-out backwards;
+  transition: opacity 0.3s ease-out;
+}
+.cs-var-icon { display: inline-flex; flex: none; color: var(--text-muted); }
+.cs-var-name, .cs-var-type, .cs-var-fields { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cs-var-name { font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+.cs-var-type { color: var(--accent-teal-text); white-space: nowrap; }
+.cs-var-fields { color: var(--text-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-var-meta { white-space: nowrap; }
+.cs-var-kept { display: inline-flex; flex: none; color: var(--accent-info-text); }
+.cs-var-badge { font-size: 10px; font-weight: 600; white-space: nowrap; }
+.cs-var-badge.is-read { color: var(--accent-info-text); }
+.cs-var-badge.is-write { color: var(--accent); }
+/* While a section is written, what it reads and writes stands out; the rest steps back. */
+.cs-vars.is-focused .cs-var:not(.is-read):not(.is-write) { opacity: 0.45; }
+.cs-var.is-read { border-color: color-mix(in srgb, var(--accent-info-text) 55%, transparent); }
+.cs-var.is-write { border-color: var(--accent); background: var(--accent-soft); }
+
+/* The pane's one scroll (§10): the whole thought, then the whole answer, as they are written. */
+.cs-code {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--border-subtle);
+}
+/* The thought in the system's text font, whole, in headings, lists and bold: it is read to learn. */
+.cs-thought {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font: 13px/1.6 system-ui, sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cs-thought.is-live { border-left-color: var(--accent); }
+.cs-thought-label { display: block; font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; white-space: normal; }
+/* A model's text, line by line: its numbers and indents as typed, bold and code drawn (§14.13). */
+.cs-para + .cs-para { margin-top: 8px; }
+.cs-tl { min-height: 1.6em; }
+.cs-tl strong { font-weight: 600; color: var(--text-primary); }
+.cs-tl code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+  font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.cs-tl.is-head { margin-top: 4px; font-weight: 700; color: var(--text-primary); }
+.cs-tl.is-h1 { font-size: 15px; }
+.cs-tl.is-h2 { font-size: 14px; }
+.cs-tl.is-item { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; }
+.cs-tl-marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.cs-tl.is-code {
+  min-height: 1.5em;
+  padding-left: 8px;
+  border-left: 2px solid var(--border-subtle);
+  color: var(--text-primary);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.cs-tl.is-rule { min-height: 0; margin: 6px 0; border-top: 1px solid var(--border-subtle); }
+
+/* The answer: its prose in the text font, each code block in the theme's colours (§14.13). */
+.cs-answer { display: grid; gap: 8px; margin: 0; }
+.cs-prose { color: var(--text-secondary); font: 13px/1.6 system-ui, sans-serif; }
+.cs-codeblock {
+  min-width: 0;
+  padding: 6px 10px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.cs-codeblock pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cs-lang { display: block; margin-bottom: 4px; font-size: 10px; font-weight: 600; color: var(--text-muted); font-family: system-ui, sans-serif; }
+.cs-tok-kw { color: var(--accent-fuchsia-text); }
+.cs-tok-str { color: var(--accent-success-text); }
+.cs-tok-num { color: var(--accent-warning-text); }
+.cs-tok-com { color: var(--text-muted); font-style: italic; }
+.cs-tok-tag { color: var(--accent); }
+.cs-tok-attr { color: var(--accent-teal-text); }
+.cs-tok-fn { color: var(--accent-info-text); }
+.cs-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: cs-blink 1s steps(2) infinite;
+}
+
+/* ── Preview ─────────────────────────────────────────────────────────────── */
+
+.cs-frame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  background: var(--bg-panel);
+}
+.cs-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  animation: cs-frame-in 0.5s ease-out backwards;
+}
+.cs-frame .cs-empty { align-self: center; justify-self: center; text-align: center; }
+/* A section's checked page above the app (§14.14): at the height the page tells, never past half the
+   pane and a little; the app fills the rest. */
+.cs-frame.is-split { display: flex; flex-direction: column; }
+.cs-frame.is-split > .cs-frame-page {
+  flex: none;
+  height: 55%;
+  max-height: 55%;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.cs-frame.is-split > iframe:last-child { flex: 1; height: auto; min-height: 120px; }
+.cs-frame-sub {
+  flex: none;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Machine ─────────────────────────────────────────────────────────────── */
+
+.cs-gauges { display: grid; gap: 10px; padding: 12px; }
+.cs-gauge { display: grid; gap: 4px; }
+.cs-gauge-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+.cs-gauge-head b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cs-bar { height: 6px; border-radius: 3px; background: var(--bg-panel); overflow: hidden; }
+.cs-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.8s ease-out;
+}
+/* A memory near full warns, a full one is saturated: the theme's warning and danger colours. */
+.cs-gauge.is-warn .cs-bar span { background: var(--accent-warning-text); }
+.cs-gauge.is-warn .cs-gauge-head b { color: var(--accent-warning-text); }
+.cs-gauge.is-bad .cs-bar span { background: var(--accent-danger-text); }
+.cs-gauge.is-bad .cs-gauge-head b { color: var(--accent-danger-text); }
+.cs-cores {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 28px;
+}
+.cs-cores span {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent-info-text);
+  opacity: 0.75;
+  transform-origin: bottom center;
+  transition: transform 0.8s ease-out;
+}
+.cs-speed { display: flex; align-items: baseline; gap: 6px; color: var(--text-secondary); font-size: 12px; }
+.cs-speed b { font-size: 22px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+
+@keyframes cs-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cs-frame-in { from { opacity: 0.35; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes cs-pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes cs-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes cs-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes cs-sweep { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-root *, .cs-root *::before, .cs-root *::after, .cs-root .cs-top::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── The window's width (§12) ────────────────────────────────────────────── */
+
+/* Under 1200 px: the plan behind its tab; the writing and the app side by side. */
+@container (max-width: 1199px) {
+  .cs-tabs { display: flex; }
+  .cs-tab[data-tab='app'] { display: none; }
+  .cs-body { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); }
+  .cs-left { display: none; }
+  .cs-body[data-tab='plan'] { grid-template-columns: minmax(0, 1fr); }
+  .cs-body[data-tab='plan'] > .cs-left { display: grid; }
+  .cs-body[data-tab='plan'] > .cs-center,
+  .cs-body[data-tab='plan'] > .cs-right { display: none; }
+}
+/* Under 840 px: one pane at a time, each with its own scroll. */
+@container (max-width: 839px) {
+  .cs-tab[data-tab='app'] { display: inline-flex; }
+  .cs-body { grid-template-columns: minmax(0, 1fr); }
+  .cs-body:not([data-tab='app']) > .cs-right { display: none; }
+  .cs-body[data-tab='app'] > .cs-center { display: none; }
+}
+@container (max-width: 700px) {
+  /* The title and the ✕ on the first line, the ✕ in the top-right corner (§5); the rest below. */
+  .cs-top { flex-wrap: wrap; row-gap: 6px; }
+  .cs-top > * { order: 2; }
+  .cs-top > .cs-brand { order: 0; }
+  .cs-top > .cs-close { order: 1; margin-left: auto; }
+  .cs-top > .cs-top-gap { display: none; }
+  .cs-top > .cs-request { flex-basis: 100%; }
+  .cs-composer-row { flex-wrap: wrap; }
+}
+@media (pointer: coarse) {
+  .cs-btn, .cs-icon-btn { height: 40px; }
+  .cs-icon-btn, .cs-segmented .cs-icon-btn { width: 40px; height: 40px; }
+  .cs-cloud-tile, .cs-cloud-model, .cs-cloud-cap { height: 32px; }
+}
+
+/* ── The roles sent to the cloud, under the prompt (style-cartouche §2, §11, §13) ── */
+
+.cs-cloud-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.cs-cloud-tile {
+  position: relative;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cs-cloud-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.cs-cloud-tile:hover::after { opacity: 0.08; }
+.cs-cloud-tile:active::after, .cs-cloud-tile:focus-visible::after { opacity: 0.12; }
+.cs-cloud-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-cloud-tile.chosen {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--text-primary);
+}
+.cs-cloud-tile.chosen::before {
+  content: '✓';
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+.cs-cloud-tile:disabled { opacity: 0.38; cursor: default; }
+.cs-cloud-tile:disabled::after { opacity: 0; }
+.cs-cloud-model {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 360px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+.cs-cloud-model:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The model field and its own list: text models, price per million tokens, stars on top. */
+.cs-cloud-model-box {
+  position: relative;
+  display: flex;
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 360px;
+}
+.cs-cloud-model-box > .cs-cloud-model { flex: 1 1 auto; max-width: none; }
+.cs-cloud-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  width: max(100%, 480px);
+  max-width: min(640px, 90vw);
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--bg-void) 60%, transparent);
+}
+.cs-cloud-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px 0 4px;
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.cs-cloud-option::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.cs-cloud-option:hover::after, .cs-cloud-option.active::after { opacity: 0.08; }
+.cs-cloud-option.chosen { background: var(--accent-soft); }
+.cs-cloud-id {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+.cs-cloud-ctx, .cs-cloud-price { flex: none; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cs-cloud-price { min-width: 72px; text-align: right; color: var(--accent-warning-text); }
+.cs-cloud-star {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+.cs-cloud-star.on { color: var(--accent); }
+.cs-cloud-star:hover { color: var(--text-primary); }
+.cs-cloud-none { padding: 8px; color: var(--text-muted); font-size: 12px; }
+/* The cap of one job, in dollars: a short number field beside the model. */
+.cs-cloud-cap {
+  width: 64px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+.cs-cloud-cap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-cloud-cap:disabled { opacity: .38; }
+.cs-cloud-paid { font-size: 12px; color: var(--accent-warning-text); white-space: nowrap; }
+
+/* ── Enlarged view (doc 283 §12): the finished app full size, a click points at what to change ── */
+
+.cs-review {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--bg-void);
+  container-type: inline-size;
+}
+.cs-review-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.cs-review-name { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+.cs-review-top .cs-btn.is-on {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.cs-review-body { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.cs-review-body.has-side { grid-template-columns: minmax(0, 1fr) 320px; }
+.cs-review-app { min-height: 0; display: grid; background: var(--bg-panel); }
+.cs-review-app iframe { width: 100%; height: 100%; border: 0; }
+.cs-review-app .cs-empty, .cs-review-app .cs-error { align-self: center; justify-self: center; }
+.cs-review-side {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.cs-review-side .cs-chip { align-self: flex-start; }
+.cs-review-el { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+@container (max-width: 599px) {
+  .cs-review-body.has-side { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .cs-review-side { border-left: 0; border-top: 1px solid var(--border-subtle); }
+}

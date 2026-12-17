@@ -1,0 +1,86 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* « Check a message » window (doc 243 lot 1). An INTERNAL window: the app's
+   theme variables only, no colour of its own (skill style-cartouche §0). */
+.scam-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+  overflow: auto;
+}
+.scam-root *, .scam-root *::before, .scam-root *::after { box-sizing: border-box; }
+
+.scam-field { display: flex; flex-direction: column; gap: 4px; }
+.scam-field label { color: var(--text-secondary); font-size: 12px; }
+.scam-field textarea, .scam-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font: inherit;
+}
+.scam-field textarea { min-height: 140px; resize: vertical; line-height: 1.45; }
+.scam-field textarea:focus, .scam-field input:focus { outline: none; border-color: var(--border-focus); }
+
+.scam-actions { display: flex; align-items: center; gap: 10px; }
+.scam-btn {
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  /* The accent itself, tinted (as the Energy window): --accent-soft is a violet mix. */
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.scam-btn:disabled { opacity: 0.45; cursor: default; }
+.scam-error { margin: 0; color: var(--accent-danger-text); }
+
+.scam-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+.scam-level { margin: 0; font-size: 16px; font-weight: 600; }
+.scam-result.tone-danger { border-color: color-mix(in srgb, var(--accent-danger-text) 55%, transparent); }
+.scam-result.tone-danger .scam-level { color: var(--accent-danger-text); }
+.scam-result.tone-warning { border-color: color-mix(in srgb, var(--accent-warning-text) 55%, transparent); }
+.scam-result.tone-warning .scam-level { color: var(--accent-warning-text); }
+.scam-result.tone-info .scam-level { color: var(--accent-info-text); }
+.scam-result.tone-neutral .scam-level { color: var(--text-primary); }
+
+.scam-reasons { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.scam-reasons li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.scam-reasons li.is-strong::before, .scam-reasons li.is-medium::before, .scam-reasons li.is-weak::before {
+  content: '';
+  flex: none;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+.scam-reasons li.is-strong::before { background: var(--accent-danger-text); }
+.scam-reasons li.is-medium::before { background: var(--accent-warning-text); }
+.scam-reasons li.is-weak::before { background: var(--text-muted); }
+
+.scam-chip {
+  max-width: 100%;
+  padding: 1px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.scam-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; color: var(--text-muted); font-size: 12px; }

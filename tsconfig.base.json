@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": [
+      "ESNext"
+    ],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "resolveJsonModule": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "paths": {
+      "@mnemosyne_os/avatar": [
+        "./packages/avatar/src/index.ts"
+      ],
+      "@mnemosyne_os/avatar/*": [
+        "./packages/avatar/src/*"
+      ],
+      "@mnemosyne-workspace/widget-docs": [
+        "./packages/widget-docs/src/index.ts"
+      ],
+      "@mnemosyne-workspace/widget-docs/node": [
+        "./packages/widget-docs/src/node.ts"
+      ],
+      "@mnemosyne-workspace/widget-docs/*": [
+        "./packages/widget-docs/src/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-electron",
+    "coverage",
+    ".turbo",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}

@@ -1,0 +1,142 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* VideoNote (doc 245 §11.1): the app's own theme (skill style-cartouche §0), the
+   same surfaces, borders, text colours and accent as Settings, scoped under
+   .vn-root. No colour is written here: every one is a variable of globals.css.
+   The film's design is a separate choice and does not follow the theme; the
+   small previews only sketch its layout, in the theme's colours. */
+.vn-root {
+  color: var(--text-primary);
+  height: 100%;
+  overflow-y: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.vn-root button,
+.vn-root .chip-tile {
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 12px;
+  min-height: 34px;
+  position: relative;
+}
+.vn-root button:disabled { opacity: 0.45; cursor: default; }
+.vn-root button:hover:not(:disabled) { border-color: var(--border-active); color: var(--text-primary); }
+.vn-root button.primary,
+.vn-root .chosen {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.vn-root .chip-tile.chosen::after {
+  content: '✓';
+  position: absolute; top: -8px; right: -8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--text-on-accent); font-size: 11px; font-weight: 700;
+}
+.vn-root input[type='text'],
+.vn-root textarea,
+.vn-root select {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 9px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.vn-root textarea { resize: vertical; width: 100%; line-height: 1.4; }
+.vn-root .vn-icon { display: inline-grid; place-items: center; padding: 0; min-width: 34px; }
+
+/* Cards side by side as soon as two fit (style-cartouche §4). */
+.vn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 12px;
+}
+.vn-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.vn-full { grid-column: 1 / -1; }
+.vn-lab { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.vn-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.vn-grow { flex: 1; min-width: 0; }
+.vn-muted { color: var(--text-muted); font-size: 12px; }
+.vn-facts { font-size: 12.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.vn-error { color: var(--accent-danger-text); font-size: 12.5px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.vn-warn { color: var(--accent-warning-text); font-size: 12.5px; }
+.vn-ok { color: var(--accent-success-text); }
+.vn-banner {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-warning-text) 45%, transparent);
+  background: var(--bg-surface);
+  color: var(--accent-warning-text);
+  font-size: 13px;
+}
+.vn-path { font-size: 12px; color: var(--text-muted); word-break: break-all; }
+.vn-list { margin: 0; padding-left: 18px; font-size: 12px; color: var(--text-secondary); max-height: 120px; overflow-y: auto; }
+
+/* The design tiles and their sketch. */
+.vn-design { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; min-width: 128px; }
+.vn-mock {
+  height: 64px; border-radius: 6px; position: relative; overflow: hidden;
+  background: var(--bg-void); border: 1px solid var(--border-subtle);
+}
+.vn-mock-face {
+  position: absolute; left: 50%; top: 10px; width: 26px; height: 26px; margin-left: -13px;
+  border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--accent);
+}
+.vn-mock-sub { position: absolute; left: 22%; right: 22%; bottom: 10px; height: 5px; border-radius: 3px; background: var(--text-muted); }
+.vn-mock-kicker { position: absolute; left: 10px; top: 12px; width: 30%; height: 4px; border-radius: 2px; background: var(--accent); }
+.vn-mock-title { position: absolute; left: 10px; top: 22px; width: 62%; height: 9px; border-radius: 3px; background: var(--text-primary); }
+.vn-mock-line { position: absolute; left: 10px; top: 37px; width: 46%; height: 4px; border-radius: 2px; background: var(--text-muted); }
+.vn-mock-bar { position: absolute; left: 0; bottom: 0; width: 40%; height: 3px; background: var(--accent); }
+
+.vn-faces { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* The script review. */
+.vn-scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.vn-scene {
+  border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px;
+  display: flex; flex-direction: column; gap: 6px; background: var(--bg-panel); min-width: 0;
+}
+.vn-scene.vn-bad { border-color: color-mix(in srgb, var(--accent-danger-text) 60%, transparent); }
+.vn-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vn-field input[type='text'] { width: 100%; }
+.vn-count { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; align-self: flex-end; }
+.vn-count.vn-over { color: var(--accent-danger-text); font-weight: 600; }
+.vn-problems { margin: 0; padding-left: 18px; color: var(--accent-danger-text); font-size: 12px; }
+
+/* Progress and the film. */
+.vn-progress { height: 6px; border-radius: 3px; background: var(--bg-void); overflow: hidden; border: 1px solid var(--border-subtle); }
+.vn-progress > span { display: block; height: 100%; background: var(--accent); transition: width 300ms ease; }
+.vn-video { width: 100%; max-height: 60vh; border-radius: 10px; background: var(--bg-void); }
+.vn-spin { animation: vn-spin 1s linear infinite; }
+@keyframes vn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .vn-spin { animation: none; }
+  .vn-progress > span { transition: none; }
+}

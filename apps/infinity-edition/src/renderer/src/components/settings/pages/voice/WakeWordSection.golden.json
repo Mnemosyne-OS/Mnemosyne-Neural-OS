@@ -1,0 +1,744 @@
+{
+ "reading, then unreadable, then retry reads": [
+  {
+   "label": "reading",
+   "html": "<div><div data-testid=\"wake-section\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.reading</p></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")"
+   ]
+  },
+  {
+   "label": "unreadable",
+   "html": "<div><div data-testid=\"wake-section\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.unreadable BOOM</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": [
+    "settle mnemo.wake.get -> {\"success\":false,\"error\":\"BOOM\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "read after retry",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "refused without reason, thrown, and timed out": [
+  {
+   "label": "no reason",
+   "html": "<div><div data-testid=\"wake-section\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.unreadable common.errNoReason</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":false}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div><div data-testid=\"wake-section\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.unreadable gone</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "reject mnemo.wake.get -> \"gone\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "plain string",
+   "html": "<div><div data-testid=\"wake-section\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.unreadable common.errNoReason</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "settle mnemo.wake.get -> \"plain\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "pending",
+   "html": "<div><div data-testid=\"wake-section\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.unreadable common.errNoReason</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000"
+   ]
+  },
+  {
+   "label": "timed out",
+   "html": "<div><div data-testid=\"wake-section\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.unreadable wake.get timed out</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": [
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.unreadable wake.get timed out</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "not installed: install with progress pushes, then done": [
+  {
+   "label": "not installed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":false,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "installing",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><div style=\"display: flex; align-items: center; gap: 10px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.stage.python · 0%</span><button type=\"button\" style=\"font-size: 11px;\">common.cancel</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.wake.install()"
+   ]
+  },
+  {
+   "label": "progress 42",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><div style=\"display: flex; align-items: center; gap: 10px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.stage.model · 42%</span><button type=\"button\" style=\"font-size: 11px;\">common.cancel</button></div></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "cancel pressed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><div style=\"display: flex; align-items: center; gap: 10px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.stage.model · 42%</span><button type=\"button\" style=\"font-size: 11px;\">common.cancel</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.wake.cancelInstall()",
+    "settle mnemo.wake.cancelInstall -> {\"success\":true}"
+   ]
+  },
+  {
+   "label": "progress done",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "installed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": [
+    "settle mnemo.wake.install -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "window.dispatch mnemo:wake-refresh"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "install refused, then install throws, cancel throws": [
+  {
+   "label": "not installed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":false,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused no reason",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">common.errNoReason</p></div></div>",
+   "journal": [
+    "call mnemo.wake.install()",
+    "settle mnemo.wake.install -> {\"success\":false}",
+    "window.dispatch mnemo:wake-refresh"
+   ]
+  },
+  {
+   "label": "refused known code",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">voice.wake.err.WAKE_CHECKSUM</p></div></div>",
+   "journal": [
+    "call mnemo.wake.install()",
+    "settle mnemo.wake.install -> {\"success\":false,\"error\":\"WAKE_CHECKSUM\",\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":false,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "window.dispatch mnemo:wake-refresh"
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">pip died</p></div></div>",
+   "journal": [
+    "call mnemo.wake.install()",
+    "reject mnemo.wake.install -> \"pip died\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">pip died</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "cancel during install throws": [
+  {
+   "label": "not installed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":false,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "installing",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><div style=\"display: flex; align-items: center; gap: 10px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.stage.python · 0%</span><button type=\"button\" style=\"font-size: 11px;\">common.cancel</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.wake.install()"
+   ]
+  },
+  {
+   "label": "cancel thrown",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><div style=\"display: flex; align-items: center; gap: 10px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.stage.python · 0%</span><button type=\"button\" style=\"font-size: 11px;\">common.cancel</button></div></div><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">cancel failed</p></div></div>",
+   "journal": [
+    "call mnemo.wake.cancelInstall()",
+    "reject mnemo.wake.cancelInstall -> \"cancel failed\""
+   ]
+  },
+  {
+   "label": "install rejected with a string",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">stopped</p></div></div>",
+   "journal": [
+    "reject mnemo.wake.install -> \"stopped\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">stopped</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "switch on: saved, refused with state in force, thrown": [
+  {
+   "label": "off",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "on saved",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.noListenerHere</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": [
+    "call mnemo.wake.set({\"enabled\":true,\"spokenAs\":\"\"})",
+    "setTimeout 15000",
+    "settle mnemo.wake.set -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":true,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused, state in force",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">EPERM</p></div></div>",
+   "journal": [
+    "call mnemo.wake.set({\"enabled\":false,\"spokenAs\":\"\"})",
+    "setTimeout 15000",
+    "settle mnemo.wake.set -> {\"success\":false,\"error\":\"EPERM\",\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "refused no reason",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">common.errNoReason</p></div></div>",
+   "journal": [
+    "call mnemo.wake.set({\"enabled\":true,\"spokenAs\":\"\"})",
+    "setTimeout 15000",
+    "settle mnemo.wake.set -> {\"success\":false}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">ipc down</p></div></div>",
+   "journal": [
+    "call mnemo.wake.set({\"enabled\":true,\"spokenAs\":\"\"})",
+    "setTimeout 15000",
+    "reject mnemo.wake.set -> \"ipc down\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">ipc down</p></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "pushes from main re-read the state": [
+  {
+   "label": "read",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "settings pushed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.noListenerHere</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":true,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "system pushed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":\"x\",\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "live panel: no listener, every phase and block": [
+  {
+   "label": "no listener, main error",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.noListenerHere</p><p role=\"alert\" style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\">MAIN_SAID</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":true,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":\"MAIN_SAID\",\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "listening speech on",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--accent-green);\"></span>voice.wake.speechOn</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "listening speech off, no names",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"Irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle);\"></span>voice.wake.speechOff</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "failed known",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\" role=\"alert\">voice.wake.err.MIC_BUSY</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "failed no code",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\" role=\"alert\">voice.wake.err.MIC_FAILED</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "failed unknown code",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\" role=\"alert\">WEIRD</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "confirming",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.confirming</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "starting",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.starting</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "pending block",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.starting</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "noName block",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.block.noName {\"name\":\"Irina\"}</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"\"></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"\""
+   ]
+  },
+  {
+   "label": "idle, no block",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.starting</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.starting</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "failed retry dispatches the refresh event": [
+  {
+   "label": "on",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.noListenerHere</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":true,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "failed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\" role=\"alert\">voice.wake.err.MIC_REFUSED</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "retry pressed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\" role=\"alert\">voice.wake.err.MIC_REFUSED</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": [
+    "window.dispatch mnemo:wake-refresh"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--accent-red); line-height: 1.5; margin: 0px;\" role=\"alert\">voice.wake.err.MIC_REFUSED</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p><button type=\"button\" style=\"align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;\">voice.wake.retry</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "last wake: counts re-read, the elapsed time ticks, then clears": [
+  {
+   "label": "on",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.noListenerHere</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}</p></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":true,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "wake heard",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle);\"></span>voice.wake.speechOff</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.last.confirmed · voice.wake.ago {\"elapsed\":\"0 cockpit.unit.s\"}</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":4,\"confirmed\":3,\"falseWakes\":1}</p></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "setInterval 5000",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":true,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"d\",\"wakes\":4,\"confirmed\":3,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "5 s later",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle);\"></span>voice.wake.speechOff</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.last.confirmed · voice.wake.ago {\"elapsed\":\"5 cockpit.unit.s\"}</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":4,\"confirmed\":3,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "65 s later",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle);\"></span>voice.wake.speechOff</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.last.confirmed · voice.wake.ago {\"elapsed\":\"1 cockpit.unit.m\"}</p><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":4,\"confirmed\":3,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "wake cleared",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle);\"></span>voice.wake.speechOff</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":4,\"confirmed\":3,\"falseWakes\":1}</p></div></div></div>",
+   "journal": [
+    "clearInterval "
+   ]
+  },
+  {
+   "label": "no tick",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle);\"></span>voice.wake.speechOff</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":4,\"confirmed\":3,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"true\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-violet, #7c4dff); box-shadow: 0 0 7px color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><div data-testid=\"wake-live\" style=\"padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin: 0px;\">voice.wake.listening {\"name\":\"irina\"}</p><div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);\"><span aria-hidden=\"true\" style=\"width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle);\"></span>voice.wake.speechOff</div><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.today {\"wakes\":4,\"confirmed\":3,\"falseWakes\":1}</p></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "spelling: typed, blurred with Enter, saved; unchanged blur saves nothing": [
+  {
+   "label": "name missing: field shown",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"\"><span style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.missing {\"words\":\"irina\"}</span></label></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":{\"names\":[],\"missing\":[\"irina\"]},\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[text] value=\"\""
+   ]
+  },
+  {
+   "label": "typed",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"ee-ree-na\"><span style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.missing {\"words\":\"irina\"}</span></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"ee-ree-na\""
+   ],
+   "focus": "input#11"
+  },
+  {
+   "label": "another key does not blur",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"ee-ree-na\"><span style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.missing {\"words\":\"irina\"}</span></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"ee-ree-na\""
+   ],
+   "focus": "input#11"
+  },
+  {
+   "label": "enter blurs and saves",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"ee-ree-na\"></label></div></div>",
+   "journal": [
+    "call mnemo.wake.set({\"enabled\":false,\"spokenAs\":\"ee-ree-na\"})",
+    "setTimeout 15000",
+    "settle mnemo.wake.set -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"ee-ree-na\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[text] value=\"ee-ree-na\""
+   ]
+  },
+  {
+   "label": "unchanged blur",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"ee-ree-na\"></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"ee-ree-na\""
+   ]
+  },
+  {
+   "label": "padded same spelling saves nothing",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"  ee-ree-na  \"></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"  ee-ree-na  \""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"  ee-ree-na  \"></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"  ee-ree-na  \""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "spelling: live missing words win over main": [
+  {
+   "label": "main missing",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"x\"><span style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.missing {\"words\":\"main\"}</span></label></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":false,\"spokenAs\":\"x\"},\"installed\":true,\"installing\":false,\"running\":false,\"configured\":{\"names\":[\"x\"],\"missing\":[\"main\"]},\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[text] value=\"x\""
+   ]
+  },
+  {
+   "label": "live missing",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"x\"><span style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.missing {\"words\":\"live1, live2\"}</span></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"x\""
+   ]
+  },
+  {
+   "label": "live noName",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"x\"><span style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.missing {\"words\":\"main\"}</span></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"x\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><button role=\"switch\" aria-checked=\"false\" style=\"width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><span><span style=\"display: block; font-size: 13px; color: var(--text-primary);\">voice.wake.toggle {\"name\":\"Irina\"}</span><span style=\"font-size: 12px; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: 2px;\">voice.wake.toggleSub</span></span><span aria-hidden=\"true\" style=\"display: inline-block; width: 36px; height: 18px; border-radius: 9px; position: relative; flex-shrink: 0; opacity: 1; background: var(--bg-void, rgba(0,0,0,0.25)); box-shadow: inset 0 0 0 1px var(--border-subtle); transition: background 150ms, box-shadow 150ms, opacity 150ms;\"><span style=\"position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); box-shadow: none; transition: left 180ms cubic-bezier(0.16,1,0.3,1), background 150ms, box-shadow 150ms;\"></span></span></button><label style=\"display: flex; flex-direction: column; gap: 4px;\"><span style=\"font-size: 12px; color: var(--text-secondary);\">voice.wake.spelling {\"name\":\"Irina\"}</span><input type=\"text\" maxlength=\"60\" placeholder=\"voice.wake.spellingPlaceholder\" style=\"padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-input, var(--bg-surface)); color: var(--text-primary);\" value=\"x\"><span style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.missing {\"words\":\"main\"}</span></label></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[text] value=\"x\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ],
+ "not installed hides the spelling and the live panel": [
+  {
+   "label": "not installed, enabled",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div></div></div>",
+   "journal": [
+    "call mnemo.wake.get()",
+    "setTimeout 15000",
+    "call mnemo.wake.onSettingsChanged(\"[fn]\")",
+    "call mnemo.wake.onSystem(\"[fn]\")",
+    "call mnemo.wake.onInstallProgress(\"[fn]\")",
+    "settle mnemo.wake.get -> {\"success\":true,\"data\":{\"settings\":{\"enabled\":true,\"spokenAs\":\"zz\"},\"installed\":false,\"installing\":false,\"running\":false,\"configured\":null,\"name\":\"Irina\",\"locked\":false,\"held\":null,\"lastError\":null,\"today\":{\"day\":\"2026-10-22\",\"wakes\":3,\"confirmed\":2,\"falseWakes\":1}}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"wake-section\" style=\"display: flex; flex-direction: column; gap: 8px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.intro {\"name\":\"Irina\"}</p><div style=\"display: flex; flex-direction: column; gap: 6px;\"><p style=\"font-size: 11px; color: var(--text-muted); line-height: 1.5; margin: 0px;\">voice.wake.notInstalled</p><button type=\"button\" data-testid=\"wake-install\" style=\"align-self: flex-start; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;\">voice.wake.install</button></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.wake.onSettingsChanged",
+    "unsubscribe mnemo.wake.onSystem",
+    "unsubscribe mnemo.wake.onInstallProgress"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "too short, empty, punctuation": [
+  [
+   "",
+   {
+    "ok": false,
+    "why": "TOO_SHORT"
+   }
+  ],
+  [
+   "zz",
+   {
+    "ok": false,
+    "why": "TOO_SHORT"
+   }
+  ],
+  [
+   "abc",
+   {
+    "ok": false,
+    "why": "TOO_SHORT"
+   }
+  ],
+  [
+   "!!",
+   {
+    "ok": false,
+    "why": "TOO_SHORT"
+   }
+  ],
+  [
+   "  ",
+   {
+    "ok": false,
+    "why": "TOO_SHORT"
+   }
+  ]
+ ],
+ "the router's own words and frequent words": [
+  [
+   "ouvre",
+   {
+    "ok": false,
+    "why": "ROUTER_WORD"
+   }
+  ],
+  [
+   "ferme",
+   {
+    "ok": false,
+    "why": "ROUTER_WORD"
+   }
+  ],
+  [
+   "merci",
+   {
+    "ok": false,
+    "why": "ROUTER_WORD"
+   }
+  ],
+  [
+   "irina",
+   {
+    "ok": false,
+    "why": "COMMON_WORD"
+   }
+  ],
+  [
+   "toujours",
+   {
+    "ok": false,
+    "why": "COMMON_WORD"
+   }
+  ],
+  [
+   "plein",
+   {
+    "ok": false,
+    "why": "ROUTER_WORD"
+   }
+  ]
+ ],
+ "already learned, in its language or another": [
+  [
+   "calepin",
+   {
+    "ok": false,
+    "why": "ALREADY"
+   }
+  ],
+  [
+   "Calepin",
+   {
+    "ok": false,
+    "why": "ALREADY"
+   }
+  ],
+  [
+   "diary",
+   {
+    "ok": true,
+    "term": "diary"
+   }
+  ]
+ ],
+ "another window's name or keyword": [
+  [
+   "calendrier",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "Agenda"
+   }
+  ],
+  [
+   "Agenda",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "Agenda"
+   }
+  ],
+  [
+   "tâches",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "To-do"
+   }
+  ],
+  [
+   "corvées",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "To-do"
+   }
+  ],
+  [
+   "mélodie",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "music"
+   }
+  ],
+  [
+   "chanson",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "music"
+   }
+  ]
+ ],
+ "its own window's words": [
+  [
+   "calendrier",
+   {
+    "ok": true,
+    "term": "calendrier"
+   }
+  ],
+  [
+   "carnet",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "Notes"
+   }
+  ]
+ ],
+ "words that open the window, or not": [
+  [
+   "grimoire",
+   {
+    "ok": true,
+    "term": "grimoire"
+   }
+  ],
+  [
+   "bouquin",
+   {
+    "ok": false,
+    "why": "MOVES_OTHERS"
+   }
+  ],
+  [
+   "cahier",
+   {
+    "ok": true,
+    "term": "cahier"
+   }
+  ]
+ ],
+ "a target no entry carries": [
+  [
+   "fantome",
+   {
+    "ok": false,
+    "why": "NOT_ENOUGH"
+   }
+  ]
+ ],
+ "learned already, and frequent or taken too": [
+  [
+   "encore",
+   {
+    "ok": false,
+    "why": "COMMON_WORD"
+   }
+  ],
+  [
+   "calendrier",
+   {
+    "ok": false,
+    "why": "ALREADY"
+   }
+  ],
+  [
+   "chanson",
+   {
+    "ok": false,
+    "why": "ALREADY"
+   }
+  ]
+ ],
+ "english": [
+  [
+   "scrapbook",
+   {
+    "ok": true,
+    "term": "scrapbook"
+   }
+  ],
+  [
+   "thing",
+   {
+    "ok": false,
+    "why": "COMMON_WORD"
+   }
+  ],
+  [
+   "calendar",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "Agenda"
+   }
+  ],
+  [
+   "diary",
+   {
+    "ok": false,
+    "why": "ALREADY"
+   }
+  ],
+  [
+   "open",
+   {
+    "ok": false,
+    "why": "ROUTER_WORD"
+   }
+  ]
+ ],
+ "chinese": [
+  [
+   "待办事项",
+   {
+    "ok": false,
+    "why": "TAKEN",
+    "by": "To-do"
+   }
+  ],
+  [
+   "打开",
+   {
+    "ok": false,
+    "why": "ROUTER_WORD"
+   }
+  ],
+  [
+   "笔",
+   {
+    "ok": false,
+    "why": "TOO_SHORT"
+   }
+  ],
+  [
+   "诺拉地图",
+   {
+    "ok": true,
+    "term": "诺拉地图"
+   }
+  ],
+  [
+   "谢谢",
+   {
+    "ok": false,
+    "why": "ROUTER_WORD"
+   }
+  ]
+ ]
+}

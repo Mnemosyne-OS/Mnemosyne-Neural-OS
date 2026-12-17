@@ -1,0 +1,3010 @@
+{
+ "loading, then ready: listed, synced, and again every 15 minutes": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": null,
+    "listError": null,
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "ready",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "closed agenda",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "list: refused, refused silently, nothing, past the deadline, thrown": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [],
+    "listError": "VAULT",
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [],
+    "listError": "NETWORK",
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [],
+    "listError": "NETWORK",
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [],
+    "listError": "NETWORK",
+    "syncing": true,
+    "results": {}
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ]
+   ]
+  },
+  {
+   "step": "tick 15000",
+   "state": {
+    "sources": [],
+    "listError": "TIMEOUT",
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "console.warn",
+     "[AgendaExternal]",
+     "list",
+     "failed:",
+     "TIMEOUT",
+     "Error"
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [],
+    "listError": "NETWORK",
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "console.warn",
+     "[AgendaExternal]",
+     "list",
+     "failed:",
+     "NETWORK",
+     "TypeError"
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [],
+    "listError": "NETWORK",
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "console.warn",
+     "[AgendaExternal]",
+     "list",
+     "failed:",
+     "NETWORK",
+     "error"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "nothing enabled: listed, not synced": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ]
+   ]
+  },
+  {
+   "step": "sync now",
+   "state": {
+    "sources": [
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {}
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "a refusal only the person can lift stops that source until they act": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": false,
+      "error": "AUTH_FAILED"
+     },
+     "s3": {
+      "id": "s3",
+      "ok": false,
+      "error": "TIMEOUT"
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": false,
+      "error": "AUTH_FAILED"
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 4
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "sync now",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 2
+     },
+     "s3": {
+      "id": "s3",
+      "ok": false
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "busy: a sync in flight is not doubled, by the timer or the person": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": true,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 900000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": true,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "sync now while busy",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": true,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "release syncAll",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 9
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": []
+  },
+  {
+   "step": "sync now",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "add: accepted and synced at once, refused, refused silently, nothing, past the deadline, thrown": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "add",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     },
+     {
+      "id": "new",
+      "kind": "ics",
+      "name": "new",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     },
+     "new": {
+      "id": "new",
+      "ok": true,
+      "count": 3
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.add",
+     {
+      "kind": "ics",
+      "url": "https://x/cal.ics"
+     }
+    ],
+    [
+     "syncOneSource",
+     "new"
+    ],
+    [
+     "returned",
+     {
+      "ok": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "add",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     },
+     {
+      "id": "new",
+      "kind": "ics",
+      "name": "new",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     },
+     "new": {
+      "id": "new",
+      "ok": true,
+      "count": 3
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.add",
+     {
+      "kind": "ics",
+      "url": "bad"
+     }
+    ],
+    [
+     "returned",
+     {
+      "ok": false,
+      "error": "BAD_URL"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "add",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     },
+     {
+      "id": "new",
+      "kind": "ics",
+      "name": "new",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     },
+     "new": {
+      "id": "new",
+      "ok": true,
+      "count": 3
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.add",
+     {
+      "kind": "ics",
+      "url": "bad"
+     }
+    ],
+    [
+     "returned",
+     {
+      "ok": false,
+      "error": "NETWORK"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "add",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     },
+     {
+      "id": "new",
+      "kind": "ics",
+      "name": "new",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     },
+     "new": {
+      "id": "new",
+      "ok": true,
+      "count": 3
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.add",
+     {
+      "kind": "ics",
+      "url": "bad"
+     }
+    ],
+    [
+     "returned",
+     {
+      "ok": false,
+      "error": "NETWORK"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "add, held",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     },
+     {
+      "id": "new",
+      "kind": "ics",
+      "name": "new",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     },
+     "new": {
+      "id": "new",
+      "ok": true,
+      "count": 3
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.add",
+     {
+      "kind": "caldav"
+     }
+    ],
+    [
+     "console.warn",
+     "[AgendaExternal]",
+     "add",
+     "failed:",
+     "TIMEOUT",
+     "Error"
+    ],
+    [
+     "add answered",
+     {
+      "ok": false,
+      "error": "TIMEOUT"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "add",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     },
+     {
+      "id": "new",
+      "kind": "ics",
+      "name": "new",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     },
+     "new": {
+      "id": "new",
+      "ok": true,
+      "count": 3
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.add",
+     {
+      "kind": "ics"
+     }
+    ],
+    [
+     "console.warn",
+     "[AgendaExternal]",
+     "add",
+     "failed:",
+     "NETWORK",
+     "Error"
+    ],
+    [
+     "returned",
+     {
+      "ok": false,
+      "error": "NETWORK"
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "remove and update: accepted, refused, refused silently, nothing, thrown": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "remove",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.remove",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "calendarSources.list"
+    ],
+    [
+     "returned",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "remove",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.remove",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "returned",
+     "GONE"
+    ]
+   ]
+  },
+  {
+   "step": "remove",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.remove",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "returned",
+     "NETWORK"
+    ]
+   ]
+  },
+  {
+   "step": "remove",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.remove",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "returned",
+     "NETWORK"
+    ]
+   ]
+  },
+  {
+   "step": "remove",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.remove",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "console.warn",
+     "[AgendaExternal]",
+     "remove",
+     "failed:",
+     "NETWORK",
+     "Error"
+    ],
+    [
+     "returned",
+     "NETWORK"
+    ]
+   ]
+  },
+  {
+   "step": "update",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.update",
+     {
+      "id": "s1",
+      "enabled": false
+     }
+    ],
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ],
+    [
+     "returned",
+     null
+    ]
+   ]
+  },
+  {
+   "step": "update",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.update",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "returned",
+     "BAD"
+    ]
+   ]
+  },
+  {
+   "step": "update",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.update",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "returned",
+     "NETWORK"
+    ]
+   ]
+  },
+  {
+   "step": "update",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.update",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "returned",
+     "NETWORK"
+    ]
+   ]
+  },
+  {
+   "step": "update",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.update",
+     {
+      "id": "s1"
+     }
+    ],
+    [
+     "console.warn",
+     "[AgendaExternal]",
+     "update",
+     "failed:",
+     "TIMEOUT",
+     "Error"
+    ],
+    [
+     "returned",
+     "TIMEOUT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "pending CalDAV edits: pushed after a pause, re-armed by a change, refused, not while loading": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "another edit",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 500",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pushPendingCaldav"
+    ]
+   ]
+  },
+  {
+   "step": "one more",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 1500",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "pushPendingCaldav"
+    ],
+    [
+     "console.warn",
+     "[AgendaExternal] pending edits not accepted:",
+     1,
+     "PRECONDITION"
+    ]
+   ]
+  },
+  {
+   "step": "nothing pending",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 1500",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "loading, an edit pending",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": []
+  },
+  {
+   "step": "tick 1500",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "no events handed in": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "tick 1500",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted while the list, a sync and an add are in flight": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": null,
+    "listError": null,
+    "syncing": true,
+    "results": {}
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": []
+  },
+  {
+   "step": "release list",
+   "journal": [
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "release syncAll",
+   "journal": []
+  },
+  {
+   "step": "tick 900000",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted while an added source syncs": [
+  {
+   "step": "mount",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "calendarSources.list"
+    ],
+    [
+     "syncExternalSources",
+     [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    ]
+   ]
+  },
+  {
+   "step": "add, not awaited",
+   "state": {
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "ics",
+      "name": "s1",
+      "enabled": true
+     },
+     {
+      "id": "s2",
+      "kind": "ics",
+      "name": "s2",
+      "enabled": false
+     },
+     {
+      "id": "s3",
+      "kind": "ics",
+      "name": "s3",
+      "enabled": true
+     },
+     {
+      "id": "late",
+      "kind": "ics",
+      "name": "late",
+      "enabled": true
+     }
+    ],
+    "listError": null,
+    "syncing": false,
+    "results": {
+     "s1": {
+      "id": "s1",
+      "ok": true,
+      "count": 1
+     },
+     "s2": {
+      "id": "s2",
+      "ok": true,
+      "count": 1
+     },
+     "s3": {
+      "id": "s3",
+      "ok": true,
+      "count": 1
+     }
+    }
+   },
+   "changed": [
+    "syncNow"
+   ],
+   "journal": [
+    [
+     "calendarSources.add",
+     {
+      "kind": "ics"
+     }
+    ],
+    [
+     "syncOneSource",
+     "late"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": []
+  },
+  {
+   "step": "release syncOne",
+   "journal": [
+    [
+     "add answered",
+     {
+      "ok": true
+     }
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ]
+}

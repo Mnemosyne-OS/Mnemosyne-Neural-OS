@@ -1,0 +1,1662 @@
+{
+ "not json": null,
+ "a list": null,
+ "a number": null,
+ "empty object": {
+  "changes": [],
+  "dropped": 0
+ },
+ "fenced": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "Acheter du pain",
+    "task": {
+     "text": "Acheter du pain"
+    },
+    "list": ""
+   }
+  ],
+  "dropped": 0
+ },
+ "after prose": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "Pain",
+    "task": {
+     "text": "Pain"
+    },
+    "list": ""
+   }
+  ],
+  "dropped": 0
+ },
+ "complete": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "complete",
+    "subject": "Appeler la banque",
+    "op": {
+     "op": "complete",
+     "task": "t1",
+     "done": true
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "complete no done": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "complete",
+    "subject": "Appeler la banque",
+    "op": {
+     "op": "complete",
+     "task": "t1",
+     "done": true
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "uncomplete": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "uncomplete",
+    "subject": "Déjà faite",
+    "op": {
+     "op": "complete",
+     "task": "t9",
+     "done": false
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "complete already done": {
+  "changes": [],
+  "dropped": 1
+ },
+ "uncomplete already open": {
+  "changes": [],
+  "dropped": 1
+ },
+ "move": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "moveTask",
+    "subject": "Appeler la banque",
+    "detail": "Perso",
+    "op": {
+     "op": "move",
+     "task": "t1",
+     "list": "Perso"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "move no list": {
+  "changes": [],
+  "dropped": 1
+ },
+ "edit text": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "detail": "Finir le rapport annuel",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "text": "Finir le rapport annuel"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit due": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "detail": "2026-12-11 09:00",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "dueAt": "2026-12-11 09:00"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit due epoch": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "detail": "1800000000000",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "dueAt": 1800000000000
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit due null": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "detail": "—",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "dueAt": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit due empty": {
+  "changes": [],
+  "dropped": 1
+ },
+ "edit due NaN": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "detail": "—",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "dueAt": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit group": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "group": "Étape 1"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit group null": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "group": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit group empty": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "group": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit description": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "description": "Les chiffres de 2026"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit description null": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "description": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit all": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editTask",
+    "subject": "Finir le rapport",
+    "detail": "Rapport · 2026-12-12",
+    "op": {
+     "op": "edit",
+     "task": "t2",
+     "text": "Rapport",
+     "dueAt": "2026-12-12",
+     "group": "G",
+     "description": "D"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "edit nothing": {
+  "changes": [],
+  "dropped": 1
+ },
+ "edit text blank": {
+  "changes": [],
+  "dropped": 1
+ },
+ "remove": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "archiveTask",
+    "subject": "Appeler la banque",
+    "op": {
+     "op": "remove",
+     "task": "t1"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "remove permanent": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "deleteTask",
+    "subject": "Appeler la banque",
+    "destructive": true,
+    "op": {
+     "op": "remove",
+     "task": "t1",
+     "permanent": true
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "remove permanent string": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "archiveTask",
+    "subject": "Appeler la banque",
+    "op": {
+     "op": "remove",
+     "task": "t1"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "list create": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "Courses",
+    "op": {
+     "op": "list.create",
+     "name": "Courses"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "list create no name": {
+  "changes": [],
+  "dropped": 1
+ },
+ "list edit": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "editList",
+    "subject": "Perso",
+    "detail": "Maison",
+    "op": {
+     "op": "list.edit",
+     "list": "Perso",
+     "name": "Maison"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "list edit no name": {
+  "changes": [],
+  "dropped": 1
+ },
+ "list remove": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "removeList",
+    "subject": "Perso",
+    "destructive": true,
+    "op": {
+     "op": "list.remove",
+     "list": "Perso"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "list remove no list": {
+  "changes": [],
+  "dropped": 1
+ },
+ "list op with a task id": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "X",
+    "op": {
+     "op": "list.create",
+     "name": "X"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "unknown task id": {
+  "changes": [],
+  "dropped": 1
+ },
+ "no task id": {
+  "changes": [],
+  "dropped": 1
+ },
+ "unknown verb": {
+  "changes": [],
+  "dropped": 1
+ },
+ "task op not an object": {
+  "changes": [],
+  "dropped": 3
+ },
+ "taskOps not a list": {
+  "changes": [],
+  "dropped": 0
+ },
+ "todoOps alias": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "archiveTask",
+    "subject": "Finir le rapport",
+    "op": {
+     "op": "remove",
+     "task": "t2"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "taskOps wins over todoOps": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "archiveTask",
+    "subject": "Appeler la banque",
+    "op": {
+     "op": "remove",
+     "task": "t1"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event remove": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "removeEvent",
+    "subject": "Dentiste",
+    "destructive": true,
+    "op": {
+     "op": "remove",
+     "event": "e1"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit title": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "detail": "Dentiste (Dr Martin)",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "title": "Dentiste (Dr Martin)"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit start": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "detail": "2026-12-15 10:00",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "start": "2026-12-15 10:00"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit end null": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "end": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit end": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "end": "2026-12-15 11:00"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit end empty": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "end": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit allDay": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "allDay": true
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit allDay string": {
+  "changes": [],
+  "dropped": 1
+ },
+ "event edit location": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "location": "Cabinet"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit location null": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "location": null
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit all": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Réunion",
+    "detail": "R · 1800000000000",
+    "op": {
+     "op": "edit",
+     "event": "e2",
+     "title": "R",
+     "start": 1800000000000,
+     "end": 1800000360000,
+     "allDay": false,
+     "location": "Salle"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "event edit nothing": {
+  "changes": [],
+  "dropped": 1
+ },
+ "event unknown id": {
+  "changes": [],
+  "dropped": 1
+ },
+ "event unknown verb": {
+  "changes": [],
+  "dropped": 1
+ },
+ "event op not an object": {
+  "changes": [],
+  "dropped": 2
+ },
+ "agendaOps alias": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "agendaOp",
+    "verb": "removeEvent",
+    "subject": "Réunion",
+    "destructive": true,
+    "op": {
+     "op": "remove",
+     "event": "e2"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "new task string": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "Acheter du lait",
+    "task": {
+     "text": "Acheter du lait"
+    },
+    "list": ""
+   }
+  ],
+  "dropped": 0
+ },
+ "new task object": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "Relire",
+    "detail": "Perso",
+    "task": {
+     "text": "Relire",
+     "group": "Étape 2"
+    },
+    "list": "Perso"
+   }
+  ],
+  "dropped": 0
+ },
+ "new task blank": {
+  "changes": [],
+  "dropped": 4
+ },
+ "tasks alias": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "Pain",
+    "task": {
+     "text": "Pain"
+    },
+    "list": ""
+   }
+  ],
+  "dropped": 0
+ },
+ "new event": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newEvent",
+    "verb": "newEvent",
+    "subject": "Déjeuner",
+    "detail": "2026-12-19 12:30",
+    "event": {
+     "title": "Déjeuner",
+     "start": "2026-12-19 12:30"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "new event full": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newEvent",
+    "verb": "newEvent",
+    "subject": "Yoga",
+    "detail": "2026-12-19 18:00",
+    "event": {
+     "title": "Yoga",
+     "start": "2026-12-19 18:00",
+     "end": "2026-12-19 19:00",
+     "allDay": true,
+     "location": "Salle",
+     "recurrence": "weekly"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "new event recurrence none": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newEvent",
+    "verb": "newEvent",
+    "subject": "Yoga",
+    "detail": "1800000000000",
+    "event": {
+     "title": "Yoga",
+     "start": 1800000000000
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "new event allDay false": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newEvent",
+    "verb": "newEvent",
+    "subject": "Yoga",
+    "detail": "2026-12-19",
+    "event": {
+     "title": "Yoga",
+     "start": "2026-12-19"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "new event no start": {
+  "changes": [],
+  "dropped": 1
+ },
+ "new event no title": {
+  "changes": [],
+  "dropped": 1
+ },
+ "new event not an object": {
+  "changes": [],
+  "dropped": 2
+ },
+ "events alias": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "newEvent",
+    "verb": "newEvent",
+    "subject": "Ciné",
+    "detail": "2026-12-20 20:00",
+    "event": {
+     "title": "Ciné",
+     "start": "2026-12-20 20:00"
+    }
+   }
+  ],
+  "dropped": 0
+ },
+ "mixed": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "complete",
+    "subject": "Appeler la banque",
+    "op": {
+     "op": "complete",
+     "task": "t1",
+     "done": true
+    }
+   },
+   {
+    "key": "c2",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "Courses",
+    "op": {
+     "op": "list.create",
+     "name": "Courses"
+    }
+   },
+   {
+    "key": "c3",
+    "kind": "agendaOp",
+    "verb": "removeEvent",
+    "subject": "Dentiste",
+    "destructive": true,
+    "op": {
+     "op": "remove",
+     "event": "e1"
+    }
+   },
+   {
+    "key": "c4",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "Pain",
+    "task": {
+     "text": "Pain"
+    },
+    "list": ""
+   },
+   {
+    "key": "c5",
+    "kind": "newEvent",
+    "verb": "newEvent",
+    "subject": "Déjeuner",
+    "detail": "2026-12-19 12:30",
+    "event": {
+     "title": "Déjeuner",
+     "start": "2026-12-19 12:30"
+    }
+   }
+  ],
+  "dropped": 3
+ },
+ "cap on task ops": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L0",
+    "op": {
+     "op": "list.create",
+     "name": "L0"
+    }
+   },
+   {
+    "key": "c2",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L1",
+    "op": {
+     "op": "list.create",
+     "name": "L1"
+    }
+   },
+   {
+    "key": "c3",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L2",
+    "op": {
+     "op": "list.create",
+     "name": "L2"
+    }
+   },
+   {
+    "key": "c4",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L3",
+    "op": {
+     "op": "list.create",
+     "name": "L3"
+    }
+   },
+   {
+    "key": "c5",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L4",
+    "op": {
+     "op": "list.create",
+     "name": "L4"
+    }
+   },
+   {
+    "key": "c6",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L5",
+    "op": {
+     "op": "list.create",
+     "name": "L5"
+    }
+   },
+   {
+    "key": "c7",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L6",
+    "op": {
+     "op": "list.create",
+     "name": "L6"
+    }
+   },
+   {
+    "key": "c8",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L7",
+    "op": {
+     "op": "list.create",
+     "name": "L7"
+    }
+   },
+   {
+    "key": "c9",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L8",
+    "op": {
+     "op": "list.create",
+     "name": "L8"
+    }
+   },
+   {
+    "key": "c10",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L9",
+    "op": {
+     "op": "list.create",
+     "name": "L9"
+    }
+   },
+   {
+    "key": "c11",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L10",
+    "op": {
+     "op": "list.create",
+     "name": "L10"
+    }
+   },
+   {
+    "key": "c12",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L11",
+    "op": {
+     "op": "list.create",
+     "name": "L11"
+    }
+   },
+   {
+    "key": "c13",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L12",
+    "op": {
+     "op": "list.create",
+     "name": "L12"
+    }
+   },
+   {
+    "key": "c14",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L13",
+    "op": {
+     "op": "list.create",
+     "name": "L13"
+    }
+   },
+   {
+    "key": "c15",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L14",
+    "op": {
+     "op": "list.create",
+     "name": "L14"
+    }
+   },
+   {
+    "key": "c16",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L15",
+    "op": {
+     "op": "list.create",
+     "name": "L15"
+    }
+   },
+   {
+    "key": "c17",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L16",
+    "op": {
+     "op": "list.create",
+     "name": "L16"
+    }
+   },
+   {
+    "key": "c18",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L17",
+    "op": {
+     "op": "list.create",
+     "name": "L17"
+    }
+   },
+   {
+    "key": "c19",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L18",
+    "op": {
+     "op": "list.create",
+     "name": "L18"
+    }
+   },
+   {
+    "key": "c20",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L19",
+    "op": {
+     "op": "list.create",
+     "name": "L19"
+    }
+   },
+   {
+    "key": "c21",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L20",
+    "op": {
+     "op": "list.create",
+     "name": "L20"
+    }
+   },
+   {
+    "key": "c22",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L21",
+    "op": {
+     "op": "list.create",
+     "name": "L21"
+    }
+   },
+   {
+    "key": "c23",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L22",
+    "op": {
+     "op": "list.create",
+     "name": "L22"
+    }
+   },
+   {
+    "key": "c24",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L23",
+    "op": {
+     "op": "list.create",
+     "name": "L23"
+    }
+   },
+   {
+    "key": "c25",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L24",
+    "op": {
+     "op": "list.create",
+     "name": "L24"
+    }
+   }
+  ],
+  "dropped": 5
+ },
+ "cap across kinds": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L0",
+    "op": {
+     "op": "list.create",
+     "name": "L0"
+    }
+   },
+   {
+    "key": "c2",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L1",
+    "op": {
+     "op": "list.create",
+     "name": "L1"
+    }
+   },
+   {
+    "key": "c3",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L2",
+    "op": {
+     "op": "list.create",
+     "name": "L2"
+    }
+   },
+   {
+    "key": "c4",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L3",
+    "op": {
+     "op": "list.create",
+     "name": "L3"
+    }
+   },
+   {
+    "key": "c5",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L4",
+    "op": {
+     "op": "list.create",
+     "name": "L4"
+    }
+   },
+   {
+    "key": "c6",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L5",
+    "op": {
+     "op": "list.create",
+     "name": "L5"
+    }
+   },
+   {
+    "key": "c7",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L6",
+    "op": {
+     "op": "list.create",
+     "name": "L6"
+    }
+   },
+   {
+    "key": "c8",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L7",
+    "op": {
+     "op": "list.create",
+     "name": "L7"
+    }
+   },
+   {
+    "key": "c9",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L8",
+    "op": {
+     "op": "list.create",
+     "name": "L8"
+    }
+   },
+   {
+    "key": "c10",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L9",
+    "op": {
+     "op": "list.create",
+     "name": "L9"
+    }
+   },
+   {
+    "key": "c11",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L10",
+    "op": {
+     "op": "list.create",
+     "name": "L10"
+    }
+   },
+   {
+    "key": "c12",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L11",
+    "op": {
+     "op": "list.create",
+     "name": "L11"
+    }
+   },
+   {
+    "key": "c13",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L12",
+    "op": {
+     "op": "list.create",
+     "name": "L12"
+    }
+   },
+   {
+    "key": "c14",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L13",
+    "op": {
+     "op": "list.create",
+     "name": "L13"
+    }
+   },
+   {
+    "key": "c15",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L14",
+    "op": {
+     "op": "list.create",
+     "name": "L14"
+    }
+   },
+   {
+    "key": "c16",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L15",
+    "op": {
+     "op": "list.create",
+     "name": "L15"
+    }
+   },
+   {
+    "key": "c17",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L16",
+    "op": {
+     "op": "list.create",
+     "name": "L16"
+    }
+   },
+   {
+    "key": "c18",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L17",
+    "op": {
+     "op": "list.create",
+     "name": "L17"
+    }
+   },
+   {
+    "key": "c19",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L18",
+    "op": {
+     "op": "list.create",
+     "name": "L18"
+    }
+   },
+   {
+    "key": "c20",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L19",
+    "op": {
+     "op": "list.create",
+     "name": "L19"
+    }
+   },
+   {
+    "key": "c21",
+    "kind": "agendaOp",
+    "verb": "removeEvent",
+    "subject": "Dentiste",
+    "destructive": true,
+    "op": {
+     "op": "remove",
+     "event": "e1"
+    }
+   },
+   {
+    "key": "c22",
+    "kind": "agendaOp",
+    "verb": "removeEvent",
+    "subject": "Réunion",
+    "destructive": true,
+    "op": {
+     "op": "remove",
+     "event": "e2"
+    }
+   },
+   {
+    "key": "c23",
+    "kind": "agendaOp",
+    "verb": "editEvent",
+    "subject": "Dentiste",
+    "detail": "X",
+    "op": {
+     "op": "edit",
+     "event": "e1",
+     "title": "X"
+    }
+   },
+   {
+    "key": "c24",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "A",
+    "task": {
+     "text": "A"
+    },
+    "list": ""
+   },
+   {
+    "key": "c25",
+    "kind": "newTask",
+    "verb": "newTask",
+    "subject": "B",
+    "task": {
+     "text": "B"
+    },
+    "list": ""
+   }
+  ],
+  "dropped": 3
+ },
+ "cap then an unknown id": {
+  "changes": [
+   {
+    "key": "c1",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L0",
+    "op": {
+     "op": "list.create",
+     "name": "L0"
+    }
+   },
+   {
+    "key": "c2",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L1",
+    "op": {
+     "op": "list.create",
+     "name": "L1"
+    }
+   },
+   {
+    "key": "c3",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L2",
+    "op": {
+     "op": "list.create",
+     "name": "L2"
+    }
+   },
+   {
+    "key": "c4",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L3",
+    "op": {
+     "op": "list.create",
+     "name": "L3"
+    }
+   },
+   {
+    "key": "c5",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L4",
+    "op": {
+     "op": "list.create",
+     "name": "L4"
+    }
+   },
+   {
+    "key": "c6",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L5",
+    "op": {
+     "op": "list.create",
+     "name": "L5"
+    }
+   },
+   {
+    "key": "c7",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L6",
+    "op": {
+     "op": "list.create",
+     "name": "L6"
+    }
+   },
+   {
+    "key": "c8",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L7",
+    "op": {
+     "op": "list.create",
+     "name": "L7"
+    }
+   },
+   {
+    "key": "c9",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L8",
+    "op": {
+     "op": "list.create",
+     "name": "L8"
+    }
+   },
+   {
+    "key": "c10",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L9",
+    "op": {
+     "op": "list.create",
+     "name": "L9"
+    }
+   },
+   {
+    "key": "c11",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L10",
+    "op": {
+     "op": "list.create",
+     "name": "L10"
+    }
+   },
+   {
+    "key": "c12",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L11",
+    "op": {
+     "op": "list.create",
+     "name": "L11"
+    }
+   },
+   {
+    "key": "c13",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L12",
+    "op": {
+     "op": "list.create",
+     "name": "L12"
+    }
+   },
+   {
+    "key": "c14",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L13",
+    "op": {
+     "op": "list.create",
+     "name": "L13"
+    }
+   },
+   {
+    "key": "c15",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L14",
+    "op": {
+     "op": "list.create",
+     "name": "L14"
+    }
+   },
+   {
+    "key": "c16",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L15",
+    "op": {
+     "op": "list.create",
+     "name": "L15"
+    }
+   },
+   {
+    "key": "c17",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L16",
+    "op": {
+     "op": "list.create",
+     "name": "L16"
+    }
+   },
+   {
+    "key": "c18",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L17",
+    "op": {
+     "op": "list.create",
+     "name": "L17"
+    }
+   },
+   {
+    "key": "c19",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L18",
+    "op": {
+     "op": "list.create",
+     "name": "L18"
+    }
+   },
+   {
+    "key": "c20",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L19",
+    "op": {
+     "op": "list.create",
+     "name": "L19"
+    }
+   },
+   {
+    "key": "c21",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L20",
+    "op": {
+     "op": "list.create",
+     "name": "L20"
+    }
+   },
+   {
+    "key": "c22",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L21",
+    "op": {
+     "op": "list.create",
+     "name": "L21"
+    }
+   },
+   {
+    "key": "c23",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L22",
+    "op": {
+     "op": "list.create",
+     "name": "L22"
+    }
+   },
+   {
+    "key": "c24",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L23",
+    "op": {
+     "op": "list.create",
+     "name": "L23"
+    }
+   },
+   {
+    "key": "c25",
+    "kind": "todoOp",
+    "verb": "newList",
+    "subject": "L24",
+    "op": {
+     "op": "list.create",
+     "name": "L24"
+    }
+   }
+  ],
+  "dropped": 2
+ }
+}

@@ -1,0 +1,1239 @@
+{
+ "the file could not be read": {
+  "result": {
+   "ok": false,
+   "error": "FILE_ERROR: the calendar file could not be read"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "idle"
+   ],
+   [
+    "loadAgenda"
+   ],
+   [
+    "readAgendaState",
+    "error"
+   ]
+  ]
+ },
+ "the file is read first, then written": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-16T13:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"15:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "idle"
+   ],
+   [
+    "loadAgenda"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Dentiste",
+     "startAt": 1792155600000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "the file is still loading": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-16T13:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"15:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "loading"
+   ],
+   [
+    "loadAgenda"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Dentiste",
+     "startAt": 1792155600000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "no title": {
+  "result": {
+   "ok": false,
+   "error": "BAD_ARG: say what the appointment is"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "a repeat partly understood": {
+  "result": {
+   "ok": false,
+   "error": "BAD_REPEAT: \"tous les lundis sauf en août\" is not a repeat the app understands (it did not understand \"sauf en août\"); say « every monday », « every weekday », « every day », « every 2 weeks », « the first tuesday of the month » (or the same in the person's language), or leave repeat out"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "a repeat not understood": {
+  "result": {
+   "ok": false,
+   "error": "BAD_REPEAT: \"parfois\" is not a repeat the app understands; say « every monday », « every weekday », « every day », « every 2 weeks », « the first tuesday of the month » (or the same in the person's language), or leave repeat out"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "an unreadable time": {
+  "result": {
+   "ok": false,
+   "error": "BAD_TIME: \"bientôt\" is not a time the app can read; say « 3 pm », « 9:30 » or « 15 h »"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "an unreadable day": {
+  "result": {
+   "ok": false,
+   "error": "BAD_DAY: \"bientôt\" is not a day the app can read; say « tomorrow », « thursday », « october 16 » (or the same in the person's language) or YYYY-MM-DD"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "day and time said": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dentiste",
+    "start": "2026-10-22T13:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"jeudi 22 octobre\\\",\\\"time\\\":\\\"15:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Dentiste",
+     "startAt": 1792674000000,
+     "location": "Cabinet",
+     "description": "carte vitale",
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a day and no time: whole day": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Anniversaire",
+    "start": "2026-10-15T22:00:00.000Z",
+    "allDay": true,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Anniversaire\",\"when\":\"vendredi 16 octobre\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Anniversaire",
+     "startAt": 1792101600000,
+     "allDay": true,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a weekly series with no day: the next of its weekday": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Natation",
+    "start": "2026-10-19T16:00:00.000Z",
+    "allDay": false,
+    "repeats": "agenda.recurrence.weekly",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Natation\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 19 octobre\\\",\\\"time\\\":\\\"18:00\\\"}\",\"repeat\":\"agenda.recurrence.weekly\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Natation",
+     "startAt": 1792425600000,
+     "recurrence": {
+      "kind": "weekly",
+      "weekdays": [
+       1
+      ]
+     },
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a weekly series from a day said: the next of its weekday": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Natation",
+    "start": "2026-10-19T16:00:00.000Z",
+    "allDay": false,
+    "repeats": "agenda.recurrence.weekly",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Natation\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 19 octobre\\\",\\\"time\\\":\\\"18:00\\\"}\",\"repeat\":\"agenda.recurrence.weekly\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Natation",
+     "startAt": 1792425600000,
+     "recurrence": {
+      "kind": "weekly",
+      "weekdays": [
+       1
+      ]
+     },
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a series whose words carry the time": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Standup",
+    "start": "2026-10-19T07:00:00.000Z",
+    "allDay": false,
+    "repeats": "agenda.recurrence.weekly",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Standup\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 19 octobre\\\",\\\"time\\\":\\\"09:00\\\"}\",\"repeat\":\"agenda.recurrence.weekly\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Standup",
+     "startAt": 1792393200000,
+     "recurrence": {
+      "kind": "weekly",
+      "weekdays": [
+       1
+      ]
+     },
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a series whose words carry the time, a time said too": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Standup",
+    "start": "2026-10-19T08:00:00.000Z",
+    "allDay": false,
+    "repeats": "agenda.recurrence.weekly",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Standup\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"lundi 19 octobre\\\",\\\"time\\\":\\\"10:00\\\"}\",\"repeat\":\"agenda.recurrence.weekly\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Standup",
+     "startAt": 1792396800000,
+     "recurrence": {
+      "kind": "weekly",
+      "weekdays": [
+       1
+      ]
+     },
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a series of weekdays from today": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Standup",
+    "start": "2026-10-15T07:00:00.000Z",
+    "allDay": false,
+    "repeats": "agenda.recurrence.weekly · lun., mar., mer., jeu., ven.",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Standup\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"jeudi 15 octobre\\\",\\\"time\\\":\\\"09:00\\\"}\",\"repeat\":\"agenda.recurrence.weekly · lun., mar., mer., jeu., ven.\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Standup",
+     "startAt": 1792047600000,
+     "recurrence": {
+      "kind": "weekly",
+      "weekdays": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a rule that picks its own days": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Club",
+    "start": "2026-11-03T17:00:00.000Z",
+    "allDay": false,
+    "repeats": "agenda.recurrence.monthly · agenda.rrule.nthDay {\"nth\":\"agenda.rrule.nth.1\",\"weekday\":\"mardi\"}",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Club\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"mardi 3 novembre\\\",\\\"time\\\":\\\"18:00\\\"}\",\"repeat\":\"agenda.recurrence.monthly · agenda.rrule.nthDay {\\\"nth\\\":\\\"agenda.rrule.nth.1\\\",\\\"weekday\\\":\\\"mardi\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Club",
+     "startAt": 1793725200000,
+     "rrule": "FREQ=MONTHLY;BYDAY=1TU",
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a daily series, no day, no time": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Pilules",
+    "start": "2026-10-14T22:00:00.000Z",
+    "allDay": true,
+    "repeats": "agenda.recurrence.daily",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Pilules\",\"when\":\"jeudi 15 octobre\",\"repeat\":\"agenda.recurrence.daily\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Pilules",
+     "startAt": 1792015200000,
+     "allDay": true,
+     "recurrence": {
+      "kind": "daily"
+     },
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a time alone, still to come: today": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "dentiste",
+    "start": "2026-10-15T08:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"jeudi 15 octobre\\\",\\\"time\\\":\\\"10:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "dentiste",
+     "startAt": 1792051200000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a time alone, passed: tomorrow": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "dentiste",
+    "start": "2026-10-16T06:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"08:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "dentiste",
+     "startAt": 1792130400000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a time alone, exactly now: tomorrow": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "dentiste",
+    "start": "2026-10-16T07:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"dentiste\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"09:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "dentiste",
+     "startAt": 1792134000000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "nothing said of when": {
+  "result": {
+   "ok": false,
+   "error": "BAD_ARG: say the day"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "an end said": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Atelier",
+    "start": "2026-10-16T12:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Atelier\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"14:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Atelier",
+     "startAt": 1792152000000,
+     "endAt": 1792162800000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "an end and a length said: the end wins": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Atelier",
+    "start": "2026-10-16T12:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Atelier\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"14:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Atelier",
+     "startAt": 1792152000000,
+     "endAt": 1792162800000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a length said": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Atelier",
+    "start": "2026-10-16T12:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Atelier\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"14:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Atelier",
+     "startAt": 1792152000000,
+     "endAt": 1792154700000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "an end before the start": {
+  "result": {
+   "ok": false,
+   "error": "BAD_TIME: it would end at 13 h, before it starts"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "an end unreadable": {
+  "result": {
+   "ok": false,
+   "error": "BAD_TIME: \"tard\" is not a time the app can read; say « 3 pm », « 9:30 » or « 15 h »"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "an end said on a whole day: ignored": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Fête",
+    "start": "2026-10-15T22:00:00.000Z",
+    "allDay": true,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Fête\",\"when\":\"vendredi 16 octobre\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Fête",
+     "startAt": 1792101600000,
+     "allDay": true,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a reminder said": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dit",
+    "start": "2026-10-16T08:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 30,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Dit\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"10:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Dit",
+     "startAt": 1792137600000,
+     "alarm": {
+      "minutesBefore": 30,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "a reminder said as zero": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Dit",
+    "start": "2026-10-16T08:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 0,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Dit\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"10:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Dit",
+     "startAt": 1792137600000,
+     "alarm": {
+      "minutesBefore": 0,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "no reminder said, none set": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Sans",
+    "start": "2026-10-16T09:00:00.000Z",
+    "allDay": false,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Sans\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"vendredi 16 octobre\\\",\\\"time\\\":\\\"11:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Sans",
+     "startAt": 1792141200000
+    }
+   ]
+  ]
+ },
+ "the write failed": {
+  "result": {
+   "ok": false,
+   "error": "WRITE_FAILED: \"Dentiste\" could not be written to the calendar"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Dentiste",
+     "startAt": 1792155600000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "german, the quick entry first": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Zahnarzt",
+    "start": "2026-10-22T13:00:00.000Z",
+    "allDay": false,
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAdded {\"title\":\"Zahnarzt\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"Donnerstag, 22. Oktober\\\",\\\"time\\\":\\\"15:00\\\"}\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Zahnarzt",
+     "startAt": 1792674000000,
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ },
+ "german, an unreadable day": {
+  "result": {
+   "ok": false,
+   "error": "BAD_DAY: \"irgendwann\" is not a day the app can read; say « tomorrow », « thursday », « october 16 » (or the same in the person's language) or YYYY-MM-DD"
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ]
+  ]
+ },
+ "english, a series": {
+  "result": {
+   "ok": true,
+   "result": {
+    "title": "Gym",
+    "start": "2026-10-19T17:00:00.000Z",
+    "allDay": false,
+    "repeats": "agenda.recurrence.weekly",
+    "reminderMinutes": 10,
+    "say": "voiceAgent.builtin.agendaAddedSeries {\"title\":\"Gym\",\"when\":\"voiceAgent.builtin.agendaWhen {\\\"day\\\":\\\"Monday, October 19\\\",\\\"time\\\":\\\"07:00 PM\\\"}\",\"repeat\":\"agenda.recurrence.weekly\"}"
+   }
+  },
+  "journal": [
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readAgendaState",
+    "ready"
+   ],
+   [
+    "readDefaultAlarmMinutes"
+   ],
+   [
+    "addEvent",
+    {
+     "title": "Gym",
+     "startAt": 1792429200000,
+     "recurrence": {
+      "kind": "weekly",
+      "weekdays": [
+       1
+      ]
+     },
+     "alarm": {
+      "minutesBefore": 10,
+      "enabled": true,
+      "sound": true,
+      "ring": "chime",
+      "volume": 0.7,
+      "ringSeconds": 4,
+      "lastFiredKey": null,
+      "snoozedUntil": null,
+      "snoozedKey": null
+     }
+    }
+   ]
+  ]
+ }
+}

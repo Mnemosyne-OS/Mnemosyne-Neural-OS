@@ -1,0 +1,228 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/* The repo triage modal (doc 204 §3.5): the house HUD (skill style-cartouche §1),
+   scoped under .rt-root. It carries its own night ground whatever the host
+   theme; every colour below derives from the tokens defined once here. */
+.rt-overlay {
+  position: fixed;
+  inset: 0;
+  /* Above every surface a door lives in: the onboarding tour sits at 13000,
+     the watched-folders panel at 12000. The modal waits for an answer. */
+  z-index: 13500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in srgb, #000 70%, transparent);
+}
+.rt-root.hud-root {
+  --h-bg: #03060c;
+  --h-holo: #5fe3ff;
+  --h-holo-dim: rgba(95, 227, 255, 0.32);
+  --h-holo-faint: rgba(95, 227, 255, 0.14);
+  --h-chosen: #3fd68a;
+  --h-rec: #ff7070;
+  --h-text: #e6f4fb;
+  --h-muted: #8fa8ba;
+  --glass-fill: color-mix(in srgb, #fff 6%, transparent);
+  --glass-blur: blur(16px) saturate(170%);
+  --h-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  --h-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  color: var(--h-text);
+  font-family: var(--h-sans);
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(95, 227, 255, 0.09), transparent 70%), var(--h-bg);
+  width: min(880px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+/* Corner brackets: eight 1 px strokes drawn by gradients over the glass. */
+.rt-root.hud, .rt-root button, .rt-root .chip-tile {
+  --h-c: var(--h-holo-dim);
+  border: 1px solid var(--h-holo-faint);
+  border-radius: 0;
+  color: var(--h-text);
+  backdrop-filter: var(--glass-blur);
+  background:
+    linear-gradient(var(--h-c), var(--h-c)) 0 0 / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 0 / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 0 / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 0 / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 100% / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 100% / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 100% / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 100% / 1px 12px no-repeat,
+    var(--glass-fill);
+}
+/* The root keeps its night ground under the brackets. */
+.rt-root.hud.hud-root {
+  background:
+    linear-gradient(var(--h-c), var(--h-c)) 0 0 / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 0 / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 0 / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 0 / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 100% / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 0 100% / 1px 12px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 100% / 12px 1px no-repeat,
+    linear-gradient(var(--h-c), var(--h-c)) 100% 100% / 1px 12px no-repeat,
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(95, 227, 255, 0.09), transparent 70%),
+    var(--h-bg);
+}
+.rt-root button { padding: 7px 14px; cursor: pointer; font: inherit; font-size: 12px; position: relative; }
+.rt-root button:disabled { opacity: 0.45; cursor: default; }
+.rt-root button:hover:not(:disabled) { --h-c: var(--h-holo); }
+.rt-root button.primary {
+  --h-c: var(--h-chosen);
+  --glass-fill: color-mix(in srgb, var(--h-chosen) 14%, transparent);
+  border-color: color-mix(in srgb, var(--h-chosen) 50%, transparent);
+}
+.rt-root .icon-btn { padding: 6px; line-height: 0; }
+.rt-root .chosen {
+  --h-c: var(--h-chosen);
+  --glass-fill: color-mix(in srgb, var(--h-chosen) 12%, transparent);
+  border-color: color-mix(in srgb, var(--h-chosen) 65%, transparent);
+  box-shadow: 0 0 24px -8px var(--h-chosen);
+}
+.rt-root .chip-tile.chosen::after {
+  content: '✓';
+  position: absolute; top: -8px; right: -8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--h-chosen); color: var(--h-bg); font-size: 11px; font-weight: 700;
+}
+/* Fields and chips: the thin edge alone, no brackets. */
+.rt-root input, .rt-root button.chip {
+  border: 1px solid var(--h-holo-faint);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--h-holo) 4%, transparent);
+  backdrop-filter: none;
+  color: var(--h-text);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  min-width: 0;
+}
+.rt-root button.chip.chosen {
+  border-color: color-mix(in srgb, var(--h-chosen) 65%, transparent);
+  background: color-mix(in srgb, var(--h-chosen) 12%, transparent);
+  box-shadow: none;
+}
+.rt-root .lab {
+  font-family: var(--h-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+}
+.rt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rt-title { color: var(--h-holo); overflow-wrap: anywhere; }
+.rt-parent { display: flex; flex-direction: column; gap: 6px; }
+.rt-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+.rt-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  cursor: pointer;
+  min-width: 0;
+  outline: none;
+}
+.rt-tile:focus-visible { --h-c: var(--h-holo); border-color: var(--h-holo-dim); }
+.rt-tile.rt-off { cursor: default; opacity: 0.55; }
+.rt-tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rt-count { font-family: var(--h-mono); font-size: 22px; color: var(--h-text); }
+.rt-reason { color: var(--h-muted); }
+.rt-langs { display: flex; flex-wrap: wrap; gap: 6px; }
+.rt-chip { font-family: var(--h-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.rt-status { padding: 24px 0; text-align: center; }
+.rt-error { color: var(--h-rec); font-size: 13px; margin: 0; }
+.rt-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+@media (max-width: 480px) {
+  .rt-root.hud-root { padding: 14px; }
+  .rt-actions button { flex: 1 1 100%; }
+}
+/* [RECLASSIFY] The Docs tile of a reclassification: kept, not a choice. */
+.rt-tile.rt-fixed { cursor: default; }
+.rt-confirm { margin: 0; font-size: 13px; color: var(--h-text); border-left: 2px solid var(--h-holo-dim); padding-left: 10px; }
+/* [NOTICE] The startup notice for mixed vaults (doc 204 §11). */
+.rt-notice-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rt-notice-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; flex-wrap: wrap; }
+.rt-notice-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 220px; }
+.rt-notice-name { font-size: 14px; color: var(--h-text); overflow-wrap: anywhere; }
+.rt-notice-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+/* [SORT-PROGRESS] The background sort card (doc 204 §12): small, bottom
+   right, under the modals (a modal waits for an answer, this card does not).
+   Same HUD tokens as the modal, defined here because it lives outside it. */
+.rt-progress {
+  --h-bg: #03060c;
+  --h-holo: #5fe3ff;
+  --h-holo-dim: rgba(95, 227, 255, 0.32);
+  --h-holo-faint: rgba(95, 227, 255, 0.14);
+  --h-chosen: #3fd68a;
+  --h-rec: #ff7070;
+  --h-text: #e6f4fb;
+  --h-muted: #8fa8ba;
+  --h-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  --h-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 11900;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(340px, calc(100vw - 32px));
+  font-family: var(--h-sans);
+  color: var(--h-text);
+  pointer-events: none;
+}
+.rt-progress-card {
+  pointer-events: auto;
+  background: var(--h-bg);
+  border: 1px solid var(--h-holo-dim);
+  box-shadow: 0 0 18px var(--h-holo-faint);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rt-progress-card[data-state='done'] { border-color: var(--h-chosen); }
+.rt-progress-card[data-state='error'] { border-color: var(--h-rec); }
+.rt-progress-head { display: flex; align-items: baseline; gap: 8px; }
+.rt-progress-title { flex: 1 1 auto; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+.rt-progress-pct { font-family: var(--h-mono); font-size: 12px; color: var(--h-holo); }
+.rt-progress-x { background: none; border: none; color: var(--h-muted); font-size: 16px; line-height: 1; cursor: pointer; padding: 0 2px; }
+.rt-progress-x:hover, .rt-progress-x:focus-visible { color: var(--h-text); }
+.rt-progress-bar { height: 3px; background: var(--h-holo-faint); overflow: hidden; }
+.rt-progress-bar > span { display: block; height: 100%; background: var(--h-holo); transition: width 0.4s ease; }
+.rt-progress-card[data-state='done'] .rt-progress-bar > span { background: var(--h-chosen); }
+.rt-progress-line { font-family: var(--h-mono); font-size: 11px; color: var(--h-muted); }
+.rt-progress-err { color: var(--h-rec); }
+.rt-progress-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rt-progress-state { font-size: 12px; color: var(--h-muted); min-width: 0; overflow-wrap: anywhere; }
+.rt-progress-btn {
+  font-family: var(--h-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--h-holo);
+  background: transparent;
+  border: 1px solid var(--h-holo-dim);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.rt-progress-btn:hover:not(:disabled), .rt-progress-btn:focus-visible { border-color: var(--h-holo); }
+.rt-progress-btn:disabled { opacity: 0.5; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .rt-progress-bar > span { transition: none; } }

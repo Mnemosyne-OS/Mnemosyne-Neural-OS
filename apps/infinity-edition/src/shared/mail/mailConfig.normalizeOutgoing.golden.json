@@ -1,0 +1,237 @@
+{
+ "null": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "to missing": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "to empty": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "to not a list": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "cc not a list": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "bcc not a list": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "good, lower-cased, deduplicated across lists": {
+  "ok": true,
+  "to": [
+   "a@x.io",
+   "b@x.io"
+  ],
+  "cc": [
+   "c@x.io"
+  ],
+  "bcc": [
+   "d@x.io"
+  ],
+  "subject": "Hello",
+  "text": "Body"
+ },
+ "cc and bcc empty lists dropped": {
+  "ok": true,
+  "to": [
+   "a@x.io"
+  ],
+  "subject": "Hello",
+  "text": "Body"
+ },
+ "50 recipients": {
+  "ok": true,
+  "to": [
+   "u0@x.io",
+   "u1@x.io",
+   "u2@x.io",
+   "u3@x.io",
+   "u4@x.io",
+   "u5@x.io",
+   "u6@x.io",
+   "u7@x.io",
+   "u8@x.io",
+   "u9@x.io",
+   "u10@x.io",
+   "u11@x.io",
+   "u12@x.io",
+   "u13@x.io",
+   "u14@x.io",
+   "u15@x.io",
+   "u16@x.io",
+   "u17@x.io",
+   "u18@x.io",
+   "u19@x.io",
+   "u20@x.io",
+   "u21@x.io",
+   "u22@x.io",
+   "u23@x.io",
+   "u24@x.io",
+   "u25@x.io",
+   "u26@x.io",
+   "u27@x.io",
+   "u28@x.io",
+   "u29@x.io"
+  ],
+  "cc": [
+   "u30@x.io",
+   "u31@x.io",
+   "u32@x.io",
+   "u33@x.io",
+   "u34@x.io",
+   "u35@x.io",
+   "u36@x.io",
+   "u37@x.io",
+   "u38@x.io",
+   "u39@x.io",
+   "u40@x.io",
+   "u41@x.io",
+   "u42@x.io",
+   "u43@x.io",
+   "u44@x.io",
+   "u45@x.io",
+   "u46@x.io",
+   "u47@x.io",
+   "u48@x.io",
+   "u49@x.io"
+  ],
+  "subject": "Hello",
+  "text": "Body"
+ },
+ "51 recipients": {
+  "ok": false,
+  "error": "TOO_MANY_RECIPIENTS"
+ },
+ "too many before a bad address": {
+  "ok": false,
+  "error": "TOO_MANY_RECIPIENTS"
+ },
+ "bad address in to": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "bad address in cc": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "bad address in bcc": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "address with a comma": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "subject missing": {
+  "ok": false,
+  "error": "BAD_SUBJECT"
+ },
+ "subject blank": {
+  "ok": false,
+  "error": "BAD_SUBJECT"
+ },
+ "subject too long": {
+  "ok": false,
+  "error": "BAD_SUBJECT"
+ },
+ "subject with line breaks": {
+  "ok": true,
+  "to": [
+   "a@x.io"
+  ],
+  "subject": "Re: Bcc: evil@x.io",
+  "text": "Body"
+ },
+ "body missing": {
+  "ok": false,
+  "error": "BAD_BODY"
+ },
+ "body blank": {
+  "ok": false,
+  "error": "BAD_BODY"
+ },
+ "body too long": {
+  "ok": false,
+  "error": "BAD_BODY"
+ },
+ "body kept as written": {
+  "ok": true,
+  "to": [
+   "a@x.io"
+  ],
+  "subject": "Hello",
+  "text": "  line\r\n\r\nline  "
+ },
+ "bad subject before bad body": {
+  "ok": false,
+  "error": "BAD_SUBJECT"
+ },
+ "bad recipient before bad subject": {
+  "ok": false,
+  "error": "BAD_RECIPIENTS"
+ },
+ "inReplyTo good": {
+  "ok": true,
+  "to": [
+   "a@x.io"
+  ],
+  "subject": "Hello",
+  "text": "Body",
+  "inReplyTo": "<id@x.io>"
+ },
+ "inReplyTo bad": {
+  "ok": false,
+  "error": "BAD_REPLY_HEADER"
+ },
+ "inReplyTo null": {
+  "ok": false,
+  "error": "BAD_REPLY_HEADER"
+ },
+ "references good": {
+  "ok": true,
+  "to": [
+   "a@x.io"
+  ],
+  "subject": "Hello",
+  "text": "Body",
+  "references": [
+   "<a@x>",
+   "<b@x>"
+  ]
+ },
+ "references empty": {
+  "ok": true,
+  "to": [
+   "a@x.io"
+  ],
+  "subject": "Hello",
+  "text": "Body"
+ },
+ "references not a list": {
+  "ok": false,
+  "error": "BAD_REPLY_HEADER"
+ },
+ "references too many": {
+  "ok": false,
+  "error": "BAD_REPLY_HEADER"
+ },
+ "references one bad": {
+  "ok": false,
+  "error": "BAD_REPLY_HEADER"
+ },
+ "bad inReplyTo before bad references": {
+  "ok": false,
+  "error": "BAD_REPLY_HEADER"
+ },
+ "bad body before bad reply header": {
+  "ok": false,
+  "error": "BAD_BODY"
+ }
+}

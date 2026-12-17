@@ -1,0 +1,168 @@
+{
+ "inline marks": {
+  "nodes": [
+   "**gras**",
+   "**bold**",
+   "*it*",
+   "*i*",
+   "<u>sous</u>",
+   "`x = 1`"
+  ],
+  "whole": "**gras****bold***it**i*<u>sous</u>`x = 1`"
+ },
+ "inline marks with nothing inside": {
+  "nodes": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "whole": ""
+ },
+ "nested inline marks": {
+  "nodes": [
+   "**a *b `c`* d**"
+  ],
+  "whole": "**a *b `c`* d**"
+ },
+ "marks: yellow, coloured, with a remark, yellow with a remark, no class": {
+  "nodes": [
+   "==jaune==",
+   "<mark class=\"hl-green\">vert</mark>",
+   "<mark class=\"hl-blue\" data-remark=\"à revoir &quot;vite&quot; &amp; bien\">bleu</mark>",
+   "<mark class=\"hl-yellow\" data-remark=\"note\">jaune noté</mark>",
+   "==sans classe==",
+   "<mark class=\"hl-pink\">rose vide</mark>"
+  ],
+  "whole": "==jaune==<mark class=\"hl-green\">vert</mark><mark class=\"hl-blue\" data-remark=\"à revoir &quot;vite&quot; &amp; bien\">bleu</mark><mark class=\"hl-yellow\" data-remark=\"note\">jaune noté</mark>==sans classe==<mark class=\"hl-pink\">rose vide</mark>"
+ },
+ "headings": {
+  "nodes": [
+   "\n\n# Titre\n\n",
+   "\n\n## Deux\n\n",
+   "\n\n### Trois *it*\n\n",
+   "\n\n#### 4\n\n",
+   "\n\n##### 5\n\n",
+   "\n\n###### 6\n\n"
+  ],
+  "whole": "# Titre\n\n## Deux\n\n### Trois *it*\n\n#### 4\n\n##### 5\n\n###### 6"
+ },
+ "paragraphs and divs": {
+  "nodes": [
+   "\npara\n",
+   "\n",
+   "\nligne\n",
+   "\n",
+   "\n\n"
+  ],
+  "whole": "para\n\nligne"
+ },
+ "math: a block div, a $$ div, an inline span": {
+  "nodes": [
+   "\n\n$$\nE = mc^2\n$$\n\n",
+   "\n\n$$\na^2 + b^2\n$$\n\n",
+   "\n\n$$\n\n$$\n\n",
+   "\navant $x_1$ après\n",
+   "$$"
+  ],
+  "whole": "$$\nE = mc^2\n$$\n\n$$\na^2 + b^2\n$$\n\n$$\n\n$$\n\navant $x_1$ après\n$$"
+ },
+ "callouts and quotes": {
+  "nodes": [
+   "\n\n> [!WARNING] Attention\n> ligne un\n> ligne deux\n\n",
+   "\n\n> [!TIP] TIP\n> *astuce*\n\n",
+   "\n\n> [!NOTE] NOTE\n> \n\n",
+   "\n\n> citation\n> sur deux lignes\n\n",
+   "\n\n> \n\n"
+  ],
+  "whole": "> [!WARNING] Attention\n> ligne un\n> ligne deux\n\n> [!TIP] TIP\n> *astuce*\n\n> [!NOTE] NOTE\n> \n\n> citation\n> sur deux lignes\n\n>"
+ },
+ "breaks and rules": {
+  "nodes": [
+   "texte",
+   "\n",
+   "suite",
+   "\n\n---\n\n",
+   "fin"
+  ],
+  "whole": "texte\nsuite\n\n---\n\nfin"
+ },
+ "lists: bullets, ordered, whitespace between items": {
+  "nodes": [
+   "\n- un\n- deux **gras**\n\n",
+   "\n1. premier\n1. second\n\n",
+   "\ntexte libre- item\n\n"
+  ],
+  "whole": "- un\n- deux **gras**\n\n1. premier\n1. second\n\ntexte libre- item"
+ },
+ "checklist: checked, unchecked, clicked off after rendering": {
+  "nodes": [
+   "\n- [x] fait\n- [ ] à faire\n- [ ] décoché\n\n"
+  ],
+  "whole": "- [x] fait\n- [ ] à faire\n- [ ] décoché"
+ },
+ "a lone li outside any list": {
+  "nodes": [
+   "- orphelin\n"
+  ],
+  "whole": "- orphelin"
+ },
+ "pre": {
+  "nodes": [
+   "\n\n```\nconst a = 1;\nconst b = 2;\n```\n\n",
+   "\n\n```\n\n```\n\n"
+  ],
+  "whole": "```\nconst a = 1;\nconst b = 2;\n```\n\n```\n\n```"
+ },
+ "spans: wiki link by class, by target, by colour, plain": {
+  "nodes": [
+   "[[Lyon]]",
+   "[[Vide]]",
+   "[[Sans cible]]",
+   "[[Coloré]]",
+   "rouge",
+   "simple"
+  ],
+  "whole": "[[Lyon]][[Vide]][[Sans cible]][[Coloré]]rougesimple"
+ },
+ "tables": {
+  "nodes": [
+   "\n\n| Nom | Prix |\n|---|---|\n| pain | 1\\|2 |\n| lait |  |\n\n",
+   ""
+  ],
+  "whole": "| Nom | Prix |\n|---|---|\n| pain | 1\\|2 |\n| lait |  |"
+ },
+ "unknown tags fall through to their children": {
+  "nodes": [
+   "dedans **gras**",
+   "lien"
+  ],
+  "whole": "dedans **gras**lien"
+ },
+ "not elements: a comment and a bare text node": {
+  "nodes": [
+   "",
+   "texte",
+   "",
+   "nu",
+   ""
+  ],
+  "whole": "texte"
+ },
+ "a whole note": {
+  "nodes": [
+   "\n\n## Courses\n\n",
+   "\n- [x] pain\n\n",
+   "\nVoir [[Recettes]] et <mark class=\"hl-green\">ça</mark>.\n",
+   "\n\n> [!NOTE] Rappel\n> le marché ferme à 13h\n\n",
+   "\n",
+   "\n1. un\n\n",
+   "\n\n---\n\n",
+   "\n\n```\ncode\n```\n\n"
+  ],
+  "whole": "## Courses\n\n- [x] pain\n\nVoir [[Recettes]] et <mark class=\"hl-green\">ça</mark>.\n\n> [!NOTE] Rappel\n> le marché ferme à 13h\n\n1. un\n\n---\n\n```\ncode\n```"
+ }
+}

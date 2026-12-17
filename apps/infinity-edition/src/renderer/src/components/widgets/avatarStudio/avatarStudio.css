@@ -1,0 +1,541 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-Mnemosyne-AGPL-3.0-with-engine-permission
+ * Copyright (c) 2024-2026 Tony Trochet
+ * GNU AGPL v3 with an additional permission: see LICENSE and LICENSE-EXCEPTION.
+ */
+/*
+ * Avatar Studio (doc 181 §11, §14): an internal window of the board, so it wears
+ * the APP's theme (style-cartouche §0, 2026-11-08): the surfaces, borders, text
+ * colours and accent of globals.css, the shapes of settings/panelStyles.ts (cards
+ * at 12 px, buttons at 8 px, fields at 6 px), the system font, no forced capitals.
+ * No colour is defined in this file: the person's theme (dark, light, Tokyo Night,
+ * glass) applies by itself, the stage included (its ground is the board's
+ * --brain-ground). What is chosen wears the accent, with a ✓ (§2). Something moves
+ * only when something happens (§7): the rings turn while the voice speaks.
+ */
+.as-root {
+  /* Read by the canvases (VoiceForgeStage, ProcessOverlay): a neutral line, the
+     chosen accent, the playhead's ink. Mapped to the theme, never a colour of ours. */
+  --as-hud: var(--text-secondary);
+  --as-chosen: var(--accent-violet);
+  --as-forge-ink: var(--text-primary);
+  /* A card laid over the live stage: the theme's panel, nearly opaque, so it reads over the particles. */
+  --as-over-stage: color-mix(in srgb, var(--bg-panel) 90%, transparent);
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.as-root * { box-sizing: border-box; }
+.as-root > * { min-width: 0; }
+
+/* ── Buttons, panels, tiles: the app's surfaces ────────────────────────── */
+.as-root button {
+  cursor: pointer;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  transition: border-color 140ms ease-out, transform 140ms ease-out;
+}
+.as-root button:hover:not(:disabled):not([aria-checked='true']):not([aria-selected='true']):not([aria-pressed='true']) {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+.as-root button:active:not(:disabled) { transform: scale(0.97); }
+.as-root button:disabled { opacity: 0.45; cursor: not-allowed; }
+.as-root button:focus-visible { outline: 2px solid var(--accent-violet); outline-offset: 2px; }
+.as-root input, .as-root select, .as-root textarea {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font: inherit;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.as-root input:focus-visible, .as-root select:focus-visible, .as-root textarea:focus-visible { outline: none; border-color: var(--accent-violet); }
+.as-root input::placeholder, .as-root textarea::placeholder { color: var(--text-muted); }
+/* The main action: the accent's soft fill, the accent's edge. */
+.as-root button.as-primary {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-violet) 55%, transparent);
+  font-weight: 600;
+}
+.as-root button.as-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-violet) 26%, transparent);
+  border-color: var(--accent-violet);
+}
+.as-root button.as-danger {
+  color: var(--accent-danger-text);
+  background: var(--accent-danger-bg);
+  border-color: var(--accent-danger-border);
+}
+.as-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+/* A column that scrolls keeps each block whole: without this the blocks shrank to a line. */
+.as-panel > * { flex-shrink: 0; }
+.as-label { font-size: 12px; color: var(--text-muted); }
+
+/* ── Choosing: the accent, with a ✓ ────────────────────────────────────── */
+.as-root .as-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px; }
+.as-root .as-tile[aria-checked='true'], .as-root .as-tile[aria-pressed='true'], .as-root .as-tile[aria-selected='true'],
+.as-root .as-node[aria-pressed='true'], .as-root .as-cat-btn[aria-pressed='true'], .as-root .as-icon-btn[aria-pressed='true'] {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-violet) 65%, transparent);
+  box-shadow: 0 0 18px -8px var(--accent-violet);
+}
+.as-root .as-tile[aria-checked='true']::after, .as-root .as-tile[aria-selected='true']::after {
+  content: '✓';
+  position: absolute; top: -8px; right: -8px;
+  width: 18px; height: 18px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--text-on-accent); background: var(--accent-violet);
+}
+.as-tile-name { font-size: 11px; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
+.as-tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+.as-avatar-sub { font-size: 11px; color: var(--text-muted); }
+.as-root .as-icon-btn {
+  width: 30px; height: 30px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: 13px;
+}
+
+/* ── Segments: the screens, the move groups ────────────────────────────── */
+.as-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.as-views, .as-tabs {
+  display: flex; gap: 2px; padding: 2px;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px;
+}
+.as-views { flex: 0 1 300px; }
+.as-root .as-views button, .as-root .as-tabs button {
+  flex: 1 1 0; background: transparent; border: 1px solid transparent; border-radius: 6px;
+  font-size: 13px; color: var(--text-muted);
+}
+.as-root .as-views button:hover:not(:disabled), .as-root .as-tabs button:hover:not(:disabled) { color: var(--text-primary); }
+.as-root .as-views button[aria-pressed='true'], .as-root .as-tabs button[aria-selected='true'] {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-violet) 55%, transparent);
+}
+.as-crumb { font-size: 12px; color: var(--text-muted); }
+
+/* ── The catalogue: one grid that scrolls, the filters, the card picked ─── */
+.as-cat {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(260px, 320px); grid-template-rows: minmax(0, 1fr); gap: 12px;
+}
+.as-cats { display: flex; flex-direction: column; gap: 4px; }
+.as-root .as-cat-btn { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 36px; text-align: left; font-size: 13px; }
+.as-cat-n { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.as-cat-btn[aria-pressed='true'] .as-cat-n { color: var(--accent-violet); }
+.as-cat-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.as-cat-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.as-search {
+  flex: 1 1 220px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px;
+  background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 6px; color: var(--text-muted);
+}
+.as-search:focus-within { border-color: var(--accent-violet); }
+.as-root .as-search input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0; font-size: 13px; }
+.as-root .as-search input:focus-visible { outline: none; }
+.as-sizes { display: flex; gap: 4px; }
+.as-count { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* Room on top and right for the ✓ badge the grid would clip. */
+.as-grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; gap: 10px; align-content: start; padding: 10px 10px 4px 2px; }
+.as-root .as-card { align-items: stretch; gap: 5px; padding: 8px; text-align: left; min-width: 0; border-radius: 12px; }
+.as-card-art, .as-cat-preview {
+  position: relative; display: flex; align-items: flex-end; justify-content: center; padding-top: 10px;
+  background: radial-gradient(ellipse 60% 55% at 50% 45%, var(--accent-soft), transparent 70%), var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.as-badge {
+  position: absolute; top: 5px; left: 5px; padding: 1px 7px; border: 1px solid; border-radius: 6px;
+  font-size: 10px; font-weight: 600;
+}
+.as-badge-model { color: var(--chip-text); border-color: var(--chip-border); background: var(--bg-panel); }
+.as-badge-mine { color: var(--accent-info-text); border-color: var(--accent-info-border); background: var(--bg-panel); }
+.as-badge-worn { color: var(--text-primary); border-color: color-mix(in srgb, var(--accent-violet) 60%, transparent); background: var(--accent-soft); }
+.as-card-name { font-size: 13px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-card-sub { font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-cat-empty { padding: 40px; text-align: center; color: var(--text-muted); border: 1px dashed var(--border-subtle); border-radius: 12px; }
+.as-cat-title { font-size: 22px; font-weight: 600; line-height: 1.15; }
+.as-rows { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; }
+.as-rows div { display: contents; }
+.as-rows dt { font-size: 12px; color: var(--text-muted); padding-top: 1px; }
+.as-rows dd { margin: 0; font-size: 13px; }
+.as-cat-acts { display: flex; flex-direction: column; gap: 8px; }
+.as-cat-acts.as-cat-acts-row { flex-direction: row; align-items: stretch; }
+.as-cat-acts-row .as-primary { flex: 1; }
+/* The selection's languages: a flag each, wrapping. The accent says which one: no ✓ badge on a
+   chip this small, it sat on the next flag (doc 181 §13.4). */
+.as-lang-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.as-root .as-lang-chips .as-tile { flex-direction: row; padding: 5px 6px; }
+.as-root .as-lang-chips .as-tile[aria-checked='true']::after { content: none; }
+.as-spoken-note { font-size: 11px; color: var(--accent-warning-text); }
+/* The personality: 'none' across the top, then the sixteen in the four temperament rows (doc 181 §13.7). */
+.as-lens-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.as-root .as-lens-grid .as-tile { flex-direction: row; justify-content: center; padding: 7px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+.as-root .as-lens-grid .as-lens-off { grid-column: 1 / -1; font-weight: 400; letter-spacing: normal; }
+.as-root .as-lens-grid .as-tile[aria-checked='true']::after { content: none; }
+.as-lens-tone { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-muted); }
+/* Where an avatar is shown: a switch row per desktop, the default row first (doc 181 §13.4). */
+.as-desk-rows { display: flex; flex-direction: column; gap: 6px; }
+.as-root .as-desk-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 8px 10px; text-align: left;
+}
+.as-root .as-desk-row[aria-checked='true'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-violet) 55%, transparent);
+}
+.as-root .as-desk-row:disabled { opacity: 1; cursor: default; }
+.as-desk-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.as-desk-row-name { font-size: 13px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-desk-row-sub { font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── The Voices screen: the catalogue's layout, a voice per card (doc 181 §13.3) ─ */
+.as-voice-art {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 92px;
+  color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 8px;
+  background: radial-gradient(ellipse 60% 55% at 50% 45%, var(--accent-soft), transparent 70%), var(--bg-void);
+}
+.as-voice-wave { width: 72%; height: 26px; display: block; }
+.as-voice-wave[data-playing='true'] { color: var(--accent-violet); }
+.as-voice-preview {
+  display: flex; align-items: center; justify-content: center; height: 120px;
+  color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-void);
+}
+.as-voice-preview .as-voice-wave { height: 48px; }
+/* Motion only while its take really plays (style-cartouche §7). */
+.as-voice-wave[data-playing='true'] rect { transform-box: fill-box; transform-origin: center; animation: as-voice-bar 0.6s ease-in-out infinite alternate; }
+@keyframes as-voice-bar { to { transform: scaleY(0.35); } }
+.as-voice-filter, .as-voice-lang { display: inline-flex; align-items: center; gap: 6px; }
+.as-voice-instruct { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+/* A voice tile: its buttons over the card, shown under the pointer or the keyboard, kept while the
+   take plays or the bin asks (doc 181 §13.6). The layer lets clicks through to the card around them. */
+.as-voice-tile { position: relative; display: flex; min-width: 0; }
+.as-voice-tile > .as-card { flex: 1 1 auto; }
+.as-voice-hover { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 120ms ease; }
+.as-voice-hover > * { pointer-events: auto; }
+.as-voice-tile:hover .as-voice-hover, .as-voice-tile:focus-within .as-voice-hover, .as-voice-tile[data-live='true'] .as-voice-hover { opacity: 1; }
+/* Play over the wave, the flag left visible under it (8 px of card padding, the wave's middle at 34 px). */
+.as-root .as-icon-btn.as-voice-play {
+  position: absolute; left: 50%; top: 42px; transform: translate(-50%, -50%);
+  width: 40px; height: 40px; border-radius: 20px; font-size: 15px;
+  color: var(--text-primary);
+  background: var(--as-over-stage);
+  border-color: color-mix(in srgb, var(--accent-violet) 60%, transparent);
+}
+.as-voice-corner { position: absolute; top: 14px; right: 14px; display: flex; gap: 4px; }
+.as-voice-corner .as-icon-btn { background: var(--as-over-stage); }
+/* The bin is red; asking, it fills red. */
+.as-root .as-icon-btn.as-trash { color: var(--accent-danger-text); }
+.as-root .as-icon-btn.as-trash[data-confirm='true'] {
+  color: var(--accent-danger-text);
+  background: var(--accent-danger-bg);
+  border-color: var(--accent-danger);
+}
+@media (hover: none) { .as-voice-hover { opacity: 1; } }
+
+/* ── The workshop: the stage and the open node's panel ──────────────────── */
+.as-atelier {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); grid-template-rows: minmax(0, 1fr); gap: 12px;
+}
+.as-atelier[hidden] { display: none; }
+.as-panel-body { display: flex; flex-direction: column; gap: 10px; }
+.as-panel-body[hidden] { display: none; }
+.as-panel-body > * { flex-shrink: 0; }
+.as-name { display: flex; flex-direction: column; gap: 4px; }
+.as-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.as-stack { display: flex; flex-direction: column; gap: 12px; }
+.as-root .as-tile-row { flex: 1; flex-direction: row; justify-content: center; }
+.as-range { display: flex; align-items: center; gap: 12px; }
+.as-root .as-range input { flex: 1; padding: 0; background: none; border: none; accent-color: var(--accent-violet); }
+.as-range-value { width: 38px; text-align: right; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.as-panel-title {
+  display: flex; align-items: baseline; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle);
+  font-size: 15px; font-weight: 600;
+}
+
+/* One column when the window is narrow (or a phone): the stage first, its nodes in a grid under it. */
+.as-narrow .as-cat, .as-narrow .as-atelier { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: auto; overflow-y: auto; }
+/* min-height auto: the window's height must not squeeze a column under its content; the screen scrolls instead. */
+.as-narrow .as-panel { overflow: visible; min-height: auto; }
+.as-narrow .as-grid { overflow: visible; }
+/* The same for the cards: squeezed, the grid measured 38 px while its cards ran on under the
+   selection panel (measured 2026-10-28, doc 181 §13.3). */
+.as-narrow .as-cat .as-cat-main, .as-narrow .as-cat .as-grid { min-height: auto; flex: none; }
+.as-narrow .as-cats { flex-direction: row; flex-wrap: wrap; }
+.as-narrow .as-stage { min-height: 380px; }
+
+/* ── The stage: the board's ground, the rings ──────────────────────────── */
+.as-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--brain-ground);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-primary);
+}
+.as-hud { position: absolute; inset: 0; pointer-events: none; }
+.as-ring { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(78%, 560px); aspect-ratio: 1; color: var(--text-muted); transition: color 300ms ease-out; }
+.as-talking .as-ring { color: var(--accent-violet); }
+.as-ring svg { width: 100%; height: 100%; overflow: visible; }
+.as-spin-slow, .as-spin-rev { transform-origin: 50% 50%; }
+/* The rings turn while the voice speaks, and rest with it (style-cartouche §7). */
+.as-talking .as-spin-slow { animation: as-spin 14s linear infinite; }
+.as-talking .as-spin-rev { animation: as-spin 6s linear infinite reverse; }
+@keyframes as-spin { to { transform: rotate(360deg); } }
+.as-readout {
+  position: absolute; top: 18px; left: 22px; z-index: 2;
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 12px; color: var(--text-secondary);
+}
+.as-readout .as-big { font-size: 22px; font-weight: 600; color: var(--text-primary); }
+.as-dot { display: inline-block; width: 7px; height: 7px; border-radius: 4px; margin-right: 6px; background: var(--text-muted); }
+.as-talking .as-dot { background: var(--accent-violet); box-shadow: 0 0 8px var(--accent-violet); animation: as-pulse 0.6s ease-in-out infinite alternate; }
+@keyframes as-pulse { to { opacity: 0.35; } }
+.as-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 13px; pointer-events: none; }
+/* The stage loading: the window's own loading mark, then what it waits for. */
+.as-wait { flex-direction: column; gap: 12px; }
+.as-switch { position: absolute; top: 16px; right: 18px; z-index: 3; display: flex; gap: 6px; }
+.as-switch .as-icon-btn { background: var(--as-over-stage); }
+
+/* ── The nodes around the face (doc 181 §11.1) ─────────────────────────── */
+.as-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.as-link { fill: none; stroke: var(--border-active); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.as-link-on { stroke: var(--accent-violet); stroke-width: 1.5px; }
+.as-link-flow { stroke-dasharray: 4 5; animation: as-flow 0.5s linear infinite; }
+@keyframes as-flow { to { stroke-dashoffset: -18; } }
+.as-nodes-ring { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.as-nodes-ring .as-node { position: absolute; width: 21%; transform: translateY(-50%); pointer-events: auto; }
+.as-nodes-ring .as-node-face { left: 2.5%; top: 24%; }
+.as-nodes-ring .as-node-life { left: 2.5%; top: 44%; }
+.as-nodes-ring .as-node-backdrop { left: 2.5%; top: 64%; }
+.as-nodes-ring .as-node-voice { right: 2.5%; top: 24%; }
+.as-nodes-ring .as-node-desks { right: 2.5%; top: 44%; }
+.as-nodes-ring .as-node-personality { right: 2.5%; top: 64%; }
+.as-nodes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.as-root .as-node {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 9px 11px; text-align: left;
+  background: var(--as-over-stage);
+  border-radius: 10px;
+}
+.as-root .as-nodes-ring .as-node[aria-pressed='true'] { background: color-mix(in srgb, var(--accent-violet) 18%, var(--as-over-stage)); }
+.as-node-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.as-node-num { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.as-node[aria-pressed='true'] .as-node-num, .as-panel-title .as-node-num { color: var(--accent-violet); }
+.as-node-label { font-size: 13px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-node-value { max-width: 100%; font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-node[aria-pressed='true'] .as-node-value { color: var(--text-secondary); }
+
+/* The test bar over the stage's foot: the theme's panel, nearly opaque, a thin edge. */
+.as-bar {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px;
+  background: var(--as-over-stage);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-primary);
+}
+.as-say { display: flex; gap: 8px; }
+.as-say input { flex: 1; min-width: 0; }
+.as-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+/* Chips: the app's chip, smaller than a button. */
+.as-root .as-chips button { flex: 0 0 auto; padding: 4px 10px; font-size: 12px; color: var(--chip-text); background: var(--chip-bg); border-color: var(--chip-border); border-radius: 6px; }
+.as-root .as-chips button:hover:not(:disabled) { color: var(--text-primary); border-color: var(--border-active); }
+.as-root .as-groups button { font-size: 12px; }
+.as-root .as-groups button[aria-selected='true'] {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-violet) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-talking .as-spin-slow, .as-talking .as-spin-rev, .as-talking .as-dot, .as-link-flow, .as-voice-wave[data-playing='true'] rect { animation: none; }
+  .as-ring { transition: none; }
+}
+
+/* ── A picture becoming a face (doc 181 §6) ───────────────────────────── */
+.as-process {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--brain-ground) 70%, transparent), var(--brain-ground) 80%);
+  transition: opacity 1.4s ease-out;
+}
+/* Read: the overlay fades while the particles gather behind it. */
+.as-process.as-process-done { opacity: 0; pointer-events: none; }
+.as-process-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.as-steps {
+  position: absolute; top: 18px; right: 22px; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 12px; color: var(--text-muted);
+}
+.as-steps li { display: flex; align-items: center; gap: 8px; }
+.as-step-mark { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 7px; border: 1px solid currentColor; font-size: 9px; }
+.as-steps li[data-state='done'] { color: var(--text-secondary); }
+.as-steps li[data-state='done'] .as-step-mark { background: var(--accent-violet); color: var(--text-on-accent); border-color: var(--accent-violet); }
+.as-steps li[data-state='now'] { color: var(--text-primary); }
+.as-steps li[data-state='now'] .as-step-mark { color: var(--accent-violet); background: var(--accent-soft); border-color: var(--accent-violet); animation: as-pulse 0.7s ease-in-out infinite alternate; }
+.as-steps li[data-state='skipped'] { text-decoration: line-through; }
+@media (prefers-reduced-motion: reduce) {
+  .as-steps li[data-state='now'] .as-step-mark { animation: none; }
+  .as-process { transition: none; }
+}
+
+/* ── The voices made in the studio, in the Voice node (doc 181 §10) ──────── */
+.as-made { display: inline-flex; align-items: center; gap: 4px; }
+.as-root .as-made-pick { flex-direction: row; padding: 7px 12px; }
+/* The catalogue: favorites first (★ in the warning tone), rename in place. */
+.as-made-list { display: flex; flex-direction: column; gap: 6px; }
+.as-made[data-favorite='true'] .as-made-pick { border-color: var(--accent-warning-border); }
+.as-root .as-icon-btn.as-made-star { color: var(--accent-warning-text); }
+.as-root .as-made-rename { width: 170px; min-width: 0; padding: 6px 10px; }
+.as-forge-say { display: flex; gap: 8px; }
+.as-forge-say input { flex: 1; min-width: 0; }
+.as-root .as-made-new {
+  flex-direction: row; padding: 7px 12px;
+  color: var(--text-primary);
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent-violet) 55%, transparent);
+  background: color-mix(in srgb, var(--accent-violet) 8%, transparent);
+}
+
+/* ── The voice studio on the stage ─────────────────────────────────────── */
+.as-forge {
+  position: absolute; inset: 0; z-index: 4;
+  background: radial-gradient(ellipse 55% 50% at 50% 40%, var(--accent-soft), transparent 70%), var(--brain-ground);
+  color: var(--text-primary);
+  overflow: hidden;
+  animation: as-forge-in 420ms ease-out;
+}
+@keyframes as-forge-in { from { opacity: 0; transform: scale(1.015); } }
+.as-forge-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.as-forge .as-readout { z-index: 1; max-width: calc(100% - 300px); }
+.as-forge-instruct { font-size: 12px; white-space: normal; color: var(--text-secondary); max-width: 48ch; }
+.as-forge .as-steps { z-index: 1; }
+.as-forge-center {
+  position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; text-align: center;
+}
+.as-forge-clock { font-size: 28px; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.as-forge-hint { font-size: 13px; max-width: 22ch; color: var(--text-secondary); }
+
+/* The takes: one strip along the stage's foot. The session's history (twelve takes)
+   scrolls sideways, the newest shown; stacked rows would cover the ring. */
+.as-forge-takes {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: 10px;
+  overflow-x: auto; scroll-snap-type: x proximity; padding: 8px 8px 2px 2px; /* room for the ✓ badge the strip would clip */
+}
+.as-forge-card {
+  position: relative;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px;
+  background: var(--as-over-stage);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  cursor: pointer; outline: none;
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out;
+  animation: as-card-in 380ms ease-out;
+}
+@keyframes as-card-in { from { opacity: 0; transform: translateY(10px); } }
+.as-forge-card:hover { transform: translateY(-2px); border-color: var(--border-active); }
+.as-forge-card:focus-visible { box-shadow: 0 0 0 2px var(--accent-violet); }
+.as-forge-card[aria-checked='true'], .as-forge-card.as-forge-kept {
+  background: color-mix(in srgb, var(--accent-violet) 18%, var(--as-over-stage));
+  border: 2px solid var(--accent-violet);
+  box-shadow: 0 0 18px -6px var(--accent-violet);
+}
+.as-forge-card[aria-checked='true']::after {
+  content: '✓';
+  position: absolute; top: -7px; right: -7px;
+  width: 18px; height: 18px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--text-on-accent); background: var(--accent-violet);
+}
+.as-forge-card.as-forge-pending { cursor: default; opacity: 0.55; border-style: dashed; }
+.as-forge-card.as-forge-pending:hover { transform: none; }
+.as-forge-card-head, .as-forge-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.as-forge-card-head { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.as-forge-badge { color: var(--accent-violet); }
+.as-forge-card { scroll-snap-align: end; }
+/* « Use »: keeps the take and the avatar wears it, in the accent as what is chosen. */
+.as-root button.as-forge-use {
+  padding: 3px 10px; font-size: 12px;
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent-violet) 60%, transparent);
+}
+.as-root button.as-forge-use:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-violet) 30%, transparent); border-color: var(--accent-violet); }
+.as-forge-wave { width: 100%; height: 34px; display: block; }
+.as-forge-wave-empty {
+  background: repeating-linear-gradient(90deg, var(--border-active) 0 2px, transparent 2px 6px);
+  /* A mask reads alpha only: black here is opacity, not a colour on screen. */
+  mask-image: linear-gradient(transparent, black 40%, black 60%, transparent);
+}
+.as-forge-facts { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* ── The voice studio's column ─────────────────────────────────────────── */
+.as-forge-slot, .as-forge-panel { display: flex; flex-direction: column; gap: 10px; }
+.as-forge-panel > * { flex-shrink: 0; }
+.as-forge-panel-head { display: flex; align-items: center; justify-content: space-between; }
+.as-forge-step { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.as-forge-num {
+  width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; border-radius: 10px;
+  border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);
+}
+.as-forge-step[data-done='true'] .as-forge-num { background: var(--accent-violet); border-color: var(--accent-violet); color: var(--text-on-accent); }
+/* One line per group: its name on the left, its chips on the right (the column used to stack them). */
+.as-forge-group { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 8px; }
+.as-forge-group-name { padding-top: 6px; font-size: 12px; color: var(--text-muted); }
+.as-chips.as-forge-chips { flex-wrap: wrap; overflow: visible; gap: 4px; }
+.as-root .as-forge-chips .as-tile { flex-direction: row; padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+.as-root .as-forge-chips .as-tile[aria-checked='true']::after { display: none; }
+.as-root .as-forge-panel textarea { resize: vertical; min-height: 44px; }
+.as-root button.as-forge-go { padding: 10px 14px; font-size: 13px; }
+.as-forge-list { display: flex; flex-direction: column; gap: 6px; }
+.as-forge-row { display: flex; align-items: center; gap: 6px; }
+.as-root .as-forge-row-pick { flex: 1; flex-direction: row; justify-content: flex-start; padding: 6px 10px; }
+.as-forge-keep { display: flex; gap: 8px; }
+.as-forge-keep input { flex: 1; min-width: 0; }
+.as-forge-gate { display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+.as-forge-bar { height: 6px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 3px; overflow: hidden; }
+.as-forge-bar > span { display: block; height: 100%; background: var(--accent-violet); transition: width 300ms ease-out; }
+.as-forge-muted { font-size: 12px; color: var(--text-muted); }
+.as-forge-done { font-size: 12px; color: var(--accent-success-text); }
+.as-forge-error { font-size: 12px; color: var(--accent-danger-text); }
+
+/* A phone, or a narrow window: the cards stack, the readout gets the width back. */
+.as-narrow .as-forge .as-readout { max-width: calc(100% - 60px); }
+.as-narrow .as-forge .as-steps { display: none; }
+/* Narrow, one card and the next one's edge: the strip says it scrolls. */
+.as-narrow .as-forge-takes { grid-auto-columns: minmax(200px, 72%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .as-forge, .as-forge-card { animation: none; }
+  .as-forge-card { transition: none; }
+  .as-forge-card:hover { transform: none; }
+}

@@ -1,0 +1,365 @@
+{
+ "not hosted: refused, thrown, then hosted by the parent": [
+  {
+   "label": "not hosted",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"\"><span>01</span>review.publish.host<button>review.publish.hostBtn</button><span class=\"lab\">review.publish.publicNote</span></li><li class=\"\"><span>02</span>review.publish.queue</li></ol></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-10",
+   "journal": []
+  },
+  {
+   "label": "host refused with a detail",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"\"><span>01</span>review.publish.host<button>review.publish.hostBtn</button><span class=\"lab\">review.publish.publicNote</span></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><p class=\"rv-error\" role=\"alert\">review.publish.error{\"error\":\"NO_CLOUDINARY: no keys\"}</p></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11",
+   "journal": [
+    "call mnemo.review.host({\"id\":\"rv_0000000000000002\"})",
+    "setTimeout 600000",
+    "resolve mnemo.review.host",
+    "clearTimeout (setTimeout 600000)"
+   ]
+  },
+  {
+   "label": "host thrown",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"\"><span>01</span>review.publish.host<button>review.publish.hostBtn</button><span class=\"lab\">review.publish.publicNote</span></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><p class=\"rv-error\" role=\"alert\">review.publish.error{\"error\":\"host down\"}</p></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-10,12",
+   "journal": [
+    "call mnemo.review.host({\"id\":\"rv_0000000000000002\"})",
+    "setTimeout 600000",
+    "reject mnemo.review.host host down",
+    "clearTimeout (setTimeout 600000)"
+   ]
+  },
+  {
+   "label": "host refused",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"\"><span>01</span>review.publish.host<button>review.publish.hostBtn</button><span class=\"lab\">review.publish.publicNote</span></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><p class=\"rv-error\" role=\"alert\">review.publish.error{\"error\":\"BUSY\"}</p></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-10,13",
+   "journal": [
+    "call mnemo.review.host({\"id\":\"rv_0000000000000002\"})",
+    "setTimeout 600000",
+    "resolve mnemo.review.host",
+    "clearTimeout (setTimeout 600000)"
+   ]
+  },
+  {
+   "label": "host ok",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"\"><span>01</span>review.publish.host<button>review.publish.hostBtn</button><span class=\"lab\">review.publish.publicNote</span></li><li class=\"\"><span>02</span>review.publish.queue</li></ol></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-10",
+   "journal": [
+    "call mnemo.review.host({\"id\":\"rv_0000000000000002\"})",
+    "setTimeout 600000",
+    "resolve mnemo.review.host",
+    "clearTimeout (setTimeout 600000)"
+   ]
+  },
+  {
+   "label": "hosted",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue<button>review.publish.channels</button></li></ol></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-6,14,9-10,15",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "host [{\"id\":\"rv_0000000000000002\"},{\"id\":\"rv_0000000000000002\"},{\"id\":\"rv_0000000000000002\"},{\"id\":\"rv_0000000000000002\"}]",
+    "queue []",
+    "flags []"
+   ]
+  }
+ ],
+ "hosted: channels, picks, privacy, caption, drafts": [
+  {
+   "label": "hosted, no channels",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue<button>review.publish.channels</button></li></ol></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-10",
+   "journal": []
+  },
+  {
+   "label": "channels refused",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue<button>review.publish.channels</button></li></ol><p class=\"rv-error\" role=\"alert\">review.publish.error{\"error\":\"NO_BUFFER\"}</p></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-11",
+   "journal": [
+    "call mnemo.review.bufferChannels()",
+    "setTimeout 15000",
+    "resolve mnemo.review.bufferChannels",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "channels: the platforms picked",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel</button><button class=\"chip-tile\" aria-pressed=\"false\">twitter · My X</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Public title</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":2}</button></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Public title\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-22",
+   "journal": [
+    "call mnemo.review.bufferChannels()",
+    "setTimeout 15000",
+    "resolve mnemo.review.bufferChannels",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "public",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel</button><button class=\"chip-tile\" aria-pressed=\"false\">twitter · My X</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Public title</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":2}</button></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Public title\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-22",
+   "journal": []
+  },
+  {
+   "label": "youtube unticked: no privacy",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">youtube · My channel</button><button class=\"chip-tile\" aria-pressed=\"false\">twitter · My X</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">linkedin · My page</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Public title</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":1}</button></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Public title\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-15,21-22",
+   "journal": []
+  },
+  {
+   "label": "x and youtube ticked",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">twitter · My X</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Public title</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":3}</button></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Public title\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-15,23-27,21-22",
+   "journal": []
+  },
+  {
+   "label": "caption refused on leave",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">twitter · My X</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">A new text</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":3}</button><p class=\"rv-error\" role=\"alert\">review.publish.captionFailed{\"error\":\"LOCKED\"}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"A new text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-15,23-27,21-22,28",
+   "journal": [
+    "call mnemo.review.flags({\"id\":\"rv_0000000000000001\",\"caption\":\"A new text\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.flags",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "caption thrown before the drafts",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">twitter · My X</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">A new text</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":3}</button><p class=\"rv-error\" role=\"alert\">review.publish.captionFailed{\"error\":\"flags down\"}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"A new text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-15,23-27,21-22,29",
+   "journal": [
+    "call mnemo.review.flags({\"id\":\"rv_0000000000000001\",\"caption\":\"A new text\"})",
+    "setTimeout 15000",
+    "reject mnemo.review.flags flags down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "drafts refused",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">twitter · My X</button><button class=\"chip-tile chosen\" aria-pressed=\"true\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">A new text</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":3}</button><p class=\"rv-error\" role=\"alert\">review.publish.error{\"error\":\"BUFFER_REFUSED: quota\"}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"A new text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-15,23-27,21-22,30",
+   "journal": [
+    "call mnemo.review.flags({\"id\":\"rv_0000000000000001\",\"caption\":\"A new text\"})",
+    "setTimeout 15000",
+    "resolve mnemo.review.flags",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.review.queue({\"id\":\"rv_0000000000000002\",\"text\":\"A new text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"},{\"id\":\"ch_li\",\"service\":\"linkedin\"}],\"youtubePrivacy\":\"public\"})",
+    "setTimeout 60000",
+    "resolve mnemo.review.queue",
+    "clearTimeout (setTimeout 60000)"
+   ]
+  },
+  {
+   "label": "drafts made",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">youtube · My channel</button><button class=\"chip-tile\" aria-pressed=\"false\">twitter · My X</button><button class=\"chip-tile\" aria-pressed=\"false\">linkedin · My page</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">A new text</textarea><button class=\"primary\" disabled=\"\">review.publish.queueBtn{\"count\":0}</button><p class=\"lab rv-ok\" role=\"status\">review.publish.drafted{\"count\":3}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"A new text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-15,21-22,31",
+   "journal": [
+    "call mnemo.review.queue({\"id\":\"rv_0000000000000002\",\"text\":\"A new text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"},{\"id\":\"ch_li\",\"service\":\"linkedin\"}],\"youtubePrivacy\":\"public\"})",
+    "setTimeout 60000",
+    "resolve mnemo.review.queue",
+    "clearTimeout (setTimeout 60000)"
+   ]
+  },
+  {
+   "label": "caption emptied",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">youtube · My channel</button><button class=\"chip-tile\" aria-pressed=\"false\">twitter · My X</button><button class=\"chip-tile\" aria-pressed=\"false\">linkedin · My page</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">   </textarea><button class=\"primary\" disabled=\"\">review.publish.queueBtn{\"count\":0}</button><p class=\"lab rv-ok\" role=\"status\">review.publish.drafted{\"count\":3}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"   \""
+   ],
+   "focus": "body",
+   "identity": "1-9,12-15,21-22,31",
+   "journal": [
+    "call mnemo.review.flags({\"id\":\"rv_0000000000000001\",\"caption\":null})",
+    "setTimeout 15000",
+    "resolve mnemo.review.flags",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "host []",
+    "queue [{\"id\":\"rv_0000000000000002\",\"text\":\"A new text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"},{\"id\":\"ch_li\",\"service\":\"linkedin\"}],\"youtubePrivacy\":\"public\"},{\"id\":\"rv_0000000000000002\",\"text\":\"A new text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"},{\"id\":\"ch_li\",\"service\":\"linkedin\"}],\"youtubePrivacy\":\"public\"}]",
+    "flags [{\"id\":\"rv_0000000000000001\",\"caption\":\"A new text\"},{\"id\":\"rv_0000000000000001\",\"caption\":\"A new text\"},{\"id\":\"rv_0000000000000001\",\"caption\":\"A new text\"},{\"id\":\"rv_0000000000000001\",\"caption\":null}]"
+   ]
+  }
+ ],
+ "queued and failed: drafted channels start unticked, sent again": [
+  {
+   "label": "queued",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"done\"><span>02</span>review.publish.queued{\"count\":1}<button>review.publish.channels</button></li></ol></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-10",
+   "journal": []
+  },
+  {
+   "label": "queued: channels",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"done\"><span>02</span>review.publish.queued{\"count\":1}</li></ol><div class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">youtube · My channel<span class=\"lab\"> · review.publish.alreadyIn</span></button><button class=\"chip-tile chosen\" aria-pressed=\"true\">twitter · My X</button><button class=\"chip-tile\" aria-pressed=\"false\">linkedin · My page</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Kept text</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":1}</button></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Kept text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,11-17",
+   "journal": [
+    "call mnemo.review.bufferChannels()",
+    "setTimeout 15000",
+    "resolve mnemo.review.bufferChannels",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "youtube again",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"done\"><span>02</span>review.publish.queued{\"count\":1}</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel<span class=\"lab\"> · review.publish.alreadyIn</span></button><button class=\"chip-tile chosen\" aria-pressed=\"true\">twitter · My X</button><button class=\"chip-tile\" aria-pressed=\"false\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Kept text</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":2}</button></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Kept text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,11-15,18-22,16-17",
+   "journal": []
+  },
+  {
+   "label": "drafts thrown",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"done\"><span>02</span>review.publish.queued{\"count\":1}</li></ol><div class=\"rv-chips\"><button class=\"chip-tile chosen\" aria-pressed=\"true\">youtube · My channel<span class=\"lab\"> · review.publish.alreadyIn</span></button><button class=\"chip-tile chosen\" aria-pressed=\"true\">twitter · My X</button><button class=\"chip-tile\" aria-pressed=\"false\">linkedin · My page</button></div><div class=\"rv-row rv-chips\" role=\"radiogroup\" aria-label=\"review.publish.ytPrivacy\"><span class=\"lab\">review.publish.ytPrivacy</span><button role=\"radio\" aria-checked=\"true\" class=\"chip-tile chosen\">review.publish.privacy.private</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.unlisted</button><button role=\"radio\" aria-checked=\"false\" class=\"chip-tile\">review.publish.privacy.public</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Kept text</textarea><button class=\"primary\">review.publish.queueBtn{\"count\":2}</button><p class=\"rv-error\" role=\"alert\">review.publish.error{\"error\":\"queue down\"}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Kept text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,11-15,18-22,16-17,23",
+   "journal": [
+    "call mnemo.review.queue({\"id\":\"rv_0000000000000002\",\"text\":\"Kept text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"}],\"again\":[\"ch_yt\"],\"youtubePrivacy\":\"private\"})",
+    "setTimeout 60000",
+    "reject mnemo.review.queue queue down",
+    "clearTimeout (setTimeout 60000)"
+   ]
+  },
+  {
+   "label": "drafts again",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"done\"><span>02</span>review.publish.queued{\"count\":1}</li></ol><div class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">youtube · My channel<span class=\"lab\"> · review.publish.alreadyIn</span></button><button class=\"chip-tile\" aria-pressed=\"false\">twitter · My X</button><button class=\"chip-tile\" aria-pressed=\"false\">linkedin · My page</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Kept text</textarea><button class=\"primary\" disabled=\"\">review.publish.queueBtn{\"count\":0}</button><p class=\"lab rv-ok\" role=\"status\">review.publish.drafted{\"count\":2}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Kept text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,11-17,24",
+   "journal": [
+    "call mnemo.review.queue({\"id\":\"rv_0000000000000002\",\"text\":\"Kept text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"}],\"again\":[\"ch_yt\"],\"youtubePrivacy\":\"private\"})",
+    "setTimeout 60000",
+    "resolve mnemo.review.queue",
+    "clearTimeout (setTimeout 60000)"
+   ]
+  },
+  {
+   "label": "failed after hosting",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"done\"><span>01</span>review.publish.hosted<a href=\"https://res.example/v.mp4\" target=\"_blank\" rel=\"noreferrer\">review.publish.link</a></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><div class=\"rv-chips\"><button class=\"chip-tile\" aria-pressed=\"false\">youtube · My channel</button><button class=\"chip-tile\" aria-pressed=\"false\">twitter · My X<span class=\"lab\"> · review.publish.alreadyIn</span></button><button class=\"chip-tile\" aria-pressed=\"false\">linkedin · My page</button></div><textarea rows=\"6\" aria-label=\"review.publish.caption\">Kept text</textarea><button class=\"primary\" disabled=\"\">review.publish.queueBtn{\"count\":0}</button><p class=\"lab rv-ok\" role=\"status\">review.publish.drafted{\"count\":2}</p><p class=\"rv-error\">review.publish.failed{\"stage\":\"queue\",\"error\":\"BUFFER_DOWN\"}</p></div></div>",
+   "controls": [
+    "textarea[review.publish.caption] value=\"Kept text\""
+   ],
+   "focus": "body",
+   "identity": "1-9,11-12,14,25,15-17,24,26",
+   "journal": []
+  },
+  {
+   "label": "failed before hosting",
+   "styles": [],
+   "dom": "<div><div class=\"rv-publish hud\"><span class=\"lab\">review.publish.label</span><ol class=\"rv-steps\"><li class=\"\"><span>01</span>review.publish.host<button>review.publish.hostBtn</button><span class=\"lab\">review.publish.publicNote</span></li><li class=\"\"><span>02</span>review.publish.queue</li></ol><p class=\"lab rv-ok\" role=\"status\">review.publish.drafted{\"count\":2}</p><p class=\"rv-error\">review.publish.failed{\"stage\":\"host\",\"error\":\"NO_CLOUDINARY\"}</p></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-6,27-28,8-9,24,26",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "host []",
+    "queue [{\"id\":\"rv_0000000000000002\",\"text\":\"Kept text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"}],\"again\":[\"ch_yt\"],\"youtubePrivacy\":\"private\"},{\"id\":\"rv_0000000000000002\",\"text\":\"Kept text\",\"channels\":[{\"id\":\"ch_yt\",\"service\":\"youtube\"},{\"id\":\"ch_x\",\"service\":\"twitter\"}],\"again\":[\"ch_yt\"],\"youtubePrivacy\":\"private\"}]",
+    "flags []"
+   ]
+  }
+ ]
+}

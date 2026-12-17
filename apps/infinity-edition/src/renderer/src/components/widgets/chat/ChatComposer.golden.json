@@ -1,0 +1,315 @@
+{
+ "empty bar: type, keys, send, the stubs": [
+  {
+   "label": "empty",
+   "styles": [
+    "border-top: 1px solid var(--border-subtle); background: var(--bg-surface); flex-shrink: 0;",
+    "display: none;",
+    "padding: 8px 10px; display: flex; gap: 6px; align-items: flex-end;",
+    "flex: 1 1 0%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 12px; color: var(--text-primary); font-size: 12px; outline: none; resize: none; height: 36px; min-height: 36px; max-height: 120px; box-sizing: border-box; line-height: 1.4; font-family: inherit; overflow-y: auto; transition: opacity 200ms;",
+    "width: 32px; height: 32px; background: transparent; border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--text-secondary); cursor: default; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 200ms ease-out; flex-shrink: 0;"
+   ],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"0\">bar</button><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#2\"><div style=\"#3\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:false,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"fr\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"chat.placeholder\" style=\"#4\"></textarea><button disabled=\"\" style=\"#5\">↑</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-14",
+   "journal": []
+  },
+  {
+   "label": "send hover while disabled",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-14",
+   "journal": [
+    "prop tip.hide(\"<mouseleave>\")"
+   ]
+  },
+  {
+   "label": "typed",
+   "styles": [
+    "width: 32px; height: 32px; background: var(--active-bg); border: 1px solid var(--active-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 200ms ease-out; flex-shrink: 0;"
+   ],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"0\">bar</button><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#2\"><div style=\"#3\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:false,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"fr\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"chat.placeholder\" style=\"#4\">hi</textarea><button style=\"#6\">↑</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"hi\""
+   ],
+   "focus": "textarea[chat.placeholder] \"hi\"",
+   "identity": "1-14",
+   "journal": [
+    "setTimeout 0",
+    "prop setInput(\"h\")",
+    "prop setInput(\"hi\")",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "keys",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"hi\""
+   ],
+   "focus": "textarea[chat.placeholder] \"hi\"",
+   "identity": "1-14",
+   "journal": [
+    "prop send()"
+   ]
+  },
+  {
+   "label": "send pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"hi\""
+   ],
+   "focus": "button \"↑\"",
+   "identity": "1-14",
+   "journal": [
+    "prop tip.show(\"<mouseenter>\", \"chat.send\", \"top\")",
+    "setTimeout 0",
+    "prop send()",
+    "setTimeout 0",
+    "prop tip.show(\"<mouseenter>\", \"chat.send\", \"top\")",
+    "prop tip.hide(\"<mouseleave>\")"
+   ]
+  },
+  {
+   "label": "paste, drop, drag, file",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"hi\""
+   ],
+   "focus": "button \"↑\"",
+   "identity": "1-14",
+   "journal": [
+    "prop onInputPaste(\"<paste>\")",
+    "prop onInputDrop(\"<drop>\")",
+    "prop onMediaInputChange(\"<change>\")"
+   ]
+  },
+  {
+   "label": "attach stubs",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"hi\""
+   ],
+   "focus": "button[button] \"bar\"",
+   "identity": "1-14",
+   "journal": [
+    "prop tip.hide(\"<mouseleave>\")",
+    "setTimeout 0",
+    "prop openMediaPicker(\"image/*\")",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop openMediaPicker(\"video/*\")",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop attachDocument({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop onRemoveAttachment(0)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "partial",
+   "styles": [],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"0\">bar</button><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#2\"><div style=\"#3\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:false,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"fr\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"chat.placeholder\" style=\"#4\">partial words</textarea><button style=\"#6\">↑</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"partial words\""
+   ],
+   "focus": "button[button] \"p\"",
+   "identity": "1-14",
+   "journal": [
+    "setTimeout 0",
+    "prop setInput(\"partial words\")",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "final with text",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"partial words\""
+   ],
+   "focus": "button[button] \"f\"",
+   "identity": "1-14",
+   "journal": [
+    "setTimeout 0",
+    "prop send(\"partial words spoken\")",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "final with an empty input, attachments, warnings": [
+  {
+   "label": "blank input, one image, vision warning",
+   "styles": [
+    "border-top: 1px solid var(--border-subtle); background: var(--bg-surface); flex-shrink: 0;",
+    "padding: 6px 12px 0px; font-size: 10.5px; line-height: 1.4; color: var(--accent-warning-text, #e0a030);",
+    "display: none;",
+    "padding: 8px 10px; display: flex; gap: 6px; align-items: flex-end;",
+    "flex: 1 1 0%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 12px; color: var(--text-primary); font-size: 12px; outline: none; resize: none; height: 36px; min-height: 36px; max-height: 120px; box-sizing: border-box; line-height: 1.4; font-family: inherit; overflow-y: auto; transition: opacity 200ms;",
+    "width: 32px; height: 32px; background: var(--active-bg); border: 1px solid var(--active-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 200ms ease-out; flex-shrink: 0;"
+   ],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"1\">bar</button><div style=\"#2\">⚠ chat.visionNeedsCloud</div><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#3\"><div style=\"#4\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:false,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"fr\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"chat.placeholder\" style=\"#5\">  </textarea><button style=\"#6\">↑</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"  \""
+   ],
+   "focus": "body",
+   "identity": "1-15",
+   "journal": []
+  },
+  {
+   "label": "final alone",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"  \""
+   ],
+   "focus": "button[button] \"f\"",
+   "identity": "1-15",
+   "journal": [
+    "setTimeout 0",
+    "prop send(\"spoken\")",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "video warning",
+   "styles": [],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"2\">bar</button><div style=\"#2\">⚠ chat.videoNeedsGemini</div><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#3\"><div style=\"#4\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:false,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"fr\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"chat.placeholder\" style=\"#5\">  </textarea><button style=\"#6\">↑</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"  \""
+   ],
+   "focus": "button[button] \"f\"",
+   "identity": "1-15",
+   "journal": []
+  },
+  {
+   "label": "video allowed",
+   "styles": [],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"1\">bar</button><div style=\"#2\">⚠ chat.visionNeedsCloud</div><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#3\"><div style=\"#4\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:true,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"fr\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"chat.placeholder\" style=\"#5\">  </textarea><button style=\"#6\">↑</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"  \""
+   ],
+   "focus": "button[button] \"f\"",
+   "identity": "1-15",
+   "journal": []
+  },
+  {
+   "label": "send with attachments only",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[chat.placeholder] value=\"  \""
+   ],
+   "focus": "button \"↑\"",
+   "identity": "1-15",
+   "journal": [
+    "prop tip.show(\"<mouseenter>\", \"chat.send\", \"top\")",
+    "setTimeout 0",
+    "prop send()",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "streaming: stop, placeholders": [
+  {
+   "label": "streaming fr",
+   "styles": [
+    "border-top: 1px solid var(--border-subtle); background: var(--bg-surface); flex-shrink: 0;",
+    "display: none;",
+    "padding: 8px 10px; display: flex; gap: 6px; align-items: flex-end;",
+    "flex: 1 1 0%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 12px; color: var(--text-primary); font-size: 12px; outline: none; resize: none; height: 36px; min-height: 36px; max-height: 120px; box-sizing: border-box; line-height: 1.4; font-family: inherit; overflow-y: auto; transition: opacity 200ms;",
+    "width: 32px; height: 32px; background: rgba(255, 68, 81, 0.12); border: 1px solid rgba(255, 68, 81, 0.35); border-radius: 8px; color: rgb(228, 103, 103); cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; transition: all 200ms ease-out; flex-shrink: 0;"
+   ],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"0\">bar</button><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#2\"><div style=\"#3\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:false,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"fr\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"Réflexion…\" style=\"#4\"></textarea><button style=\"#5\">■</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[Réflexion…] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-14",
+   "journal": []
+  },
+  {
+   "label": "stop hover",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[Réflexion…] value=\"\""
+   ],
+   "focus": "body",
+   "identity": "1-14",
+   "journal": [
+    "prop tip.show(\"<mouseenter>\", \"chat.stop\", \"top\")"
+   ]
+  },
+  {
+   "label": "stop pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[Réflexion…] value=\"\""
+   ],
+   "focus": "button \"■\"",
+   "identity": "1-14",
+   "journal": [
+    "prop tip.show(\"<mouseenter>\", \"chat.stop\", \"top\")",
+    "setTimeout 0",
+    "prop stop()",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "streaming, no lang",
+   "styles": [],
+   "dom": "=",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[Réflexion…] value=\"\""
+   ],
+   "focus": "button \"■\"",
+   "identity": "1-14",
+   "journal": []
+  },
+  {
+   "label": "streaming, unknown lang",
+   "styles": [],
+   "dom": "<div><div style=\"#1\"><button type=\"button\" data-stub=\"bar\" data-n=\"0\">bar</button><input type=\"file\" accept=\"image/*\" multiple=\"\" style=\"#2\"><div style=\"#3\"><span data-stub=\"attach\" data-caps=\"{&quot;canVideo&quot;:false,&quot;canVision&quot;:true}\"><button type=\"button\" class=\"s-image\">i</button><button type=\"button\" class=\"s-video\">v</button><button type=\"button\" class=\"s-doc\">d</button></span><span data-stub=\"mic\" data-lang=\"xx\"><button type=\"button\" class=\"s-final\">f</button><button type=\"button\" class=\"s-partial\">p</button></span><textarea rows=\"1\" placeholder=\"Thinking…\" style=\"#4\"></textarea><button style=\"#5\">■</button></div></div></div>",
+   "controls": [
+    "input[file] value=\"\"",
+    "textarea[Thinking…] value=\"\""
+   ],
+   "focus": "button \"■\"",
+   "identity": "1-14",
+   "journal": []
+  }
+ ]
+}

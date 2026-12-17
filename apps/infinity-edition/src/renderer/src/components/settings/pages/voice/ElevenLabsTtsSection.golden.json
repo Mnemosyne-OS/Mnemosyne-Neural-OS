@@ -1,0 +1,480 @@
+{
+ "the key on mount": [
+  {
+   "label": "a legacy copy moved",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"sk-old\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_key\" \"sk-old\"",
+    "call mnemo.tts.elevenSetKey(\"sk-old\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true,\"data\":{\"configured\":true,\"persisted\":true}}",
+    "localStorage.remove \"mnemo:tts_eleven_key\""
+   ],
+   "form": [
+    "0 input[password] value=\"sk-old\""
+   ]
+  },
+  {
+   "label": "a legacy copy not persisted: kept",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"sk-old\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_key\" \"sk-old\"",
+    "call mnemo.tts.elevenSetKey(\"sk-old\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true,\"data\":{\"configured\":true,\"persisted\":false}}"
+   ],
+   "form": [
+    "0 input[password] value=\"sk-old\""
+   ]
+  },
+  {
+   "label": "a legacy copy refused",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"sk-old\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_key\" \"sk-old\"",
+    "call mnemo.tts.elevenSetKey(\"sk-old\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":false}"
+   ],
+   "form": [
+    "0 input[password] value=\"sk-old\""
+   ]
+  },
+  {
+   "label": "a legacy copy thrown",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"sk-old\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_key\" \"sk-old\"",
+    "call mnemo.tts.elevenSetKey(\"sk-old\")",
+    "reject mnemo.tts.elevenSetKey -> \"store gone\"",
+    "console.warn [voice] could not move the ElevenLabs key into the store: \"[Error store gone]\""
+   ],
+   "form": [
+    "0 input[password] value=\"sk-old\""
+   ]
+  },
+  {
+   "label": "a key on file",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenKeyState()",
+    "settle mnemo.tts.elevenKeyState -> {\"success\":true,\"data\":{\"configured\":true}}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "no key on file",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button disabled=\"\" style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: default; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 0.5;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenKeyState()",
+    "settle mnemo.tts.elevenKeyState -> {\"success\":true,\"data\":{\"configured\":false}}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "the store refused",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button disabled=\"\" style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: default; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 0.5;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenKeyState()",
+    "settle mnemo.tts.elevenKeyState -> {\"success\":false}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "the store thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button disabled=\"\" style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: default; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 0.5;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenKeyState()",
+    "reject mnemo.tts.elevenKeyState -> \"state gone\"",
+    "console.warn [voice] could not read whether an ElevenLabs key is on file: \"[Error state gone]\""
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "hidden",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "call mnemo.tts.elevenKeyState()",
+    "settle mnemo.tts.elevenKeyState -> {\"success\":true,\"data\":{\"configured\":false}}"
+   ]
+  },
+  {
+   "label": "answers after unmount: nothing",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_key\" \"sk-old\"",
+    "call mnemo.tts.elevenSetKey(\"sk-old\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true,\"data\":{\"configured\":true,\"persisted\":true}}",
+    "call mnemo.tts.elevenKeyState()",
+    "settle mnemo.tts.elevenKeyState -> {\"success\":true,\"data\":{\"configured\":true}}"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "sealing the key": [
+  {
+   "label": "no key: load waits",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button disabled=\"\" style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: default; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 0.5;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenKeyState()",
+    "settle mnemo.tts.elevenKeyState -> {\"success\":true,\"data\":{\"configured\":false}}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "typed: nothing sealed yet",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: refused with a reason",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">BAD_KEY</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":false,\"error\":\"BAD_KEY\"}"
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: refused, no reason",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">api.keyStoreDiskFailed</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":false}"
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: no data",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">api.keyStoreDiskFailed</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true}"
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: the keystore refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">api.keyStoreRefused</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true,\"data\":{\"configured\":true,\"persisted\":false,\"code\":\"KEYSTORE_REFUSED\"}}"
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: an unknown code",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">api.keyStoreDiskFailed</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true,\"data\":{\"configured\":true,\"persisted\":false,\"code\":\"SOMETHING\"}}"
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: no code",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">api.keyStoreDiskFailed</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true,\"data\":{\"configured\":false,\"persisted\":false}}"
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">Error: seal gone</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "reject mnemo.tts.elevenSetKey -> \"seal gone\""
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "blur: thrown, not an Error",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">plain</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "reject mnemo.tts.elevenSetKey -> \"plain\""
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "another key: nothing",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div data-testid=\"eleven-key-verdict\" style=\"font-size: 11px; color: var(--accent-danger-text, #ff6b6b);\">plain</div><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "enter: sealed",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSetKey(\"sk-new\")",
+    "settle mnemo.tts.elevenSetKey -> {\"success\":true,\"data\":{\"configured\":true,\"persisted\":true}}"
+   ],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "hidden",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "shown again, as it was",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKey\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\" sk-new \"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\" sk-new \""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "voices, test and model": [
+  {
+   "label": "loading the voices",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: default; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>voice.elevenLoadVoices</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenKeyState()",
+    "settle mnemo.tts.elevenKeyState -> {\"success\":true,\"data\":{\"configured\":true}}",
+    "call mnemo.tts.elevenVoices(undefined)"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "two voices, the first chosen",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v1\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "settle mnemo.tts.elevenVoices -> {\"success\":true,\"data\":[{\"id\":\"v1\",\"name\":\"Rachel\"},{\"id\":\"v2\",\"name\":\"Adam\"}]}",
+    "localStorage.set \"mnemo:tts_eleven_voice\" \"v1\"",
+    "mirrorVoicePrefs"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "load: an empty list",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenVoices(undefined)",
+    "settle mnemo.tts.elevenVoices -> {\"success\":true,\"data\":[]}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "load: refused with a reason",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ UNAUTHORIZED</div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenVoices(undefined)",
+    "settle mnemo.tts.elevenVoices -> {\"success\":false,\"error\":\"UNAUTHORIZED\"}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "load: refused, no reason",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ common.errNoReason</div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenVoices(undefined)",
+    "settle mnemo.tts.elevenVoices -> {\"success\":false}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "load: listed again: the choice kept",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v1\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenVoices(undefined)",
+    "settle mnemo.tts.elevenVoices -> {\"success\":true,\"data\":[{\"id\":\"v1\",\"name\":\"Rachel\"},{\"id\":\"v2\",\"name\":\"Adam\"}]}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "Adam picked",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_voice\" \"v2\"",
+    "mirrorVoicePrefs"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "testing",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: default; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle mnemo-spin\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSpeak(\"Bonjour, je suis ton assistant vocal Mnemosyne. Voici à quoi ressemble ma voix dans cette langue.\", \"v2\", undefined, \"eleven_multilingual_v2\")"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "played",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "settle mnemo.tts.elevenSpeak -> {\"success\":true,\"pcmBase64\":\"PCM1\",\"sampleRate\":22050}",
+    "play PCM1 22050 0.8"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "test: played again, the first stopped",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSpeak(\"Bonjour, je suis ton assistant vocal Mnemosyne. Voici à quoi ressemble ma voix dans cette langue.\", \"v2\", undefined, \"eleven_multilingual_v2\")",
+    "settle mnemo.tts.elevenSpeak -> {\"success\":true,\"pcmBase64\":\"PCM2\"}",
+    "stop PCM1",
+    "play PCM2 24000 0.8"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "test: no sound",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ common.errNoReason</div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSpeak(\"Bonjour, je suis ton assistant vocal Mnemosyne. Voici à quoi ressemble ma voix dans cette langue.\", \"v2\", undefined, \"eleven_multilingual_v2\")",
+    "settle mnemo.tts.elevenSpeak -> {\"success\":true}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "test: refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ QUOTA</div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSpeak(\"Bonjour, je suis ton assistant vocal Mnemosyne. Voici à quoi ressemble ma voix dans cette langue.\", \"v2\", undefined, \"eleven_multilingual_v2\")",
+    "settle mnemo.tts.elevenSpeak -> {\"success\":false,\"error\":\"QUOTA\"}"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "test: thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ speak gone</div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSpeak(\"Bonjour, je suis ton assistant vocal Mnemosyne. Voici à quoi ressemble ma voix dans cette langue.\", \"v2\", undefined, \"eleven_multilingual_v2\")",
+    "reject mnemo.tts.elevenSpeak -> \"speak gone\""
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "test: thrown, not an Error",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ plain</div></div></div>",
+   "journal": [
+    "call mnemo.tts.elevenSpeak(\"Bonjour, je suis ton assistant vocal Mnemosyne. Voici à quoi ressemble ma voix dans cette langue.\", \"v2\", undefined, \"eleven_multilingual_v2\")",
+    "reject mnemo.tts.elevenSpeak -> \"plain\""
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "the eco model",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ plain</div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_model\" \"eleven_flash_v2_5\"",
+    "mirrorVoicePrefs"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "the quality model",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px; margin-top: 12px;\"><input type=\"password\" placeholder=\"voice.elevenKeyOnFile\" style=\"width: 100%; background: var(--bg-void, rgba(0,0,0,0.25)); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px; color: var(--text-primary); font-size: 12px; outline: none;\" value=\"\"><div style=\"display: flex; gap: 8px; align-items: center;\"><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); opacity: 1;\">voice.elevenLoadVoices</button><div style=\"flex: 1 1 0%;\"><div data-stub=\"CustomSelect\" data-value=\"v2\"><button type=\"button\">pick Rachel</button><button type=\"button\">pick Adam</button></div></div><button style=\"display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary); flex-shrink: 0;\">voice.elevenTest</button></div><div style=\"display: flex; gap: 8px; margin-top: 2px;\"><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--accent-soft); border: 1px solid var(--accent);\"><div style=\"font-size: 12px; font-weight: 600; color: var(--text-primary);\">voice.elevenQuality</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenQualitySub</div></button><button style=\"flex: 1 1 0%; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle);\"><div style=\"font-size: 12px; font-weight: 400; color: var(--text-primary);\">voice.elevenEco</div><div style=\"font-size: 10px; color: var(--text-muted); margin-top: 2px;\">voice.elevenEcoSub</div></button></div><div style=\"font-size: 11px; color: var(--accent-danger-hover, #ff6666); white-space: pre-wrap; word-break: break-word;\">⚠ plain</div></div></div>",
+   "journal": [
+    "localStorage.set \"mnemo:tts_eleven_model\" \"eleven_multilingual_v2\"",
+    "mirrorVoicePrefs"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

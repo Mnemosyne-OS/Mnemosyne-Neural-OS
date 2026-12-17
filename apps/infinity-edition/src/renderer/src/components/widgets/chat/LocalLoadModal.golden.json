@@ -1,0 +1,531 @@
+{
+ "enough room: check, load, activate, done": [
+  {
+   "label": "loading",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 12000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center;",
+    "width: 320px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "font-size: 9px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;",
+    "font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-secondary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-violet, #7c4dff); box-shadow: none; animation: none;",
+    "margin-left: auto; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-primary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent-violet, #7c4dff) 60%, transparent); animation: mnemoTipFade 900ms ease-in-out infinite alternate;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-muted);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--border-active); box-shadow: none; animation: none;",
+    "margin-top: 10px; font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; display: flex; gap: 12px;",
+    "color: var(--text-secondary);",
+    "display: flex; justify-content: flex-end; margin-top: 12px;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: wait; background: transparent; box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-muted); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadLoad</div><div style=\"#10\"><span style=\"#11\"></span> chat.modelLoadActivate</div><div style=\"#12\"><span>chat.modelLoadOccupied: <span style=\"#13\">8.0 GB</span></span><span>chat.modelLoadAvailable: <span style=\"#13\">8.0 GB</span></span></div><div style=\"#14\"><button type=\"button\" disabled=\"\" style=\"#15\">chat.modelLoadWorking</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "resolve mnemo.runtime.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.saveConfig({\"llmModel\":\"ministral-3b\"})",
+    "resolve mnemo.model.saveConfig",
+    "call mnemo.model.reloadConfig()",
+    "resolve mnemo.model.reloadConfig",
+    "call mnemo.model.warmLocal(\"ministral-3b\")",
+    "setTimeout 300000"
+   ]
+  },
+  {
+   "label": "done, readout",
+   "styles": [
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); color: var(--accent-violet, #7c4dff); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadLoad</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadActivate</div><div style=\"#12\"><span>chat.modelLoadOccupied: <span style=\"#13\">8.0 GB</span></span><span>chat.modelLoadAvailable: <span style=\"#13\">8.0 GB</span></span></div><div style=\"#14\"><button type=\"button\" style=\"#16\">chat.modelLoadClose</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19",
+   "journal": [
+    "resolve mnemo.model.warmLocal",
+    "clearTimeout (setTimeout 300000)",
+    "window.dispatch mnemo:modelChanged {\"llmModel\":\"ministral-3b\"}",
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 1600"
+   ]
+  },
+  {
+   "label": "onDone after the hold",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19",
+   "journal": [
+    "prop onDone(\"ministral-3b\")"
+   ]
+  },
+  {
+   "label": "close on done",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"chat.modelLoadClose\"",
+   "identity": "1-19",
+   "journal": [
+    "setTimeout 0",
+    "prop onDone(\"ministral-3b\")",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearTimeout (setTimeout 1600)"
+   ]
+  }
+ ],
+ "short of room: the room, recheck, load anyway, refused": [
+  {
+   "label": "short",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 12000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center;",
+    "width: 400px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "font-size: 9px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;",
+    "font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--accent-warning-text);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-warning-text); box-shadow: none; animation: none;",
+    "margin-left: auto; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-muted);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--border-active); box-shadow: none; animation: none;",
+    "margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--accent-warning-text);",
+    "margin-top: 12px; display: flex; flex-direction: column; gap: 6px;",
+    "font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 10px; padding: 5px 0px; border-bottom: 1px solid var(--border-subtle);",
+    "min-width: 0px; flex: 1 1 0%;",
+    "font-size: 11.5px; color: var(--text-primary); font-weight: 600;",
+    "font-size: 10.5px; color: var(--text-muted); margin-top: 2px;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 10.5px; cursor: pointer; opacity: 1;",
+    "padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 11.5px; font-weight: 600; background: var(--accent-info-bg); border: 1px solid var(--accent-info-border); color: var(--accent-info-text); opacity: 1;",
+    "font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 8px;",
+    "font-size: 11px; color: var(--text-muted);",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 10.5px; cursor: pointer; align-self: flex-start; margin-top: 4px;",
+    "display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: transparent; box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-muted); transition: background 150ms, box-shadow 150ms, color 150ms;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); color: var(--accent-violet, #7c4dff); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadLoad</div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadActivate</div><div style=\"#10\">chat.modelLoadShort</div><div style=\"#11\"><div style=\"#12\">chat.memoryRoom.ours</div><div style=\"#13\"><div style=\"#14\"><div style=\"#15\">devDiagnostics.runtime.kind.llm</div><div style=\"#16\">1 GB</div></div><button style=\"#17\">devDiagnostics.runtime.unload</button></div><button type=\"button\" style=\"#18\">chat.memoryRoom.freeIdle</button><div style=\"#19\">chat.memoryRoom.others</div><div style=\"#20\">chat.memoryRoom.othersNone</div><button type=\"button\" style=\"#21\">chat.memoryRoom.recheck</button></div><div style=\"#22\"><button type=\"button\" style=\"#23\">chat.memoryRoom.cancel</button><button type=\"button\" style=\"#24\">chat.memoryRoom.loadAnyway</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-27",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "resolve mnemo.runtime.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.runtime.list()",
+    "call mnemo.runtime.otherApps()",
+    "resolve mnemo.runtime.list",
+    "resolve mnemo.runtime.otherApps"
+   ]
+  },
+  {
+   "label": "rechecked",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"chat.memoryRoom.recheck\"",
+   "identity": "1-27",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.runtime.list()",
+    "call mnemo.runtime.otherApps()",
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "resolve mnemo.runtime.list",
+    "resolve mnemo.runtime.otherApps",
+    "resolve mnemo.model.getSystemRam",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "refused",
+   "styles": [
+    "width: 320px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-secondary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-violet, #7c4dff); box-shadow: none; animation: none;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--accent-danger-text, #f87171);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-danger-text, #f87171); box-shadow: none; animation: none;",
+    "margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--accent-danger-text, #f87171);",
+    "display: flex; justify-content: flex-end; margin-top: 12px;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#25\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#26\"><span style=\"#27\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#28\"><span style=\"#29\"></span> chat.modelLoadLoad</div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadActivate</div><div style=\"#30\">ERR_LLM_LOAD: oom</div><div style=\"#31\"><button type=\"button\" style=\"#24\">chat.modelLoadClose</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-12,28,25-26",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.model.saveConfig({\"llmModel\":\"ministral-3b\"})",
+    "resolve mnemo.model.saveConfig",
+    "call mnemo.model.reloadConfig()",
+    "resolve mnemo.model.reloadConfig",
+    "call mnemo.model.warmLocal(\"ministral-3b\")",
+    "setTimeout 300000",
+    "resolve mnemo.model.warmLocal",
+    "clearTimeout (setTimeout 300000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "closed on error",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"chat.modelLoadClose\"",
+   "identity": "1-12,28,25-26",
+   "journal": [
+    "setTimeout 0",
+    "prop onClose()",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "short, then enough after a recheck, then cancel": [
+  {
+   "label": "short, list refused",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 12000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center;",
+    "width: 400px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "font-size: 9px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;",
+    "font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--accent-warning-text);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-warning-text); box-shadow: none; animation: none;",
+    "margin-left: auto; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-muted);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--border-active); box-shadow: none; animation: none;",
+    "margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--accent-warning-text);",
+    "margin-top: 12px; display: flex; flex-direction: column; gap: 6px;",
+    "font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);",
+    "font-size: 11px; color: var(--text-muted);",
+    "font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 8px;",
+    "display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 10.5px; cursor: pointer; align-self: flex-start; margin-top: 4px;",
+    "display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: transparent; box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-muted); transition: background 150ms, box-shadow 150ms, color 150ms;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); color: var(--accent-violet, #7c4dff); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadLoad</div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadActivate</div><div style=\"#10\">chat.modelLoadShort</div><div style=\"#11\"><div style=\"#12\">chat.memoryRoom.ours</div><div style=\"#13\">chat.memoryRoom.unreadable</div><div style=\"#14\">chat.memoryRoom.others</div><div style=\"#13\">chat.memoryRoom.othersNone</div><button type=\"button\" style=\"#15\">chat.memoryRoom.recheck</button></div><div style=\"#16\"><button type=\"button\" style=\"#17\">chat.memoryRoom.cancel</button><button type=\"button\" style=\"#18\">chat.memoryRoom.loadAnyway</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-22",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "resolve mnemo.runtime.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.runtime.list()",
+    "call mnemo.runtime.otherApps()",
+    "resolve mnemo.runtime.list",
+    "resolve mnemo.runtime.otherApps"
+   ]
+  },
+  {
+   "label": "enough now",
+   "styles": [
+    "margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--accent-success-text);"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadLoad</div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadActivate</div><div style=\"#19\">chat.memoryRoom.enough</div><div style=\"#11\"><div style=\"#12\">chat.memoryRoom.ours</div><div style=\"#13\">chat.memoryRoom.unreadable</div><div style=\"#14\">chat.memoryRoom.others</div><div style=\"#13\">chat.memoryRoom.othersNone</div><button type=\"button\" style=\"#15\">chat.memoryRoom.recheck</button></div><div style=\"#16\"><button type=\"button\" style=\"#17\">chat.memoryRoom.cancel</button><button type=\"button\" style=\"#18\">chat.memoryRoom.load</button></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \"chat.memoryRoom.recheck\"",
+   "identity": "1-22",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.runtime.list()",
+    "call mnemo.runtime.otherApps()",
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "resolve mnemo.runtime.list",
+    "resolve mnemo.runtime.otherApps",
+    "resolve mnemo.model.getSystemRam",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "cancelled",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"chat.memoryRoom.cancel\"",
+   "identity": "1-22",
+   "journal": [
+    "setTimeout 0",
+    "prop onClose({\"_reactName\":\"onClick\",\"_targetInst\":null,\"type\":\"click\",\"nativeEvent\":{\"isTrusted\":false},\"target\":\"<BUTTON>\",\"currentTarget\":\"<BUTTON>\",\"eventPhase\":3,\"bubbles\":true,\"cancelable\":true,\"timeStamp\":1796895000000,\"defaultPrevented\":false,\"isTrusted\":false,\"view\":null,\"detail\":1,\"screenX\":0,\"screenY\":0,\"clientX\":0,\"clientY\":0,\"pageX\":0,\"pageY\":0,\"ctrlKey\":false,\"shiftKey\":false,\"altKey\":false,\"metaKey\":false,\"getModifierState\":\"ƒ\",\"button\":0,\"buttons\":0,\"relatedTarget\":null,\"movementX\":0,\"movementY\":0,\"isDefaultPrevented\":\"ƒ\",\"isPropagationStopped\":\"ƒ\"})",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "caller only, unreadable memory, a throw": [
+  {
+   "label": "thrown, no readout",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 12000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center;",
+    "width: 320px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "font-size: 9px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;",
+    "font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-secondary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-violet, #7c4dff); box-shadow: none; animation: none;",
+    "margin-left: auto; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--accent-danger-text, #f87171);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-danger-text, #f87171); box-shadow: none; animation: none;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-muted);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--border-active); box-shadow: none; animation: none;",
+    "margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--accent-danger-text, #f87171);",
+    "display: flex; justify-content: flex-end; margin-top: 12px;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); color: var(--accent-violet, #7c4dff); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#8\"><span style=\"#9\"></span> chat.modelLoadLoad</div><div style=\"#10\"><span style=\"#11\"></span> chat.modelLoadActivate</div><div style=\"#12\">spawn died</div><div style=\"#13\"><button type=\"button\" style=\"#14\">chat.modelLoadClose</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "reject mnemo.model.getSystemRam no ram",
+    "reject mnemo.runtime.list no list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [LOCAL-LOAD] free memory unreadable — the load is not blocked on it {}",
+    "console.warn [LOCAL-LOAD] resident models unreadable — nothing counted as reclaimable {}",
+    "call mnemo.model.warmLocal(\"ministral-3b\")",
+    "setTimeout 300000",
+    "reject mnemo.model.warmLocal spawn died",
+    "clearTimeout (setTimeout 300000)",
+    "prop onSettled({\"loaded\":false,\"error\":\"spawn died\"})"
+   ]
+  }
+ ],
+ "caller only, loaded, odd readings": [
+  {
+   "label": "loaded, no figures",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 12000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center;",
+    "width: 320px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "font-size: 9px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;",
+    "font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-secondary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-violet, #7c4dff); box-shadow: none; animation: none;",
+    "display: flex; justify-content: flex-end; margin-top: 12px;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); color: var(--accent-violet, #7c4dff); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadLoad</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadActivate</div><div style=\"#7\"><button type=\"button\" style=\"#8\">chat.modelLoadClose</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-13",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "resolve mnemo.runtime.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.warmLocal(\"ministral-3b\")",
+    "setTimeout 300000",
+    "resolve mnemo.model.warmLocal",
+    "clearTimeout (setTimeout 300000)",
+    "prop onSettled({\"loaded\":true,\"error\":null})",
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 1600"
+   ]
+  },
+  {
+   "label": "done",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-13",
+   "journal": [
+    "prop onDone(\"ministral-3b\")"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "clearTimeout (setTimeout 1600)"
+   ]
+  }
+ ],
+ "the load times out": [
+  {
+   "label": "loading, fallback words",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 12000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center;",
+    "width: 320px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "font-size: 9px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;",
+    "font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-secondary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-violet, #7c4dff); box-shadow: none; animation: none;",
+    "margin-left: auto; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-primary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 55%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent-violet, #7c4dff) 60%, transparent); animation: mnemoTipFade 900ms ease-in-out infinite alternate;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-muted);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--border-active); box-shadow: none; animation: none;",
+    "margin-top: 10px; font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; display: flex; gap: 12px;",
+    "color: var(--text-secondary);",
+    "display: flex; justify-content: flex-end; margin-top: 12px;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: wait; background: transparent; box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-muted); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">Loading local model</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> Memory check<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#8\"><span style=\"#9\"></span> Loading the model</div><div style=\"#10\"><span style=\"#11\"></span> Activation</div><div style=\"#12\"><span>Occupied: <span style=\"#13\">8.0 GB</span></span><span>Available: <span style=\"#13\">8.0 GB</span></span></div><div style=\"#14\"><button type=\"button\" disabled=\"\" style=\"#15\">Working…</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-19",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "resolve mnemo.runtime.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.saveConfig({\"llmModel\":\"ministral-3b\"})",
+    "resolve mnemo.model.saveConfig",
+    "call mnemo.model.reloadConfig()",
+    "resolve mnemo.model.reloadConfig",
+    "call mnemo.model.warmLocal(\"ministral-3b\")",
+    "setTimeout 300000"
+   ]
+  },
+  {
+   "label": "timed out, fallback words",
+   "styles": [
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--accent-danger-text, #f87171);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-danger-text, #f87171); box-shadow: none; animation: none;",
+    "margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--accent-danger-text, #f87171);",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); color: var(--accent-violet, #7c4dff); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">Loading local model</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> Memory check<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#16\"><span style=\"#17\"></span> Loading the model</div><div style=\"#10\"><span style=\"#11\"></span> Activation</div><div style=\"#18\">Timed out waiting for the model to load.</div><div style=\"#14\"><button type=\"button\" style=\"#19\">Close</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-12,20,18-19",
+   "journal": [
+    "clearTimeout (setTimeout 300000)"
+   ]
+  }
+ ],
+ "unmounted while loading, and after the load": [
+  {
+   "label": "unmounted mid-load",
+   "styles": [],
+   "dom": "<div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "resolve mnemo.runtime.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.saveConfig({\"llmModel\":\"ministral-3b\"})",
+    "resolve mnemo.model.saveConfig",
+    "call mnemo.model.reloadConfig()",
+    "resolve mnemo.model.reloadConfig",
+    "call mnemo.model.warmLocal(\"ministral-3b\")",
+    "setTimeout 300000",
+    "resolve mnemo.model.warmLocal",
+    "clearTimeout (setTimeout 300000)"
+   ]
+  },
+  {
+   "label": "second, done",
+   "styles": [
+    "position: fixed; inset: 0px; z-index: 12000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center;",
+    "width: 320px; max-width: 92vw; max-height: 86vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);",
+    "font-size: 9px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;",
+    "font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;",
+    "display: flex; align-items: center; gap: 8px; padding: 4px 0px; font-size: 11.5px; color: var(--text-secondary);",
+    "width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent-violet, #7c4dff); box-shadow: none; animation: none;",
+    "margin-left: auto; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums;",
+    "margin-top: 10px; font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; display: flex; gap: 12px;",
+    "color: var(--text-secondary);",
+    "display: flex; justify-content: flex-end; margin-top: 12px;",
+    "padding: 4px 12px; border-radius: 6px; border: medium; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; background: color-mix(in srgb, var(--accent-violet, #7c4dff) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-violet, #7c4dff) 40%, transparent); color: var(--accent-violet, #7c4dff); transition: background 150ms, box-shadow 150ms, color 150ms;"
+   ],
+   "dom": "<div></div><div></div><div style=\"#1\"><div style=\"#2\"><div style=\"#3\">chat.modelLoadTitle</div><div style=\"#4\">Ministral 3B</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadCheck<span style=\"#7\">≥ 4.0 GB</span></div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadLoad</div><div style=\"#5\"><span style=\"#6\"></span> chat.modelLoadActivate</div><div style=\"#8\"><span>chat.modelLoadOccupied: <span style=\"#9\">8.0 GB</span></span><span>chat.modelLoadAvailable: <span style=\"#9\">8.0 GB</span></span></div><div style=\"#10\"><button type=\"button\" style=\"#11\">chat.modelLoadClose</button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-20",
+   "journal": [
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "call mnemo.runtime.list()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "resolve mnemo.runtime.list",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.model.saveConfig({\"llmModel\":\"ministral-3b\"})",
+    "resolve mnemo.model.saveConfig",
+    "call mnemo.model.reloadConfig()",
+    "resolve mnemo.model.reloadConfig",
+    "call mnemo.model.warmLocal(\"ministral-3b\")",
+    "setTimeout 300000",
+    "resolve mnemo.model.warmLocal",
+    "clearTimeout (setTimeout 300000)",
+    "window.dispatch mnemo:modelChanged {\"llmModel\":\"ministral-3b\"}",
+    "call mnemo.model.getSystemRam()",
+    "setTimeout 15000",
+    "resolve mnemo.model.getSystemRam",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 1600"
+   ]
+  },
+  {
+   "label": "unmounted during the hold",
+   "styles": [],
+   "dom": "<div></div><div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-2",
+   "journal": [
+    "clearTimeout (setTimeout 1600)"
+   ]
+  }
+ ]
+}

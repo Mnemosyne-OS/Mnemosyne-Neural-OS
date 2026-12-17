@@ -1,0 +1,1050 @@
+{
+ "nothing said": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "recurrence": {
+        "kind": "weekly",
+        "weekdays": [
+         1
+        ]
+       },
+       "recurrenceUntil": 1803240000000,
+       "exdates": [
+        "2027-01-04"
+       ],
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "an unknown appointment": {
+  "ok": false,
+  "journal": [
+   [
+    "mutateAgenda",
+    "same file"
+   ]
+  ]
+ },
+ "title trimmed": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Doctor",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "blank title keeps the old one": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "texts set": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "new notes",
+       "location": "Room 2",
+       "color": "#abcdef"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "texts cleared": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "allDay": true,
+       "recurrence": {
+        "kind": "weekly",
+        "weekdays": [
+         1
+        ]
+       },
+       "recurrenceUntil": 1803240000000,
+       "exdates": [
+        "2027-01-04"
+       ],
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "start moved past the end: the end goes": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800010800000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "end cleared": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "end set before the start": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "end set": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800018000000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "all day set": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "allDay": true
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "all day cleared": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "recurrence": {
+        "kind": "weekly",
+        "weekdays": [
+         1
+        ]
+       },
+       "recurrenceUntil": 1803240000000,
+       "exdates": [
+        "2027-01-04"
+       ],
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "series set": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "recurrence": {
+        "kind": "daily"
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "series cleared, its end and exceptions go": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "series cleared while its end is set in the same edit": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       },
+       "recurrenceUntil": 1801800000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "simple kind cleared, the rule stays: exceptions kept": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "exdates": [
+        "2027-01-04"
+       ],
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       },
+       "rrule": "FREQ=WEEKLY;BYDAY=MO"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "rule set": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "rrule": "FREQ=DAILY;INTERVAL=2"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "rule cleared, no simple kind": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "end date set": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "recurrence": {
+        "kind": "daily"
+       },
+       "recurrenceUntil": 1800180000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "end date cleared": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "recurrence": {
+        "kind": "weekly",
+        "weekdays": [
+         1
+        ]
+       },
+       "exdates": [
+        "2027-01-04"
+       ],
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "prep tasks set": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "linkedTaskIds": [
+        "a",
+        "b"
+       ]
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "prep tasks cleared": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "recurrence": {
+        "kind": "weekly",
+        "weekdays": [
+         1
+        ]
+       },
+       "recurrenceUntil": 1803240000000,
+       "exdates": [
+        "2027-01-04"
+       ],
+       "alarm": {
+        "minutesBefore": 15,
+        "enabled": true,
+        "rings": 2
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "reminder cleared": {
+  "ok": true,
+  "journal": [
+   [
+    "acknowledgeAgendaRing",
+    "e"
+   ],
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "recurrence": {
+        "kind": "weekly",
+        "weekdays": [
+         1
+        ]
+       },
+       "recurrenceUntil": 1803240000000,
+       "exdates": [
+        "2027-01-04"
+       ],
+       "linkedTaskIds": [
+        "t1"
+       ]
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "reminder retuned, clamped": {
+  "ok": true,
+  "journal": [
+   [
+    "acknowledgeAgendaRing",
+    "e"
+   ],
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "description": "old notes",
+       "location": "Old room",
+       "color": "#123456",
+       "allDay": true,
+       "recurrence": {
+        "kind": "weekly",
+        "weekdays": [
+         1
+        ]
+       },
+       "recurrenceUntil": 1803240000000,
+       "exdates": [
+        "2027-01-04"
+       ],
+       "linkedTaskIds": [
+        "t1"
+       ],
+       "alarm": {
+        "minutesBefore": 10080,
+        "enabled": true,
+        "rings": 2
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "reminder made": {
+  "ok": true,
+  "journal": [
+   [
+    "acknowledgeAgendaRing",
+    "e"
+   ],
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "alarm": {
+        "minutesBefore": 30,
+        "enabled": true,
+        "sound": true,
+        "ring": "chime",
+        "volume": 0.7,
+        "ringSeconds": 4,
+        "lastFiredKey": null,
+        "snoozedUntil": null,
+        "snoozedKey": null
+       }
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "google, what it owns: pending": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Renamed",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "sourceId": "google:primary:x",
+       "syncPending": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "google, what the person owns: not pending": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "sourceId": "google:primary:x",
+       "color": "#fff000"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "caldav occurrence: never pending": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Renamed",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "sourceId": "caldav:c1:%2Fcal%2Fa.ics:uid#20270101"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "ics: never pending": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "sourceId": "ics:s1:k",
+       "location": "Elsewhere"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "caldav, start moved: pending": {
+  "ok": true,
+  "journal": [
+   [
+    "mutateAgenda",
+    {
+     "events": [
+      {
+       "id": "other",
+       "title": "Other",
+       "startAt": 1800003600000,
+       "endAt": 1800007200000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1799996400000
+      },
+      {
+       "id": "e",
+       "title": "Dentist",
+       "startAt": 1800108000000,
+       "endAt": 1800111600000,
+       "createdAt": 1799996400000,
+       "updatedAt": 1800000000000,
+       "sourceId": "caldav:c1:%2Fcal%2Fa.ics:uid",
+       "syncPending": 1800000000000
+      }
+     ]
+    }
+   ]
+  ]
+ }
+}

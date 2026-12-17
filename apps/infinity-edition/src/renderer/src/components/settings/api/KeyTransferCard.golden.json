@@ -1,0 +1,463 @@
+{
+ "the store and the file": [
+  {
+   "label": "reading",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--accent-warning-text);\">api.keyTransfer.statusFailed</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":false,\"error\":\"NO_STORE\"}",
+    "clearTimeout ",
+    "console.error [KeyTransferCard] status refused: NO_STORE"
+   ]
+  },
+  {
+   "label": "refused",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--accent-warning-text);\">api.keyTransfer.statusFailed</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": []
+  },
+  {
+   "label": "refused, no data",
+   "html": "<div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--accent-warning-text);\">api.keyTransfer.statusFailed</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true}",
+    "clearTimeout ",
+    "console.error [KeyTransferCard] status refused: undefined"
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--accent-warning-text);\">api.keyTransfer.statusFailed</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "reject mnemo.keys.transferStatus -> \"ipc gone\"",
+    "clearTimeout ",
+    "console.error [KeyTransferCard] status failed: \"[Error ipc gone]\""
+   ]
+  },
+  {
+   "label": "locked",
+   "html": "<div></div><div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--accent-warning-text);\">api.keyTransfer.locked</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"unreadable\",\"providers\":[],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "none",
+   "html": "<div></div><div></div><div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.none</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"none\",\"providers\":[],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the HF token alone",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"Hugging Face\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"none\",\"providers\":[],\"hf\":true,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "keys and HF, a file sealed here",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic, Hugging Face\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFromMachine {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":true,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"machine\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "a file under a passphrase",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "a file without a date",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileUnreadable</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"x\",\"createdAt\":null,\"seal\":null},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "a file with a bad date",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileUnreadable</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"x\",\"createdAt\":\"not a date\",\"seal\":\"machine\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "export: here, for another computer, refused, thrown": [
+  {
+   "label": "exported here",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.exported {\"count\":3}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferExport(\"\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferExport -> {\"success\":true,\"data\":{\"path\":\"p\",\"seal\":\"machine\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":true}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "for another computer: the passphrase",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\" disabled=\"\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"true\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.exported {\"count\":3}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "too short: not exportable",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"short\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\" disabled=\"\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"true\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.exported {\"count\":3}</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\"short\""
+   ]
+  },
+  {
+   "label": "refused: too short",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"a long enough phrase\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"true\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.PASSPHRASE_TOO_SHORT {\"min\":12}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferExport(\"a long enough phrase\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferExport -> {\"success\":false,\"error\":\"PASSPHRASE_TOO_SHORT\"}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"a long enough phrase\""
+   ]
+  },
+  {
+   "label": "exported under a passphrase: cleared",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.exported {\"count\":1}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferExport(\"a long enough phrase\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferExport -> {\"success\":true,\"data\":{\"path\":\"p\",\"seal\":\"passphrase\",\"providers\":[\"openai\"],\"hf\":false}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "save refused with its cause",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.SAVE_REFUSED {\"code\":\"EACCES denied\"}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferExport(\"\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferExport -> {\"success\":false,\"error\":\"SAVE_REFUSED: EACCES denied\"}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "an unknown code",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.generic {\"error\":\"WRITE_FAILED: disk\"}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferExport(\"\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferExport -> {\"success\":false,\"error\":\"WRITE_FAILED: disk\"}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "no code",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.generic {\"error\":\"?\"}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferExport(\"\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferExport -> {\"success\":false}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.generic {\"error\":\"export gone\"}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferExport(\"\")",
+    "setTimeout 30000",
+    "reject mnemo.keys.transferExport -> \"export gone\"",
+    "clearTimeout ",
+    "console.error [KeyTransferCard] export failed: \"[Error export gone]\"",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":null,\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the passphrase toggled off and on",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.generic {\"error\":\"export gone\"}</span></div></div>",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.generic {\"error\":\"export gone\"}</span></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "import and delete": [
+  {
+   "label": "a file under a passphrase: the field, import disabled",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"\"><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "wrong passphrase",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"x\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.WRONG_PASSPHRASE {\"min\":12}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferImport(\"x\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferImport -> {\"success\":false,\"error\":\"WRONG_PASSPHRASE\"}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"x\""
+   ]
+  },
+  {
+   "label": "imported, HF refused, the file deleted",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\" disabled=\"\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.imported {\"written\":2,\"kept\":1} · api.keyTransfer.hfRefused · api.keyTransfer.deleted</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferImport(\"x\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferImport -> {\"success\":true,\"data\":{\"written\":[\"openai\",\"anthropic\"],\"kept\":[\"mistral\"],\"hf\":\"refused\",\"fileDeleted\":true}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "all kept, HF kept",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\" disabled=\"\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.imported {\"written\":0,\"kept\":2}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferImport(\"x\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferImport -> {\"success\":true,\"data\":{\"written\":[],\"kept\":[\"openai\"],\"hf\":\"kept\",\"fileDeleted\":false}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "HF imported",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 0.5;\" disabled=\"\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.imported {\"written\":2,\"kept\":0}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferImport(\"x\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferImport -> {\"success\":true,\"data\":{\"written\":[\"openai\"],\"kept\":[],\"hf\":\"imported\",\"fileDeleted\":false}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"x\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.generic {\"error\":\"import gone\"}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferImport(\"x\")",
+    "setTimeout 30000",
+    "reject mnemo.keys.transferImport -> \"import gone\"",
+    "clearTimeout ",
+    "console.error [KeyTransferCard] import failed: \"[Error import gone]\"",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"x\""
+   ]
+  },
+  {
+   "label": "delete refused",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"x\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.NO_FILE {\"min\":12}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferDelete()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferDelete -> {\"success\":false,\"error\":\"NO_FILE\"}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"x\""
+   ]
+  },
+  {
+   "label": "deleted",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"x\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.deleted</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferDelete()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferDelete -> {\"success\":true}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"passphrase\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"x\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFrom {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><input type=\"password\" autocomplete=\"new-password\" placeholder=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" aria-label=\"api.keyTransfer.passphrase {&quot;min&quot;:12}\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12.5px; cursor: text; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); flex: 1 1 200px; min-width: 0px; box-sizing: border-box;\" value=\"x\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--accent-danger-text); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent);\">api.keyTransfer.delete</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-success-text);\">api.keyTransfer.deleted</span></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\"x\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "a file sealed here; a locked store": [
+  {
+   "label": "sealed here: imported without a passphrase, refused",
+   "html": "<div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.saved {\"list\":\"OpenAI, Anthropic\"}</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFromMachine {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 1;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.OTHER_MACHINE {\"min\":12}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"machine\"},\"minPassphrase\":12}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferImport(\"\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferImport -> {\"success\":false,\"error\":\"OTHER_MACHINE\"}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"readable\",\"providers\":[\"openai\",\"anthropic\"],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"machine\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "locked: export disabled, import refused",
+   "html": "<div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--accent-warning-text);\">api.keyTransfer.locked</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFromMachine {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 0.5;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.KEYS_LOCKED {\"min\":12}</span></div></div>",
+   "journal": [
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"unreadable\",\"providers\":[],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"machine\"},\"minPassphrase\":12}}",
+    "clearTimeout ",
+    "call mnemo.keys.transferImport(\"\")",
+    "setTimeout 30000",
+    "settle mnemo.keys.transferImport -> {\"success\":false,\"error\":\"KEYS_LOCKED\"}",
+    "clearTimeout ",
+    "call mnemo.keys.transferStatus()",
+    "setTimeout 15000",
+    "settle mnemo.keys.transferStatus -> {\"success\":true,\"data\":{\"store\":\"unreadable\",\"providers\":[],\"hf\":false,\"secure\":true,\"file\":{\"path\":\"C:/k/keys.mnemokeys\",\"createdAt\":\"2026-05-30T08:15:00Z\",\"seal\":\"machine\"},\"minPassphrase\":12}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div><div data-testid=\"key-transfer-card\" style=\"display: flex; flex-direction: column; gap: 8px;\"><div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\"><div style=\"flex: 1 1 240px; min-width: 0px; display: flex; flex-direction: column; gap: 3px;\"><span data-testid=\"key-transfer-store\" style=\"font-size: 11px; color: var(--accent-warning-text);\">api.keyTransfer.locked</span><span data-testid=\"key-transfer-file\" style=\"font-size: 11px; color: var(--text-muted);\">api.keyTransfer.fileFromMachine {\"date\":\"5/30/2026, 4:15:00 AM\"}</span></div><div style=\"flex: 1 1 340px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;\"><button type=\"button\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--accent-success-text) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent-success-text) 60%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); font-weight: 600; opacity: 1;\">api.keyTransfer.import</button><button type=\"button\" disabled=\"\" style=\"padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 7%, transparent); border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent); opacity: 0.5;\">api.keyTransfer.export</button><button type=\"button\" aria-pressed=\"false\" style=\"background: none; border: medium; padding: 4px 2px; cursor: pointer; font-size: 11px; color: var(--text-muted); text-decoration: underline;\">api.keyTransfer.otherComputer</button></div></div><span role=\"status\" data-testid=\"key-transfer-result\" style=\"font-size: 11px; color: var(--accent-danger-text);\">api.keyTransfer.err.KEYS_LOCKED {\"min\":12}</span></div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

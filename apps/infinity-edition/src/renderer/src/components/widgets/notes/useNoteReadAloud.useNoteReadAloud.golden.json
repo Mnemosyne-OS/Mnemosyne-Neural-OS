@@ -1,0 +1,3750 @@
+{
+ "probe: the OS voice, ready sidecars, one probe refused, one thrown": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] TTS engine probe failed:",
+     "kokoro",
+     "Error: down"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "probe: no OS voice, nothing ready": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "engines": [],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "probe: the stored choice is warmed": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "xtts"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] TTS warm failed:",
+     "xtts",
+     "Error: cold"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "probe: the stored choice is not ready": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "probe: the stored choice is the OS voice": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "probe: unmounted before it answers, the stored choice never warmed": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [],
+    "probing": true,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ]
+   ]
+  },
+  {
+   "step": "unmount early",
+   "state": {
+    "engines": [],
+    "probing": true,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "release status",
+   "state": {
+    "engines": [],
+    "probing": true,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "choose: a sidecar warmed, a warm that fails, the OS voice, storage refusing": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "choose piper",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [
+    "play"
+   ],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_read_engine",
+     "piper"
+    ],
+    [
+     "tts.localWarm",
+     "piper"
+    ]
+   ]
+  },
+  {
+   "step": "choose xtts",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [
+    "play"
+   ],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_read_engine",
+     "xtts"
+    ],
+    [
+     "tts.localWarm",
+     "xtts"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] TTS warm failed:",
+     "xtts",
+     "Error: cold"
+    ]
+   ]
+  },
+  {
+   "step": "choose system",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [
+    "play"
+   ],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_read_engine",
+     "system"
+    ]
+   ]
+  },
+  {
+   "step": "storage refuses",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "choose piper",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [
+    "play"
+   ],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_read_engine",
+     "piper"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Could not persist the read-aloud engine:",
+     "Error: quota"
+    ],
+    [
+     "tts.localWarm",
+     "piper"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] TTS warm failed:",
+     "piper",
+     "Error: cold"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "storage that cannot be read": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "OS voice: a note in a known language, utterances ending": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"# Titre\\n\\nPremier paragraphe.\\n\\n\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     1774
+    ],
+    [
+     "speak",
+     "Titre Premier paragraphe. Second paragraphe. Phrase numéro 0 qui dure un peu pour remplir le morceau. Phrase numéro 1 qui dure un peu pour remplir le morceau. Phrase numéro 2 qui dure un peu pour remplir le morceau. Phrase numéro 3 qui dure un peu pour remplir le morceau. Phrase numéro 4 qui dure un peu pour remplir le morceau. Phrase numéro 5 qui dure un peu pour remplir le morceau.",
+     0.8,
+     "Amélie",
+     "FR-fr"
+    ],
+    [
+     "speak",
+     "Phrase numéro 6 qui dure un peu pour remplir le morceau. Phrase numéro 7 qui dure un peu pour remplir le morceau. Phrase numéro 8 qui dure un peu pour remplir le morceau. Phrase numéro 9 qui dure un peu pour remplir le morceau. Phrase numéro 10 qui dure un peu pour remplir le morceau. Phrase numéro 11 qui dure un peu pour remplir le morceau.",
+     0.8,
+     "Amélie",
+     "FR-fr"
+    ],
+    [
+     "speak",
+     "Phrase numéro 12 qui dure un peu pour remplir le morceau. Phrase numéro 13 qui dure un peu pour remplir le morceau. Phrase numéro 14 qui dure un peu pour remplir le morceau. Phrase numéro 15 qui dure un peu pour remplir le morceau. Phrase numéro 16 qui dure un peu pour remplir le morceau. Phrase numéro 17 qui dure un peu pour remplir le morceau.",
+     0.8,
+     "Amélie",
+     "FR-fr"
+    ],
+    [
+     "speak",
+     "Phrase numéro 18 qui dure un peu pour remplir le morceau. Phrase numéro 19 qui dure un peu pour remplir le morceau. Phrase numéro 20 qui dure un peu pour remplir le morceau. Phrase numéro 21 qui dure un peu pour remplir le morceau. Phrase numéro 22 qui dure un peu pour remplir le morceau. Phrase numéro 23 qui dure un peu pour remplir le morceau.",
+     0.8,
+     "Amélie",
+     "FR-fr"
+    ],
+    [
+     "speak",
+     "Phrase numéro 24 qui dure un peu pour remplir le morceau. Phrase numéro 25 qui dure un peu pour remplir le morceau. Phrase numéro 26 qui dure un peu pour remplir le morceau. Phrase numéro 27 qui dure un peu pour remplir le morceau. Phrase numéro 28 qui dure un peu pour remplir le morceau. Phrase numéro 29 qui dure un peu pour remplir le morceau.",
+     0.8,
+     "Amélie",
+     "FR-fr"
+    ]
+   ]
+  },
+  {
+   "step": "utterance 0 onend",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "utterance 1 onerror",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "the rest end",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "OS voice: language without a voice; a stopped read ignores its endings": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Guten Tag.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "playing",
+    "error": null,
+    "langFallback": "de",
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     10
+    ],
+    [
+     "speak",
+     "Guten Tag.",
+     0.8,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "stop",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": "de",
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "utterance 0 onend",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": "de",
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "OS voice: no language, nothing to say, markdown only": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Bonjour.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     8
+    ],
+    [
+     "speak",
+     "Bonjour.",
+     0.8,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "step": "utterance 0 onend",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "play \"   \"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "play \"---\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "OS voice missing at play time": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Bonjour.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "system",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "detectNoteLanguage",
+     8
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "local: two units played one ahead, an empty unit skipped, to the end": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Un.\\n\\nDeux.\\n\\nTrois.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     16
+    ],
+    [
+     "readLocalVoice",
+     "kokoro"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "kokoro",
+      "text": "Un. Deux. Trois.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "source 0 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "source 1 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ]
+   ]
+  }
+ ],
+ "local: no speakable unit": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"...\\n\\n---\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "local: a synthesis refused": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Un.\\n\\nDeux.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     9
+    ],
+    [
+     "readLocalVoice",
+     "kokoro"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "kokoro",
+      "text": "Un. Deux.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "source 0 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ]
+   ]
+  }
+ ],
+ "local: stopped while a unit plays, a stop that throws, then while a synthesis is held": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Un.\\n\\nDeux.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     9
+    ],
+    [
+     "readLocalVoice",
+     "kokoro"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "kokoro",
+      "text": "Un. Deux.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "stop throws",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "stop",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ]
+   ]
+  },
+  {
+   "step": "source 0 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Trois.\\n\\nQuatre.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "loading",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 0,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     14
+    ],
+    [
+     "readLocalVoice",
+     "kokoro"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "kokoro",
+      "text": "Trois. Quatre.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ]
+   ]
+  },
+  {
+   "step": "stop",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  },
+  {
+   "step": "release synth",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ]
+   ]
+  }
+ ],
+ "local: a cloning engine speaks the note language, or falls back": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "xtts"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Hello.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "xtts"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "xtts",
+      "text": "Hello.",
+      "voice": "en",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "source 0 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "german",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "play \"Hallo.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "playing",
+    "error": null,
+    "langFallback": "de",
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "xtts"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "xtts",
+      "text": "Hallo.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "source 1 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "xtts",
+    "state": "idle",
+    "error": null,
+    "langFallback": "de",
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ]
+   ]
+  }
+ ],
+ "local: Piper finds an installed voice, none, a refusal, a throw, already the right one": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "piper"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Hello.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "piper"
+    ],
+    [
+     "tts.piperInstalled"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "piper",
+      "text": "Hello.",
+      "voice": "EN_us-lessac",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "source 0 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Hello.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "playing",
+    "error": null,
+    "langFallback": "en",
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "piper"
+    ],
+    [
+     "tts.piperInstalled"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "piper",
+      "text": "Hello.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     1
+    ]
+   ]
+  },
+  {
+   "step": "source 1 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": "en",
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Hello.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "playing",
+    "error": null,
+    "langFallback": "en",
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "piper"
+    ],
+    [
+     "tts.piperInstalled"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "piper",
+      "text": "Hello.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     2
+    ]
+   ]
+  },
+  {
+   "step": "source 2 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": "en",
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Hello.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "piper"
+    ],
+    [
+     "tts.piperInstalled"
+    ],
+    [
+     "console.warn",
+     "[NotesApp] Piper installed-voices lookup failed:",
+     "Error: ipc"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "piper",
+      "text": "Hello.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     3
+    ]
+   ]
+  },
+  {
+   "step": "source 3 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "french voice, french note",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "play \"Bonjour.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ],
+    [
+     "detectNoteLanguage",
+     8
+    ],
+    [
+     "readLocalVoice",
+     "piper"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "piper",
+      "text": "Bonjour.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     4
+    ]
+   ]
+  },
+  {
+   "step": "source 4 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ]
+   ]
+  }
+ ],
+ "local: a newer play while Piper is looked up": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "piper"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Hello.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "loading",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "piper"
+    ],
+    [
+     "tts.piperInstalled"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Again.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "playing",
+    "error": null,
+    "langFallback": "en",
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "piper"
+    ],
+    [
+     "tts.piperInstalled"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "piper",
+      "text": "Again.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "release piper",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "playing",
+    "error": null,
+    "langFallback": "en",
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "source 0 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "piper",
+    "state": "idle",
+    "error": null,
+    "langFallback": "en",
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ]
+   ]
+  }
+ ],
+ "local: a kokoro voice keeps its own voice whatever the language": [
+  {
+   "step": "mount",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "tts.localStatus",
+     "piper"
+    ],
+    [
+     "tts.localStatus",
+     "xtts"
+    ],
+    [
+     "tts.localStatus",
+     "kokoro"
+    ],
+    [
+     "tts.localWarm",
+     "kokoro"
+    ]
+   ]
+  },
+  {
+   "step": "play \"Hello.\"",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "playing",
+    "error": null,
+    "langFallback": null,
+    "progress": {
+     "done": 1,
+     "total": 1
+    }
+   },
+   "changed": [],
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "detectNoteLanguage",
+     6
+    ],
+    [
+     "readLocalVoice",
+     "kokoro"
+    ],
+    [
+     "synthesizeUnit",
+     {
+      "engine": "kokoro",
+      "text": "Hello.",
+      "voice": "fr_FR-siwis-medium",
+      "speed": 1.1
+     }
+    ],
+    [
+     "decodePcm",
+     "PCM"
+    ],
+    [
+     "createBuffer",
+     1,
+     4,
+     24000
+    ],
+    [
+     "buffer.set",
+     4
+    ],
+    [
+     "src.connect"
+    ],
+    [
+     "gain.connect"
+    ],
+    [
+     "src.start",
+     0
+    ]
+   ]
+  },
+  {
+   "step": "source 0 ended",
+   "state": {
+    "engines": [
+     {
+      "id": "system",
+      "name": "system"
+     },
+     {
+      "id": "piper",
+      "name": "Piper"
+     },
+     {
+      "id": "xtts",
+      "name": "XTTS"
+     },
+     {
+      "id": "kokoro",
+      "name": "Kokoro"
+     }
+    ],
+    "probing": false,
+    "engineId": "kokoro",
+    "state": "idle",
+    "error": null,
+    "langFallback": null,
+    "progress": null
+   },
+   "changed": [],
+   "journal": [
+    [
+     "gain.disconnect"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "speechSynthesis.cancel"
+    ],
+    [
+     "src.stop"
+    ]
+   ]
+  }
+ ]
+}

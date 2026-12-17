@@ -1,0 +1,812 @@
+{
+ "the token walk: the guide, refused saves, a save with a warning": [
+  {
+   "label": "loading",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"\"><button type=\"button\" disabled=\"\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":false,\"savedAt\":null,\"seal\":\"sealed\"},\"account\":null,\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "no token: the walk",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"\"><button type=\"button\" disabled=\"\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "the guide opened twice, once refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"\"><button type=\"button\" disabled=\"\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.openExternal(\"https://www.notion.so/developers/tokens\")",
+    "call mnemo.openExternal(\"https://www.notion.so/developers/tokens\")",
+    "reject mnemo.openExternal -> \"no browser\"",
+    "console.warn [Notion] guide link failed: \"[Error no browser]\"",
+    "settle mnemo.openExternal -> undefined"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "typed",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"ntn secret\"><button type=\"button\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\"ntn secret\""
+   ]
+  },
+  {
+   "label": "refused: whitespace",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: The token has spaces in it: copy it again.</div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"ntn secret\"><button type=\"button\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.notion.setToken(\"ntn secret\")",
+    "setTimeout 15000",
+    "settle mnemo.notion.setToken -> {\"success\":false,\"error\":\"HAS_WHITESPACE\"}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"ntn secret\""
+   ]
+  },
+  {
+   "label": "refused: an unknown code",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: SOMETHING_NEW</div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"ntn secret\"><button type=\"button\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.notion.setToken(\"ntn secret\")",
+    "setTimeout 15000",
+    "settle mnemo.notion.setToken -> {\"success\":false,\"error\":\"SOMETHING_NEW\"}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"ntn secret\""
+   ]
+  },
+  {
+   "label": "refused: no code",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: The token could not be sealed on this machine.</div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"ntn secret\"><button type=\"button\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.notion.setToken(\"ntn secret\")",
+    "setTimeout 15000",
+    "settle mnemo.notion.setToken -> {\"success\":false}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"ntn secret\""
+   ]
+  },
+  {
+   "label": "refused: thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: seal channel gone</div><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"ntn secret\"><button type=\"button\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.notion.setToken(\"ntn secret\")",
+    "setTimeout 15000",
+    "reject mnemo.notion.setToken -> \"seal channel gone\"",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"ntn secret\""
+   ]
+  },
+  {
+   "label": "saved with a warning: the field emptied, the token shown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"\"><button type=\"button\" disabled=\"\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.notion.setToken(\"ntn secret\")",
+    "setTimeout 15000",
+    "settle mnemo.notion.setToken -> {\"success\":true,\"data\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\",\"warning\":\"UNEXPECTED_SHAPE\"}}",
+    "clearTimeout ",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":false,\"savedAt\":null,\"seal\":\"sealed\"},\"account\":null,\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"\"><button type=\"button\" disabled=\"\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress"
+   ]
+  }
+ ],
+ "the token states": [
+  {
+   "label": "a named account",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "a workspace only",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Atelier.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":null,\"workspace\":\"Atelier\",\"type\":\"bot\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "no name at all",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Token accepted by Notion.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":null,\"workspace\":null,\"type\":null},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "unauthorized",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Notion refuses this token: it expired or was revoked. Create a new one.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":false,\"error\":\"UNAUTHORIZED\",\"detail\":\"\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "the network",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Notion could not be reached. Check the connection.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":false,\"error\":\"NETWORK\",\"detail\":\"ENOTFOUND\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "a timeout",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Notion could not be reached. Check the connection.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":false,\"error\":\"TIMEOUT\",\"detail\":\"\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "something else",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Notion did not answer as expected: HTTP 500</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":false,\"error\":\"REFUSED\",\"detail\":\"HTTP 500\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "plaintext, no date",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">This machine cannot seal the token: it is stored readable on disk.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":null,\"seal\":\"plaintext\"},\"account\":null,\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "the status refused",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: NO_SAFE</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":false,\"error\":\"NO_SAFE\"}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the status refused, no code",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: STATUS_FAILED</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "the status thrown",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: ipc gone</div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "reject mnemo.notion.status -> \"ipc gone\"",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "checking: nothing yet",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><p style=\"font-size: 11px; color: var(--text-muted);\">Looking for a saved token…</p></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")"
+   ]
+  },
+  {
+   "label": "checked",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress"
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "forgetting the token": [
+  {
+   "label": "refused",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: LOCKED</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.notion.removeToken()",
+    "setTimeout 15000",
+    "settle mnemo.notion.removeToken -> {\"success\":false,\"error\":\"LOCKED\"}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "refused, no code",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: REMOVE_FAILED</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.removeToken()",
+    "setTimeout 15000",
+    "settle mnemo.notion.removeToken -> {\"success\":false}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: remove gone</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.removeToken()",
+    "setTimeout 15000",
+    "reject mnemo.notion.removeToken -> \"remove gone\"",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "forgotten: the walk again",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"\"><button type=\"button\" disabled=\"\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [
+    "call mnemo.notion.removeToken()",
+    "setTimeout 15000",
+    "settle mnemo.notion.removeToken -> {\"success\":true}",
+    "clearTimeout ",
+    "call mnemo.notion.status({\"verify\":false})",
+    "setTimeout 15000",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":false,\"savedAt\":null,\"seal\":\"sealed\"},\"account\":null,\"lastImport\":null,\"running\":null}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><ol data-testid=\"notion-token-steps\" style=\"margin: 0px; padding-left: 22px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);\"><li style=\"margin: 3px 0px;\"><button type=\"button\">Open Notion's token page<span aria-hidden=\"true\"> ↗</span></button></li><li style=\"margin: 3px 0px;\">New token: a name, then the workspace.</li><li style=\"margin: 3px 0px;\">Tick « Notion API ». Expiration: 7 or 30 days.</li><li style=\"margin: 3px 0px;\">Create token, then copy it. Notion shows it only once.</li><li style=\"margin: 3px 0px;\">Paste it below, then press « Save the token ».</li></ol><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><input type=\"password\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Notion token\" placeholder=\"ntn_…\" data-testid=\"notion-token-input\" style=\"flex: 1 1 0%; min-width: 200px; font-family: var(--font-mono); font-size: 12px;\" value=\"\"><button type=\"button\" disabled=\"\">Save the token</button></div><p style=\"font-size: 11px; color: var(--text-muted); margin: 0px;\">This token can read and write your Notion. Mnemosyne OS only reads with it, and it stays sealed on this machine.</p></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[password] value=\"\""
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress"
+   ]
+  }
+ ],
+ "the import: a folder, progress, the receipt": [
+  {
+   "label": "no folder yet",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "the dialog cancelled",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> null"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "the dialog thrown",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: dialog gone</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">No folder chosen yet</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "reject mnemo.dialog.selectFolder -> \"dialog gone\"",
+    "console.error [Notion] folder dialog failed: \"[Error dialog gone]\""
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "a folder picked",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: dialog gone</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\""
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "importing, no progress yet",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: dialog gone</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\" disabled=\"\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\" disabled=\"\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\" disabled=\"\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\" disabled=\"\">Importing…</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":true})",
+    "setTimeout 2100000"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=true"
+   ]
+  },
+  {
+   "label": "listing",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: dialog gone</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\" disabled=\"\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\" disabled=\"\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\" disabled=\"\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\" disabled=\"\">Importing…</button><span style=\"font-size: 11px; color: var(--text-muted);\" data-testid=\"notion-progress\">Listing the pages…</span></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=true"
+   ]
+  },
+  {
+   "label": "pages",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: dialog gone</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\" disabled=\"\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\" disabled=\"\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\" disabled=\"\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\" disabled=\"\">Importing…</button><span style=\"font-size: 11px; color: var(--text-muted);\" data-testid=\"notion-progress\">3 of 9 pages</span></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=true"
+   ]
+  },
+  {
+   "label": "the full receipt",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; color: var(--text-muted);\" data-testid=\"notion-result\"><div style=\"color: var(--text-primary);\">2 page(s) written (1 database row(s)), 1 unchanged, 4 file(s) saved.</div><div style=\"font-size: 11px; margin-top: 4px;\">C:/Notes/Notion</div><div style=\"font-size: 11px; margin-top: 4px;\">The token sees no page. A token from an integration only sees the pages shared with it (••• → Connections).</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Notion said its list is not complete: some pages may be missing. Import again later.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Stopped after 30 minutes. Import again: the pages already written are skipped.</div><div style=\"font-size: 11px; margin-top: 4px;\">5 block(s) Notion did not give (a kind it cannot render, like a button, or not shared with this token). Each is marked in its page.</div><div style=\"font-size: 11px; margin-top: 4px;\">2 file(s) not downloaded again: the earlier copy is kept.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">1 file(s) not saved: their links stay in the page and will stop working.</div><div style=\"font-size: 11px; margin-top: 4px;\">2 old file(s) removed: their page was renamed.</div><details style=\"font-size: 11px; margin-top: 4px;\"><summary style=\"cursor: pointer;\">2 page(s) from an earlier import were not listed this time. Their files are kept: delete them by hand if they are gone from Notion.</summary><div style=\"font-family: var(--font-mono);\">Old-xxxxxxxx.md</div><div style=\"font-family: var(--font-mono);\">Gone-yyyyyyyy.md</div></details><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Page Broken not imported: boom</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Page q not imported: empty</div></div></div></div>",
+   "journal": [
+    "settle mnemo.notion.import -> {\"success\":true,\"data\":{\"targetDir\":\"C:/Notes/Notion\",\"pagesSeen\":0,\"pagesWritten\":2,\"pagesUnchanged\":1,\"rowsWritten\":1,\"filesSaved\":4,\"filesKept\":2,\"filesSkipped\":[{\"page\":\"a.md\",\"url\":\"host\",\"reason\":\"HTTP 403\"}],\"blocksUnread\":5,\"searchIncomplete\":true,\"notSeen\":[{\"id\":\"x\",\"file\":\"Old-xxxxxxxx.md\"},{\"id\":\"y\",\"file\":\"Gone-yyyyyyyy.md\"}],\"removed\":[\"r1\",\"r2\"],\"failed\":[{\"id\":\"p\",\"title\":\"Broken\",…",
+    "clearTimeout ",
+    "call onImported(\"C:/Notes/Notion\")"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=true"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; color: var(--text-muted);\" data-testid=\"notion-result\"><div style=\"color: var(--text-primary);\">2 page(s) written (1 database row(s)), 1 unchanged, 4 file(s) saved.</div><div style=\"font-size: 11px; margin-top: 4px;\">C:/Notes/Notion</div><div style=\"font-size: 11px; margin-top: 4px;\">The token sees no page. A token from an integration only sees the pages shared with it (••• → Connections).</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Notion said its list is not complete: some pages may be missing. Import again later.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Stopped after 30 minutes. Import again: the pages already written are skipped.</div><div style=\"font-size: 11px; margin-top: 4px;\">5 block(s) Notion did not give (a kind it cannot render, like a button, or not shared with this token). Each is marked in its page.</div><div style=\"font-size: 11px; margin-top: 4px;\">2 file(s) not downloaded again: the earlier copy is kept.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">1 file(s) not saved: their links stay in the page and will stop working.</div><div style=\"font-size: 11px; margin-top: 4px;\">2 old file(s) removed: their page was renamed.</div><details style=\"font-size: 11px; margin-top: 4px;\"><summary style=\"cursor: pointer;\">2 page(s) from an earlier import were not listed this time. Their files are kept: delete them by hand if they are gone from Notion.</summary><div style=\"font-family: var(--font-mono);\">Old-xxxxxxxx.md</div><div style=\"font-family: var(--font-mono);\">Gone-yyyyyyyy.md</div></details><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Page Broken not imported: boom</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Page q not imported: empty</div></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=true"
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress"
+   ]
+  }
+ ],
+ "the import refused, thrown, timed out, closed": [
+  {
+   "label": "running",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: An import is already running.</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "settle mnemo.notion.import -> {\"success\":false,\"error\":\"IMPORT_RUNNING\"}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "failed, with a detail",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: The import stopped: disk full</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "settle mnemo.notion.import -> {\"success\":false,\"error\":\"IMPORT_FAILED\",\"detail\":\"disk full\"}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "no code",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: The import stopped:</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "settle mnemo.notion.import -> {\"success\":false}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "no data",
+   "html": "<div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: The import stopped:</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "settle mnemo.notion.import -> {\"success\":true}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "thrown",
+   "html": "<div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: import gone</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "reject mnemo.notion.import -> \"import gone\"",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "unauthorized: the token read again",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; margin-top: 4px; color: var(--accent-danger-text, #ff6b6b);\">Notion refuses this token: it expired or was revoked. Create a new one.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "settle mnemo.notion.import -> {\"success\":false,\"error\":\"UNAUTHORIZED\"}",
+    "clearTimeout ",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":false,\"error\":\"UNAUTHORIZED\",\"detail\":\"\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "the ceiling",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div data-testid=\"notion-error\" style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--accent-danger-border, rgba(255,68,68,0.25)); font-size: 11px; background: var(--accent-danger-bg, rgba(255,68,68,0.08)); color: var(--accent-danger-text, #ff6b6b);\">Notion import: No answer after 35 minutes. The import may still be running: check the folder before trying again.</div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "closed mid-import: nothing told",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.import({\"targetDir\":\"C:/Notes/Notion\",\"includeTranscripts\":false})",
+    "setTimeout 2100000",
+    "unsubscribe mnemo.notion.onProgress",
+    "settle mnemo.notion.import -> {\"success\":true,\"data\":{\"targetDir\":\"C:/Notes/Notion\",\"pagesSeen\":3,\"pagesWritten\":2,\"pagesUnchanged\":1,\"rowsWritten\":1,\"filesSaved\":4,\"filesKept\":0,\"filesSkipped\":[],\"blocksUnread\":0,\"searchIncomplete\":false,\"notSeen\":[],\"removed\":[],\"failed\":[],\"stoppedEarly\":false}}",
+    "clearTimeout "
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>",
+   "journal": []
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ],
+ "an import run elsewhere, polled; the last import": [
+  {
+   "label": "running elsewhere",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\" disabled=\"\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\" disabled=\"\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Elsewhere</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\" disabled=\"\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Importing…</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":{\"targetDir\":\"C:/Notes/Elsewhere\",\"startedAt\":\"2026-06-01T09:58:00Z\"}}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "setInterval 2000"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "still running",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\" disabled=\"\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\" disabled=\"\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Elsewhere</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\" disabled=\"\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" disabled=\"\" data-testid=\"notion-import-button\">Importing…</button></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":false})",
+    "setTimeout 15000",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":{\"targetDir\":\"C:/Notes/Elsewhere\",\"startedAt\":\"2026-06-01T09:58:00Z\"}}}",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "ended: its receipt",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Elsewhere</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; color: var(--text-muted);\" data-testid=\"notion-result\"><div style=\"color: var(--text-primary);\">2 page(s) written (1 database row(s)), 1 unchanged, 4 file(s) saved.</div><div style=\"font-size: 11px; margin-top: 4px;\">C:/Notes/Elsewhere</div><div style=\"font-size: 11px; margin-top: 4px;\" data-testid=\"notion-result-at\">Ended Jun 1, 2026, 6:00 AM.</div></div></div></div>",
+   "journal": [
+    "call mnemo.notion.status({\"verify\":false})",
+    "setTimeout 15000",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":{\"targetDir\":\"C:/Notes/Elsewhere\",\"pagesSeen\":3,\"pagesWritten\":2,\"pagesUnchanged\":1,\"rowsWritten\":1,\"filesSaved\":4,\"filesKept\":0,\"filesSkipped\":[],\"blocksUnread\":0,\"searchIncomplete\":false,\"notSeen\":[],\"removed\":[],\"failed\":[…",
+    "clearTimeout ",
+    "clearInterval "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "no more polling",
+   "html": "<div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Elsewhere</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; color: var(--text-muted);\" data-testid=\"notion-result\"><div style=\"color: var(--text-primary);\">2 page(s) written (1 database row(s)), 1 unchanged, 4 file(s) saved.</div><div style=\"font-size: 11px; margin-top: 4px;\">C:/Notes/Elsewhere</div><div style=\"font-size: 11px; margin-top: 4px;\" data-testid=\"notion-result-at\">Ended Jun 1, 2026, 6:00 AM.</div></div></div></div>",
+   "journal": [],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "the last import, kept by main",
+   "html": "<div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Old</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; color: var(--text-muted);\" data-testid=\"notion-result\"><div style=\"color: var(--text-primary);\">2 page(s) written (1 database row(s)), 1 unchanged, 4 file(s) saved.</div><div style=\"font-size: 11px; margin-top: 4px;\">C:/Notes/Old</div><div style=\"font-size: 11px; margin-top: 4px;\" data-testid=\"notion-result-at\">Ended May 31, 2026, 2:45 PM.</div></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":{\"targetDir\":\"C:/Notes/Old\",\"pagesSeen\":3,\"pagesWritten\":2,\"pagesUnchanged\":1,\"rowsWritten\":1,\"filesSaved\":4,\"filesKept\":0,\"filesSkipped\":[],\"blocksUnread\":0,\"searchIncomplete\":false,\"notSeen\":[],\"removed\":[],\"failed\":[],\"sto…",
+    "clearTimeout ",
+    "call onChecked()"
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "read again over a folder picked here: the last import not shown",
+   "html": "<div></div><div></div><div><div style=\"display: flex; flex-direction: column; gap: 8px;\" data-testid=\"notion-import\"><div style=\"padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); font-size: 12px; display: flex; flex-direction: column; gap: 4px;\" data-testid=\"notion-token-state\"><div style=\"color: var(--text-primary);\">Token saved on 5/19/2026.</div><div style=\"font-size: 11px; color: var(--accent-success-text);\">Connected as Léa.</div><div><button type=\"button\">Forget the token</button></div></div><div style=\"display: flex; gap: 8px; align-items: center; flex-wrap: wrap;\"><button type=\"button\">Choose a folder…</button><span style=\"font-size: 11px; color: var(--text-muted);\">C:/Notes/Notion</span></div><label style=\"display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--text-muted);\"><input type=\"checkbox\">Include meeting-note transcripts</label><div style=\"display: flex; gap: 8px; align-items: center;\"><button type=\"button\" data-testid=\"notion-import-button\">Import now</button></div></div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress",
+    "call mnemo.notion.status({\"verify\":true})",
+    "setTimeout 15000",
+    "call mnemo.notion.onProgress(\"[fn]\")",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":null,\"running\":null}}",
+    "clearTimeout ",
+    "call onChecked()",
+    "call mnemo.dialog.selectFolder({\"title\":\"Where should the Notion pages be written?\"})",
+    "settle mnemo.dialog.selectFolder -> \"C:/Notes/Notion\"",
+    "call mnemo.notion.removeToken()",
+    "setTimeout 15000",
+    "settle mnemo.notion.removeToken -> {\"success\":true,\"data\":{\"present\":false,\"savedAt\":1779235200000,\"seal\":\"sealed\"}}",
+    "clearTimeout ",
+    "call mnemo.notion.status({\"verify\":false})",
+    "setTimeout 15000",
+    "settle mnemo.notion.status -> {\"success\":true,\"data\":{\"token\":{\"present\":true,\"savedAt\":1779235200000,\"seal\":\"sealed\"},\"account\":{\"ok\":true,\"name\":\"Léa\",\"workspace\":\"Atelier\",\"type\":\"person\"},\"lastImport\":{\"targetDir\":\"C:/Notes/Old\",\"pagesSeen\":3,\"pagesWritten\":2,\"pagesUnchanged\":1,\"rowsWritten\":1,\"filesSaved\":4,\"filesKept\":0,\"filesSkipped\":[],\"blocksUnread\":0,\"searchIncomplete\":false,\"notSeen\":[],\"removed\":[],\"failed\":[],\"sto…",
+    "clearTimeout "
+   ],
+   "form": [
+    "0 input[checkbox] value=\"on\" checked=false"
+   ]
+  },
+  {
+   "label": "unmount",
+   "html": "<div></div><div></div><div></div>",
+   "journal": [
+    "unsubscribe mnemo.notion.onProgress"
+   ]
+  },
+  {
+   "label": "after unmount",
+   "html": "",
+   "journal": []
+  }
+ ]
+}

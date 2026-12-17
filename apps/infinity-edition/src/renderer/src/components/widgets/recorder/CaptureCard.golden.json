@@ -1,0 +1,356 @@
+{
+ "at rest, conversation: modes, speakers, import menu, voice, record": [
+  {
+   "label": "at rest",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span><button type=\"button\" class=\"rec-glass rec-icon-btn rec-chosen\" aria-pressed=\"true\" aria-label=\"recorder.captureSystemAudio\" title=\"recorder.captureSystemAudio\" data-testid=\"speakers-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-volume2\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"></path><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"></path></svg></button><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-line\" data-testid=\"headset-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.headsetNotice</div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-44",
+   "journal": []
+  },
+  {
+   "label": "modes pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \" recorder.mode.conversation\"",
+   "identity": "1-44",
+   "journal": [
+    "setTimeout 0",
+    "prop setMode(\"music\")",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop setMode(\"conversation\")",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "speakers pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[recorder.captureSystemAudio|recorder.captureSystemAudio|button]",
+   "identity": "1-44",
+   "journal": [
+    "setTimeout 0",
+    "prop setWantSystemAudio(false)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "import menu open",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span><button type=\"button\" class=\"rec-glass rec-icon-btn rec-chosen\" aria-pressed=\"true\" aria-label=\"recorder.captureSystemAudio\" title=\"recorder.captureSystemAudio\" data-testid=\"speakers-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-volume2\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"></path><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"></path></svg></button><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button><div class=\"rec-menu rec-glass\" role=\"menu\"><button type=\"button\" role=\"menuitem\" class=\"rec-menu-item\" data-testid=\"import-files\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-plus2\"><path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M3 15h6\"></path><path d=\"M6 12v6\"></path></svg> recorder.ui.importFiles</button><button type=\"button\" role=\"menuitem\" class=\"rec-menu-item\" data-testid=\"import-folder\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-plus\"><path d=\"M12 10v6\"></path><path d=\"M9 13h6\"></path><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path></svg> recorder.importFolder</button></div></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-line\" data-testid=\"headset-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.headsetNotice</div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "button[button] \" recorder.ui.import\"",
+   "identity": "1-29,45-56,30-44",
+   "journal": [
+    "setTimeout 0",
+    "document.add pointerdown",
+    "document.add keydown",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "import menu closed by its trigger",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span><button type=\"button\" class=\"rec-glass rec-icon-btn rec-chosen\" aria-pressed=\"true\" aria-label=\"recorder.captureSystemAudio\" title=\"recorder.captureSystemAudio\" data-testid=\"speakers-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-volume2\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"></path><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"></path></svg></button><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-line\" data-testid=\"headset-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.headsetNotice</div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "button[button] \" recorder.ui.import\"",
+   "identity": "1-44",
+   "journal": [
+    "document.remove pointerdown",
+    "document.remove keydown",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "files chosen",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-44",
+   "journal": [
+    "document.add pointerdown",
+    "document.add keydown",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop onBrowseFiles()",
+    "document.remove pointerdown",
+    "document.remove keydown",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "folder chosen",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-44",
+   "journal": [
+    "setTimeout 0",
+    "document.add pointerdown",
+    "document.add keydown",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop onBrowseFolder()",
+    "document.remove pointerdown",
+    "document.remove keydown",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "dismissed by an outside press",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-44",
+   "journal": [
+    "setTimeout 0",
+    "document.add pointerdown",
+    "document.add keydown",
+    "setTimeout 0",
+    "document.remove pointerdown",
+    "document.remove keydown",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "voice pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[voiceprint.open|voiceprint.open|button]",
+   "identity": "1-44",
+   "journal": [
+    "setTimeout 0",
+    "prop onOpenVoice(\"click\")",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "record pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"recorder.start\"",
+   "identity": "1-44",
+   "journal": [
+    "setTimeout 0",
+    "prop stopSessionPlayer()",
+    "prop start()",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "at rest: speakers off, no caps, warn line, voice not ready, busy": [
+  {
+   "label": "speakers off, warn, voice to onboard, import busy",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span><button type=\"button\" class=\"rec-glass rec-icon-btn\" aria-pressed=\"false\" aria-label=\"recorder.captureSystemAudio\" title=\"recorder.captureSystemAudio\" data-testid=\"speakers-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-volume-x\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"></line><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"></line></svg></button><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" disabled=\"\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn rec-primary\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.onboard{&quot;n&quot;:&quot;2&quot;}\" title=\"voiceprint.onboard{&quot;n&quot;:&quot;2&quot;}\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-line rec-line-warn\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg><span data-testid=\"system-audio-line\">refused: no loopback</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-45",
+   "journal": []
+  },
+  {
+   "label": "caps unread",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" disabled=\"\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn rec-primary\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.onboard{&quot;n&quot;:&quot;2&quot;}\" title=\"voiceprint.onboard{&quot;n&quot;:&quot;2&quot;}\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-line rec-line-warn\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg><span data-testid=\"system-audio-line\">refused: no loopback</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-18,24-45",
+   "journal": []
+  },
+  {
+   "label": "no system audio, busy, no voice",
+   "styles": [
+    "cursor: wait;"
+   ],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-conversation\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-music\" disabled=\"\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\" disabled=\"\" style=\"#1\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" disabled=\"\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div></div><div class=\"rec-line rec-line-warn\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg><span data-testid=\"system-audio-line\">refused: no loopback</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-18,24-29,35-45",
+   "journal": []
+  }
+ ],
+ "at rest, music: can, cannot, asking": [
+  {
+   "label": "music, can start",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">music: wav 48k</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-25",
+   "journal": []
+  },
+  {
+   "label": "music record pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"recorder.start\"",
+   "identity": "1-25",
+   "journal": [
+    "setTimeout 0",
+    "prop stopSessionPlayer()",
+    "prop start()",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "music, cannot start",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\" disabled=\"\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">music: wav 48k</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "button[button] \"recorder.start\"",
+   "identity": "1-25",
+   "journal": []
+  },
+  {
+   "label": "music, still asking",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"recorder.start\"",
+   "identity": "1-25",
+   "journal": []
+  }
+ ],
+ "recording a conversation: clock, wave, meters, live view, stop": [
+  {
+   "label": "recording, other side silent",
+   "styles": [
+    "display: inline-block; margin-right: 8px;",
+    "width: 72%;",
+    "width: 0%;"
+   ],
+   "dom": "<div><section class=\"rec-card rec-glass rec-recording\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record rec-danger\" aria-pressed=\"true\" data-testid=\"recorder-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>recorder.stop</button><span class=\"rec-clock\" data-testid=\"recorder-elapsed\"><span class=\"rec-record-dot\" aria-hidden=\"true\" style=\"#1\"></span>1:05</span><span class=\"rec-spacer\"></span><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-live-stage\" data-testid=\"live-wave\"><div data-stub=\"wave\" data-w=\"420\" data-h=\"56\" class=\"rec-live-wave\"></div></div><div class=\"rec-meters\"><span class=\"rec-meter-label\">recorder.trackMe</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackMe\" style=\"#2\"></div></div><span class=\"rec-meter-label\">recorder.trackThem</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackThem\" style=\"#3\"></div></div></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">sys ok</span></div><div data-stub=\"live\" data-session=\"live-1\"></div><div class=\"rec-line\" data-testid=\"headset-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.headsetNotice</div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-42",
+   "journal": [
+    "wave level 0.7204"
+   ]
+  },
+  {
+   "label": "other side flowing",
+   "styles": [
+    "width: 88%;"
+   ],
+   "dom": "<div><section class=\"rec-card rec-glass rec-recording\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record rec-danger\" aria-pressed=\"true\" data-testid=\"recorder-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>recorder.stop</button><span class=\"rec-clock\" data-testid=\"recorder-elapsed\"><span class=\"rec-record-dot\" aria-hidden=\"true\" style=\"#1\"></span>1:06</span><span class=\"rec-spacer\"></span><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-live-stage\" data-testid=\"live-wave\"><div data-stub=\"wave\" data-w=\"420\" data-h=\"56\" class=\"rec-live-wave\"></div></div><div class=\"rec-meters\"><span class=\"rec-meter-label\">recorder.trackMe</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackMe\" style=\"#2\"></div></div><span class=\"rec-meter-label\">recorder.trackThem</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackThem\" style=\"#4\"></div></div></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">sys ok</span></div><div data-stub=\"live\" data-session=\"live-1\"></div><div class=\"rec-line\" data-testid=\"headset-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.headsetNotice</div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-42",
+   "journal": [
+    "wave level 0.8796"
+   ]
+  },
+  {
+   "label": "stop pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \"recorder.stop\"",
+   "identity": "1-42",
+   "journal": [
+    "setTimeout 0",
+    "prop stop()",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "busy, speakers not wanted",
+   "styles": [
+    "cursor: wait;",
+    "width: 98%;"
+   ],
+   "dom": "<div><section class=\"rec-card rec-glass rec-recording\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record rec-danger\" aria-pressed=\"true\" data-testid=\"recorder-toggle\" disabled=\"\" style=\"#5\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>recorder.stop</button><span class=\"rec-clock\" data-testid=\"recorder-elapsed\"><span class=\"rec-record-dot\" aria-hidden=\"true\" style=\"#1\"></span>1:05</span><span class=\"rec-spacer\"></span><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-live-stage\" data-testid=\"live-wave\"><div data-stub=\"wave\" data-w=\"420\" data-h=\"56\" class=\"rec-live-wave\"></div></div><div class=\"rec-meters\"><span class=\"rec-meter-label\">recorder.trackMe</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackMe\" style=\"#6\"></div></div><span class=\"rec-meter-label\">recorder.trackThem</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackThem\" style=\"#3\"></div></div></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">sys ok</span></div><div data-stub=\"live\" data-session=\"live-1\"></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "button[button] \"recorder.stop\"",
+   "identity": "1-32,38-42",
+   "journal": [
+    "wave level 0.9817"
+   ]
+  }
+ ],
+ "recording music: one meter, the mix, never a microphone": [
+  {
+   "label": "music, mix silent",
+   "styles": [
+    "display: inline-block; margin-right: 8px;",
+    "width: 0%;"
+   ],
+   "dom": "<div><section class=\"rec-card rec-glass rec-recording\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record rec-danger\" aria-pressed=\"true\" data-testid=\"recorder-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>recorder.stop</button><span class=\"rec-clock\" data-testid=\"recorder-elapsed\"><span class=\"rec-record-dot\" aria-hidden=\"true\" style=\"#1\"></span>1:05</span><span class=\"rec-spacer\"></span></div><div class=\"rec-live-stage\" data-testid=\"live-wave\"><div data-stub=\"wave\" data-w=\"420\" data-h=\"56\" class=\"rec-live-wave\"></div></div><div class=\"rec-meters\"><span class=\"rec-meter-label\">recorder.music.level</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-mix\" style=\"#2\"></div></div></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">music: wav 48k</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-22",
+   "journal": [
+    "wave level 0.0000"
+   ]
+  },
+  {
+   "label": "music flowing",
+   "styles": [
+    "width: 94%;"
+   ],
+   "dom": "<div><section class=\"rec-card rec-glass rec-recording\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record rec-danger\" aria-pressed=\"true\" data-testid=\"recorder-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>recorder.stop</button><span class=\"rec-clock\" data-testid=\"recorder-elapsed\"><span class=\"rec-record-dot\" aria-hidden=\"true\" style=\"#1\"></span>1:05</span><span class=\"rec-spacer\"></span></div><div class=\"rec-live-stage\" data-testid=\"live-wave\"><div data-stub=\"wave\" data-w=\"420\" data-h=\"56\" class=\"rec-live-wave\"></div></div><div class=\"rec-meters\"><span class=\"rec-meter-label\">recorder.music.level</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-mix\" style=\"#3\"></div></div></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">music: wav 48k</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-22",
+   "journal": [
+    "wave level 0.9380"
+   ]
+  },
+  {
+   "label": "music flowing, no mix level",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass rec-recording\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record rec-danger\" aria-pressed=\"true\" data-testid=\"recorder-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>recorder.stop</button><span class=\"rec-clock\" data-testid=\"recorder-elapsed\"><span class=\"rec-record-dot\" aria-hidden=\"true\" style=\"#1\"></span>1:05</span><span class=\"rec-spacer\"></span></div><div class=\"rec-live-stage\" data-testid=\"live-wave\"><div data-stub=\"wave\" data-w=\"420\" data-h=\"56\" class=\"rec-live-wave\"></div></div><div class=\"rec-meters\"><span class=\"rec-meter-label\">recorder.music.level</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-mix\" style=\"#2\"></div></div></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">music: wav 48k</span></div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-22",
+   "journal": [
+    "wave level 0.0000"
+   ]
+  },
+  {
+   "label": "conversation in flight while music is chosen",
+   "styles": [
+    "width: 72%;"
+   ],
+   "dom": "<div><section class=\"rec-card rec-glass rec-recording\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record rec-danger\" aria-pressed=\"true\" data-testid=\"recorder-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect></svg>recorder.stop</button><span class=\"rec-clock\" data-testid=\"recorder-elapsed\"><span class=\"rec-record-dot\" aria-hidden=\"true\" style=\"#1\"></span>1:05</span><span class=\"rec-spacer\"></span><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-live-stage\" data-testid=\"live-wave\"><div data-stub=\"wave\" data-w=\"420\" data-h=\"56\" class=\"rec-live-wave\"></div></div><div class=\"rec-meters\"><span class=\"rec-meter-label\">recorder.trackMe</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackMe\" style=\"#4\"></div></div><span class=\"rec-meter-label\">recorder.trackThem</span><div class=\"rec-meter\"><div class=\"rec-meter-fill\" data-testid=\"level-recorder.trackThem\" style=\"#2\"></div></div></div><div class=\"rec-line\"><span data-testid=\"system-audio-line\">music: wav 48k</span></div><div data-stub=\"live\" data-session=\"live-1\"></div><div class=\"rec-line\" data-testid=\"headset-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.headsetNotice</div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-9,23-33,10-11,34-40,16-17,41-46,18-22",
+   "journal": [
+    "wave level 0.7204"
+   ]
+  }
+ ],
+ "the import menu dismissed by Escape": [
+  {
+   "label": "after Escape",
+   "styles": [],
+   "dom": "<div><section class=\"rec-card rec-glass\" aria-label=\"recorder.widgetTitle\"><div class=\"rec-modes\" role=\"radiogroup\" aria-label=\"recorder.mode.label\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"rec-glass rec-mode rec-mode-chosen\" data-testid=\"mode-conversation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-messages-square\" aria-hidden=\"true\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"></path></svg> <span>recorder.mode.conversation</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"rec-glass rec-mode\" data-testid=\"mode-music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-music\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg> <span>recorder.mode.music</span></button></div><div class=\"rec-capture-head\"><button type=\"button\" class=\"rec-glass rec-record\" aria-pressed=\"false\" data-testid=\"recorder-toggle\"><span class=\"rec-record-dot\" aria-hidden=\"true\"></span>recorder.start</button><span class=\"rec-spacer\"></span><button type=\"button\" class=\"rec-glass rec-icon-btn rec-chosen\" aria-pressed=\"true\" aria-label=\"recorder.captureSystemAudio\" title=\"recorder.captureSystemAudio\" data-testid=\"speakers-toggle\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-volume2\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"></path><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"></path></svg></button><div class=\"rec-menu-anchor\"><button type=\"button\" class=\"rec-glass\" data-testid=\"import-open\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line></svg> recorder.ui.import</button></div><button type=\"button\" class=\"rec-glass rec-icon-btn\" data-testid=\"open-voiceprint\" aria-label=\"voiceprint.open\" title=\"voiceprint.open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-check\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><polyline points=\"16 11 18 13 22 9\"></polyline></svg></button></div><div class=\"rec-line\" data-testid=\"headset-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.headsetNotice</div><div class=\"rec-line\" data-testid=\"consent-notice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg> recorder.consentNotice</div></section></div>",
+   "controls": [],
+   "focus": "button[button] \" recorder.ui.import\"",
+   "identity": "1-44",
+   "journal": [
+    "setTimeout 0",
+    "document.add pointerdown",
+    "document.add keydown",
+    "setTimeout 0",
+    "document.dispatch keydown",
+    "document.remove pointerdown",
+    "document.remove keydown"
+   ]
+  }
+ ]
+}

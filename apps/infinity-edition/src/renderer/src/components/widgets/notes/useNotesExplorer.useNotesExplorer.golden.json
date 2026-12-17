@@ -1,0 +1,7253 @@
+{
+ "mount: a tree, the crawl, folders opened and revealed": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "open a",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "close a",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "refresh a missing sub-folder",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/missing"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/missing:",
+     "ENOENT"
+    ]
+   ]
+  },
+  {
+   "step": "refresh a sub-folder",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "reveal a deep note",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "reveal it again",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "reveal nothing",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "reveal a root note",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "reveal outside, backslashes",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a",
+     "C:/other/x",
+     "C:/other"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/other/x"
+    ],
+    [
+     "dialog.readDir",
+     "C:/other"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/other/x:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/other:",
+     "ENOENT"
+    ]
+   ]
+  },
+  {
+   "step": "reveal fifteen levels down",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a",
+     "C:/other/x",
+     "C:/other",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13/l14",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5",
+     "C:/vault/notes/l0/l1/l2/l3/l4",
+     "C:/vault/notes/l0/l1/l2/l3"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13/l14"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3/l4"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/l0/l1/l2/l3"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13/l14:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5/l6:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4/l5:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3/l4:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/l0/l1/l2/l3:",
+     "ENOENT"
+    ]
+   ]
+  },
+  {
+   "step": "meta change",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a",
+     "C:/other/x",
+     "C:/other",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13/l14",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5",
+     "C:/vault/notes/l0/l1/l2/l3/l4",
+     "C:/vault/notes/l0/l1/l2/l3"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "crawl a, no seed",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a",
+     "C:/other/x",
+     "C:/other",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13/l14",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5",
+     "C:/vault/notes/l0/l1/l2/l3/l4",
+     "C:/vault/notes/l0/l1/l2/l3"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "crawl a missing folder",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a/deep",
+     "C:/vault/notes/a",
+     "C:/other/x",
+     "C:/other",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13/l14",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12/l13",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11/l12",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10/l11",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8/l9",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7/l8",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6/l7",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5/l6",
+     "C:/vault/notes/l0/l1/l2/l3/l4/l5",
+     "C:/vault/notes/l0/l1/l2/l3/l4",
+     "C:/vault/notes/l0/l1/l2/l3"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/missing"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/missing:",
+     "ENOENT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "mount: no vault configured": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new note, no folder → returned",
+   "value": null
+  },
+  {
+   "step": "new note, no folder",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "new folder, no folder",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "restore, no folder",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.removeItem",
+     "mnemo:notes_deindexed_files"
+    ]
+   ]
+  },
+  {
+   "step": "meta change",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "reveal with no notes folder",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a",
+     "C:/vault/notes",
+     "C:/vault"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes": [
+      {
+       "name": "a",
+       "path": "C:/vault/notes/a",
+       "isDirectory": true
+      },
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "hidden.md",
+       "path": "C:/vault/notes/hidden.md",
+       "isDirectory": false
+      },
+      {
+       "name": "one.md",
+       "path": "C:/vault/notes/one.md",
+       "isDirectory": false
+      },
+      {
+       "name": "readme.txt",
+       "path": "C:/vault/notes/readme.txt",
+       "isDirectory": false
+      },
+      {
+       "name": "two.md",
+       "path": "C:/vault/notes/two.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new note in a → returned",
+   "value": "C:/vault/notes/a/notes.untitledNote 0000.md"
+  },
+  {
+   "step": "new note in a",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a",
+     "C:/vault/notes",
+     "C:/vault"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes": [
+      {
+       "name": "a",
+       "path": "C:/vault/notes/a",
+       "isDirectory": true
+      },
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "hidden.md",
+       "path": "C:/vault/notes/hidden.md",
+       "isDirectory": false
+      },
+      {
+       "name": "one.md",
+       "path": "C:/vault/notes/one.md",
+       "isDirectory": false
+      },
+      {
+       "name": "readme.txt",
+       "path": "C:/vault/notes/readme.txt",
+       "isDirectory": false
+      },
+      {
+       "name": "two.md",
+       "path": "C:/vault/notes/two.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.writeFile",
+     "C:/vault/notes/a/notes.untitledNote 0000.md",
+     "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/vault/notes/a",
+     "[\"notes.untitledNote 0000.md\"]"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "openNote",
+     "C:/vault/notes/a/notes.untitledNote 0000.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "mount: no config at all": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "mount: the config throws": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Initialization error:",
+     "Error: vault gone"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "rootPath": null,
+    "notesDir": null,
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "mount: the notes listing refused, empty, thrown, thrown raw, then read": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": "readDir failed: C:/vault/notes",
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes:",
+     "EACCES"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "refresh",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": "readDir failed: C:/vault/notes",
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ]
+   ]
+  },
+  {
+   "step": "refresh",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": "bridge",
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Failed to read dir C:/vault/notes:",
+     "Error: bridge"
+    ]
+   ]
+  },
+  {
+   "step": "refresh",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": "raw",
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Failed to read dir C:/vault/notes:",
+     "raw"
+    ]
+   ]
+  },
+  {
+   "step": "refresh",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ]
+   ]
+  },
+  {
+   "step": "sub-folder throws",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Failed to read dir C:/vault/notes/a:",
+     "Error: sub"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "deindexed entries hidden, then restored": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 2
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_deindexed_files",
+     "[\"C:/vault/notes/hidden.md\",\"C:/vault/notes/a\"]"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 2
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/b"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "restore",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/hidden.md": "# hidden"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.removeItem",
+     "mnemo:notes_deindexed_files"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/a/a1.md": "# a1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/b",
+       "C:/vault/notes/a",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "docwatch: a wave coalesced, then one more, then closed with a wave pending": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "docwatch (no path)",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "docwatch D:/elsewhere/x.md",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "docwatch C:\\vault\\notes\\a\\x.md",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "docwatch C:/vault/notes/one.md",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "docwatch C:/vault/notes/a/y.md",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 400",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "docwatch C:/vault/notes/b/z.md",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 400",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "docwatch C:/vault/notes/a/w.md",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 400",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "docwatch: the subscription throws": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "console.warn",
+     "[NotesExplorer] Failed to setup DocWatch listener:",
+     "Error: docwatch gone"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "look",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "docwatch: no stop handed back": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "docwatch C:/vault/notes/one.md",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "tick 400",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "create notes and folders: answered, refused, thrown": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/vault/notes/a",
+     "[\"a1.md\"]"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new note → returned",
+   "value": "C:/vault/notes/notes.untitledNote 0000.md"
+  },
+  {
+   "step": "new note",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.writeFile",
+     "C:/vault/notes/notes.untitledNote 0000.md",
+     "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/vault/notes",
+     "[\"notes.untitledNote 0000.md\"]"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "openNote",
+     "C:/vault/notes/notes.untitledNote 0000.md"
+    ]
+   ]
+  },
+  {
+   "step": "tick 1000",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new note in a, template 1 → returned",
+   "value": "C:/vault/notes/a/notes.untitledNote 1000.md"
+  },
+  {
+   "step": "new note in a, template 1",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\nspine: ARCHITECTURE\ntags: [project, roadmap]\n---\n\n# notes.untitledNote 1000\n\n## Goals & Objectives\n- Goal 1...\n- Goal 2...\n\n## Deliverables\n- [ ] Phase 1: Research & Scope\n- [ ] Phase 2: Implementation\n- [ ] Phase 3: Validation & Deploy\n\n## Architecture Notes\nWrite technical descriptions, constraints, and packages layout here.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.writeFile",
+     "C:/vault/notes/a/notes.untitledNote 1000.md",
+     "---\ntitle: notes.untitledNote 1000\nspine: ARCHITECTURE\ntags: [project, roadmap]\n---\n\n# notes.untitledNote 1000\n\n## Goals & Objectives\n- Goal 1...\n- Goal 2...\n\n## Deliverables\n- [ ] Phase 1: Research & Scope\n- [ ] Phase 2: Implementation\n- [ ] Phase 3: Validation & Deploy\n\n## Architecture Notes\nWrite technical descriptions, constraints, and packages layout here.\n\n"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/vault/notes/a",
+     "[\"a1.md\",\"notes.untitledNote 1000.md\"]"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "openNote",
+     "C:/vault/notes/a/notes.untitledNote 1000.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new note, unknown template, same second → returned",
+   "value": "C:/vault/notes/a/notes.untitledNote 1000.md"
+  },
+  {
+   "step": "new note, unknown template, same second",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.writeFile",
+     "C:/vault/notes/a/notes.untitledNote 1000.md",
+     "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "openNote",
+     "C:/vault/notes/a/notes.untitledNote 1000.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new note refused → returned",
+   "value": null
+  },
+  {
+   "step": "new note refused",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.writeFile",
+     "C:/vault/notes/notes.untitledNote 1000.md",
+     "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    ]
+   ]
+  },
+  {
+   "step": "new note thrown → returned",
+   "value": null
+  },
+  {
+   "step": "new note thrown",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.writeFile",
+     "C:/vault/notes/notes.untitledNote 1000.md",
+     "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Failed to create note:",
+     "Error: disk"
+    ]
+   ]
+  },
+  {
+   "step": "new folder",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.mkdir",
+     "C:/vault/notes/notes.newFolder 1000"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/vault/notes",
+     "[\"notes.untitledNote 0000.md\",\"notes.newFolder 1000\"]"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ]
+   ]
+  },
+  {
+   "step": "new folder in a",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.mkdir",
+     "C:/vault/notes/a/notes.newFolder 1000"
+    ],
+    [
+     "localStorage.setItem",
+     "mnemo:notes_order:C:/vault/notes/a",
+     "[\"a1.md\",\"notes.untitledNote 1000.md\",\"notes.newFolder 1000\"]"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new folder in a, same second",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.mkdir",
+     "C:/vault/notes/a/notes.newFolder 1000"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "new folder refused",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.mkdir",
+     "C:/vault/notes/notes.newFolder 1000"
+    ]
+   ]
+  },
+  {
+   "step": "new folder thrown",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [
+     "C:/vault/notes/a"
+    ],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one",
+     "C:/vault/notes/notes.untitledNote 0000.md": "---\ntitle: notes.untitledNote 0000\ntags: []\n---\n\n# notes.untitledNote 0000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n",
+     "C:/vault/notes/a/a1.md": "# a1",
+     "C:/vault/notes/b/b1.md": "# b1",
+     "C:/vault/notes/a/notes.untitledNote 1000.md": "---\ntitle: notes.untitledNote 1000\ntags: []\n---\n\n# notes.untitledNote 1000\n\nWrite your thoughts here. Click any line to edit in-place.\nUse double brackets like [[Existing Note]] to link your ideas.\n\n"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.mkdir",
+     "C:/vault/notes/notes.newFolder 1000"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Failed to create folder:",
+     "Error: disk"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "unmounted while the crawl lists a folder": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "release readDir:C:/vault/notes/a",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted while the last folder of the walk is listed": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "release readDir:C:/vault/notes/b/broken",
+   "journal": [
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ]
+   ]
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted while the first contents are read": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {},
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "release readFile:C:/vault/notes/one.md",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "unmounted while the crawl reads its contents": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/hidden.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/two.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "a",
+      "path": "C:/vault/notes/a",
+      "isDirectory": true
+     },
+     {
+      "name": "b",
+      "path": "C:/vault/notes/b",
+      "isDirectory": true
+     },
+     {
+      "name": "hidden.md",
+      "path": "C:/vault/notes/hidden.md",
+      "isDirectory": false
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     },
+     {
+      "name": "readme.txt",
+      "path": "C:/vault/notes/readme.txt",
+      "isDirectory": false
+     },
+     {
+      "name": "two.md",
+      "path": "C:/vault/notes/two.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {
+     "C:/vault/notes/a": [
+      {
+       "name": "b",
+       "path": "C:/vault/notes/b",
+       "isDirectory": true
+      },
+      {
+       "name": "deep",
+       "path": "C:/vault/notes/a/deep",
+       "isDirectory": true
+      },
+      {
+       "name": "a1.md",
+       "path": "C:/vault/notes/a/a1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/b": [
+      {
+       "name": "broken",
+       "path": "C:/vault/notes/b/broken",
+       "isDirectory": true
+      },
+      {
+       "name": "b1.md",
+       "path": "C:/vault/notes/b/b1.md",
+       "isDirectory": false
+      }
+     ],
+     "C:/vault/notes/a/deep": [
+      {
+       "name": "d.md",
+       "path": "C:/vault/notes/a/deep/d.md",
+       "isDirectory": false
+      }
+     ]
+    },
+    "fileContents": {
+     "C:/vault/notes/hidden.md": "# hidden",
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/a/deep"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes/b/broken"
+    ],
+    [
+     "console.error",
+     "[NotesApp] readDir failed for C:/vault/notes/b/broken:",
+     "ENOENT"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/a1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/b/b1.md"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/a/deep/d.md"
+    ],
+    [
+     "console.error",
+     "[NotesApp] Error loading content for C:/vault/notes/a/deep/d.md:",
+     "Error: locked"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "subFolderFiles"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": [
+       "C:/vault/notes/a",
+       "C:/vault/notes/b",
+       "C:/vault/notes/a/deep"
+      ]
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "unmount",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "release readFile:C:/vault/notes/a/a1.md",
+   "journal": []
+  },
+  {
+   "step": "teardown",
+   "journal": []
+  }
+ ],
+ "the crawl budget: too many folders, then a crawl that fits": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "big",
+      "path": "C:/vault/notes/big",
+      "isDirectory": true
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "digest": "da6e2786",
+    "length": 58904,
+    "head": "{\"rootPath\":\"C:\\\\vault\",\"notesDir\":\"C:/vault/notes\",\"files\":[{\"name\":\"big\",\"path\":\"C:/vault/notes/big\",\"isDirectory\":true},{\"name\":\"one.md\",\"path\":\"C:/vault/notes/one.md\",\"isDirectory\":false}],\"crawlTruncated\":[\"C:/vault/notes\"],\"expandedFolders\":[],\"subFolderFiles\":{\"C:/vault/notes/big\":[{\"name\":\"d000\",\"path\":\"C:/vault/notes/big/d000\",\"isDirectory\":true},{\"name\":\"d001\",\"path\":\"C:/vault/notes/big/d001\",\"isDirectory\":true},{\"name\":\"d002\",\"path\":\"C:/vault/notes/big/d002\",\"isDirectory\":true},{\"name\":\"d003\",\"path\":\"C:/vault/notes/big/d003\",\"isDirectory\":true},{\"name\":\"d004\",\"path\":\"C:/vault/notes/"
+   },
+   "changed": [],
+   "journal": {
+    "digest": "20631456",
+    "length": 42789,
+    "head": "[[\"dialog.readDir\",\"C:/vault/notes/big\"],[\"dialog.readDir\",\"C:/vault/notes/big/d000\"],[\"dialog.readDir\",\"C:/vault/notes/big/d001\"],[\"dialog.readDir\",\"C:/vault/notes/big/d002\"],[\"dialog.readDir\",\"C:/vault/notes/big/d003\"],[\"dialog.readDir\",\"C:/vault/notes/big/d004\"],[\"dialog.readDir\",\"C:/vault/notes/big/d005\"],[\"dialog.readDir\",\"C:/vault/notes/big/d006\"],[\"dialog.readDir\",\"C:/vault/notes/big/d007\"],[\"dialog.readDir\",\"C:/vault/notes/big/d008\"],[\"dialog.readDir\",\"C:/vault/notes/big/d009\"],[\"dialog.readDir\",\"C:/vault/notes/big/d010\"],[\"dialog.readDir\",\"C:/vault/notes/big/d011\"],[\"dialog.readDir\",\""
+   }
+  },
+  {
+   "step": "shrink the tree",
+   "state": {
+    "digest": "da6e2786",
+    "length": 58904,
+    "head": "{\"rootPath\":\"C:\\\\vault\",\"notesDir\":\"C:/vault/notes\",\"files\":[{\"name\":\"big\",\"path\":\"C:/vault/notes/big\",\"isDirectory\":true},{\"name\":\"one.md\",\"path\":\"C:/vault/notes/one.md\",\"isDirectory\":false}],\"crawlTruncated\":[\"C:/vault/notes\"],\"expandedFolders\":[],\"subFolderFiles\":{\"C:/vault/notes/big\":[{\"name\":\"d000\",\"path\":\"C:/vault/notes/big/d000\",\"isDirectory\":true},{\"name\":\"d001\",\"path\":\"C:/vault/notes/big/d001\",\"isDirectory\":true},{\"name\":\"d002\",\"path\":\"C:/vault/notes/big/d002\",\"isDirectory\":true},{\"name\":\"d003\",\"path\":\"C:/vault/notes/big/d003\",\"isDirectory\":true},{\"name\":\"d004\",\"path\":\"C:/vault/notes/"
+   },
+   "changed": [],
+   "journal": []
+  },
+  {
+   "step": "crawl again",
+   "state": {
+    "digest": "c4178313",
+    "length": 58976,
+    "head": "{\"rootPath\":\"C:\\\\vault\",\"notesDir\":\"C:/vault/notes\",\"files\":[{\"name\":\"big\",\"path\":\"C:/vault/notes/big\",\"isDirectory\":true},{\"name\":\"one.md\",\"path\":\"C:/vault/notes/one.md\",\"isDirectory\":false}],\"crawlTruncated\":[],\"expandedFolders\":[],\"subFolderFiles\":{\"C:/vault/notes/big\":[{\"name\":\"d000\",\"path\":\"C:/vault/notes/big/d000\",\"isDirectory\":true},{\"name\":\"d001\",\"path\":\"C:/vault/notes/big/d001\",\"isDirectory\":true},{\"name\":\"d002\",\"path\":\"C:/vault/notes/big/d002\",\"isDirectory\":true},{\"name\":\"d003\",\"path\":\"C:/vault/notes/big/d003\",\"isDirectory\":true},{\"name\":\"d004\",\"path\":\"C:/vault/notes/big/d004\",\"isDir"
+   },
+   "changed": [],
+   "journal": {
+    "digest": "b66f9d09",
+    "length": 15891,
+    "head": "[[\"dialog.readDir\",\"C:/vault/notes\"],[\"dialog.readFile\",\"C:/vault/notes/one.md\"],[\"useNotesOperations\",[\"subFolderFiles\"],{\"notesDir\":\"C:/vault/notes\",\"subFolders\":[\"C:/vault/notes/big\",\"C:/vault/notes/big/d000\",\"C:/vault/notes/big/d001\",\"C:/vault/notes/big/d002\",\"C:/vault/notes/big/d003\",\"C:/vault/notes/big/d004\",\"C:/vault/notes/big/d005\",\"C:/vault/notes/big/d006\",\"C:/vault/notes/big/d007\",\"C:/vault/notes/big/d008\",\"C:/vault/notes/big/d009\",\"C:/vault/notes/big/d010\",\"C:/vault/notes/big/d011\",\"C:/vault/notes/big/d012\",\"C:/vault/notes/big/d013\",\"C:/vault/notes/big/d014\",\"C:/vault/notes/big/d015"
+   }
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ],
+ "the content budget: too many notes, seeded and not": [
+  {
+   "step": "mount",
+   "state": {
+    "rootPath": "C:\\vault",
+    "notesDir": "C:/vault/notes",
+    "files": [
+     {
+      "name": "many",
+      "path": "C:/vault/notes/many",
+      "isDirectory": true
+     },
+     {
+      "name": "one.md",
+      "path": "C:/vault/notes/one.md",
+      "isDirectory": false
+     }
+    ],
+    "crawlTruncated": [],
+    "expandedFolders": [],
+    "subFolderFiles": {},
+    "fileContents": {
+     "C:/vault/notes/one.md": "# one"
+    },
+    "loading": false,
+    "lastError": null,
+    "deindexedCount": 0
+   },
+   "changed": [],
+   "journal": [
+    [
+     "useNotesOperations",
+     [
+      "notesDir",
+      "subFolderFiles",
+      "setFileContents",
+      "setExpandedFolders",
+      "setSubFolderFiles",
+      "setLoading",
+      "refreshDir",
+      "showConfirm",
+      "t",
+      "notify"
+     ],
+     {
+      "notesDir": null,
+      "subFolders": []
+     }
+    ],
+    [
+     "vault.getConfig"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "dialog.mkdir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readDir",
+     "C:/vault/notes"
+    ],
+    [
+     "dialog.readFile",
+     "C:/vault/notes/one.md"
+    ],
+    [
+     "useNotesOperations",
+     [
+      "notesDir"
+     ],
+     {
+      "notesDir": "C:/vault/notes",
+      "subFolders": []
+     }
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ],
+    [
+     "docwatch.subscribe"
+    ],
+    [
+     "window.addEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  },
+  {
+   "step": "tick 250",
+   "state": {
+    "digest": "d5f71589",
+    "length": 180552,
+    "head": "{\"rootPath\":\"C:\\\\vault\",\"notesDir\":\"C:/vault/notes\",\"files\":[{\"name\":\"many\",\"path\":\"C:/vault/notes/many\",\"isDirectory\":true},{\"name\":\"one.md\",\"path\":\"C:/vault/notes/one.md\",\"isDirectory\":false}],\"crawlTruncated\":[\"C:/vault/notes\"],\"expandedFolders\":[],\"subFolderFiles\":{\"C:/vault/notes/many\":[{\"name\":\"n0000.md\",\"path\":\"C:/vault/notes/many/n0000.md\",\"isDirectory\":false},{\"name\":\"n0001.md\",\"path\":\"C:/vault/notes/many/n0001.md\",\"isDirectory\":false},{\"name\":\"n0002.md\",\"path\":\"C:/vault/notes/many/n0002.md\",\"isDirectory\":false},{\"name\":\"n0003.md\",\"path\":\"C:/vault/notes/many/n0003.md\",\"isDirectory\":fa"
+   },
+   "changed": [],
+   "journal": {
+    "digest": "a528e4a9",
+    "length": 76762,
+    "head": "[[\"dialog.readDir\",\"C:/vault/notes/many\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0000.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0001.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0002.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0003.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0004.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0005.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0006.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0007.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0008.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0009.md\"],[\"dialog.readFile\",\"C:/vault/notes/many/n0010.md"
+   }
+  },
+  {
+   "step": "crawl a full folder, no seed",
+   "state": {
+    "digest": "e90adc07",
+    "length": 357750,
+    "head": "{\"rootPath\":\"C:\\\\vault\",\"notesDir\":\"C:/vault/notes\",\"files\":[{\"name\":\"many\",\"path\":\"C:/vault/notes/many\",\"isDirectory\":true},{\"name\":\"one.md\",\"path\":\"C:/vault/notes/one.md\",\"isDirectory\":false}],\"crawlTruncated\":[\"C:/vault/notes\",\"C:/vault/notes/top\"],\"expandedFolders\":[],\"subFolderFiles\":{\"C:/vault/notes/many\":[{\"name\":\"n0000.md\",\"path\":\"C:/vault/notes/many/n0000.md\",\"isDirectory\":false},{\"name\":\"n0001.md\",\"path\":\"C:/vault/notes/many/n0001.md\",\"isDirectory\":false},{\"name\":\"n0002.md\",\"path\":\"C:/vault/notes/many/n0002.md\",\"isDirectory\":false},{\"name\":\"n0003.md\",\"path\":\"C:/vault/notes/many/n0003"
+   },
+   "changed": [],
+   "journal": {
+    "digest": "dc850e19",
+    "length": 75282,
+    "head": "[[\"dialog.readDir\",\"C:/vault/notes/top\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0000.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0001.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0002.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0003.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0004.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0005.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0006.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0007.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0008.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0009.md\"],[\"dialog.readFile\",\"C:/vault/notes/top/n0010.md\"],[\"dialog."
+   }
+  },
+  {
+   "step": "teardown",
+   "journal": [
+    [
+     "docwatch.unsubscribe"
+    ],
+    [
+     "window.removeEventListener",
+     "mnemo-notes-meta-change"
+    ]
+   ]
+  }
+ ]
+}

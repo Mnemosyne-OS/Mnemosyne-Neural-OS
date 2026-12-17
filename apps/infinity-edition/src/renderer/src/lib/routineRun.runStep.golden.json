@@ -1,0 +1,605 @@
+{
+ "desktop by id": {
+  "result": {
+   "ok": true,
+   "already": false
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ]
+  ]
+ },
+ "desktop by id, already there": {
+  "result": {
+   "ok": true,
+   "already": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ]
+  ]
+ },
+ "desktop by name only": {
+  "result": {
+   "ok": true,
+   "already": false
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "Work"
+    }
+   ]
+  ]
+ },
+ "desktop id gone, found by its name": {
+  "result": {
+   "ok": true,
+   "already": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ],
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "Work"
+    }
+   ]
+  ]
+ },
+ "desktop id gone, name gone too": {
+  "result": {
+   "ok": false,
+   "code": "NO_DESKTOP"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ],
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "Work"
+    }
+   ]
+  ]
+ },
+ "desktop id gone, no name to retry": {
+  "result": {
+   "ok": false,
+   "code": "NO_DESKTOP"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ]
+  ]
+ },
+ "desktop refused for another reason": {
+  "result": {
+   "ok": false,
+   "code": "busy right now"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ]
+  ]
+ },
+ "desktop refused with no words": {
+  "result": {
+   "ok": false,
+   "code": "FAILED"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ]
+  ]
+ },
+ "desktop never answers: no retry by name": {
+  "result": {
+   "ok": false,
+   "code": "TIMEOUT"
+  },
+  "after": 15000,
+  "journal": [
+   [
+    "board",
+    "switchDesktop",
+    {
+     "desktop": "d1"
+    }
+   ]
+  ]
+ },
+ "open a cartridge": {
+  "result": {
+   "ok": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "launchCartridge",
+    "@mnemosyne-plugins/atlas"
+   ]
+  ]
+ },
+ "open a cartridge, refused": {
+  "result": {
+   "ok": false,
+   "code": "NOT_INSTALLED"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "launchCartridge",
+    "x"
+   ]
+  ]
+ },
+ "open a cartridge, refused with no code": {
+  "result": {
+   "ok": false,
+   "code": "FAILED"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "launchCartridge",
+    "x"
+   ]
+  ]
+ },
+ "open a cartridge that never answers": {
+  "result": {
+   "ok": false,
+   "code": "TIMEOUT"
+  },
+  "after": 15000,
+  "journal": [
+   [
+    "launchCartridge",
+    "x"
+   ]
+  ]
+ },
+ "open a built-in": {
+  "result": {
+   "ok": true,
+   "already": false
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "openWindow",
+    {
+     "id": "agenda"
+    }
+   ]
+  ]
+ },
+ "open a built-in, already open": {
+  "result": {
+   "ok": true,
+   "already": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "openWindow",
+    {
+     "id": "agenda"
+    }
+   ]
+  ]
+ },
+ "open a built-in, refused": {
+  "result": {
+   "ok": false,
+   "code": "UNKNOWN_WIDGET"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "openWindow",
+    {
+     "id": "agenda"
+    }
+   ]
+  ]
+ },
+ "a board opened": {
+  "result": {
+   "ok": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "openBoard",
+    "p",
+    "b"
+   ]
+  ]
+ },
+ "a board refused": {
+  "result": {
+   "ok": false,
+   "code": "NOT-DECLARED"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "openBoard",
+    "p",
+    "b"
+   ]
+  ]
+ },
+ "a board that never answers": {
+  "result": {
+   "ok": false,
+   "code": "TIMEOUT"
+  },
+  "after": 15000,
+  "journal": [
+   [
+    "openBoard",
+    "p",
+    "b"
+   ]
+  ]
+ },
+ "a program launched": {
+  "result": {
+   "ok": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "launchProgram",
+    "notepad"
+   ]
+  ]
+ },
+ "a program refused": {
+  "result": {
+   "ok": false,
+   "code": "NOT_ON_SHELF"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "launchProgram",
+    "notepad"
+   ]
+  ]
+ },
+ "a program refused with no code": {
+  "result": {
+   "ok": false,
+   "code": "FAILED"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "launchProgram",
+    "notepad"
+   ]
+  ]
+ },
+ "a program that never answers": {
+  "result": {
+   "ok": false,
+   "code": "TIMEOUT"
+  },
+  "after": 15000,
+  "journal": [
+   [
+    "launchProgram",
+    "notepad"
+   ]
+  ]
+ },
+ "a playlist plays": {
+  "result": {
+   "ok": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "playPlaylist",
+    "Focus"
+   ]
+  ]
+ },
+ "a playlist refused with detail": {
+  "result": {
+   "ok": false,
+   "code": "NO_PLAYLIST",
+   "detail": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "playPlaylist",
+    "Focus"
+   ]
+  ]
+ },
+ "a playlist main timed out": {
+  "result": {
+   "ok": false,
+   "code": "PLAYLIST_LATE"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "playPlaylist",
+    "Focus"
+   ]
+  ]
+ },
+ "a playlist refused with no words": {
+  "result": {
+   "ok": false,
+   "code": "FAILED"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "playPlaylist",
+    "Focus"
+   ]
+  ]
+ },
+ "a playlist that never answers": {
+  "result": {
+   "ok": false,
+   "code": "PLAYLIST_LATE"
+  },
+  "after": 65000,
+  "journal": [
+   [
+    "playPlaylist",
+    "Focus"
+   ]
+  ]
+ },
+ "close one window": {
+  "result": {
+   "ok": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "closeWindow",
+    "agenda"
+   ]
+  ]
+ },
+ "close a window that is not open": {
+  "result": {
+   "ok": true,
+   "already": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "closeWindow",
+    "agenda"
+   ]
+  ]
+ },
+ "close with nobody listening": {
+  "result": {
+   "ok": false,
+   "code": "NO_LISTENER"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "closeWindow",
+    "agenda"
+   ]
+  ]
+ },
+ "close with no reason": {
+  "result": {
+   "ok": false,
+   "code": "NO_LISTENER"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "closeWindow",
+    "agenda"
+   ]
+  ]
+ },
+ "close with nothing in front": {
+  "result": {
+   "ok": false,
+   "code": "NO-TARGET"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "closeWindow",
+    "agenda"
+   ]
+  ]
+ },
+ "close all: three windows": {
+  "result": {
+   "ok": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "windows",
+    {}
+   ],
+   [
+    "board",
+    "closeWindow",
+    {
+     "id": "a"
+    }
+   ],
+   [
+    "board",
+    "closeWindow",
+    {
+     "id": "b"
+    }
+   ],
+   [
+    "board",
+    "closeWindow",
+    {
+     "id": "c"
+    }
+   ]
+  ]
+ },
+ "close all: nothing open": {
+  "result": {
+   "ok": true,
+   "already": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "windows",
+    {}
+   ]
+  ]
+ },
+ "close all: no list in the answer": {
+  "result": {
+   "ok": true,
+   "already": true
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "windows",
+    {}
+   ]
+  ]
+ },
+ "close all: the list refused": {
+  "result": {
+   "ok": false,
+   "code": "NO_BOARD"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "windows",
+    {}
+   ]
+  ]
+ },
+ "close all: the second close refused": {
+  "result": {
+   "ok": false,
+   "code": "PINNED"
+  },
+  "after": 0,
+  "journal": [
+   [
+    "board",
+    "windows",
+    {}
+   ],
+   [
+    "board",
+    "closeWindow",
+    {
+     "id": "a"
+    }
+   ],
+   [
+    "board",
+    "closeWindow",
+    {
+     "id": "b"
+    }
+   ]
+  ]
+ },
+ "close all: a close never answers": {
+  "result": {
+   "ok": false,
+   "code": "TIMEOUT"
+  },
+  "after": 15000,
+  "journal": [
+   [
+    "board",
+    "windows",
+    {}
+   ],
+   [
+    "board",
+    "closeWindow",
+    {
+     "id": "a"
+    }
+   ]
+  ]
+ }
+}

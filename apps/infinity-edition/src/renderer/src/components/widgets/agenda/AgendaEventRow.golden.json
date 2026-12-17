@@ -1,0 +1,315 @@
+{
+ "a plain appointment: done, edit, delete, hover": [
+  {
+   "label": "plain",
+   "styles": [
+    "display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);",
+    "min-width: 40px; font-size: 10px; font-family: var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 11px; word-break: break-word; color: var(--text-primary);",
+    "display: flex; gap: 4px;",
+    "background: transparent; border: medium; cursor: pointer; color: var(--text-muted); display: flex; padding: 3px;"
+   ],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Dentist</div></div><div style=\"#5\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-20",
+   "journal": []
+  },
+  {
+   "label": "done pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[agenda.row.markDone|agenda.row.markDone]",
+   "identity": "1-20",
+   "journal": [
+    "setTimeout 0",
+    "prop setOccurrenceDone(\"p\", \"2026-12-10\", true)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "hovered",
+   "styles": [
+    "background: transparent; border: medium; cursor: pointer; color: var(--text-primary); display: flex; padding: 3px;",
+    "background: transparent; border: medium; cursor: pointer; color: var(--accent-danger); display: flex; padding: 3px;"
+   ],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Dentist</div></div><div style=\"#5\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#7\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "button[agenda.row.markDone|agenda.row.markDone]",
+   "identity": "1-20",
+   "journal": []
+  },
+  {
+   "label": "edit and delete pressed",
+   "styles": [],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Dentist</div></div><div style=\"#5\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#6\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#8\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "button[agenda.delete|agenda.delete]",
+   "identity": "1-20",
+   "journal": [
+    "setTimeout 0",
+    "prop onEdit({\"id\":\"p\",\"title\":\"Dentist\",\"startAt\":1796902200000})",
+    "setTimeout 0",
+    "setTimeout 0",
+    "prop onDelete(\"p\")",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "an imported appointment: every line, opens refused and accepted": [
+  {
+   "label": "rich, ringing",
+   "styles": [
+    "display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);",
+    "min-width: 40px; font-size: 10px; font-family: var(--font-mono); color: rgb(255, 136, 0); font-variant-numeric: tabular-nums; padding-top: 2px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 11px; word-break: break-word; color: var(--text-primary);",
+    "margin-left: 6px; font-size: 8px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0px 4px; border-radius: 3px; border: 1px solid var(--border-subtle); background: none; color: var(--text-muted); cursor: pointer; vertical-align: middle;",
+    "display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;",
+    "font-size: 9px; padding: 1px 6px; border-radius: 10px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); text-decoration: none; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "margin-top: 3px; font-size: 9px; color: var(--accent-danger);",
+    "margin-top: 3px; font-size: 9px; color: var(--text-muted);",
+    "display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; font-size: 10px; padding: 2px 8px; border-radius: 4px; cursor: pointer; background: none; border: 1px solid var(--accent); color: var(--accent);",
+    "display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 3px;",
+    "max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "display: flex; align-items: center; gap: 3px; color: var(--accent-danger);",
+    "display: flex; gap: 4px;",
+    "background: transparent; border: medium; cursor: pointer; color: var(--text-muted); display: flex; padding: 3px;"
+   ],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Weekly sync<button type=\"button\" data-testid=\"agenda-row-source\" title=\"agenda.row.openInGoogle\" style=\"#5\">agenda.row.fromGoogle</button></div><div data-testid=\"people-chips\" style=\"#6\"><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">Ana</button><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">bob@example.org</button></div><div data-testid=\"agenda-row-missing\" style=\"#8\">agenda.row.missing{\"date\":\"12/9/2026\"}</div><div data-testid=\"agenda-row-pending\" style=\"#9\">agenda.source.pending</div><button type=\"button\" data-testid=\"agenda-row-join\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-video\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"></path><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"></rect></svg> agenda.row.join</button><div style=\"#11\"><span style=\"#12\" title=\"Room 4, second floor of the old building\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg><span style=\"#13\">Room 4, second floor of the old building</span></span><span style=\"#12\" title=\"agenda.recurrence.weekly · Mon, Wed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span><span data-testid=\"agenda-row-ringing\" class=\"todo-alert-bell\" title=\"agenda.ringHeader\" style=\"#14\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"></path><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"></path></svg></span><span style=\"#12\" title=\"agenda.linkedTasksHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>2/3</span></div></div><div style=\"#15\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-50",
+   "journal": []
+  },
+  {
+   "label": "source refused with a reason",
+   "styles": [],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Weekly sync<button type=\"button\" data-testid=\"agenda-row-source\" title=\"agenda.row.openInGoogle\" style=\"#5\">agenda.row.fromGoogle</button></div><div data-testid=\"people-chips\" style=\"#6\"><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">Ana</button><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">bob@example.org</button></div><div data-testid=\"agenda-row-missing\" style=\"#8\">agenda.row.missing{\"date\":\"12/9/2026\"}</div><div data-testid=\"agenda-row-pending\" style=\"#9\">agenda.source.pending</div><button type=\"button\" data-testid=\"agenda-row-join\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-video\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"></path><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"></rect></svg> agenda.row.join</button><div role=\"alert\" style=\"#8\">agenda.row.openFailed (BLOCKED)</div><div style=\"#11\"><span style=\"#12\" title=\"Room 4, second floor of the old building\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg><span style=\"#13\">Room 4, second floor of the old building</span></span><span style=\"#12\" title=\"agenda.recurrence.weekly · Mon, Wed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span><span data-testid=\"agenda-row-ringing\" class=\"todo-alert-bell\" title=\"agenda.ringHeader\" style=\"#14\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"></path><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"></path></svg></span><span style=\"#12\" title=\"agenda.linkedTasksHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>2/3</span></div></div><div style=\"#15\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "button[agenda.row.openInGoogle|button] \"agenda.row.fromGoogle\"",
+   "identity": "1-15,51,16-50",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.openExternal(\"https://calendar.google.com/e/abc\")",
+    "setTimeout 15000",
+    "resolve mnemo.openExternal",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "join refused without a reason",
+   "styles": [],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Weekly sync<button type=\"button\" data-testid=\"agenda-row-source\" title=\"agenda.row.openInGoogle\" style=\"#5\">agenda.row.fromGoogle</button></div><div data-testid=\"people-chips\" style=\"#6\"><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">Ana</button><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">bob@example.org</button></div><div data-testid=\"agenda-row-missing\" style=\"#8\">agenda.row.missing{\"date\":\"12/9/2026\"}</div><div data-testid=\"agenda-row-pending\" style=\"#9\">agenda.source.pending</div><button type=\"button\" data-testid=\"agenda-row-join\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-video\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"></path><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"></rect></svg> agenda.row.join</button><div role=\"alert\" style=\"#8\">agenda.row.openFailed (OPEN_FAILED)</div><div style=\"#11\"><span style=\"#12\" title=\"Room 4, second floor of the old building\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg><span style=\"#13\">Room 4, second floor of the old building</span></span><span style=\"#12\" title=\"agenda.recurrence.weekly · Mon, Wed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span><span data-testid=\"agenda-row-ringing\" class=\"todo-alert-bell\" title=\"agenda.ringHeader\" style=\"#14\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"></path><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"></path></svg></span><span style=\"#12\" title=\"agenda.linkedTasksHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>2/3</span></div></div><div style=\"#15\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \" agenda.row.join\"",
+   "identity": "1-15,52,16-50",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.openExternal(\"https://meet.google.com/xyz\")",
+    "setTimeout 15000",
+    "resolve mnemo.openExternal",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "join thrown",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \" agenda.row.join\"",
+   "identity": "1-15,53,16-50",
+   "journal": [
+    "call mnemo.openExternal(\"https://meet.google.com/xyz\")",
+    "setTimeout 15000",
+    "reject mnemo.openExternal ipc down",
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [AgendaEventRow] open failed: ipc down",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "join accepted",
+   "styles": [],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Weekly sync<button type=\"button\" data-testid=\"agenda-row-source\" title=\"agenda.row.openInGoogle\" style=\"#5\">agenda.row.fromGoogle</button></div><div data-testid=\"people-chips\" style=\"#6\"><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">Ana</button><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">bob@example.org</button></div><div data-testid=\"agenda-row-missing\" style=\"#8\">agenda.row.missing{\"date\":\"12/9/2026\"}</div><div data-testid=\"agenda-row-pending\" style=\"#9\">agenda.source.pending</div><button type=\"button\" data-testid=\"agenda-row-join\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-video\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"></path><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"></rect></svg> agenda.row.join</button><div style=\"#11\"><span style=\"#12\" title=\"Room 4, second floor of the old building\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg><span style=\"#13\">Room 4, second floor of the old building</span></span><span style=\"#12\" title=\"agenda.recurrence.weekly · Mon, Wed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span><span data-testid=\"agenda-row-ringing\" class=\"todo-alert-bell\" title=\"agenda.ringHeader\" style=\"#14\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"></path><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"></path></svg></span><span style=\"#12\" title=\"agenda.linkedTasksHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>2/3</span></div></div><div style=\"#15\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#16\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \" agenda.row.join\"",
+   "identity": "1-50",
+   "journal": [
+    "call mnemo.openExternal(\"https://meet.google.com/xyz\")",
+    "setTimeout 15000",
+    "resolve mnemo.openExternal",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "source answered nothing",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[agenda.row.openInGoogle|button] \"agenda.row.fromGoogle\"",
+   "identity": "1-50",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.openExternal(\"https://calendar.google.com/e/abc\")",
+    "setTimeout 15000",
+    "resolve mnemo.openExternal",
+    "clearTimeout (setTimeout 15000)",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "not ringing, open never answers": [
+  {
+   "label": "rich, quiet bell, all tasks done",
+   "styles": [
+    "display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);",
+    "min-width: 40px; font-size: 10px; font-family: var(--font-mono); color: rgb(255, 136, 0); font-variant-numeric: tabular-nums; padding-top: 2px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 11px; word-break: break-word; color: var(--text-primary);",
+    "margin-left: 6px; font-size: 8px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0px 4px; border-radius: 3px; border: 1px solid var(--border-subtle); background: none; color: var(--text-muted); cursor: pointer; vertical-align: middle;",
+    "display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;",
+    "font-size: 9px; padding: 1px 6px; border-radius: 10px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); text-decoration: none; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "margin-top: 3px; font-size: 9px; color: var(--accent-danger);",
+    "margin-top: 3px; font-size: 9px; color: var(--text-muted);",
+    "display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; font-size: 10px; padding: 2px 8px; border-radius: 4px; cursor: pointer; background: none; border: 1px solid var(--accent); color: var(--accent);",
+    "display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 3px;",
+    "max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+    "display: flex; gap: 4px;",
+    "background: transparent; border: medium; cursor: pointer; color: var(--text-muted); display: flex; padding: 3px;"
+   ],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Weekly sync<button type=\"button\" data-testid=\"agenda-row-source\" title=\"agenda.row.openInGoogle\" style=\"#5\">agenda.row.fromGoogle</button></div><div data-testid=\"people-chips\" style=\"#6\"><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">Ana</button><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">bob@example.org</button></div><div data-testid=\"agenda-row-missing\" style=\"#8\">agenda.row.missing{\"date\":\"12/9/2026\"}</div><div data-testid=\"agenda-row-pending\" style=\"#9\">agenda.source.pending</div><button type=\"button\" data-testid=\"agenda-row-join\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-video\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"></path><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"></rect></svg> agenda.row.join</button><div style=\"#11\"><span style=\"#12\" title=\"Room 4, second floor of the old building\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg><span style=\"#13\">Room 4, second floor of the old building</span></span><span style=\"#12\" title=\"agenda.recurrence.weekly · Mon, Wed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span><span style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"></path><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"></path></svg></span><span style=\"#12\" title=\"agenda.linkedTasksHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>0/3</span></div></div><div style=\"#14\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-50",
+   "journal": []
+  },
+  {
+   "label": "waiting",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[button] \" agenda.row.join\"",
+   "identity": "1-50",
+   "journal": [
+    "setTimeout 0",
+    "call mnemo.openExternal(\"https://meet.google.com/xyz\")",
+    "setTimeout 15000",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "timed out",
+   "styles": [],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">11:30</div><div style=\"#3\"><div style=\"#4\">Weekly sync<button type=\"button\" data-testid=\"agenda-row-source\" title=\"agenda.row.openInGoogle\" style=\"#5\">agenda.row.fromGoogle</button></div><div data-testid=\"people-chips\" style=\"#6\"><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">Ana</button><button type=\"button\" data-testid=\"people-chip\" title=\"person.open\" style=\"#7\">bob@example.org</button></div><div data-testid=\"agenda-row-missing\" style=\"#8\">agenda.row.missing{\"date\":\"12/9/2026\"}</div><div data-testid=\"agenda-row-pending\" style=\"#9\">agenda.source.pending</div><button type=\"button\" data-testid=\"agenda-row-join\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-video\"><path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"></path><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"></rect></svg> agenda.row.join</button><div role=\"alert\" style=\"#8\">agenda.row.openFailed (OPEN_FAILED)</div><div style=\"#11\"><span style=\"#12\" title=\"Room 4, second floor of the old building\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg><span style=\"#13\">Room 4, second floor of the old building</span></span><span style=\"#12\" title=\"agenda.recurrence.weekly · Mon, Wed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span><span style=\"#12\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"></path><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"></path></svg></span><span style=\"#12\" title=\"agenda.linkedTasksHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>0/3</span></div></div><div style=\"#14\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#15\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "button[button] \" agenda.row.join\"",
+   "identity": "1-15,51,16-50",
+   "journal": [
+    "clearTimeout (setTimeout 15000)",
+    "console.warn [AgendaEventRow] open failed: openExternal timed out"
+   ]
+  }
+ ],
+ "an all-day imported one, done, its mark refused": [
+  {
+   "label": "all day, done, no link to open",
+   "styles": [
+    "display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);",
+    "min-width: 40px; font-size: 10px; font-family: var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 11px; word-break: break-word; color: var(--text-muted); text-decoration: line-through;",
+    "margin-left: 6px; font-size: 8px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0px 4px; border-radius: 3px; border: 1px solid var(--border-subtle); background: none; color: var(--text-muted); cursor: default; vertical-align: middle;",
+    "display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 3px;",
+    "display: flex; gap: 4px;",
+    "background: transparent; border: medium; cursor: pointer; color: var(--accent); display: flex; padding: 3px;",
+    "background: transparent; border: medium; cursor: pointer; color: var(--text-muted); display: flex; padding: 3px;"
+   ],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">AGENDA.ALLDAY</div><div style=\"#3\"><div data-done=\"true\" style=\"#4\">Holiday<button type=\"button\" data-testid=\"agenda-row-source\" disabled=\"\" style=\"#5\">agenda.row.fromGoogle</button></div><div style=\"#6\"><span style=\"#7\" title=\"agenda.recurrence.yearly\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span></div></div><div style=\"#8\"><button data-testid=\"agenda-row-done\" aria-pressed=\"true\" title=\"agenda.row.markNotDone\" aria-label=\"agenda.row.markNotDone\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#10\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-28",
+   "journal": []
+  },
+  {
+   "label": "disabled source pressed",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-28",
+   "journal": [
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "undone refused",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[agenda.row.markNotDone|agenda.row.markNotDone]",
+   "identity": "1-28",
+   "journal": [
+    "setTimeout 0",
+    "prop setOccurrenceDone(\"q\", \"2026-12-10\", false)",
+    "console.warn [AgendaEventRow] done mark failed: disk full",
+    "setTimeout 0"
+   ]
+  },
+  {
+   "label": "refused without an Error",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[agenda.row.markNotDone|agenda.row.markNotDone]",
+   "identity": "1-28",
+   "journal": [
+    "prop setOccurrenceDone(\"q\", \"2026-12-10\", false)",
+    "console.warn [AgendaEventRow] done mark failed: error",
+    "setTimeout 0"
+   ]
+  }
+ ],
+ "a series occurrence on another day": [
+  {
+   "label": "next year, not done",
+   "styles": [
+    "display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);",
+    "min-width: 40px; font-size: 10px; font-family: var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px;",
+    "flex: 1 1 0%; min-width: 0px;",
+    "font-size: 11px; word-break: break-word; color: var(--text-primary);",
+    "margin-left: 6px; font-size: 8px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0px 4px; border-radius: 3px; border: 1px solid var(--border-subtle); background: none; color: var(--text-muted); cursor: default; vertical-align: middle;",
+    "display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 9px; font-family: var(--font-mono); color: var(--text-muted);",
+    "display: flex; align-items: center; gap: 3px;",
+    "display: flex; gap: 4px;",
+    "background: transparent; border: medium; cursor: pointer; color: var(--text-muted); display: flex; padding: 3px;"
+   ],
+   "dom": "<div><div data-testid=\"agenda-event-row\" style=\"#1\"><div style=\"#2\">AGENDA.ALLDAY</div><div style=\"#3\"><div style=\"#4\">Holiday<button type=\"button\" data-testid=\"agenda-row-source\" disabled=\"\" style=\"#5\">agenda.row.fromGoogle</button></div><div style=\"#6\"><span style=\"#7\" title=\"agenda.recurrence.yearly\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-repeat\"><path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span><span style=\"#7\" title=\"agenda.linkedTasksHint\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>1/1</span></div></div><div style=\"#8\"><button data-testid=\"agenda-row-done\" aria-pressed=\"false\" title=\"agenda.row.markDone\" aria-label=\"agenda.row.markDone\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\"><path d=\"M20 6 9 17l-5-5\"></path></svg></button><button title=\"agenda.edit\" aria-label=\"agenda.edit\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg></button><button title=\"agenda.delete\" aria-label=\"agenda.delete\" style=\"#9\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line></svg></button></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-32",
+   "journal": []
+  },
+  {
+   "label": "marked",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "button[agenda.row.markDone|agenda.row.markDone]",
+   "identity": "1-32",
+   "journal": [
+    "setTimeout 0",
+    "prop setOccurrenceDone(\"q\", \"2027-12-10\", true)",
+    "setTimeout 0"
+   ]
+  }
+ ]
+}

@@ -1,85 +1,49 @@
-﻿# Contributing to MnemoForge CLI
+# Contributing to the Mnemosyne OS interface
 
-Thank you for your interest in contributing to **MnemoForge** — the AI inception engine for the Mnemosyne Neural OS ecosystem.
+Thank you for reading this before you open a pull request.
 
-## What Can You Contribute To?
+## How this repository works
 
-The **MnemoForge CLI** (`/cli`), the **SDK** (`/packages`) and the **examples** (`/examples`) are MIT-licensed.
-The desktop app and its memory engine are proprietary and are not in this repository. Contributions to them are not accepted here.
+This repository is exported from the private Mnemosyne OS repository. When we
+accept your pull request, we apply it there. Your change then comes back here
+with the next export, under your name.
 
-**Open to contributions:**
-- Bug fixes in `cli/src/cli.ts`
-- New scaffold templates (`cli/src/templates/`)
-- Documentation improvements (`cli/README.md`)
-- New `mnemoforge` commands (e.g., `mnemoforge add`, `mnemoforge upgrade`)
-- Translations of templates and documentation
+## The contributor licence agreement
 
----
+Before we merge your first pull request, you sign the Mnemosyne OS contributor
+licence agreement. A bot asks you on the pull request. Signing takes one
+comment.
 
-## Getting Started
+You keep the copyright in your code. The agreement lets the maintainer ship
+your code with the closed memory engine, and offer the interface under other
+licences. Your accepted code stays available under the AGPL.
 
-### Prerequisites
+## Before you open a pull request
 
-- Node.js >= 18
-- npm or pnpm
+1. Run `npm run typecheck` and `npm run build`. Both must pass.
+2. Load your build in the app, as the README explains, and check your change
+   there.
+3. Keep the pull request to one change.
 
-### Setup
+## House rules for the code
 
-```bash
-git clone https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS.git
-cd Mnemosyne-Neural-OS/cli
-npm install
-npm run build
-```
+- Write code comments in English.
+- Pass every string a person sees through `t()` from `useI18n()`. Add the key
+  to the seven locales in `apps/infinity-edition/src/renderer/src/i18n/locales`
+  (en, fr, es, de, pt, ru, zh).
+- Use the CSS variables of the theme, such as `var(--text-muted)`, rather
+  than fixed colours.
+- Log, show or rethrow every error you catch.
+- Give every async call a timeout.
+- Return a cleanup function from every `useEffect` that adds a listener, a
+  timer or an animation frame.
+- Show the three states of a component that loads data: loading, error and
+  data.
 
-### Test locally
+## Bugs and questions
 
-```bash
-node dist/cli.js init TestModule
-```
+Open an issue. Say what you did, what you expected and what happened. Add
+your Mnemosyne OS version and your operating system.
 
-### Run in watch mode (dev)
-
-```bash
-npm run dev
-```
-
----
-
-## Submitting a Contribution
-
-1. **Fork** this repository
-2. **Create a branch**: `git checkout -b feat/my-feature`
-3. **Make your changes** — keep them focused and minimal
-4. **Build**: `npm run build` (must pass with zero TypeScript errors)
-5. **Test manually**: run `node dist/cli.js init TestModule` and verify output
-6. **Commit** with a clear message: `feat: add mnemoforge upgrade command`
-7. **Open a Pull Request** against `main`
-
----
-
-## Code Standards
-
-- **TypeScript strict mode** — zero `any`, zero type errors
-- **No external dependencies** without discussion first (keep the CLI lean)
-- **Templates must follow the Liquid Glass design system** (see `cli/src/templates/.cursorrules`)
-- **Commit messages** follow [Conventional Commits](https://www.conventionalcommits.org/)
-
----
-
-## Reporting Bugs
-
-Use [GitHub Issues](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/issues) with the `bug` label.
-
-For **security vulnerabilities**, use [GitHub Security Advisories](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/security/advisories/new) — never a public issue.
-
----
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the [MIT License](./cli/LICENSE).
-
----
-
-**XPACEGEMS LLC** — Miami, FL 33122, USA  
-Questions? [dev@mnemosyne-os.com](mailto:dev@mnemosyne-os.com)
+For a security problem, write to dev@mnemosyne-os.io instead of opening an
+issue.

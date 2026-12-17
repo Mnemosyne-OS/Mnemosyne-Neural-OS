@@ -1,0 +1,410 @@
+{
+ "the list: reading, refused, thrown, empty": [
+  {
+   "label": "reading",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><p class=\"lab sw-pad\">series.loading</p></aside><main class=\"sw-main\"></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-7",
+   "journal": [
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "call mnemo.series.onChanged(\"ƒ\")"
+   ]
+  },
+  {
+   "label": "refused",
+   "styles": [],
+   "dom": "<div></div><div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><p class=\"sw-error sw-pad\" role=\"alert\">series.error{\"error\":\"BOOM\"}</p></aside><main class=\"sw-main\"></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,8-14",
+   "journal": [
+    "unsub mnemo.series.onChanged",
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "call mnemo.series.onChanged(\"ƒ\")",
+    "resolve mnemo.series.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "thrown",
+   "styles": [],
+   "dom": "<div></div><div></div><div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><p class=\"sw-error sw-pad\" role=\"alert\">series.error{\"error\":\"list down\"}</p></aside><main class=\"sw-main\"></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,8,15-21",
+   "journal": [
+    "unsub mnemo.series.onChanged",
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "call mnemo.series.onChanged(\"ƒ\")",
+    "reject mnemo.series.list list down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "empty",
+   "styles": [],
+   "dom": "<div></div><div></div><div></div><div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><p class=\"lab sw-pad\">series.empty</p></aside><main class=\"sw-main\"></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1,8,15,22-28",
+   "journal": [
+    "unsub mnemo.series.onChanged",
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "call mnemo.series.onChanged(\"ƒ\")",
+    "resolve mnemo.series.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "unsub mnemo.series.onChanged"
+   ]
+  }
+ ],
+ "one series: versions, keys, keep, compare, the strip, export": [
+  {
+   "label": "first series, first slide, latest kept",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-40",
+   "journal": [
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "call mnemo.series.onChanged(\"ƒ\")",
+    "resolve mnemo.series.list",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.series.get({\"id\":\"s1\"})",
+    "setTimeout 15000",
+    "resolve mnemo.series.get",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "v1 shown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"01-hero v1\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/1/2026, 12:00:00 AM</span><button class=\"primary\">series.keep</button></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-31,41,33-40",
+   "journal": []
+  },
+  {
+   "label": "keep refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.keepFailed{\"error\":\"LOCKED\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"01-hero v1\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/1/2026, 12:00:00 AM</span><button class=\"primary\">series.keep</button></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,42,22-31,41,33-40",
+   "journal": [
+    "call mnemo.series.setCurrent({\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1})",
+    "setTimeout 15000",
+    "resolve mnemo.series.setCurrent",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "keep thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.keepFailed{\"error\":\"keep down\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"01-hero v1\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/1/2026, 12:00:00 AM</span><button class=\"primary\">series.keep</button></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,42,22-31,41,33-40",
+   "journal": [
+    "call mnemo.series.setCurrent({\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1})",
+    "setTimeout 15000",
+    "reject mnemo.series.setCurrent keep down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "v1 kept",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"01-hero v1\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/1/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v1 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-31,43,33-40",
+   "journal": [
+    "call mnemo.series.setCurrent({\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1})",
+    "setTimeout 15000",
+    "resolve mnemo.series.setCurrent",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "up twice",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><button class=\"primary\">series.keep</button></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v1 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-31,44,33-40",
+   "journal": []
+  },
+  {
+   "label": "second slide",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">02 / 02 · 02-vaults</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"02-vaults v1\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v1\">series.version{\"n\":1}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/1/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb chosen\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-27,30-31,45,33-40",
+   "journal": [
+    "call mnemo.series.setCurrent({\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":2})",
+    "setTimeout 15000",
+    "resolve mnemo.series.setCurrent",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "keys",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2Mi5wbmc?k=k1\" alt=\"01-hero v2\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/2/2026, 12:00:00 AM</span><span class=\"sw-vnote\">badge</span><button class=\"primary\">series.keep</button></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-27,46-47,30-31,48-49,33-40",
+   "journal": []
+  },
+  {
+   "label": "compare",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon chosen\" aria-pressed=\"true\" title=\"series.compareOff\" aria-label=\"series.compareOff\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage two\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2Mi5wbmc?k=k1\" alt=\"01-hero v2\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/2/2026, 12:00:00 AM</span><span class=\"sw-vnote\">badge</span><button class=\"primary\">series.keep</button></div></figcaption></figure><figure class=\"sw-pane hud\"><img class=\"sw-img right\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"01-hero v1\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><button class=\"primary\">series.keep</button></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-27,46-47,30-31,48-58,33-40",
+   "journal": []
+  },
+  {
+   "label": "compare v3 against v1",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon chosen\" aria-pressed=\"true\" title=\"series.compareOff\" aria-label=\"series.compareOff\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage two\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure><figure class=\"sw-pane hud\"><img class=\"sw-img right\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2MS5wbmc?k=k1\" alt=\"01-hero v1\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill on\" aria-pressed=\"true\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill kept\" aria-pressed=\"false\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><button class=\"primary\">series.keep</button></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-27,46-47,30-31,59,50-58,33-40",
+   "journal": []
+  },
+  {
+   "label": "retired shown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.keepFailed{\"error\":\"UNKNOWN_SERIES\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-thumb retired\" title=\"03-old\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDMtb2xkXHYyLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">series.retiredOne · v2 / 2</span></button><button class=\"sw-retired-toggle chosen\" aria-pressed=\"true\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,60,22-27,46-47,30-31,59,33-39,61-63,40",
+   "journal": [
+    "call mnemo.series.setCurrent({\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1})",
+    "setTimeout 15000",
+    "resolve mnemo.series.setCurrent",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "a retired slide",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">series.retiredOne · 03-old</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.keepFailed{\"error\":\"UNKNOWN_SERIES\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDMtb2xkXHYyLnBuZw?k=k1\" alt=\"03-old v2\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v2\">series.version{\"n\":2}</button></div><div class=\"sw-meta\"><span class=\"lab\">1270×760 · 12/2/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-thumb chosen retired\" title=\"03-old\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDMtb2xkXHYyLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">series.retiredOne · v2 / 2</span></button><button class=\"sw-retired-toggle chosen\" aria-pressed=\"true\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,60,22-27,46,30-31,59,33-39,61-63,40",
+   "journal": []
+  },
+  {
+   "label": "export 0",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.missingVersion{\"detail\":\"02-vaults v4\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,64,22-27,46,65,30-31,59,33-40",
+   "journal": [
+    "call mnemo.series.exportPdf({\"id\":\"s1\"})",
+    "resolve mnemo.series.exportPdf"
+   ]
+  },
+  {
+   "label": "export 1",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.exportFailed{\"error\":\"DISK\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,66,22-27,46,65,30-31,59,33-40",
+   "journal": [
+    "call mnemo.series.exportPdf({\"id\":\"s1\"})",
+    "resolve mnemo.series.exportPdf"
+   ]
+  },
+  {
+   "label": "export 2",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.exportFailed{\"error\":\"pdf down\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,67,22-27,46,65,30-31,59,33-40",
+   "journal": [
+    "call mnemo.series.exportPdf({\"id\":\"s1\"})",
+    "reject mnemo.series.exportPdf pdf down"
+   ]
+  },
+  {
+   "label": "export 3",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-27,46,65,30-31,59,33-40",
+   "journal": [
+    "call mnemo.series.exportPdf({\"id\":\"s1\"})",
+    "resolve mnemo.series.exportPdf"
+   ]
+  },
+  {
+   "label": "export 4",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-ok sw-note\" role=\"status\">series.exported{\"pages\":2,\"path\":\"C:\\\\D\\\\g.pdf\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,68,22-27,46,65,30-31,59,33-40",
+   "journal": [
+    "call mnemo.series.exportPdf({\"id\":\"s1\"})",
+    "resolve mnemo.series.exportPdf"
+   ]
+  },
+  {
+   "label": "exporting",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\" disabled=\"\">series.exporting</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-27,46,65,30-31,59,33-40",
+   "journal": [
+    "call mnemo.series.exportPdf({\"id\":\"s1\"})"
+   ]
+  },
+  {
+   "label": "pushed from elsewhere",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 02 · Hero</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><p class=\"sw-error sw-note\" role=\"alert\">series.exportFailed{\"error\":\"UNKNOWN\"}</p><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><img class=\"sw-img left\" src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"01-hero v3\" draggable=\"false\"><figcaption><div class=\"sw-pills\" role=\"group\"><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v1\">series.version{\"n\":1}</button><button class=\"sw-pill\" aria-pressed=\"false\" title=\"v2 · badge\">series.version{\"n\":2}</button><button class=\"sw-pill on kept\" aria-pressed=\"true\" title=\"v3\">series.version{\"n\":3}</button></div><div class=\"sw-meta\"><span class=\"lab\">12/3/2026, 12:00:00 AM</span><span class=\"lab sw-kept\">✓ series.kept</span></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"Hero\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDEtaGVyb1x2My5wbmc?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">01 · v3 / 3</span></button><button class=\"sw-thumb\" title=\"02-vaults\"><img src=\"mnemo-media://f/Qzpcc1xzMVxzbGlkZXNcMDItdmF1bHRzXHYxLnBuZw?k=k1\" alt=\"\" draggable=\"false\"><span class=\"lab\">02 · v1</span></button><button class=\"sw-retired-toggle\" aria-pressed=\"false\">series.retired{\"n\":1}</button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-21,69,22-27,46,65,30-31,59,33-40",
+   "journal": [
+    "resolve mnemo.series.exportPdf",
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "call mnemo.series.get({\"id\":\"s1\"})",
+    "setTimeout 15000",
+    "resolve mnemo.series.list",
+    "resolve mnemo.series.get",
+    "clearTimeout (setTimeout 15000)",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "resolve mnemo.series.list",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "second series refused",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><p class=\"sw-error sw-pad\" role=\"alert\">series.error{\"error\":\"GONE\"}</p></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-14,70",
+   "journal": [
+    "call mnemo.series.get({\"id\":\"s2\"})",
+    "setTimeout 15000",
+    "resolve mnemo.series.get",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "first series thrown",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><p class=\"sw-error sw-pad\" role=\"alert\">series.error{\"error\":\"get down\"}</p></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-14,71",
+   "journal": [
+    "call mnemo.series.get({\"id\":\"s1\"})",
+    "setTimeout 15000",
+    "reject mnemo.series.get get down",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "setCurrent [[{\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1}],[{\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1}],[{\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1}],[{\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":2}],[{\"id\":\"s1\",\"slideId\":\"01-hero\",\"version\":1}]]",
+    "unsub mnemo.series.onChanged"
+   ]
+  }
+ ],
+ "no media key, a slide with no versions, a series replaced while read": [
+  {
+   "label": "reading the series",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><p class=\"lab sw-pad\">series.loading</p></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-15",
+   "journal": [
+    "call mnemo.series.list()",
+    "setTimeout 15000",
+    "call mnemo.series.onChanged(\"ƒ\")",
+    "resolve mnemo.series.list",
+    "clearTimeout (setTimeout 15000)",
+    "call mnemo.series.get({\"id\":\"s1\"})",
+    "setTimeout 15000"
+   ]
+  },
+  {
+   "label": "the late answer is dropped",
+   "styles": [],
+   "dom": "<div><div data-testid=\"shell\" data-title=\"SERIES.TITLE\"><div class=\"sw-frame\"><div class=\"sw-root\" tabindex=\"0\"><aside class=\"sw-list\"><button class=\"sw-row hud\"><span class=\"sw-row-title\">Gallery</span><span class=\"lab\">series.slides{\"n\":3} · series.versionsCount{\"n\":6}</span><span class=\"lab\">series.from{\"who\":\"Claude Code\"} · 12/9/2026, 12:00:00 AM</span></button><button class=\"sw-row hud chosen\"><span class=\"sw-row-title\">Deck</span><span class=\"lab\">series.slides{\"n\":1} · series.versionsCount{\"n\":1}</span><span class=\"lab\">series.from{\"who\":\"Codex\"} · 12/8/2026, 12:00:00 AM</span></button></aside><main class=\"sw-main\"><header class=\"sw-top\"><span class=\"lab sw-head\">01 / 01 · empty</span><button class=\"sw-icon\" aria-pressed=\"false\" title=\"series.compare\" aria-label=\"series.compare\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect><rect x=\"9\" y=\"2.5\" width=\"5.5\" height=\"11\" fill=\"none\" stroke=\"currentColor\"></rect></svg></button><button class=\"primary\">series.exportPdf</button></header><div class=\"sw-stage\"><figure class=\"sw-pane hud\"><div class=\"sw-img left sw-noimg lab\"></div><figcaption><div class=\"sw-pills\" role=\"group\"></div><div class=\"sw-meta\"></div></figcaption></figure></div><nav class=\"sw-strip\" aria-label=\"series.title\"><button class=\"sw-thumb chosen\" title=\"empty\"><span class=\"sw-noimg\"></span><span class=\"lab\">01 · v?</span></button></nav></main></div></div></div></div>",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-14,16-32",
+   "journal": [
+    "call mnemo.series.get({\"id\":\"s2\"})",
+    "setTimeout 15000",
+    "resolve mnemo.series.get",
+    "clearTimeout (setTimeout 15000)",
+    "resolve mnemo.series.get",
+    "clearTimeout (setTimeout 15000)"
+   ]
+  },
+  {
+   "label": "no key",
+   "styles": [],
+   "dom": "=",
+   "controls": [],
+   "focus": "body",
+   "identity": "1-14,16-32",
+   "journal": []
+  },
+  {
+   "label": "unmount",
+   "styles": [],
+   "dom": "",
+   "controls": [],
+   "focus": "body",
+   "identity": "",
+   "journal": [
+    "unsub mnemo.series.onChanged"
+   ]
+  }
+ ]
+}
