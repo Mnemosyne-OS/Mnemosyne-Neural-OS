@@ -12,8 +12,8 @@ it, only where you allow. It is called an OS because it manages that memory,
 your models and your machine's resources for your AI agents, the way an
 operating system does for programs ([why an OS](#why-call-it-an-os)).
 
-<sub>**License:** open core. The SDK, the CLI and the examples are MIT.
-The desktop app and the memory engine inside it are closed. [Details](#open-core--licensing).</sub>
+<sub>**License:** open core. The desktop interface is **AGPL-3.0** (in this repo); the SDK, CLI and examples are **MIT**.
+The memory engine inside the desktop app is closed. [Details](#open-core--licensing).</sub>
 
 [![Mnemosyne OS trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dtrust%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
 [![Mnemosyne OS publisher badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dpublisher%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
@@ -38,12 +38,12 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 ![Tests](https://img.shields.io/badge/tests-passing-22c55e)
 [![Mnemosyne OS Benchmark](https://img.shields.io/badge/LongMemEval--M-77.1%25_on_holdout_questions_·_verifiable-33ffd6?style=flat-square)](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)
 ![License](https://img.shields.io/badge/license-open--core-8b5cf6)
-[![version](https://img.shields.io/badge/version-v2.4.5--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
+[![version](https://img.shields.io/badge/version-v2.5.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
 
 <br/><br/>
 
 <!-- Download + MnemoForge badges: auto-updated by `.github/workflows/sync-readme-release-badges.yml` on Release (tags `v…` = OS setup, `cli-…` = CLI). Keep the Download badge on one line: the workflow finds it with a regex. -->
-[![Download Mnemosyne OS](https://img.shields.io/static/v1?label=Download&message=Mnemosyne+OS+%28v2.4.5-infinity%29+%C2%B7+NEW&color=111827&logo=github&style=for-the-badge)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)
+[![Download Mnemosyne OS](https://img.shields.io/static/v1?label=Download&message=Mnemosyne+OS+%28v2.5.0-infinity%29+%C2%B7+NEW&color=111827&logo=github&style=for-the-badge)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity)
 [![MnemoForge CLI](https://img.shields.io/badge/%F0%9F%93%A6_MnemoForge_CLI_%28MIT%29-8b5cf6?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/@mnemosyne_os/forge)
 
 <br/>
@@ -72,7 +72,11 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 > lets you or your AI agent check that log against a capture taken outside the app.
 > The flaws found by our internal review and fixed in 2.4.5 are listed in [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
 >
-> **[→ The release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
+> [!IMPORTANT]
+> **New in v2.5.0 · The Interface Is Yours (AGPL-3.0)**
+> Control and customize the entire dashboard, add your own widgets directly in [`apps/infinity-edition/src/renderer/`](apps/infinity-edition/src/renderer/), and load your local build inside the installed app (**Settings › Developers › Personal interface**).
+>
+> **[▶ Try the browser UI preview on Hugging Face](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview)** *(UI demo only, no local engine or models)* · **[→ v2.5.0 release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
 
 ## 🚀 Start here
 
