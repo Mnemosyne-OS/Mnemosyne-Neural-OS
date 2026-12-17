@@ -382,6 +382,7 @@ Prefer to start from scratch? Copy the
 [![graphify](https://img.shields.io/badge/graphify-code_graph-111827)](https://docs.mnemosyne-os.io/settings/connectors)
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-Oikos-18bcf2?logo=homeassistant&logoColor=white)](https://docs.mnemosyne-os.io)
 [![KiCad](https://img.shields.io/badge/KiCad-PCB_Workshop-314cb0?logo=kicad&logoColor=white)](https://docs.mnemosyne-os.io)
+[![Tailscale](https://img.shields.io/badge/Tailscale-P2P_%26_remote-242424?logo=tailscale&logoColor=white)](https://docs.mnemosyne-os.io/settings/p2p)
 
 Cloud models: Claude, GPT, Gemini and Vertex AI, Mistral, DeepSeek, Groq,
 MiniMax, and any OpenAI-compatible endpoint.
@@ -615,7 +616,7 @@ executes, what's stored, and what syncs.
 | 🛩️ **Agent control room** | Your coding agents appear as cards on the canvas, through herdr. A risky command waits for your approval on a card |
 | 🖐️ **Voice and gestures** | Talk to the orb, or move windows with your hands through your webcam (beta). Speech and hand tracking run locally |
 | 📚 **Memory Packs** | Public knowledge fetched from its official source into your memory ([the packs](#-memory-packs-knowledge-your-ai-can-quote)) |
-| 🕸️ **Synaptic P2P** | Pair your machines on your local network, share a vault read-only or keep one together (beta) |
+| 🕸️ **Synaptic P2P** | Pair your machines on your local network or across networks via Tailscale, share a vault read-only or keep one together (beta) |
 | 🎭 **Avatar Studio and the orb** | A face, a voice and a personality for your assistant. The orb opens and drives your apps when you ask |
 | 💬 **Conversation import** | Your ChatGPT, Claude and Gemini conversations, read one by one before they enter memory |
 | 🛡️ **Sentinel** | Your avatar watches the locked screen. Unlock by code, Windows Hello or Touch ID |
