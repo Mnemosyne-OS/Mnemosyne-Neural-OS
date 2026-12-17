@@ -27,10 +27,13 @@
 FROM node:22-slim AS build
 WORKDIR /src
 RUN corepack enable
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY packages ./packages
-COPY examples ./examples
-RUN pnpm install --frozen-lockfile --ignore-scripts
+# Build the MCP server standalone without relying on the root interface
+# package.json or lockfile, so interface exports cannot break MCP builds.
+COPY packages/mcp ./packages/mcp
+COPY packages/agent-transcripts ./packages/agent-transcripts
+RUN printf '{\n  "name": "mnemosyne-mcp-build",\n  "private": true\n}\n' > package.json && \
+    printf 'packages:\n  - packages/mcp\n  - packages/agent-transcripts\n' > pnpm-workspace.yaml
+RUN pnpm install --no-frozen-lockfile --ignore-scripts
 RUN pnpm --filter @mnemosyne_os/mcp run build
 # The runtime needs the two real dependencies and nothing else. Stripping the
 # dev block here also removes the `workspace:` specifiers, which npm cannot
