@@ -38,7 +38,7 @@ The memory engine inside the desktop app is closed. [Details](#open-core--licens
 ![Tests](https://img.shields.io/badge/tests-passing-22c55e)
 [![Mnemosyne OS Benchmark](https://img.shields.io/badge/LongMemEval--M-77.1%25_on_holdout_questions_·_verifiable-33ffd6?style=flat-square)](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)
 ![License](https://img.shields.io/badge/license-open--core-8b5cf6)
-[![version](https://img.shields.io/badge/version-v2.5.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
+[![version](https://img.shields.io/badge/version-v3.0.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
 
 <br/><br/>
 
@@ -64,11 +64,11 @@ The memory engine inside the desktop app is closed. [Details](#open-core--licens
 ---
 
 > [!IMPORTANT]
-> **✨ New in v2.5.0 · The Interface Is Yours (AGPL-3.0).** Control and customize the entire dashboard, add your own widgets directly in [`apps/infinity-edition/src/renderer/`](apps/infinity-edition/src/renderer/), and load your local build inside the installed app (**Settings › Developers › Personal interface**).
+> **✨ New in v3.0.0 · Remote GPU Server, Skills & High-Capacity Models.** Offload text, image and video inference to a dedicated GPU machine on your local network or over Tailscale (**Settings › Intelligence › GPU Server**), compatible with VS Code, Cline and any OpenAI-compatible agent.
 >
-> **One-click internet cut & [diagnostic port](egress-audit/README.md).** Disconnect the app from the internet in the title bar, and inspect every outgoing request with its reason (or let your AI agent audit it). Also aboard: Creation (beta), My Day (beta), LFM3 Omni 2B & WePocketModel 2B, and [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
+> **Also aboard:** 28 reusable skills across all 7 languages, tuned memory allocation for high-RAM machines and 30B-class local models, free local cartridge editing in MnemoHub, and local 3D, vector and voice creation.
 >
-> **[▶ Try the browser UI preview on Hugging Face](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview)** *(UI demo only, no local engine or models)* · **[→ v2.5.0 release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
+> **[▶ Try the browser UI preview on Hugging Face](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview)** *(UI demo only, no local engine or models)* · **[→ v3.0.0 release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v3.0.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
 
 ## 🚀 Start here
 
@@ -1120,7 +1120,7 @@ bound to the founder's research identity, ORCID
 - [x] 🌍 **Search across languages** (v2.4.0): ask in one language, find documents written in another
 - [x] 💬 **Conversation import** (v2.3.0): ChatGPT, Claude and Gemini exports, each conversation reviewed before it is kept
 - [x] 🎭 **Avatar Studio** (v2.0.0) and an orb that drives your apps (v1.9.0)
-- [x] 🚀 **Infinity Edition, 34 public releases**, now at [**v2.4.5 · Make It Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)
+- [x] 🚀 **Infinity Edition, 36 public releases**, now at [**v3.0.0 · Remote GPU Server, Skills & High-Capacity Models**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v3.0.0-infinity)
 - [x] 🖼️ **Theia, image memory and visual recall**: Mnemosyne's sister engine (named for the Titaness of sight) gives every vault an eye: your images are embedded **locally** (SigLIP 2, no cloud, no API), recall answers with thumbnails under the reply, and a living gallery shows them with categories the engine discovers on its own: categories you can rate, correct, rename or teach, because the human's word always outranks the model's guess. Off by default; one Settings toggle installs, downloads pinned weights and indexes.
 - [x] 🕸️ **Synaptic P2P** (beta, since v1.5.0): two installs connect directly over libp2p, with no cloud relay. Give someone a vault to read, send mail between installs, keep one vault together, and give each of your machines a role
 - [x] 📚 **Memory cartridges**: public knowledge fetched from its official source into your memory, starting with laws, medicine, science, world history, known vulnerabilities and trademarks
@@ -1184,6 +1184,7 @@ A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC
 
 | Date | Release | In one line |
 |------|---------|-------------|
+| **Jan 1, 2027** | [**v3.0.0 · Remote GPU Server, Skills & High-Capacity Models**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v3.0.0-infinity) | **Remote GPU server** over LAN or Tailscale with role-based discovery (text, image, video) and OpenAI-compatible access for VS Code, Cline and external agents. **28 reusable skills** in all 7 languages. **High-RAM and 30B-class local model optimization** (tested up to 30B on an RTX 5060 Ti). **Free local cartridge editing** in MnemoHub, local 3D/vector/voice creation, and packaged worker and background-removal fixes. Windows, macOS and Linux. |
 | **Dec 16, 2026** | [**v2.5.0 · The Interface Is Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity) | **Open interface (AGPL-3.0)**: control the whole dashboard, add your own widgets in `apps/infinity-edition/src/renderer/`, and load your local build inside the installed app (**Settings › Developers › Personal interface**), plus a [browser UI preview](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview). **One-click internet cut & diagnostic port**: disconnect from the internet in the title bar and inspect every outgoing request on screen, with an [audit kit](egress-audit/AGENT-AUDIT.md) for your agent. **Creation (beta)**, **My Day (beta)**, LFM3 Omni 2B & WePocketModel 2B, Neural Map far view, and maximum-protection vault read prompts. Windows, macOS and Linux. |
 | **Nov 27, 2026** | [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity) | **Search in all your languages**: ask in English, find a French or Spanish document. A **search engine written in Rust** for large vaults. Whisper models ranked for your graphics card. Local models on **llama.cpp v1.1.0**, and they start on a full card. **Piper voices speak on macOS.** Windows, macOS and Linux. |
 | **Nov 20, 2026** | [**v2.3.0 · Your Conversations**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.3.0-infinity) | **Import your ChatGPT, Claude and Gemini conversations** from their export file, each one kept in its own vault. A menu that reacts under the pointer, three new icon packs, a **command palette** in the title bar. Choose the stable or the beta update channel. On macOS, Piper voices do not work yet: a fix is coming. Windows, macOS and Linux. |
