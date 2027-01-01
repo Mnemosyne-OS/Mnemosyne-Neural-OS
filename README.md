@@ -161,9 +161,13 @@ watches your desk with Sentinel while you are away.
 
 ### 💬 All your AI conversations, in one memory
 
-Import your ChatGPT, Claude and Gemini conversations from their export files.
-You read each one before it enters memory. Backups are automatic and
-encrypted, keys included.
+Import your ChatGPT, Claude and Gemini conversations from their export files,
+or capture pages, Gemini threads and social posts directly from Chrome, Brave,
+Edge or Firefox with the new
+[Mnemosyne OS Browser Extension](https://github.com/Mnemosyne-OS/mnemosyne-browser-extension)
+(MIT). You preview each capture before it enters memory, and you can ask your
+local vaults from the browser side panel. Backups are automatic and encrypted,
+keys included.
 
 </td>
 </tr>
@@ -372,6 +376,7 @@ Prefer to start from scratch? Copy the
 [![Codex](https://img.shields.io/badge/Codex-MCP-111827?logo=openai&logoColor=white)](https://docs.mnemosyne-os.io/connect-claude-mcp)
 [![Antigravity](https://img.shields.io/badge/Antigravity-plugin-4285f4?logo=google&logoColor=white)](https://github.com/Mnemosyne-OS/antigravity-plugin)
 [![Hermes Agent](https://img.shields.io/badge/Hermes_Agent-one--click-8b5cf6)](https://mnemosyne-os.io/hermes)
+[![Browser Extension](https://img.shields.io/badge/Browser_Extension-Chrome_%C2%B7_Firefox-8b5cf6?logo=googlechrome&logoColor=white)](https://github.com/Mnemosyne-OS/mnemosyne-browser-extension)
 [![llama.cpp](https://img.shields.io/badge/llama.cpp-v1.1.0-111827)](https://github.com/ggml-org/llama.cpp)
 [![Ollama](https://img.shields.io/badge/Ollama-local-111827?logo=ollama&logoColor=white)](https://ollama.com)
 [![OpenRouter](https://img.shields.io/badge/OpenRouter-cloud-6467f2)](https://openrouter.ai)
@@ -883,6 +888,10 @@ The open surface of Mnemosyne OS is **MIT-licensed** and free to build on:
 - **MnemoForge CLI** (`/cli`) is a separate developer tool with its own docs: see
   [`cli/README.md`](cli/README.md). To give a coding agent memory, use the
   [MCP server](packages/mcp) instead.
+- **Browser Extension** ([`Mnemosyne-OS/mnemosyne-browser-extension`](https://github.com/Mnemosyne-OS/mnemosyne-browser-extension))
+  is a Manifest V3 extension for Chromium browsers and Firefox. It captures web
+  pages, Gemini threads and social posts into your vaults, and opens your local
+  memory in the browser side panel.
 
 ---
 
