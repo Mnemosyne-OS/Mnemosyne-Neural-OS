@@ -77,6 +77,8 @@ The memory engine inside the desktop app is closed. [Details](#open-core--licens
 > and Firefox with Mnemosyne OS v3.0.0 or later.
 >
 > **[→ Get the Browser Extension on GitHub](https://github.com/Mnemosyne-OS/mnemosyne-browser-extension)** · **[v0.5.0 release](https://github.com/Mnemosyne-OS/mnemosyne-browser-extension/releases/tag/v0.5.0)**
+>
+> <a href="https://github.com/Mnemosyne-OS/mnemosyne-browser-extension"><img src="assets/browser-extension-popup.png" alt="Mnemosyne OS Browser Extension popup" width="300" /></a>&nbsp;&nbsp;<a href="https://github.com/Mnemosyne-OS/mnemosyne-browser-extension"><img src="assets/browser-extension-sidepanel.png" alt="Mnemosyne OS Browser Extension side panel" width="320" /></a>
 
 ## 🚀 Start here
 
