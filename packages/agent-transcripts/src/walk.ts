@@ -37,7 +37,12 @@ export interface WalkResult {
   entries: number;
   /** Listings issued. The cost, reported rather than assumed. */
   listings: number;
+  /** Normalized top-level directory paths seen in `root` (including empty ones),
+   *  so a cheap pass does not mistake an empty directory for a brand-new one. */
+  seenDirs: string[];
 }
+
+const normPath = (p: string) => p.replace(/\\/g, '/');
 
 /**
  * How many known session directories a cheap pass revisits.
@@ -72,6 +77,7 @@ export async function walkSource(
 ): Promise<WalkResult> {
   const sessionFiles: DirEntry[] = [];
   const noteFiles: DirEntry[] = [];
+  const seenDirs: string[] = [];
   let entries = 0;
   let listings = 0;
 
@@ -88,10 +94,15 @@ export async function walkSource(
 
   // On a cheap pass, the directories worth revisiting are the ones we already
   // found files in, most recent first, plus anything we have never seen.
-  const recent = new Set((opts.knownDirs ?? []).slice(0, RECENT_DIRS));
-  const known = new Set(opts.knownDirs ?? []);
-  const worthVisiting = (dirPath: string) =>
-    opts.sweep || recent.has(dirPath) || !known.has(dirPath);
+  // Normalize slashes so Windows backslash paths from dialog.readDir match
+  // forward-slash paths returned by activeDirs().
+  const normalizedKnown = (opts.knownDirs ?? []).map(normPath);
+  const recent = new Set(normalizedKnown.slice(0, RECENT_DIRS));
+  const known = new Set(normalizedKnown);
+  const worthVisiting = (dirPath: string) => {
+    const n = normPath(dirPath);
+    return opts.sweep || recent.has(n) || !known.has(n);
+  };
 
   for (const entry of top.files) {
     entries++;
@@ -101,9 +112,10 @@ export async function walkSource(
       continue;
     }
 
-    if (buried) {
-      if (!worthVisiting(entry.path)) continue;
+    seenDirs.push(normPath(entry.path));
+    if (!worthVisiting(entry.path)) continue;
 
+    if (buried) {
       const deep = await list(`${entry.path}/${buried}`);
       // A session directory without that sub-path simply has no transcript
       // yet — 119 of 197 on this machine. Not an error, nothing to report.
@@ -193,7 +205,7 @@ export async function walkSource(
     }
   }
 
-  return { sessionFiles, noteFiles, entries, listings };
+  return { sessionFiles, noteFiles, entries, listings, seenDirs };
 }
 
 /**

@@ -37,7 +37,10 @@ import {
 } from './annotations.js';
 
 const HERE   = path.dirname(fileURLToPath(import.meta.url));
-const SOURCE = readFileSync(path.join(HERE, 'index.ts'), 'utf8');
+const SOURCE = [
+  readFileSync(path.join(HERE, 'tools-memory-schema.ts'), 'utf8'),
+  readFileSync(path.join(HERE, 'tools-apps-schema.ts'), 'utf8'),
+].join('\n');
 
 /** Every tool name the server registers, both decks. */
 const REGISTERED = [...SOURCE.matchAll(/name:\s*'(mnemosyne_[a-z_]+)'/g)].map((m) => m[1]!);

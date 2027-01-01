@@ -2,13 +2,18 @@
  * egress-tool — the diagnostic port of Mnemosyne OS (doc 284 §3.2, lot 5):
  * three read-only tools over what the app sent on the network.
  *
- *   journal    — the app's own journal of requests that left the machine,
- *                over a window: host, method, path without query values,
- *                sizes, status, body hash, declared reason. Never a body.
+ *   journal    — the app's own journal of what left the machine, over a
+ *                window: host, method, path without query values, sizes,
+ *                status, body hash, declared reason, the channel (`via`)
+ *                and who asked (`origin`). One line per request; per
+ *                connection for mail and FTP; per run for a process the
+ *                app started. Never a body.
  *   expected   — the declared destinations: each reason, its hosts, what it
  *                sends, when, and where the person turns it off.
- *   unexpected — the hosts no declared reason explains, and the founder-only
- *                calls that should not happen on a non-founder machine.
+ *   unexpected — the hosts no declared reason explains, the founder-only
+ *                calls that should not happen on a non-founder machine,
+ *                and apart: the addresses the person chose, and what the
+ *                strict mode refused.
  *
  * The port is OFF until the person opens it in Settings › Governance › Diagnostic port.
  * An agent cannot open it; the answer says where the person does.
@@ -27,6 +32,12 @@ export interface EgressLine {
   path: string; queryNames: string[]; reason: string | null; caller: string | null;
   sentBytes: number | null; receivedBytes: number | null; status: number | null; error: string | null;
   bodySha256: string | null; bodyKind: string; redirected: boolean; finalHost: string | null; ms: number; partial: boolean;
+  /** Who asked, when the app sent for someone else (`mail`, `feed`, `cartridge:<id>`). Absent on app 2.4.5 and before. */
+  origin?: string | null;
+  /** True when the strict mode refused the request: nothing was sent. */
+  blocked?: boolean;
+  /** How many requests the line stands for, when a burst was folded into it. */
+  count?: number;
 }
 
 export interface EgressJournalResult {
@@ -44,14 +55,21 @@ export interface EgressExpectedResult { ok: boolean; error?: string; reasons?: E
 export interface EgressHostSummary {
   host: string; count: number; firstAt: string; lastAt: string; methods: string[];
   sentBytes: number; receivedBytes: number; callers: string[]; paths: string[];
+  /** The channels that reached the host, and who asked. Absent on an older app. */
+  via?: string[]; origins?: string[];
 }
 
 export interface EgressUnexpectedResult {
   ok: boolean; error?: string;
   since?: string; until?: string; total?: number;
   undeclared?: EgressHostSummary[]; founderOnly?: EgressHostSummary[];
+  /** Addresses the app says the person chose, and requests the strict mode refused. Absent on an older app. */
+  personChosen?: EgressHostSummary[]; blocked?: EgressHostSummary[];
   byReason?: Record<string, number>; truncated?: boolean;
 }
+
+/** What no line of the journal holds. Said with an empty window, so an empty answer is not read as « nothing left ». */
+export const NOT_IN_THE_JOURNAL = 'Not in the journal: loopback traffic, DNS lookups, the bytes of the processes the app starts (git, pip, docker, a Python engine: one line per run names the hosts, not the sizes), the person\'s own browsing in the app\'s capture browser, and the sockets two bundled libraries open by themselves (peer sync beyond the dial the app asked for, the founders\' wallet library).';
 
 const SELF_REPORT = 'This journal is written by the app about itself: compare it with a capture taken outside the app (tools/egress-check/AGENT-AUDIT.md) before you conclude anything.';
 
@@ -76,6 +94,19 @@ function windowArgs(args: Record<string, unknown>): Record<string, unknown> {
   return out;
 }
 
+/**
+ * How a line ended. A refusal first: the strict mode stopped it before it left.
+ * A connection (mail, FTP) or a process run carries no HTTP status: one that
+ * ended without an error did not fail.
+ */
+function outcome(e: EgressLine): string {
+  if (e.blocked) return 'REFUSED by the strict mode (nothing was sent)';
+  if (e.status !== null) return String(e.status);
+  if (e.error) return `failed (${e.error})`;
+  if (e.via === 'socket' || e.via === 'child') return 'done (no HTTP status on this channel)';
+  return 'failed (no answer)';
+}
+
 /** Text an agent reads for `mnemosyne_egress_journal`: one entry per request, or why the app gave none. */
 export function renderEgressJournal(result: EgressJournalResult): string {
   if (!result.ok) return failure(result, 'its network journal');
@@ -83,14 +114,18 @@ export function renderEgressJournal(result: EgressJournalResult): string {
   const head = `Network journal of Mnemosyne OS, ${result.since} to ${result.until}: ${entries.length} request${entries.length === 1 ? '' : 's'}`
     + `${result.truncated ? ' (the most recent; more matched)' : ''}${result.skipped ? `, ${result.skipped} unreadable line(s) skipped` : ''}.`;
   if (entries.length === 0) {
-    return `${head}\nNothing left the machine through the journaled paths in this window. Loopback traffic is not journaled; raw sockets (mail, FTP, libp2p peers), Python sidecars, Chromium pages, the app updater (electron-updater), the Whisper worker's first model download and Node's https module are not covered yet.\n${SELF_REPORT}`;
+    return `${head}\nNo line in this window. ${NOT_IN_THE_JOURNAL}\n${SELF_REPORT}`;
   }
   const lines = entries.map((e) => {
     const q = e.queryNames.length ? `?${e.queryNames.join('&')}` : '';
-    const status = e.status === null ? `failed (${e.error ?? 'no answer'})` : String(e.status);
+    const status = outcome(e);
     const extra = [
-      e.reason ? `reason ${e.reason}` : 'UNDECLARED',
-      `sent ${kb(e.sentBytes)}`, `received ${kb(e.receivedBytes)}${e.partial ? ' (partial)' : ''}`,
+      e.reason ? (e.reason === 'person.address' ? 'an address the person chose' : `reason ${e.reason}`) : 'UNDECLARED',
+      e.origin ? `asked by ${e.origin}` : null,
+      e.count && e.count > 1 ? `stands for ${e.count} requests` : null,
+      // A process the app started sends by itself: the app does not see its bytes.
+      e.via === 'child' ? 'sizes not seen (a process the app started)' : `sent ${kb(e.sentBytes)}`,
+      e.via === 'child' ? null : `received ${kb(e.receivedBytes)}${e.partial ? ' (partial)' : ''}`,
       e.bodySha256 ? `body sha256 ${e.bodySha256.slice(0, 16)}…` : `body ${e.bodyKind}`,
       e.redirected && e.finalHost ? `ended at ${e.finalHost}` : null,
       e.thread === 'worker' ? 'worker thread' : null,
@@ -121,10 +156,12 @@ export function renderEgressExpected(result: EgressExpectedResult): string {
 
 function hostLine(h: EgressHostSummary): string {
   const callers = h.callers.length ? `\n    callers: ${h.callers.join('; ')}` : '';
-  return `- ${h.host}: ${h.count} request${h.count === 1 ? '' : 's'} (${h.methods.join(', ')}), sent ${kb(h.sentBytes)}, received ${kb(h.receivedBytes)}, ${h.firstAt} to ${h.lastAt}\n    paths: ${h.paths.join(', ')}${callers}`;
+  const via = h.via?.length ? `, via ${h.via.join(', ')}` : '';
+  const origins = h.origins?.length ? `\n    asked by: ${h.origins.join('; ')}` : '';
+  return `- ${h.host}: ${h.count} request${h.count === 1 ? '' : 's'} (${h.methods.join(', ')})${via}, sent ${kb(h.sentBytes)}, received ${kb(h.receivedBytes)}, ${h.firstAt} to ${h.lastAt}\n    paths: ${h.paths.join(', ')}${origins}${callers}`;
 }
 
-/** Text for `mnemosyne_egress_unexpected`: hosts no reason explains, then founder-only calls. */
+/** Text for `mnemosyne_egress_unexpected`: hosts no reason explains, founder-only calls, then what is not a finding (refusals, the person's own addresses). */
 export function renderEgressUnexpected(result: EgressUnexpectedResult): string {
   if (!result.ok) return failure(result, 'its summary of unexpected hosts');
   const undeclared = result.undeclared ?? [];
@@ -133,9 +170,19 @@ export function renderEgressUnexpected(result: EgressUnexpectedResult): string {
   const parts: string[] = [head];
   parts.push(undeclared.length === 0
     ? 'No undeclared host: every journaled request matched a declared reason.'
-    : `${undeclared.length} host${undeclared.length === 1 ? '' : 's'} no declared reason explains. Some may be an address the person configured (their mail server, their own model server): ask them before calling it a leak.\n${undeclared.map(hostLine).join('\n')}`);
+    : `${undeclared.length} host${undeclared.length === 1 ? '' : 's'} no declared reason explains. ${result.personChosen === undefined
+      ? 'Some may be an address the person configured (their mail server, their own model server): ask them before calling it a leak.'
+      : 'The addresses the app knows the person chose are listed apart, below. Ask the person about these ones before calling one a leak.'}\n${undeclared.map(hostLine).join('\n')}`);
   if (founder.length > 0) {
     parts.push(`Founder-only calls (should not appear unless this is a founder's machine):\n${founder.map(hostLine).join('\n')}`);
+  }
+  const blocked = result.blocked ?? [];
+  if (blocked.length > 0) {
+    parts.push(`Refused by the strict mode (the person turned it on): these requests were not sent.\n${blocked.map(hostLine).join('\n')}`);
+  }
+  const chosen = result.personChosen ?? [];
+  if (chosen.length > 0) {
+    parts.push(`Addresses the person chose in the app (their mail server, a feed, their own model server, a host a cartridge declares). Not findings: a list to check against what the person configured.\n${chosen.map(hostLine).join('\n')}`);
   }
   const byReason = Object.entries(result.byReason ?? {}).sort((a, b) => b[1] - a[1]);
   if (byReason.length > 0) parts.push(`Declared reasons seen: ${byReason.map(([id, n]) => `${id} ${n}`).join(', ')}.`);

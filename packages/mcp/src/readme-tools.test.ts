@@ -25,26 +25,25 @@ import { fileURLToPath } from 'node:url';
 import path             from 'node:path';
 
 const HERE   = path.dirname(fileURLToPath(import.meta.url));
-const SOURCE = readFileSync(path.join(HERE, 'index.ts'), 'utf8');
+const MEMORY_SOURCE = readFileSync(path.join(HERE, 'tools-memory-schema.ts'), 'utf8');
+const APPS_SOURCE   = readFileSync(path.join(HERE, 'tools-apps-schema.ts'), 'utf8');
 const README = readFileSync(path.join(HERE, '..', 'README.md'), 'utf8');
 
-/** Tool names declared in one `const <NAME> = [...]` block of index.ts. */
+/** Tool names declared in one tool-schema block. */
 function toolsIn(block: string): string[] {
   return [...block.matchAll(/name:\s*'(mnemosyne_[a-z_]+)'/g)].map((m) => m[1]!);
 }
 
-// Three decks, each behind its own gate, declared in this order: TOOLS,
+// Three decks, each behind its own gate: always-on (memory + app tools),
 // VOICE_TOOLS (MNEMO_VOICE=1), FORGET_TOOLS (MNEMO_FORGET=1). Splitting on the
-// two later declarations is what keeps a gated tool from being counted as an
-// always-on one — and keeps the erasure tool out of the voice total, which
-// would otherwise promise it to anyone who set MNEMO_VOICE and nothing else.
-const [beforeVoice, afterVoice]   = SOURCE.split('const VOICE_TOOLS');
-assert.ok(afterVoice, 'index.ts no longer declares VOICE_TOOLS — update this guard');
-const [voiceBlock, forgetBlock]   = afterVoice.split('const FORGET_TOOLS');
-assert.ok(forgetBlock, 'index.ts no longer declares FORGET_TOOLS — update this guard');
+// two gated declarations keeps gated tools out of the always-on count.
+const [memoryAlwaysOn, forgetBlock] = MEMORY_SOURCE.split('export const FORGET_TOOLS');
+assert.ok(forgetBlock, 'tools-memory-schema.ts no longer declares FORGET_TOOLS — update this guard');
+const [appsAlwaysOn, voiceBlock]    = APPS_SOURCE.split('export const VOICE_TOOLS');
+assert.ok(voiceBlock, 'tools-apps-schema.ts no longer declares VOICE_TOOLS — update this guard');
 
-const ALWAYS_ON = toolsIn(beforeVoice!);
-const VOICE     = toolsIn(voiceBlock!);
+const ALWAYS_ON = [...toolsIn(memoryAlwaysOn!), ...toolsIn(appsAlwaysOn!)];
+const VOICE     = toolsIn(voiceBlock);
 const FORGET    = toolsIn(forgetBlock);
 
 /** A tool counts as documented when it has its own bolded-code mention. */

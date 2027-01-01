@@ -376,3 +376,46 @@ test('resonanceLine says the update time is unknown instead of printing 0min ago
   assert.doesNotMatch(resonanceLine(unreadable), /0min/);
   assert.match(resonanceLine({ id: 'r1', phase: 'p', agoMin: 30, chronicleId: '9' }), /updated 30min ago `#9`$/);
 });
+
+// ── renderAskAnswer (shared with `mnemo ask`, doc 206 §6 ter) ────────────────
+
+test('renderAskAnswer keeps the MCP order (answer, then sources) and adds the model when known', async () => {
+  const { renderAskAnswer } = await import('./format.js');
+  const row = { id: 'c1', spineType: 'ARCHITECTURE', content: 'the source text', score: 0.9 } as never;
+  const out = renderAskAnswer({ success: true, answer: 'The prose.', sources: [row], model: 'm-8b' }, 'why', 'NOTES');
+  assert.ok(out.indexOf('The prose.') < out.indexOf('the source text'));
+  assert.match(out, /Answer written by m-8b/);
+  assert.doesNotMatch(renderAskAnswer({ success: true, answer: 'The prose.', sources: [row] }, 'why', 'NOTES'), /written by/);
+});
+
+test('renderAskAnswer (MCP) says "6 of 8" when it shows fewer sources than it got, and how to read one whole', async () => {
+  const { renderAskAnswer } = await import('./format.js');
+  const rows = Array.from({ length: 8 }, (_, i) => ({ id: `c${i + 1}`, spineType: 'NOTE', content: 'z'.repeat(300), score: 0.5 })) as never[];
+  const out = renderAskAnswer({ success: true, answer: 'The prose.', sources: rows }, 'why', 'NOTES');
+  assert.match(out, /Sources \(6 of 8\)/);
+  assert.match(out, /cut at 200 characters; mnemosyne_memory_query prints them whole/);
+  assert.doesNotMatch(out, /\[7\]/);
+});
+
+test('renderAskAnswer never presents the offline stand-in as an answer', async () => {
+  const { renderAskAnswer } = await import('./format.js');
+  const row = { id: 'c1', spineType: 'NOTE', content: 'kept source', score: 0.5 } as never;
+  const offline = { success: true, answer: '[OFFLINE SYSTEM] The language model could not be invoked.', sources: [row], model: 'Offline-Mock' };
+  for (const opts of [{}, { sourcesFirst: true }]) {
+    const out = renderAskAnswer(offline, 'why', 'NOTES', opts);
+    assert.match(out, /could not call a language model/);
+    assert.doesNotMatch(out, /OFFLINE SYSTEM|written by/);
+    assert.match(out, /kept source/);
+  }
+});
+
+test('searchFailure and the truncation hint take the words of the door, and the MCP keeps its own', async () => {
+  const { MCP_WORDS } = await import('./format.js');
+  const words = { query: 'Q-CMD', ask: 'A-CMD', readWhole: (n: number) => `READ ${n}`, readSource: 'S' };
+  const stalled = queryResult({ _semantic: { wanted: true, used: false, error: 'EMBED_STALL' } });
+  assert.match(searchFailure(stalled, 'NOTES', words) ?? '', /A-CMD still answers/);
+  assert.match(searchFailure(stalled, 'NOTES') ?? '', /mnemosyne_memory_ask still answers/);
+  const cut = formatQueryRow(chronicle({ content: 'x'.repeat(9000) }), 0, { maxContentChars: 80, words });
+  assert.match(cut, /READ 9000 for the full body, or call Q-CMD/);
+  assert.equal(MCP_WORDS.readWhole(9000), 'Re-query with max_content_chars: 4000');
+});

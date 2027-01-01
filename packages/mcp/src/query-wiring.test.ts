@@ -16,7 +16,17 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SOURCE = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'index.ts'), 'utf8');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const SOURCE = readFileSync(path.join(HERE, 'dispatch.ts'), 'utf8');
+const FORMAT = readFileSync(path.join(HERE, 'format.ts'), 'utf8');
+
+/** The body of one exported function of format.ts, up to the next export. */
+function formatBody(name: string): string {
+  const start = FORMAT.indexOf(`export function ${name}(`);
+  assert.ok(start >= 0, `format.ts no longer has ${name}: update this guard`);
+  const next = FORMAT.indexOf('\nexport ', start + 10);
+  return FORMAT.slice(start, next < 0 ? undefined : next);
+}
 
 /** The body of one `case '<tool>':` block of the dispatch switch. */
 function caseBody(tool: string): string {
@@ -37,7 +47,22 @@ function guardedBefore(tool: string, call: string, printed: string): void {
 }
 
 test('mnemosyne_memory_query asks queryRefusal before formatting rows', () => {
-  guardedBefore('mnemosyne_memory_query', 'queryRefusal(', 'result.chronicles.map(');
+  // Since 2026-12-07 the answer is rendered in format.ts, shared with `mnemo query`.
+  const tool = caseBody('mnemosyne_memory_query');
+  assert.ok(tool.indexOf('client.query(') >= 0 && tool.indexOf('renderQueryAnswer(result') > tool.indexOf('client.query('),
+    'mnemosyne_memory_query must print the search through renderQueryAnswer');
+  assert.doesNotMatch(tool, /result\.chronicles\.map\(/, 'rows printed outside renderQueryAnswer skip its refusal');
+  const body = formatBody('renderQueryAnswer');
+  const g = body.indexOf('queryRefusal(');
+  const p = body.indexOf('result.chronicles');
+  assert.ok(g >= 0 && p > g, 'renderQueryAnswer must call queryRefusal before it reads the rows');
+});
+
+test('mnemosyne_memory_ask keeps the MCP order and words: no sourcesFirst, no other door words', () => {
+  // `mnemo ask` prints the sources first (doc 206 §6 ter); the MCP keeps the answer first.
+  const tool = caseBody('mnemosyne_memory_ask');
+  assert.match(tool, /renderAskAnswer\(result, question, vault\)/);
+  assert.doesNotMatch(tool, /sourcesFirst|words:/);
 });
 
 test('mnemosyne_resonance_list asks searchFailure before reading resonances', () => {
@@ -51,9 +76,10 @@ test('mnemosyne_position_get asks searchFailure, then picks the row by its id ma
 
 test('mnemosyne_memory_query prints every row through formatQueryRow, with the words-only verdict', () => {
   // The row itself (score, date, warning) is tested on its output in format.test.ts.
-  const body = caseBody('mnemosyne_memory_query');
+  assert.match(caseBody('mnemosyne_memory_query'), /renderQueryAnswer\(result, \{ query, vault, maxContentChars/);
+  const body = formatBody('renderQueryAnswer');
   assert.match(body, /readCoverage\(result\)/);
-  assert.match(body, /formatQueryRow\(c, i, \{ maxContentChars, notAdmitted: coverage\?\.notAdmitted\[i\] === true \}\)/);
+  assert.match(body, /formatQueryRow\(c, i, \{ maxContentChars: o\.maxContentChars, notAdmitted: coverage\?\.notAdmitted\[i\] === true, \.\.\.\(o\.words \? \{ words: o\.words \} : \{\}\) \}\)/);
   assert.doesNotMatch(body, /c\.score\.toFixed|toLocaleString\(|new Date\(c\.timestamp\)/);
   assert.match(body, /LOCAL_TIME_NOTE/, 'the query answer must name the frame its dates are in');
   // The header and the row separator the dsh recall plugin reads (dsh-recall-contract.test.ts).

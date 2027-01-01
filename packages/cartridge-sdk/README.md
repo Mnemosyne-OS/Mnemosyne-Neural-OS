@@ -293,6 +293,24 @@ Search the file for these lines:
    back to the assistant's usual answer. `(recipe)` means the OS replayed a
    plan that worked before for the same words, without the model.
 
+## A "how it works" video
+
+Point to a YouTube video that explains your app, one link per language:
+
+```json
+"tutorialVideo": {
+  "en": "https://www.youtube.com/watch?v=VIDEO_ID",
+  "fr": "https://youtu.be/VIDEO_ID"
+}
+```
+
+Your window's title bar then shows a "How it works" button. It plays the video
+inside your window, over your app. The OS picks the person's language, else
+English, else the first link. When the video speaks another language, the bar
+says which one and asks YouTube for subtitles in the person's language. They
+show only if the video has them. The OS keeps only the video id from your link
+and plays it from `youtube-nocookie.com`. A link to another site is ignored.
+
 ## Your version, and its updates
 
 The OS tells your open app which version is installed. It also says whether a

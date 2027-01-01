@@ -14,7 +14,10 @@ import {
 } from './app-only-tools.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SOURCE = readFileSync(path.join(HERE, 'index.ts'), 'utf8');
+const SOURCE = [
+  readFileSync(path.join(HERE, 'tools-memory-schema.ts'), 'utf8'),
+  readFileSync(path.join(HERE, 'tools-apps-schema.ts'), 'utf8'),
+].join('\n');
 /**
  * 🎭 Absent is a real shape here, not a failure. `daemon.ts` is in no package's
  * `files` allowlist and the public mirror does not carry it, so the two checks

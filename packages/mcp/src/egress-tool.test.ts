@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert   from 'node:assert/strict';
 import {
   handleEgressExpected, handleEgressJournal, handleEgressUnexpected,
-  renderEgressExpected, renderEgressJournal, renderEgressUnexpected, type EgressLine,
+  renderEgressExpected, renderEgressJournal, renderEgressUnexpected, NOT_IN_THE_JOURNAL, type EgressLine,
 } from './egress-tool.js';
 
 const line = (over: Partial<EgressLine> = {}): EgressLine => ({
@@ -46,7 +46,33 @@ test('renderEgressJournal lists each request with its reason, and flags an undec
 });
 
 test('renderEgressJournal says what an empty window does not cover', () => {
-  assert.match(renderEgressJournal({ ok: true, since: 's', until: 'u', entries: [] }), /not covered yet/);
+  const text = renderEgressJournal({ ok: true, since: 's', until: 'u', entries: [] });
+  assert.ok(text.includes(NOT_IN_THE_JOURNAL));
+  assert.match(text, /DNS lookups/);
+  // The channels the journal now holds are no longer named as missing.
+  assert.doesNotMatch(text, /not covered yet|Chromium pages|raw sockets/);
+});
+
+test('renderEgressJournal reads a line of each channel for what it is', () => {
+  const text = renderEgressJournal({
+    ok: true, since: 's', until: 'u', truncated: false, skipped: 0,
+    entries: [
+      // A mail connection that ended well: no HTTP status, and not a failure.
+      line({ via: 'socket', method: 'CONNECT', scheme: 'imaps', host: 'imap.example', port: 993, path: '', queryNames: [], reason: 'person.address', origin: 'mail', status: null }),
+      // A run of pip: the app does not see its bytes.
+      line({ via: 'child', method: 'RUN', host: 'pypi.org', path: '/pip', queryNames: [], reason: 'runtime.install', status: null, sentBytes: null, receivedBytes: null }),
+      // A burst of a cartridge's frame, folded.
+      line({ via: 'chromium', host: 'i.ytimg.com', path: ':folded', queryNames: [], reason: 'embedded.page', origin: 'cartridge:films', count: 12 }),
+      // Refused by the strict mode.
+      line({ host: 'tracker.example', reason: null, status: null, error: 'EgressBlockedError', blocked: true }),
+    ],
+  });
+  assert.match(text, /imap\.example:993 → done \(no HTTP status on this channel\)/);
+  assert.match(text, /an address the person chose · asked by mail/);
+  assert.match(text, /pypi\.org\/pip → done.*\n.*sizes not seen/);
+  assert.match(text, /asked by cartridge:films · stands for 12 requests/);
+  assert.match(text, /tracker\.example.*→ REFUSED by the strict mode \(nothing was sent\)/);
+  assert.doesNotMatch(text, /imap\.example.*failed/);
 });
 
 test('renderEgressUnexpected leads with the undeclared hosts and warns they may be the person\'s own', () => {
@@ -59,6 +85,21 @@ test('renderEgressUnexpected leads with the undeclared hosts and warns they may 
   assert.match(text, /mail\.example: 2 requests/);
   assert.match(text, /ask them before calling it a leak/);
   assert.match(text, /catalog 1/);
+});
+
+test('renderEgressUnexpected lists apart what the person chose and what the strict mode refused', () => {
+  const host = (name: string, over: object = {}) => ({ host: name, count: 1, firstAt: 'a', lastAt: 'b', methods: ['GET'], sentBytes: 0, receivedBytes: 10, callers: [], paths: ['/'], ...over });
+  const text = renderEgressUnexpected({
+    ok: true, since: 's', until: 'u', total: 4,
+    undeclared: [host('tracker.example')], founderOnly: [],
+    personChosen: [host('imap.example', { via: ['socket'], origins: ['mail'] })],
+    blocked: [host('tracker.example')],
+    byReason: {},
+  });
+  assert.match(text, /listed apart, below/);
+  assert.match(text, /Refused by the strict mode.*not sent\.\n- tracker\.example/);
+  assert.match(text, /Not findings: a list to check[^\n]*\n- imap\.example: 1 request \(GET\), via socket/);
+  assert.match(text, /asked by: mail/);
 });
 
 test('renderEgressUnexpected says « no undeclared host » plainly', () => {

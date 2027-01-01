@@ -8,8 +8,8 @@
  * greedy `/Name:\s*(.+)/` capture then swallowed the whole file as its "name".
  */
 
-import type { MnemoChronicle, QueryResult } from './ws-client.js';
-import { localStamp, parseStoredTime } from './local-time.js';
+import type { AskResult, MnemoChronicle, QueryResult } from './ws-client.js';
+import { LOCAL_TIME_NOTE, localStamp, parseStoredTime } from './local-time.js';
 
 /**
  * Unwrap the SemanticChunker envelope `{ raw, spineType, ... }` and return only
@@ -86,162 +86,14 @@ export function formatResonances(chronicles: MnemoChronicle[], now: number = Dat
   return selectResonances(chronicles).map(c => resonanceLine(toResonanceView(c, now))).join('\n');
 }
 
-// ── Voice rendering ───────────────────────────────────────────────────────────
-
-/**
- * Turn a host-side voice error into something an agent can act on.
- *
- * The engine's codes are precise and unreadable; each one has exactly one right
- * next move, and spelling it out is what stops an agent from retrying the same
- * call with a different guess — which, for UNKNOWN_CLONE, would mean shipping a
- * voice-over in the wrong person's voice.
- */
-export function voiceError(code: string | undefined): string {
-  const raw = code ?? 'unknown error';
-  if (raw.startsWith('UNKNOWN_CLONE')) {
-    return `${raw}\n\nThe voice you named does not exist. Call mnemosyne_voice_list for the real list and ask the user which one they meant.`
-      + ` Do NOT retry with another name: a voice-over in the wrong voice sounds perfectly fine and is worthless.`;
-  }
-  if (raw.startsWith('CLONE_NOT_SUPPORTED')) {
-    return `${raw}\n\nThat engine has fixed voices. Use "qwen3", "chatterbox" or "zonos" to clone, or drop the clone argument.`;
-  }
-  if (raw.startsWith('ENGINE_RETIRED')) {
-    return `${raw}\n\nThat engine was removed from Mnemosyne OS. Use one the message lists, or omit engine and the host picks the best installed one.`;
-  }
-  if (raw.startsWith('ENGINE_NOT_INSTALLED') || raw.startsWith('NO_CLONING_ENGINE') || raw.startsWith('NO_TTS_ENGINE')) {
-    return `${raw}\n\nThe user installs local voices from Settings → Voice in the Mnemosyne OS app. This is a multi-GB download, so tell them rather than waiting.`;
-  }
-  if (raw.startsWith('SCOPE_DENIED') || raw.startsWith('INTENT_DENIED')) {
-    return `${raw}\n\nVoice rendering was not authorized for this MCP. It needs MNEMO_VOICE=1 in the MCP config AND the human approving the "voice:speak" permission when the app asks.`;
-  }
-  if (raw.startsWith('LICENSE_REQUIRED')) {
-    return `${raw}\n\nLocal neural voices are a licensed feature of Mnemosyne OS. Nothing to retry here.`;
-  }
-  if (raw.startsWith('SCRIPT_TOO_LONG')) {
-    return `${raw}\n\nSplit the script into scenes and render one file per scene.`;
-  }
-  if (raw.startsWith('UNCAST_SPEAKER') || raw.startsWith('MISSING_CAST') || raw.startsWith('BAD_CAST_ENTRY')) {
-    return `${raw}\n\nEvery speaker number used in the script needs a voice in \`cast\`, e.g. {"0": "default", "1": "narrateur"}.`
-      + ` Take the names from mnemosyne_voice_list and ask the user which voice plays which character. Do NOT give two characters the default voice to get past this.`;
-  }
-  if (raw.startsWith('SCENE_NO_SPEAKER') || raw.startsWith('SCENE_TEXT_BEFORE_FIRST_SPEAKER') || raw.startsWith('SPEAKER_OUT_OF_RANGE')) {
-    return `${raw}\n\nOpen every line with <|speaker:N|>, N from 0 to 15, and put no words before the first tag.`;
-  }
-  if (raw.startsWith('EMPTY_LINE')) {
-    return `${raw}\n\nStage directions are removed, never spoken, so a line made only of them has nothing to say. Add words or drop the line.`;
-  }
-  return raw;
-}
-
-/** The shape {@link sceneReport} needs: a subset of the host's scene object. */
-export interface VoiceSceneLike {
-  id: string;
-  state: string;
-  engine?: string;
-  dir?: string;
-  lines?: Array<{ index: number; speaker: number; clone: string; text: string; directions: string[]; path: string | null; takes: number }>;
-  linesDone?: number;
-  path?: string | null;
-  seconds?: number | null;
-  directionsRemoved?: number;
-  error?: string | null;
-}
-
-/**
- * Report a scene's state to the agent (doc 262). Like a render, a scene still
- * going is reported as still going, with the id to poll. A finished scene
- * lists every line file, so a retake can name its line, and says which stage
- * directions were dropped: the human must know a "[laughs]" was not played.
- */
-export function sceneReport(scene: VoiceSceneLike, waited: number): string {
-  const lines = scene.lines ?? [];
-  const done = scene.linesDone ?? 0;
-  const dropped = lines.filter((l) => l.directions.length)
-    .map((l) => `line ${l.index}: ${l.directions.map((d) => `[${d}]`).join(' ')}`);
-  const droppedNote = dropped.length
-    ? `\n\n⚠ Stage directions removed, NOT played (no local engine plays them): ${dropped.join('; ')}. Tell the user.`
-    : '';
-
-  if (scene.state === 'done') {
-    const rows = lines.map((l) =>
-      `| ${l.index} | ${l.speaker} | ${l.clone} | ${l.takes} | \`${l.path ?? '-'}\` |`).join('\n');
-    return `# Scene ready\n\n**Scene:** \`${scene.path}\`\n`
-      + `**Length:** ${scene.seconds === null || scene.seconds === undefined ? 'unknown' : `${scene.seconds}s`}`
-      + ` · ${lines.length} lines on ${scene.engine ?? 'the local engine'}\n`
-      + `**Folder:** \`${scene.dir ?? '(unknown)'}\` (one WAV per line, scene.json, scene.wav)\n\n`
-      + `| Line | Speaker | Voice | Takes | File |\n|---|---|---|---|---|\n${rows}`
-      + `${droppedNote}\n\nTell the user the scene path. To say one line again, call mnemosyne_voice_scene with this scene_id and the line number.`;
-  }
-  if (scene.state === 'failed') {
-    return `# Scene failed\n\n${voiceError(scene.error ?? undefined)}\n\nScene \`${scene.id}\`, ${done}/${lines.length} line files written`
-      + ` in \`${scene.dir ?? '(unknown)'}\` (named in scene.json).`;
-  }
-  if (scene.state === 'cancelled') {
-    return `Scene \`${scene.id}\` was cancelled after ${done}/${lines.length} lines. No scene.wav was written.`;
-  }
-  return `# Still rendering\n\nScene \`${scene.id}\`: ${done}/${lines.length} lines done.\n\n`
-    + `${waited > 0 ? `Waited ${human(waited)}; ` : ''}`
-    + `synthesis runs at roughly real time. Call mnemosyne_voice_scene_status with this scene id to check again. Do NOT start the scene over.`
-    + droppedNote;
-}
-
-/** The shape {@link renderReport} needs — a subset of the host's job object. */
-export interface VoiceJobLike {
-  id: string;
-  state: string;
-  engine?: string;
-  clone?: string | null;
-  cloneWarning?: string | null;
-  segments?: number;
-  segmentsDone?: number;
-  path?: string | null;
-  seconds?: number | null;
-  error?: string | null;
-  etaSeconds?: number | null;
-  realtimeFactor?: number | null;
-}
-
-/** Seconds → "3m 20s". */
-function human(seconds: number): string {
-  const s = Math.max(0, Math.round(seconds));
-  return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`;
-}
-
-/**
- * Report a render's state to the agent.
- *
- * A render still running is reported as still running, with the id to poll —
- * never as a finished job with a missing file. That distinction is the whole
- * point of the job model: an agent that reads "done, path: none" concludes the
- * render produced nothing and starts over, doubling a wait it was already in.
- */
-export function renderReport(job: VoiceJobLike, waited: number): string {
-  const done = job.segmentsDone ?? 0;
-  const total = job.segments ?? 0;
-  const progress = total ? ` (${done}/${total} segments)` : '';
-
-  if (job.state === 'done') {
-    const warn = job.cloneWarning
-      ? `\n\n⚠ The reference voice had a problem: ${job.cloneWarning}. Listen before publishing: the resemblance may be poor.`
-      : '';
-    return `# Voice-over ready\n\n**File:** \`${job.path}\`\n`
-      + `**Length:** ${job.seconds === null || job.seconds === undefined ? 'unknown' : `${job.seconds}s`}\n`
-      + `**Voice:** ${job.clone ?? 'the engine\'s built-in voice'} on ${job.engine ?? 'the local engine'}${progress}\n`
-      + `${warn}\n\nTell the user the path. The file is a WAV, and every video editor reads it.`;
-  }
-  if (job.state === 'failed') {
-    return `# Render failed\n\n${voiceError(job.error ?? undefined)}\n\nJob \`${job.id}\`, stopped at segment ${done + 1} of ${total}. No file was written.`;
-  }
-  if (job.state === 'cancelled') {
-    return `Render \`${job.id}\` was cancelled after ${done}/${total} segments. No file was written.`;
-  }
-  // Still rendering.
-  const eta = typeof job.etaSeconds === 'number' ? `, about ${human(job.etaSeconds)} left` : '';
-  return `# Still rendering\n\nJob \`${job.id}\`: ${done}/${total} segments done${eta}.\n\n`
-    + `${waited > 0 ? `Waited ${human(waited)}; ` : ''}`
-    + `synthesis runs at roughly real time, so a long script takes as long as it plays. `
-    + `Call mnemosyne_voice_status with this job id to check again. Do NOT start the render over.`;
-}
+// ── Voice rendering (re-exported from voice-format.ts) ────────────────────────
+export {
+  voiceError,
+  sceneReport,
+  renderReport,
+  type VoiceSceneLike,
+  type VoiceJobLike,
+} from './voice-format.js';
 
 /** An ISO instant → epoch ms, or null when it cannot be read. */
 function instantOf(iso: unknown): number | null {
@@ -283,6 +135,32 @@ export function freshnessLine(freshness: unknown): string | null {
 }
 
 /**
+ * The names an answer gives the other memory commands, per door. The MCP and
+ * `mnemo` print the same answers; only these words differ. Passed in, never
+ * substituted afterwards: a replace over the whole output also rewrote the
+ * memories themselves, which quote these tool names (verification of
+ * 2026-12-07, doc 206 §6 bis).
+ */
+export interface DoorWords {
+  /** The raw search. */
+  query: string;
+  /** The answered search. */
+  ask: string;
+  /** How to read a cut row whole, given its full length in characters. */
+  readWhole: (totalChars: number) => string;
+  /** How to read a cut source of an ask whole. */
+  readSource: string;
+}
+
+/** The MCP's words. `max_content_chars` stops at 4000 there. */
+export const MCP_WORDS: DoorWords = {
+  query: 'mnemosyne_memory_query',
+  ask: 'mnemosyne_memory_ask',
+  readWhole: (n) => `Re-query with max_content_chars: ${Math.min(n, 4000)}`,
+  readSource: 'mnemosyne_memory_query',
+};
+
+/**
  * What `mnemosyne_memory_query` says INSTEAD of results, or null when the rows
  * are real search results. Three answers that used to read as one:
  *
@@ -296,8 +174,8 @@ export function freshnessLine(freshness: unknown): string | null {
  *
  * An app too old to send `_semantic` is not a fallback: absent is not false.
  */
-export function queryRefusal(result: QueryResult, vault: string, filterHint = ''): string | null {
-  const failure = searchFailure(result, vault);
+export function queryRefusal(result: QueryResult, vault: string, filterHint = '', words: DoorWords = MCP_WORDS): string | null {
+  const failure = searchFailure(result, vault, words);
   if (failure !== null) return failure;
   if (result.chronicles.length === 0 && result._semantic?.embedStall === true) {
     // Only the words were searched: no match there says nothing about the meaning.
@@ -317,7 +195,7 @@ export function queryRefusal(result: QueryResult, vault: string, filterHint = ''
  * empty result means something of their own ("no resonance yet").
  * An empty error string reads as no reason, like an absent one.
  */
-export function searchFailure(result: QueryResult, vault: string): string | null {
+export function searchFailure(result: QueryResult, vault: string, words: DoorWords = MCP_WORDS): string | null {
   if (!result.success) {
     return `Mnemosyne could not search vault:${vault}: ${result.error || 'no reason given'}. `
       + `This is a failed search, not an empty one: nothing was read, so it says nothing about what the vault holds.`;
@@ -331,11 +209,11 @@ export function searchFailure(result: QueryResult, vault: string): string | null
       return `Mnemosyne could not run this search on vault:${vault}: the local embedder is busy (${semantic.error}). `
         + `Nothing is wrong with the vault, and no results are shown. Retry in about 30 s. `
         + `All searches share that one embedder, so send them one at a time rather than in parallel. `
-        + `mnemosyne_memory_ask still answers meanwhile, from the words of the vault.`;
+        + `${words.ask} still answers meanwhile, from the words of the vault.`;
     }
     return `Mnemosyne could not run this search on vault:${vault}: ${semantic.error || 'no reason given'}. `
       + `The app fell back to its most recent memories, which are not results for this query, so none are shown. `
-      + `This says nothing about what the vault holds. Retry once the embedder is back, or use mnemosyne_memory_ask.`;
+      + `This says nothing about what the vault holds. Retry once the embedder is back, or use ${words.ask}.`;
   }
   return null;
 }
@@ -424,6 +302,8 @@ export interface QueryRowOptions {
   maxContentChars: number;
   /** The words-only vault judged this row a partial match (readCoverage). */
   notAdmitted?: boolean;
+  /** The door's words for the truncation hint; the MCP's when absent. */
+  words?: DoorWords;
 }
 
 /**
@@ -441,7 +321,7 @@ export function formatQueryRow(c: MnemoChronicle, index: number, options: QueryR
   const truncated = totalLen > options.maxContentChars;
   const snippet  = truncated ? raw.slice(0, options.maxContentChars).trimEnd() + '…' : raw;
   const truncHint = truncated
-    ? `\n\n_(content truncated, ${totalLen} chars total. Re-query with max_content_chars: ${Math.min(totalLen, 4000)} for the full body, or call mnemosyne_memory_query with a more specific text to surface the right chunk.)_`
+    ? `\n\n_(content truncated, ${totalLen} chars total. ${(options.words ?? MCP_WORDS).readWhole(totalLen)} for the full body, or call ${(options.words ?? MCP_WORDS).query} with a more specific text to surface the right chunk.)_`
     : '';
   return [
     `### [${index + 1}] ${c.spineType} · ${scoreLabel(c.score)}`,
@@ -490,4 +370,124 @@ export function readCoverage(result: QueryResult): CoverageView | null {
     ? `> ⚠️ Words-only vault: the engine judged none of the ${c.measured} rows it measured worth a place in an answer. They match only some words of the query; treat this as "nothing found".`
     : `> Words-only vault: the engine judged ${c.admitted} of the ${c.measured} rows it measured worth a place in an answer.`;
   return { summary, notAdmitted };
+}
+
+/**
+ * The whole answer of a memory search: the refusal when there is one
+ * (`queryRefusal`), else the header and the rows. Shared by
+ * `mnemosyne_memory_query` and `mnemo query`, so the two never print a
+ * different result for the same search.
+ */
+export function renderQueryAnswer(result: QueryResult, o: {
+  query: string; vault: string; maxContentChars: number; spineTypeFilter?: readonly string[]; words?: DoorWords;
+}): string {
+  // A failed search, a fallback to recent memories and a real empty match are
+  // three different answers (queryRefusal).
+  const filterHint = o.spineTypeFilter?.length ? ` (filter: ${o.spineTypeFilter.join(',')})` : '';
+  const refusal = queryRefusal(result, o.vault, filterHint, o.words);
+  if (refusal !== null) return refusal;
+
+  // A words-only vault's own verdict on its rows (absent elsewhere).
+  const coverage = readCoverage(result);
+  const formatted = result.chronicles
+    .map((c, i) => formatQueryRow(c, i, { maxContentChars: o.maxContentChars, notAdmitted: coverage?.notAdmitted[i] === true, ...(o.words ? { words: o.words } : {}) }))
+    .join('\n\n---\n\n');
+
+  const filterLine = o.spineTypeFilter?.length ? `\nFilter: spineType ∈ {${o.spineTypeFilter.join(', ')}}` : '';
+  const coverageLine = coverage ? `\n${coverage.summary}` : '';
+  // [EMBED-STALL] Ranked by their words alone: say it above the rows.
+  const stall = embedStallNote(result);
+  const stallLine = stall ? `\n⚠️ ${stall}` : '';
+  return `# Mnemosyne Query: "${o.query}"\n\n${result.chronicles.length} result(s) · snippet=${o.maxContentChars}c${filterLine}${coverageLine}${stallLine}\n${LOCAL_TIME_NOTE}\n\n${formatted}`;
+}
+
+/** How `renderAskAnswer` prints, per door. */
+export interface AskRenderOptions {
+  /** The CLI: every source first, then the prose under the name of its model. */
+  sourcesFirst?: boolean;
+  /** The door's words; the MCP's when absent. */
+  words?: DoorWords;
+}
+
+/**
+ * The model name the pipeline reports when it could call no model at all
+ * (rag-pipeline.ts, `[OFFLINE SYSTEM]` text with `success: true`). That text
+ * is the app saying it failed, never an answer, and never "written by" anyone.
+ */
+export const OFFLINE_MODEL = 'Offline-Mock';
+
+/** True when the "answer" is the pipeline's offline stand-in. */
+export function isOfflineAnswer(result: AskResult): boolean {
+  return result.model === OFFLINE_MODEL || result.answer.trimStart().startsWith('[OFFLINE SYSTEM]');
+}
+
+/** Characters of each ask source shown; the MCP shows its first six sources. */
+const SOURCE_CHARS = 200;
+const MCP_SOURCE_COUNT = 6;
+
+/**
+ * The prose answer of `sdk.ask` with its sources, or the line that says there
+ * is none. The caller handles `success: false`. Shared by
+ * `mnemosyne_memory_ask` and `mnemo ask`.
+ *
+ * `sourcesFirst` (the CLI) prints EVERY source, then the prose under the name
+ * of the model that wrote it, and keeps the sources when the prose is empty.
+ * Measured 2026-12-07 on 24 architecture questions: the sources held the right
+ * doc 16/24 whatever the model, the prose was plausible ~3/24 with LFM2.5 1.2B
+ * and ~13/24 with the 8B, and the 8B left 6/24 empty (doc 206 §6 ter).
+ */
+export function renderAskAnswer(result: AskResult, question: string, vault: string, opts: AskRenderOptions = {}): string {
+  const words = opts.words ?? MCP_WORDS;
+  if (opts.sourcesFirst) return renderAskSourcesFirst(result, question, vault, words);
+  if (isOfflineAnswer(result)) {
+    return `Mnemosyne could not call a language model, so there is no answer for this on vault:${vault}.`
+      + `${askSourcesBlock(result, MCP_SOURCE_COUNT, words)}`;
+  }
+  if (!result.answer.trim()) {
+    return `Mnemosyne has no answer grounded in vault:${vault} for this. Try ${words.query} for raw chronicles, or rephrase.`;
+  }
+  const modelNote = result.model ? `\n\n_Answer written by ${result.model}._` : '';
+  return `# Mnemosyne, "${question}" (vault:${vault})\n\n${result.answer}${askSourcesBlock(result, MCP_SOURCE_COUNT, words)}${modelNote}`;
+}
+
+/** The source lines of an ask, the first `limit`, each cut at SOURCE_CHARS. */
+function askSourceLines(result: AskResult, limit: number): { lines: string; cut: boolean } {
+  let cut = false;
+  const lines = (result.sources ?? []).slice(0, limit).map((c, i) => {
+    const raw     = unwrapContent(c.content ?? '');
+    if (raw.length > SOURCE_CHARS) cut = true;
+    const snippet = raw.length > SOURCE_CHARS ? raw.slice(0, SOURCE_CHARS).trimEnd() + '…' : raw;
+    const stale   = freshnessLine(c.freshness);
+    return `- [${i + 1}] ${c.spineType} · ${c.id}${snippet ? `: ${snippet}` : ''}${stale ? `
+  ${stale}` : ''}`;
+  }).join('\n');
+  return { lines, cut };
+}
+
+/** The MCP's sources block, under its answer. Says "6 of 8" when it shows fewer than it got. */
+function askSourcesBlock(result: AskResult, limit: number, words: DoorWords): string {
+  const total = (result.sources ?? []).length;
+  const { lines, cut } = askSourceLines(result, limit);
+  if (!lines) return '\n\n_(no sources returned; treat with caution.)_';
+  const count = total > limit ? `${limit} of ${total}` : `${total}`;
+  const cutNote = cut ? ` Each is cut at ${SOURCE_CHARS} characters; ${words.readSource} prints them whole.` : '';
+  return `\n\n---\n**Sources (${count}), verify before trusting:**${cutNote}\n${lines}`;
+}
+
+function renderAskSourcesFirst(result: AskResult, question: string, vault: string, words: DoorWords): string {
+  const total = (result.sources ?? []).length;
+  const { lines, cut } = askSourceLines(result, total);
+  const head = `# Mnemosyne, "${question}" (vault:${vault})`;
+  const cutNote = cut ? ` Each is cut at ${SOURCE_CHARS} characters; ${words.readSource} prints them whole.` : '';
+  const sourcesBlock = lines
+    ? `**Sources (${total}): the memories found. Read these first.**${cutNote}\n${lines}`
+    : '_No sources were returned._';
+  if (isOfflineAnswer(result)) {
+    return `${head}\n\n${sourcesBlock}\n\n---\n**No prose answer**: the app could not call a language model. The sources above are what the vault holds on this.`;
+  }
+  const by = result.model ? `written by ${result.model}` : 'the app did not say which model wrote it';
+  const prose = result.answer.trim()
+    ? `**Answer (${by}). A model rewording of the sources: check it against them.**\n\n${result.answer}`
+    : `**No prose answer** (${by}): the model returned nothing. The sources above are what the vault holds on this.`;
+  return `${head}\n\n${sourcesBlock}\n\n---\n${prose}`;
 }

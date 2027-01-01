@@ -152,11 +152,47 @@ describe('the cost of a buried walk', () => {
     expect(r.sessionFiles.some(f => f.path.startsWith('/brain/s99/'))).toBe(true);
   });
 
-  it('costs the same either way on a flat layout, which has nothing to skip', async () => {
+  it('costs the same either way on a flat layout when nothing is known yet', async () => {
     const { readDir } = tree({ '/root': ['p'], '/root/p': ['a.jsonl'] });
     const sweep = await walkSource(readDir, '/root', FLAT, undefined, { sweep: true });
     const cheap = await walkSource(readDir, '/root', FLAT, undefined, { sweep: false, knownDirs: [] });
     expect(cheap.listings).toBe(sweep.listings);
+  });
+
+  it('skips older known directories on a flat layout cheap pass', async () => {
+    const flatMany = Object.fromEntries([
+      ['/projects', Array.from({ length: 60 }, (_, i) => `p${i}`)],
+      ...Array.from({ length: 60 }, (_, i) => [[`/projects/p${i}`, ['s.jsonl']]]).flat(),
+    ]) as Record<string, string[]>;
+    const { readDir } = tree(flatMany);
+    const known = Array.from({ length: 60 }, (_, i) => `/projects/p${i}`);
+    const cheap = await walkSource(readDir, '/projects', FLAT, undefined, { sweep: false, knownDirs: known });
+    // Root + the 25 most recent projects only.
+    expect(cheap.listings).toBe(26);
+  });
+
+  it('matches Windows backslash entry paths against forward-slash knownDirs', async () => {
+    const calls: string[] = [];
+    const readDir: ReadDir = (dirPath) => {
+      calls.push(dirPath);
+      if (dirPath === 'C:\\brain') {
+        return Promise.resolve({
+          success: true,
+          files: Array.from({ length: 40 }, (_, i) => ({
+            name: `s${i}`,
+            path: `C:\\brain\\s${i}`,
+            isDirectory: true,
+          })),
+        });
+      }
+      return Promise.resolve({ success: true, files: [] });
+    };
+    const known = Array.from({ length: 40 }, (_, i) => `C:/brain/s${i}`);
+    const r = await walkSource(readDir, 'C:\\brain', BURIED, undefined, { sweep: false, knownDirs: known });
+    // Root + 25 recent dirs (not all 40).
+    expect(r.listings).toBe(26);
+    expect(r.seenDirs).toHaveLength(40);
+    expect(r.seenDirs[0]).toBe('C:/brain/s0');
   });
 });
 
