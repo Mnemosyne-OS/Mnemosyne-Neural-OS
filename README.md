@@ -70,6 +70,14 @@ The memory engine inside the desktop app is closed. [Details](#open-core--licens
 >
 > **[▶ Try the browser UI preview on Hugging Face](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview)** *(UI demo only, no local engine or models)* · **[→ v3.0.0 release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v3.0.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
 
+> [!TIP]
+> **New: Mnemosyne OS Browser Extension (MIT).** Ask your local vaults from a
+> browser side panel and capture web pages, Google Gemini conversations, PDFs
+> and social posts into memory. Works on Chrome, Brave, Edge, Vivaldi, Opera
+> and Firefox with Mnemosyne OS v3.0.0 or later.
+>
+> **[→ Get the Browser Extension on GitHub](https://github.com/Mnemosyne-OS/mnemosyne-browser-extension)** · **[v0.5.0 release](https://github.com/Mnemosyne-OS/mnemosyne-browser-extension/releases/tag/v0.5.0)**
+
 ## 🚀 Start here
 
 1. **Install.** Download the [latest release](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/latest)
